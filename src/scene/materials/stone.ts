@@ -1,5 +1,5 @@
 import { Color, ShaderMaterial, Vector3 } from 'three'
-import { pavilions, pavilionScale } from '../layout'
+import { pavilions, pavilionScale, shaft } from '../layout'
 import { palette } from '../palette'
 
 export const noiseGlsl = /* glsl */`
@@ -45,6 +45,7 @@ const fragmentShader = /* glsl */`
   varying vec3 vNormal;
   uniform vec3 uSand, uMid, uShade, uUmber, uPlateau, uAmbient, uFog, uSun, uEntryBeam, uBayBeam;
   uniform vec3 uRoofs[4];
+  uniform vec2 uWell;
   uniform float uAmbientStrength, uSunIntensity, uFogNear, uFogFar, uProgress;
   ${noiseGlsl}
 
@@ -71,6 +72,9 @@ const fragmentShader = /* glsl */`
     float up = max(0.0, normal.y);
     vec2 wall = abs(normal.z) > abs(normal.x) ? p.xy : p.zy;
     vec2 course = abs(normal.y)>.65 ? vec2(p.z,p.x) : wall;
+    vec2 wellOffset = vec2(p.x-uWell.x,p.z);
+    float bore = step(56.0,p.x) * (1.0-smoothstep(uWell.y+.04,uWell.y+.45,length(wellOffset)));
+    if (bore>.5 && abs(normal.y)<.65) course = vec2(atan(wellOffset.y,wellOffset.x)*uWell.y,p.y);
     float row = floor(course.y/.30);
     vec2 br = vec2(course.x + mod(row,2.0)*.30,course.y);
     vec2 block = floor(br/vec2(.60,.30));
@@ -106,16 +110,23 @@ const fragmentShader = /* glsl */`
       + sun*uSunIntensity*exposure*.51);
     float deepWall = smoothstep(51.,62.,p.x) * inside * (1.0-up);
     float doorway = smoothstep(5.7,6.05,p.x) * (1.0-smoothstep(7.,7.2,p.x));
-    lit *= (1.0-deepWall*.82) * (1.0-doorway*(1.0-up)*.44);
+    lit *= (1.0-deepWall*.82*(1.0-bore)) * (1.0-doorway*(1.0-up)*.44);
     float basinBounce = smoothstep(42.,50.,p.x) * (1.0-smoothstep(56.,63.,p.x));
     basinBounce *= smoothstep(.54,.68,uProgress) * inside;
     lit += stone * uAmbient * basinBounce * (.19+.49*up);
+    float wellHeight = smoothstep(-29.,0.,p.y);
+    float rimBounce = pow(wellHeight,2.0) * (.25+.75*up);
+    vec3 wellBounce = mix(vec3(.015,.034,.038),vec3(.52,.32,.142),wellHeight);
+    lit += stone * wellBounce * bore * (.55+rimBounce*.93);
+    float arc = .24+.76*smoothstep(-.35,.95,dot(wellOffset/max(.03,length(wellOffset)),vec2(.88,-.48)));
+    float relief = (.045+.107*up)*arc*(.68+.42*mottling)*bore;
+    lit += mix(uMid,uSand,up*.58)*relief * (1.0-smoothstep(.91,1.,uProgress)*.36);
     lit = mix(lit, stone*(.60 + .16*sun*uSunIntensity), ground);
     float distanceToEye = length(cameraPosition-p);
     float fog = smoothstep(uFogNear,uFogFar,distanceToEye);
     vec3 fogColor = mix(uFog*.43, vec3(.012,.049,.058), smoothstep(.23,.40,uProgress)*.73);
     lit = mix(lit, fogColor, fog*.91);
-    float haze = smoothstep(13.,49.,distanceToEye) * smoothstep(.16,.36,uProgress) * inside;
+    float haze = smoothstep(13.,49.,distanceToEye) * smoothstep(.16,.36,uProgress) * inside * (1.0-.84*bore);
     lit = mix(lit, fogColor, haze*.74);
     lit = mix(lit, uPlateau*.94, ground*smoothstep(57.,155.,distanceToEye));
     gl_FragColor = vec4(lit,1.0);
@@ -133,6 +144,7 @@ export function createStoneMaterial(entry: readonly [number, number, number], ba
       uFog: { value: new Color() }, uSun: { value: new Vector3() },
       uEntryBeam: { value: new Vector3(...entry) }, uBayBeam: { value: new Vector3(...bay) },
       uRoofs: { value: pavilions.map(({ start, end, y }) => new Vector3(y + pavilionScale.storey, start, end)) },
+      uWell: { value: [shaft.x, shaft.radius] },
       uAmbientStrength: { value: 0 }, uSunIntensity: { value: 0 },
       uFogNear: { value: 40 }, uFogFar: { value: 160 }, uProgress: { value: 0 },
     },

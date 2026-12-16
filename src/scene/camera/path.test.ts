@@ -50,3 +50,22 @@ it('keeps the framed camera and near plane clear of the descent masonry', () => 
   }
   expect(clearance).toBeGreaterThan(.115)
 })
+
+it('turns continuously through the bore, ascends below the rim and looks straight up', () => {
+  const bearing = (p: number) => {
+    const { position, lookAt } = frameCamera(p)
+    const vector = lookAt.map((coordinate, axis) => coordinate - position[axis])
+    const length = Math.hypot(...vector)
+    return vector.map((value) => value / length)
+  }
+  let bottom = 0
+  for (let index = 750; index <= 1_000; index++) {
+    const progress = index / 1_000
+    bottom = Math.min(bottom, frameCamera(progress).position[1])
+    expect(delta(bearing(progress), bearing(progress - .001))).toBeLessThan(.08)
+  }
+  expect(bottom).toBeLessThan(-25)
+  expect(bottom).toBeGreaterThan(-26)
+  expect(frameCamera(1).position[1]).toBeCloseTo(-18.4, 10)
+  expect(bearing(1)).toEqual([0, 1, 0])
+})

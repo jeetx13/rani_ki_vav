@@ -5,6 +5,7 @@ import { autoplay, skipGate } from '../state/debug'
 import { useStore } from '../state/store'
 import { useAutoDescent } from '../state/useAutoDescent'
 import Caption from './Caption'
+import Closing from './Closing'
 import DepthRuler from './DepthRuler'
 import Icon from './Icon'
 import SunSlider from './SunSlider'
@@ -55,6 +56,7 @@ export default function Hud({ focusOnMount }: { focusOnMount: boolean }) {
       </div>
       <div className="hud__depth hud__enter"><DepthRuler /></div>
       <Caption />
+      <Closing />
       <div className="hud__sun hud__enter"><SunSlider showHint={!skipGate} /></div>
       <div className="hud__scroll hud__enter" aria-hidden="true">
         <div data-visible={scrollHint}><Icon><path d="M12 4v15m-5-5 5 5 5-5" /></Icon></div>

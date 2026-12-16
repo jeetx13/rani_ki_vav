@@ -173,6 +173,7 @@
   gap: 4px;
   color: var(--sand-300);
   letter-spacing: 0;
+  transition: color calc(220ms * var(--motion-factor)) var(--ease-out);
 }
 
 .depth-ruler__tick::before {
@@ -208,7 +209,11 @@
   width: 29px;
   white-space: normal;
   letter-spacing: 0;
+  opacity: 0;
+  transition: opacity calc(600ms * var(--motion-factor)) var(--ease-out);
 }
+
+.depth-ruler__landmark--tank[data-reached='true'] { opacity: 1; }
 
 .depth-ruler__landmark--tank::before {
   position: absolute;
@@ -374,4 +379,27 @@
 
 @keyframes caption-out {
   to { opacity: 0; transform: translateY(-8px); }
+}
+
+.closing {
+  position: absolute;
+  bottom: calc(152px + var(--safe-bottom));
+  right: max(24px, calc(16px + var(--safe-right)));
+  padding: 16px 24px;
+  min-width: 180px;
+  background: rgba(27, 18, 12, .82);
+  border: var(--border-subtle);
+  border-radius: var(--radius-card);
+  animation: hud-in calc(600ms * var(--motion-factor)) var(--ease-out) both;
+  text-align: right;
+}
+
+.closing h2 { margin: 0 0 4px; font: 600 24px/1.15 var(--font-display); }
+.closing output { color: var(--gold-300); font: 500 44px/1 var(--font-display); }
+.closing output span { font: 400 13px/1 var(--font-mono); }
+.closing p { margin: 8px 0 0; font: 400 10px/1.35 var(--font-mono); letter-spacing: .14em; }
+
+@media (min-width: 768px) {
+  .closing { bottom: calc(136px + var(--safe-bottom)); right: max(7vw, calc(24px + var(--safe-right))); }
+  .closing h2 { font-size: 28px; }
 }

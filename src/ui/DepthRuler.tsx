@@ -26,7 +26,8 @@ export default function DepthRuler() {
         ))}
         <span className="depth-ruler__marker" style={{ '--mark': `${depth / 30 * 100}%` } as CSSProperties} />
       </div>
-      <span className="depth-ruler__landmark depth-ruler__landmark--tank">{hudCopy.tank}</span>
+      <span className="depth-ruler__landmark depth-ruler__landmark--tank"
+        data-reached={depth >= 22} aria-hidden={depth < 22}>{hudCopy.tank}</span>
       <span className="depth-ruler__landmark depth-ruler__landmark--shaft">{hudCopy.shaft}</span>
     </div>
   )

@@ -41,17 +41,6 @@ for (const { start, end, top, bottom } of descentSections) {
   }
 }
 
-// A solid bed closes the distant cut until the tank and the shaft are built.
-wallBlocks.push(span(tank.start, tank.end, tank.floorY, -32, -9.99, 9.99))
-for (const side of [-1, 1]) {
-  const rim = tank.width / 2
-  const bounds = (from: number, to: number): [number, number] => side > 0 ? [from, to] : [-to, -from]
-  wallBlocks.push(span(tank.start, tank.end, tank.floorY + 1.05, skirt, ...bounds(rim, rim + .48)))
-  wallBlocks.push(span(tank.start + .42, tank.end, tank.floorY + 2.35, skirt, ...bounds(rim + .48, rim + 1.31)))
-  wallBlocks.push(span(tank.start + 1.16, tank.end, tank.floorY + 3.5, skirt, ...bounds(rim + 1.31, 8.60)))
-  wallBlocks.push(span(tank.end - .38, tank.end, tank.floorY + .84, skirt, ...bounds(1.2, rim)))
-}
-
 for (const side of [-1, 1]) {
   const [left, right] = side < 0 ? [-10.5, -outer] : [outer, 10.5]
   const openings = niches.filter(({ position }) => Math.sign(position[2]) === side)

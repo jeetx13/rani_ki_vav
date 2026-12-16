@@ -22,6 +22,7 @@ export const pavilions = [
 export const pavilionScale = { pillar: 0.6, spacing: 4, storey: 3.2 } as const
 export const tank = { start: 46, end: 55.5, length: 9.5, width: 9.4, floorY: -23, waterY: -22 } as const
 export const shaft = { start: 55.5, end: 65.5, x: 60.5, radius: 5, floorY: -30, bracketInterval: 5 } as const
+export const passage = { start: 54.8, end: 56.5, halfWidth: 1.42, soffitY: -18.35 } as const
 
 export const niches = [
   { position: [23, -7, -9.8], topic: 'Dashavatara' },

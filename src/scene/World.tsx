@@ -6,17 +6,21 @@ import { damp } from '../lib/damp'
 import type { Quality } from '../lib/quality'
 import { useStore } from '../state/store'
 import { motionPreference } from '../state/useScrollProgress'
+import { bracketBlocks } from './Brackets'
 import { recessBlocks, stairBlocks, wallBlocks } from './Corridor'
 import { createDustGeometry, createDustMaterial } from './Dust'
 import { gradeAt } from './grade'
-import { beamShape, createShaftMaterial, entranceAnchor, pavilionAnchor } from './LightShafts'
+import { beamShape, createShaftMaterial, entranceAnchor, pavilionAnchor, tankBeam, tankLight, wellBeam, wellLight } from './LightShafts'
 import { createStoneMaterial } from './materials/stone'
 import { palette } from './palette'
 import { pavilionBlocks } from './Pavilions'
 import { plateauBlocks } from './Plateau'
+import { createShaftGeometry } from './Shaft'
 import { createSkyMaterial } from './Sky'
 import StoneBatch from './StoneBatch'
 import { aimSun } from './Sun'
+import { tankBlocks } from './Tank'
+import Water from './Water'
 
 const up = new Vector3(0, 1, 0)
 const dustCounts = { high: 450, medium: 150, lite: 0 }
@@ -32,8 +36,13 @@ export default function World({ quality, debug }: { quality: Quality; debug: boo
       stone: createStoneMaterial(entranceAnchor, pavilionAnchor), sky: createSkyMaterial(zenith || palette.skyZenith),
       box: new BoxGeometry(), cutStone: new RoundedBoxGeometry(1, 1, 1, 1, .042), sun: new Vector3(),
       cone: new CylinderGeometry(beamShape.topRadius, beamShape.baseRadius, beamShape.length, 32, 1, true),
+      tankCone: new CylinderGeometry(tankBeam.topRadius, tankBeam.baseRadius, tankBeam.length, 28, 1, true),
+      wellCone: new CylinderGeometry(wellBeam.topRadius, wellBeam.baseRadius, wellBeam.length, 38, 1, true),
+      shaft: createShaftGeometry(),
       entryLight: createShaftMaterial(entranceAnchor, .84),
       bayLight: createShaftMaterial(pavilionAnchor, .72),
+      tankShaft: createShaftMaterial(tankLight, .96, tankBeam),
+      wellShaft: createShaftMaterial(wellLight, .86, wellBeam),
       dust: createDustMaterial(),
       entryDust: createDustGeometry(290, 77),
       bayDust: createDustGeometry(160, 783),
@@ -41,9 +50,11 @@ export default function World({ quality, debug }: { quality: Quality; debug: boo
   }, [])
 
   useEffect(() => () => {
-    const { box, cutStone, cone, stone, sky, entryLight, bayLight, dust, entryDust, bayDust } = resource
+    const { dust } = resource
     dust.uniforms.uSprite.value.dispose()
-    for (const item of [box, cutStone, cone, stone, sky, entryLight, bayLight, dust, entryDust, bayDust]) item.dispose()
+    for (const item of Object.values(resource)) {
+      if ('dispose' in item) item.dispose()
+    }
   }, [resource])
 
   const count = dustCounts[quality]
@@ -75,6 +86,7 @@ export default function World({ quality, debug }: { quality: Quality; debug: boo
     dome.current?.position.copy(camera.position)
     sky.uniforms.uSun.value.copy(direction)
     sky.uniforms.uTime.value = time
+    sky.uniforms.uAscent.value = Math.min(1, Math.max(0, (smooth - .78) / .13))
     entrance.current?.quaternion.setFromUnitVectors(up, direction)
     pavilion.current?.quaternion.setFromUnitVectors(up, direction)
     for (const shaft of [entryLight, bayLight]) {
@@ -83,11 +95,17 @@ export default function World({ quality, debug }: { quality: Quality; debug: boo
       shaft.uniforms.uProgress.value = smooth
       shaft.uniforms.uOpacity.value = grade.shaftOpacity
     }
+    const deepLight = Math.max(0, Math.min(1, (smooth - .51) / .12))
+    for (const column of [resource.tankShaft, resource.wellShaft]) {
+      column.uniforms.uTime.value = time
+      column.uniforms.uProgress.value = smooth
+      column.uniforms.uOpacity.value = grade.shaftOpacity * deepLight
+    }
     dust.uniforms.uTime.value = time
     dust.uniforms.uPixels.value = size.height * gl.getPixelRatio()
     dust.uniforms.uOpacity.value = grade.shaftOpacity * 1.32
     if (debug) Object.assign(gl.domElement.dataset, { dustCount: count, sun: sunValue.current })
-  }, -1)
+  }, -1.5)
 
   return (
     <>
@@ -100,6 +118,16 @@ export default function World({ quality, debug }: { quality: Quality; debug: boo
       ))}
       <StoneBatch blocks={pavilionBlocks} cube={resource.cutStone} material={resource.stone} />
       <StoneBatch blocks={recessBlocks} cube={resource.cutStone} material={resource.stone} />
+      <StoneBatch blocks={tankBlocks} cube={resource.box} material={resource.stone} />
+      <StoneBatch blocks={bracketBlocks} cube={resource.box} material={resource.stone} />
+      <mesh args={[resource.shaft, resource.stone]} dispose={null} />
+      <Water quality={quality} debug={debug} direction={resource.sun} />
+      <group position={[...tankLight]}>
+        <mesh args={[resource.tankCone, resource.tankShaft]} position-y={tankBeam.length / 2} renderOrder={2} dispose={null} />
+      </group>
+      <group position={[...wellLight]}>
+        <mesh args={[resource.wellCone, resource.wellShaft]} position-y={wellBeam.length / 2} renderOrder={2} dispose={null} />
+      </group>
       <group ref={entrance} position={[...entranceAnchor]}>
         <mesh args={[resource.cone, resource.entryLight]} position-y={beamShape.length / 2} renderOrder={1} dispose={null} />
         {count > 0 && <points args={[resource.entryDust, resource.dust]} renderOrder={3} dispose={null} />}

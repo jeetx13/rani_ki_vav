@@ -12,6 +12,7 @@ export function createSkyMaterial(zenith: string) {
       uGlare: { value: new Color(palette.gold300) },
       uSun: { value: new Vector3() },
       uTime: { value: 0 },
+      uAscent: { value: 0 },
     },
     vertexShader: /* glsl */`
       varying vec3 vRay;
@@ -24,7 +25,7 @@ export function createSkyMaterial(zenith: string) {
     fragmentShader: /* glsl */`
       varying vec3 vRay;
       uniform vec3 uZenith, uHorizon, uGlare, uSun;
-      uniform float uTime;
+      uniform float uTime,uAscent;
       ${noiseGlsl}
       void main() {
         vec3 ray = normalize(vRay);
@@ -41,6 +42,9 @@ export function createSkyMaterial(zenith: string) {
         float reflectedGlare = (pow(glareRay,87.)*.24 + smoothstep(.9991,.99968,glareRay)*.86)
           * (1.0-smoothstep(.04,.38,uSun.x));
         color += uGlare*(disk*2.4+halo+diffuseGlare+reflectedGlare);
+        float zenith = max(0.0,ray.y);
+        float aperture = .65*pow(zenith,15.) + 2.7*pow(zenith,87.) + 2.1*smoothstep(.996,.9995,zenith);
+        color += mix(uGlare,uHorizon,.72)*aperture*uAscent;
         color *= 1.0-.94*smoothstep(.026,.32,-ray.y);
         gl_FragColor = vec4(color,1.0);
         #include <tonemapping_fragment>

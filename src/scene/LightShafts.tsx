@@ -1,18 +1,23 @@
 import { AdditiveBlending, BackSide, Color, ShaderMaterial, Vector3 } from 'three'
 import { noiseGlsl } from './materials/stone'
 import { palette } from './palette'
+import { shaft, tank } from './layout'
 
 export const beamShape = { length: 14, baseRadius: 2.8, topRadius: .32 }
 export const entranceAnchor = [6.8, -2.18, -.95] as const
 export const pavilionAnchor = [26.9, -10.0, -2.5] as const
+export const tankLight = [51.2, tank.waterY, -.8] as const
+export const wellLight = [shaft.x + .93, shaft.floorY + .34, -.14] as const
+export const tankBeam = { length: 18, baseRadius: .92, topRadius: 1.55 }
+export const wellBeam = { length: 30, baseRadius: .38, topRadius: 1.82 }
 
-export function createShaftMaterial(origin: readonly [number, number, number], strength: number) {
+export function createShaftMaterial(origin: readonly [number, number, number], strength: number, shape = beamShape) {
   return new ShaderMaterial({
     uniforms: {
       uOrigin: { value: new Vector3(...origin) }, uAxis: { value: new Vector3(0, 1, 0) },
       uGold: { value: new Color(palette.gold300) },
-      uLength: { value: beamShape.length }, uRadius: { value: beamShape.baseRadius },
-      uTip: { value: beamShape.topRadius }, uTime: { value: 0 }, uProgress: { value: 0 },
+      uLength: { value: shape.length }, uRadius: { value: shape.baseRadius },
+      uTip: { value: shape.topRadius }, uTime: { value: 0 }, uProgress: { value: 0 },
       uOpacity: { value: strength }, uStrength: { value: strength },
     },
     side: BackSide,

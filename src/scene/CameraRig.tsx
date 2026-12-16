@@ -16,12 +16,16 @@ export default function CameraRig({ debug }: { debug: boolean }) {
       camera.updateProjectionMatrix()
     }
     camera.position.set(...pose.position)
-    camera.up.set(0, 1, 0)
+    camera.up.set(...pose.up)
     camera.lookAt(...pose.lookAt)
 
     const next = trackDepth(pose.position[1], maxDepth)
     if (depth !== next.depth || maxDepth !== next.maxDepth) useStore.setState(next)
-    if (debug) gl.domElement.dataset.cameraProgress = smooth.toFixed(5)
+    if (debug) Object.assign(gl.domElement.dataset, {
+      cameraProgress: smooth.toFixed(5),
+      cameraPosition: camera.position.toArray().join(','),
+      cameraOrientation: camera.quaternion.toArray().join(','),
+    })
   }, -2)
   return null
 }

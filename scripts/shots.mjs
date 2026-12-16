@@ -1,4 +1,4 @@
-/* global document */
+/* global document, window */
 import { mkdir } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { chromium } from 'playwright'
@@ -19,7 +19,9 @@ const browser = await chromium.launch({
   args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'],
 })
 
-const shots = phase === 'phase-2'
+const shots = phase === 'phase-3'
+  ? [['s8', '0.62'], ['s9', '0.68'], ['s10', '0.80'], ['s11', '0.88'], ['s12', '1.00']]
+  : phase === 'phase-2'
   ? [['s1', '0.00'], ['s2', '0.06'], ['s3', '0.12'], ['s4', '0.20'], ['s5', '0.28'], ['s6', '0.36']]
   : phase === 'phase-1'
   ? [['gate', null], ['hud-p0.0', '0.0'], ['hud-p0.2', '0.2'], ['hud-p0.5', '0.5'], ['hud-p0.8', '0.8']]
@@ -31,16 +33,19 @@ try {
     for (const [name, progress] of shots) {
       const target = new URL(url)
       if (progress !== null) {
-        target.searchParams.set('p', progress)
+        target.searchParams.set('p', name === 's12' ? '0.88' : progress)
         target.searchParams.set('skipGate', '1')
         target.searchParams.set('hud', '1')
-        if (phase === 'phase-2' && !target.searchParams.has('quality')) target.searchParams.set('quality', 'medium')
+        if ((phase === 'phase-2' || phase === 'phase-3') && !target.searchParams.has('quality')) {
+          target.searchParams.set('quality', name === 's12' ? 'high' : 'medium')
+        }
       }
       await page.goto(target.href, { waitUntil: 'domcontentloaded' })
       if (progress !== null) {
         await page.locator('#sun').waitFor({ state: 'visible' })
         await page.locator('canvas[data-draw-calls]').waitFor({ state: 'visible' })
-        if (phase === 'phase-2') {
+        if (name === 's12') await page.evaluate(() => window.__rkv.setProgress(1))
+        if (phase === 'phase-2' || phase === 'phase-3') {
           await page.locator(`canvas[data-camera-progress="${Number(progress).toFixed(5)}"]`).waitFor()
         }
       } else if (phase === 'phase-1') {

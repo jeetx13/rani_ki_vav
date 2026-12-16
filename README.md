@@ -1,6 +1,6 @@
 # Rani ki Vav
 
-The static Gate paints first. Select **Descend** to enter the 3D stepwell and play a brief 220 Hz tone. Phase 2 follows the plateau, stairs and four pavilions down to the tank approach.
+The static Gate paints first. Select **Descend** to enter the 3D stepwell and play a brief 220 Hz tone. Phase 3 follows the plateau and four pavilions to the tank and well shaft, then rises toward the shaft opening.
 
 ## Setup
 
@@ -18,7 +18,8 @@ npx playwright install chromium
 | `npm run preview` | Serve the production build locally |
 | `npm run test` | Run Vitest once |
 | `npm run lint` | Run ESLint |
-| `npm run shots -- http://127.0.0.1:4173/ phase-2` | Capture S1–S6 on Medium at both review sizes |
+| `npm run shots -- http://127.0.0.1:4173/ phase-3` | Capture S8–S12 at both review sizes |
+| `npm run sweep -- http://127.0.0.1:4173/` | Sweep the full camera route in 400 steps and measure Medium and Lite |
 
 Append `?debug=1&skipGate=1&hud=1&p=0.2&sun=30&quality=medium` to the preview URL to inspect the HUD. `window.__rkv` provides `setProgress`, `setSun`, `setQuality` and `state()` for browser checks.
 

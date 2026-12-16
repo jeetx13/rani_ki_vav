@@ -1,1 +1,61 @@
-// Water module.
+import { useFrame } from '@react-three/fiber'
+import { useEffect, useMemo } from 'react'
+import type { Vector3, Vector4 } from 'three'
+import { dripsBetween, rippleLifetime } from '../audio/dripScheduler'
+import type { Quality } from '../lib/quality'
+import { useStore } from '../state/store'
+import { motionPreference } from '../state/useScrollProgress'
+import { gradeAt } from './grade'
+import { shaft, tank } from './layout'
+import { tankLight, wellLight } from './LightShafts'
+import { createWaterMaterial } from './materials/water'
+
+const tiers = { lite: 0, medium: 1, high: 2 }
+
+export default function Water({ quality, debug, direction }: { quality: Quality; debug: boolean; direction: Vector3 }) {
+  const tankMaterial = useMemo(() => createWaterMaterial(false), [])
+  const wellMaterial = useMemo(() => createWaterMaterial(true), [])
+  useEffect(() => () => { tankMaterial.dispose(); wellMaterial.dispose() }, [tankMaterial, wellMaterial])
+
+  const x = tank.start + tank.length / 2
+  useFrame(({ clock }) => {
+    const { smooth } = useStore.getState()
+    const time = debug ? smooth * 15 + 1.38 : motionPreference.matches ? 1.38 : clock.elapsedTime
+    const grade = gradeAt(smooth)
+    const events = quality === 'lite' ? [] : dripsBetween(time - rippleLifetime, time)
+    for (const material of [tankMaterial, wellMaterial]) {
+      const well = material === wellMaterial
+      const uniforms = material.uniforms
+      const light = well ? wellLight : tankLight
+      uniforms.uLight.value.set(light[0], light[2])
+      uniforms.uTime.value = time
+      uniforms.uTier.value = tiers[quality]
+      uniforms.uSunIntensity.value = grade.sunIntensity
+      uniforms.uFog.value.setRGB(...grade.fog)
+      uniforms.uFogNear.value = grade.near
+      uniforms.uFogFar.value = grade.far
+      uniforms.uSun.value.copy(direction)
+
+      const sources: Vector4[] = uniforms.uRipples.value
+      sources.forEach((source, index) => {
+        const drip = events[index]
+        if (!drip) source.set(0, 0, 0, 0)
+        else source.set((well ? shaft.x : x) + drip.x * (well ? 4.6 : tank.length / 2),
+          drip.z * (well ? 4.6 : tank.width / 2), drip.time, drip.strength)
+      })
+    }
+  }, -1)
+
+  return (
+    <>
+      <mesh position={[x, tank.waterY, 0]} rotation-x={-Math.PI / 2}>
+        <planeGeometry args={[tank.length, tank.width]} />
+        <primitive object={tankMaterial} attach="material" />
+      </mesh>
+      <mesh position={[shaft.x, shaft.floorY + .36, 0]} rotation-x={-Math.PI / 2}>
+        <circleGeometry args={[shaft.radius - .035, 90]} />
+        <primitive object={wellMaterial} attach="material" />
+      </mesh>
+    </>
+  )
+}

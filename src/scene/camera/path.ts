@@ -22,6 +22,9 @@ export const waypoints: readonly Waypoint[] = [
 
 export const cameraFov = (aspect: number) => aspect < 1 ? 62 : 55
 
+const verticalSway = (time: number, reducedMotion: boolean) =>
+  reducedMotion ? 0 : 0.015 * Math.sin(time * 2 * Math.PI * 0.25)
+
 export function sampleCamera(progress: number, time = 0, reducedMotion = true) {
   const p = Math.min(1, Math.max(0, progress))
   const index = waypoints.findIndex((point, index) => index > 0 && point.p >= p)
@@ -43,7 +46,7 @@ export function sampleCamera(progress: number, time = 0, reducedMotion = true) {
   }
 
   const position = [interpolate('position', 0), interpolate('position', 1), interpolate('position', 2)] as const
-  const swayY = reducedMotion ? 0 : 0.015 * Math.sin(time * 2 * Math.PI * 0.25)
+  const swayY = verticalSway(time, reducedMotion)
   const swayZ = reducedMotion ? 0 : 0.015 * Math.sin(time * 2 * Math.PI * 0.37)
   return {
     position: [position[0], position[1] + swayY, position[2] + swayZ] as const,
@@ -56,6 +59,34 @@ function influence(p: number, center: number, radius: number) {
   return (1 + Math.cos(t * Math.PI)) / 2
 }
 
+function ease(p: number, start: number, end: number) {
+  const t = Math.min(1, Math.max(0, (p - start) / (end - start)))
+  return t * t * (3 - 2 * t)
+}
+
+const interpolate = (from: number, to: number, weight: number) => from + (to - from) * weight
+
+const nicheHeadings = [[.37, 0], [.44, -1.47], [.50, 1.45], [.56, -1.43], [.62, .17], [.68, 0]] as const
+
+function nicheYaw(p: number) {
+  for (let index = 1; index < nicheHeadings.length; index++) {
+    const [end, heading] = nicheHeadings[index]
+    if (p <= end) {
+      const [start, previous] = nicheHeadings[index - 1]
+      return interpolate(previous, heading, ease(p, start, end))
+    }
+  }
+  return 0
+}
+
+function ascentHeight(p: number) {
+  const t = (p - .88) / .12
+  const before = waypoints[12]
+  const after = waypoints[14]
+  const tangent = (after.position[1] - before.position[1]) / (after.p - before.p) * .12
+  return interpolate(-25, -18.4, t * t * (3 - 2 * t)) + tangent * t * (1 - t) ** 2
+}
+
 export function frameCamera(p: number, time = 0, reducedMotion = true) {
   const pose = sampleCamera(p, time, reducedMotion)
   const entry = influence(p, .12, .070)
@@ -64,13 +95,42 @@ export function frameCamera(p: number, time = 0, reducedMotion = true) {
   const lowerFlight = influence(p, .36, .064)
   // Clear Pavilion B's entrance lintel and the close tread noses below it.
   const clearance = -.46 * influence(p, .249, .030) + .53 * influence(p, .336, .055)
+  const approach = influence(p, .622, .059)
+  const bottom = influence(p, .881, .090)
+  const height = p <= .88 ? pose.position[1] + clearance : ascentHeight(p) + verticalSway(time, reducedMotion)
+  const position: Point = [pose.position[0] - bottom * 3.0 - approach * 1.34,
+    height, pose.position[2] + bottom * .40 - approach * .34]
+  let authored: Point = [
+    interpolate(pose.lookAt[0] - skyWindow * 6.1, 50.5, approach * .88),
+    interpolate(pose.lookAt[1] + clearance + entry * 2.35 + nave * 2.2 + skyWindow * 7.05 + lowerFlight * 1.95,
+      -19.9, approach * .88),
+    interpolate(pose.lookAt[2] - skyWindow * .30 - lowerFlight * .45, .30, approach * .92),
+  ]
+  const nicheWeight = ease(p, .368, .415) * (1 - ease(p, .623, .681))
+  if (nicheWeight > 0) {
+    // Interpolate the heading around corners instead of dragging the aim through the camera's near field.
+    const x = authored[0] - position[0]
+    const y = authored[1] - position[1]
+    const z = authored[2] - position[2]
+    const yaw = interpolate(Math.atan2(z, x), nicheYaw(p), nicheWeight)
+    const pitch = interpolate(Math.atan2(y, Math.hypot(x, z)), -.17, nicheWeight)
+    authored = [position[0] + 9 * Math.cos(pitch) * Math.cos(yaw), position[1] + 9 * Math.sin(pitch),
+      position[2] + 9 * Math.cos(pitch) * Math.sin(yaw)]
+  }
+
+  const well = ease(p, .748, .803)
+  let pitch = interpolate(-.24, -.465, ease(p, .80, .88))
+  if (p > .88) pitch = interpolate(-.465, Math.PI / 2, ease(p, .883, .981))
+  const yaw = -.22 * bottom
+  const bore: Point = [position[0] + 9 * Math.cos(pitch) * Math.cos(yaw),
+    position[1] + 9 * Math.sin(pitch), position[2] + 9 * Math.cos(pitch) * Math.sin(yaw)]
+  const up: Point = p >= .803 ? [-Math.sin(pitch) * Math.cos(yaw), Math.cos(pitch),
+    -Math.sin(pitch) * Math.sin(yaw)] : [0, 1, 0]
 
   return {
-    position: [pose.position[0], pose.position[1] + clearance, pose.position[2]] as const,
-    lookAt: [
-      pose.lookAt[0] - skyWindow * 6.1,
-      pose.lookAt[1] + clearance + entry * 2.35 + nave * 2.2 + skyWindow * 7.05 + lowerFlight * 1.95,
-      pose.lookAt[2] - skyWindow * .30 - lowerFlight * .45,
-    ] as const,
+    position,
+    lookAt: [interpolate(authored[0], bore[0], well), interpolate(authored[1], bore[1], well),
+      interpolate(authored[2], bore[2], well)] as const,
+    up,
   }
 }

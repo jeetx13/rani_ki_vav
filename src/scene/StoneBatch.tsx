@@ -3,7 +3,7 @@ import { Object3D, type BoxGeometry, type InstancedMesh, type Material } from 't
 
 export type Block = readonly [
   x: number, y: number, z: number,
-  length: number, height: number, width: number, roll?: number,
+  length: number, height: number, width: number, roll?: number, yaw?: number,
 ]
 
 export function span(from: number, to: number, top: number, bottom: number, left: number, right: number): Block {
@@ -17,10 +17,10 @@ export default function StoneBatch({ blocks, cube, material }: {
   useLayoutEffect(() => {
     const batch = mesh.current!
     const transform = new Object3D()
-    blocks.forEach(([x, y, z, length, height, width, roll = 0], index) => {
+    blocks.forEach(([x, y, z, length, height, width, roll = 0, yaw = 0], index) => {
       transform.position.set(x, y, z)
       transform.scale.set(length, height, width)
-      transform.rotation.set(roll, 0, 0)
+      transform.rotation.set(roll, yaw, 0)
       transform.updateMatrix()
       batch.setMatrixAt(index, transform.matrix)
     })

@@ -10,7 +10,8 @@
     "preview": "vite preview",
     "test": "vitest run",
     "lint": "eslint .",
-    "shots": "node scripts/shots.mjs"
+    "shots": "node scripts/shots.mjs",
+    "sweep": "node scripts/sweep.mjs"
   },
   "dependencies": {
     "@fontsource/cormorant-garamond": "^5.2.0",
