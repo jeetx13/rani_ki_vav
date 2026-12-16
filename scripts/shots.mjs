@@ -19,7 +19,9 @@ const browser = await chromium.launch({
   args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'],
 })
 
-const shots = phase === 'phase-1'
+const shots = phase === 'phase-2'
+  ? [['s1', '0.00'], ['s2', '0.06'], ['s3', '0.12'], ['s4', '0.20'], ['s5', '0.28'], ['s6', '0.36']]
+  : phase === 'phase-1'
   ? [['gate', null], ['hud-p0.0', '0.0'], ['hud-p0.2', '0.2'], ['hud-p0.5', '0.5'], ['hud-p0.8', '0.8']]
   : [['hello', null]]
 
@@ -32,11 +34,15 @@ try {
         target.searchParams.set('p', progress)
         target.searchParams.set('skipGate', '1')
         target.searchParams.set('hud', '1')
+        if (phase === 'phase-2' && !target.searchParams.has('quality')) target.searchParams.set('quality', 'medium')
       }
       await page.goto(target.href, { waitUntil: 'domcontentloaded' })
       if (progress !== null) {
         await page.locator('#sun').waitFor({ state: 'visible' })
         await page.locator('canvas[data-draw-calls]').waitFor({ state: 'visible' })
+        if (phase === 'phase-2') {
+          await page.locator(`canvas[data-camera-progress="${Number(progress).toFixed(5)}"]`).waitFor()
+        }
       } else if (phase === 'phase-1') {
         await page.getByRole('button', { name: 'Descend', exact: true }).waitFor()
       } else {

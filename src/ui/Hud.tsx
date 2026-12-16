@@ -11,6 +11,7 @@ import SunSlider from './SunSlider'
 
 export default function Hud({ focusOnMount }: { focusOnMount: boolean }) {
   const audioOn = useStore((state) => state.audioOn)
+  const grade = useStore(({ progress }) => progress < .087 ? 'plateau' : progress < .145 ? 'threshold' : 'inside')
   const auto = useAutoDescent(autoplay)
   const heading = useRef<HTMLDivElement>(null)
   const [scrollHint, setScrollHint] = useState(true)
@@ -36,7 +37,7 @@ export default function Hud({ focusOnMount }: { focusOnMount: boolean }) {
   }
 
   return (
-    <div className="hud">
+    <div className="hud" data-grade={grade}>
       <div className="hud__scrim" aria-hidden="true" />
       <div className="hud__wordmark hud__enter" tabIndex={-1} ref={heading}>{hudCopy.wordmark}</div>
       <div className="hud__tools hud__enter">
