@@ -1,0 +1,30 @@
+:root {
+  --sand-100: #F3E3C3;
+  --sand-300: #D9B98A;
+  --sand-500: #A8845A;
+  --sand-700: #8F6D48;
+  --umber-800: #3A2A1E;
+  --umber-900: #2B1D14;
+  --umber-950: #1B120C;
+  --teal-900: #0B2A2E;
+  --teal-700: #12464C;
+  --aqua-300: #9FE1CB;
+  --gold-300: #F5D58A;
+  --cream-100: #F6EBDD;
+  --madder-600: #A5342B;
+  --indigo-700: #1F2A5C;
+  --sky-zenith: #E8CF9F;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --motion-factor: 1;
+  --space-unit: 8px;
+  --button-height: 44px;
+  --radius-pill: 22px;
+  --radius-card: 12px;
+  --border-subtle: 1px solid rgba(246, 235, 221, 0.18);
+
+  --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-body: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', 'Courier New', monospace;
+}
