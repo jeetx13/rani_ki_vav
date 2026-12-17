@@ -21,7 +21,9 @@ export const hudCopy = {
 } as const
 
 export const statusCopy = {
-  "readingFallback": "The 3D scene is unavailable."
+  "readingFallback": "The 3D scene is unavailable.",
+  "noWebgl": "This browser could not start WebGL2.",
+  "contextLost": "The browser lost its connection to the 3D scene."
 } as const
 
 export const captions = [
@@ -157,3 +159,20 @@ export const metaCopy = {
 } as const
 
 export const shareText = "I just descended {N} m into Rani ki Vav, a stepwell from the 11th century. Try it: {url} #DeployWithEmbarko" as const
+
+export const readingActs = [
+  { name: 'Threshold', lines: ['C1', 'C2', 'C3'], facts: ['F1', 'F5'] },
+  { name: 'Descent', lines: ['C4', 'C5', 'C6'], facts: ['F2', 'F4'] },
+  { name: 'Carvings', lines: ['H3'], facts: ['F8'] },
+  { name: 'Tank and shaft', lines: ['C7', 'C8', 'C9', 'C10'], facts: ['F3', 'F6'] },
+  { name: 'Ascent', lines: [], facts: ['F7', 'F9'] },
+] as const
+
+export const shareCopy = {
+  share: 'Share',
+  save: 'Save image',
+  copy: 'Copy link',
+  copied: 'Link copied.',
+  selectLink: 'Select and copy the link.',
+  imageUnavailable: 'The share image is unavailable.',
+} as const

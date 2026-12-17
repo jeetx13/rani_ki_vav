@@ -14,6 +14,7 @@ import Icon from './Icon'
 import Hotspots from './Hotspots'
 import InfoPanel from './InfoPanel'
 import NicheCard from './NicheCard'
+import ShareModal from './ShareModal'
 import Sources from './Sources'
 import SunSlider from './SunSlider'
 import { useDetailPanel } from './useDetailPanel'
@@ -60,7 +61,7 @@ export default function Hud({ focusOnMount }: { focusOnMount: boolean }) {
           aria-pressed={audioOn} onClick={toggleSound}>
           <Icon><path d="M3 9v6h4l5 4V5L7 9H3Z" /><path className="hud__sound-on" d="M15 9a4 4 0 0 1 0 6m2-8a7 7 0 0 1 0 10" /><path className="hud__sound-off" d="m16 10 5 5m0-5-5 5" /></Icon>
         </button>
-        <a className="hud__icon" href="#reading" aria-label={gateCopy.reading}>
+        <a className="hud__icon" href="#reading" aria-label={gateCopy.reading} onClick={auto.stop}>
           <Icon><path d="M12 6.5c-2-2-5-2.5-9-2v13c4-.5 7 0 9 2 2-2 5-2.5 9-2v-13c-4-.5-7 0-9 2Zm0 0v13" /></Icon>
         </a>
       </div>
@@ -69,6 +70,7 @@ export default function Hud({ focusOnMount }: { focusOnMount: boolean }) {
       <Caption />
       <AudioHud />
       <Closing replaying={replaying} onSources={() => detail.open('sources')} onAbout={() => detail.open('about')}
+        onShare={() => detail.open('share')}
         onReplay={() => { auto.stop(); heading.current?.focus({ preventScroll: true }); replay() }} />
       <div className="hud__sun hud__enter"><SunSlider showHint={!skipGate} /></div>
       <div className="hud__scroll hud__enter" aria-hidden="true">
@@ -82,6 +84,7 @@ export default function Hud({ focusOnMount }: { focusOnMount: boolean }) {
           )}
           {detail.panel === 'sources' && <Sources />}
           {detail.panel === 'about' && <About />}
+          {detail.panel === 'share' && <ShareModal />}
         </InfoPanel>
       )}
     </div>

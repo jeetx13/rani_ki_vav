@@ -3,11 +3,12 @@ import ts from 'typescript'
 import { expect, it } from 'vitest'
 import * as strings from './copy'
 import { sourceCredits } from './sources'
+import { factNotes } from './facts'
 
 const banned = /\b(?:1063|1032|widow\w*|sandstone|limestone|brick\w*|cooler|degrees?|align\w*|solstice\w*|ticket\w*|opening\s+hours)\b/i
 
 it('keeps banned claims out of the public copy deck, HTML and inline JSX', () => {
-  expect(JSON.stringify({ ...strings, sourceCredits })).not.toMatch(banned)
+  expect(JSON.stringify({ ...strings, sourceCredits, factNotes })).not.toMatch(banned)
   const index = readFileSync('index.html', 'utf8')
   expect(index).not.toMatch(banned)
   expect(index).toContain(strings.metaCopy.title)

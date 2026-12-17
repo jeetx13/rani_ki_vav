@@ -7,7 +7,7 @@
 - [x] Phase 3 — Tank, passage, shaft, water, and the camera ascent
 - [x] Phase 4 — Carvings, hotspots, captions, closing card, Sources and About
 - [x] Phase 5 — Synthesized sound, depth-aware mix, and synchronized drips
-- [ ] Phase 6 — Reading mode content
+- [x] Phase 6 — Share card, social preview, reading mode, accessibility fallbacks, and auto-descend
 - [ ] Phase 7 — Reserved
 - [ ] Phase 8 — Reserved
 
@@ -26,4 +26,6 @@
 - Phase 4 lights an abstract relief with one gold rim. The camera gives each niche a clear sightline, and physical masonry hides obstructed hotspots. The caption and closing card remain secondary to the scene.
 - Hotspot pulses mark the carvings. The cream card rises over the paused frame and the Sources view stays in the same dialog. Closing the dialog restores exact scroll and focus. The About byline uses Jeet Prajapati, the repository author. Share remains disabled for Phase 6.
 - The Phase 5 mixer keeps one context per page and fades the master in over 1.2 s. Five impulse lengths share two crossfading convolvers. The limiter feeds a bounded waveshaper and stereo debug peak readout.
+- Reading mode groups the approved captions, carvings, and public fact notes by act. Reduced-motion scroll holds the beginning of each caption window until the next authored still.
+- The share card uses the current page URL without session parameters or anchors. Static social metadata and the preview image use the planned `https://rani-ki-vav.embarko.app/` deployment address.
 - Phases 7–8 remain reserved.

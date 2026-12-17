@@ -1,37 +1,38 @@
 import { addAfterEffect, Canvas, useFrame, useThree } from '@react-three/fiber'
-import { useEffect, useMemo } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { createQualityGovernor } from '../lib/quality'
 import { useStore } from '../state/store'
+import { motionPreference } from '../state/useScrollProgress'
 import CameraRig from './CameraRig'
 import PostFx from './PostFx'
 import World from './World'
 
-function FrameSupport({ debug, onUnavailable }: { debug: boolean; onUnavailable: () => void }) {
+function FrameSupport({ debug, still, onContextLost }: { debug: boolean; still: boolean; onContextLost: () => void }) {
   const gl = useThree((state) => state.gl)
   const invalidate = useThree((state) => state.invalidate)
   const govern = useMemo(createQualityGovernor, [])
 
   useEffect(() => {
     const canvas = gl.domElement
-    canvas.addEventListener('webglcontextlost', onUnavailable)
-    return () => canvas.removeEventListener('webglcontextlost', onUnavailable)
-  }, [gl, onUnavailable])
+    canvas.addEventListener('webglcontextlost', onContextLost)
+    return () => canvas.removeEventListener('webglcontextlost', onContextLost)
+  }, [gl, onContextLost])
 
   useEffect(() => {
-    if (!debug) return
+    if (!debug && !still) return
     const unsubscribe = useStore.subscribe((state, previous) => {
       if (state.smooth !== previous.smooth || state.sun !== previous.sun || state.quality !== previous.quality) invalidate()
     })
-    const after = addAfterEffect(() => {
+    const after = debug ? addAfterEffect(() => {
       const { calls, triangles, points } = gl.info.render
       Object.assign(gl.domElement.dataset, { drawCalls: calls, triangles, points })
-    })
+    }) : undefined
     invalidate()
-    return () => { unsubscribe(); after() }
-  }, [debug, gl, invalidate])
+    return () => { unsubscribe(); after?.() }
+  }, [debug, still, gl, invalidate])
 
   useFrame((_, dt) => {
-    if (debug || dt <= 0) return
+    if (debug || still || dt <= 0) return
     const { quality } = useStore.getState()
     const next = govern(quality, dt)
     if (next !== quality) useStore.setState({ quality: next })
@@ -39,25 +40,31 @@ function FrameSupport({ debug, onUnavailable }: { debug: boolean; onUnavailable:
   return null
 }
 
-export default function Scene({ debug, onUnavailable }: { debug: boolean; onUnavailable: () => void }) {
+export default function Scene({ debug, onContextLost }: { debug: boolean; onContextLost: () => void }) {
   const quality = useStore((state) => state.quality)
   const audioStarted = useStore((state) => state.audioStatus !== 'idle')
   const antialias = quality !== 'lite'
+  const [still, setStill] = useState(motionPreference.matches)
+  useEffect(() => {
+    const change = () => setStill(motionPreference.matches)
+    motionPreference.addEventListener('change', change)
+    return () => motionPreference.removeEventListener('change', change)
+  }, [])
 
   return (
     <Canvas
       key={String(antialias)}
       aria-hidden="true"
-      frameloop={debug && !audioStarted ? 'demand' : 'always'}
+      frameloop={still || (debug && !audioStarted) ? 'demand' : 'always'}
       camera={{ near: .1, far: 220 }}
       gl={{ antialias, alpha: false, powerPreference: 'high-performance' }}
       dpr={[1, quality === 'high' ? 2 : quality === 'medium' ? 1.5 : 1]}
       style={{ pointerEvents: 'none' }}
     >
       <CameraRig debug={debug} />
-      <World quality={quality} debug={debug} />
+      <World quality={quality} debug={debug || still} />
       {quality === 'high' && <PostFx />}
-      <FrameSupport debug={debug} onUnavailable={onUnavailable} />
+      <FrameSupport debug={debug} still={still} onContextLost={onContextLost} />
     </Canvas>
   )
 }

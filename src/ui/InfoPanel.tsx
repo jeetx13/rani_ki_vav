@@ -3,7 +3,7 @@ import { motionPreference } from '../state/useScrollProgress'
 import Icon from './Icon'
 
 export default function InfoPanel({ kind, onClose, onBack, children }: {
-  kind: 'niche' | 'sources' | 'about'
+  kind: 'niche' | 'sources' | 'about' | 'share'
   onClose: () => void
   onBack?: () => void
   children: ReactNode

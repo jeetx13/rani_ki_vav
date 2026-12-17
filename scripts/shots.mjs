@@ -19,7 +19,9 @@ const browser = await chromium.launch({
   args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'],
 })
 
-const shots = phase === 'phase-5'
+const shots = phase === 'phase-6'
+  ? [['reading', null], ['reduced-motion', '0.32'], ['share', '1.00']]
+  : phase === 'phase-5'
   ? [['audio-meter', '0.74']]
   : phase === 'phase-4'
   ? [['s7', '0.461'], ['niche-card', '0.461'], ['closing', '1.00']]
@@ -37,14 +39,18 @@ try {
     for (const [name, progress] of shots) {
       const target = new URL(url)
       if (progress !== null) {
-        const ascent = name === 's12' || name === 'closing'
+        const ascent = name === 's12' || name === 'closing' || name === 'share'
         target.searchParams.set('p', ascent ? '0.88' : progress)
         target.searchParams.set('skipGate', phase === 'phase-5' ? '0' : '1')
-        target.searchParams.set('hud', '1')
-        if (['phase-2', 'phase-3', 'phase-4', 'phase-5'].includes(phase) && !target.searchParams.has('quality')) {
+        target.searchParams.set('hud', phase === 'phase-6' ? '0' : '1')
+        if (['phase-2', 'phase-3', 'phase-4', 'phase-5', 'phase-6'].includes(phase) && !target.searchParams.has('quality')) {
           target.searchParams.set('quality', ascent ? 'high' : 'medium')
         }
         if (phase === 'phase-4') target.searchParams.set('sun', '30')
+      }
+      if (name === 'reading') target.hash = 'reading'
+      if (phase === 'phase-6') {
+        await page.emulateMedia({ reducedMotion: name === 'reduced-motion' ? 'reduce' : 'no-preference' })
       }
       await page.goto(target.href, { waitUntil: 'domcontentloaded' })
       if (phase === 'phase-5') {
@@ -55,6 +61,18 @@ try {
         await page.locator('#sun').waitFor({ state: 'visible' })
         await page.locator('canvas[data-draw-calls]').waitFor({ state: 'visible' })
         if (name === 's12' || name === 'closing') await page.evaluate(() => window.__rkv.setProgress(1))
+        if (name === 'reduced-motion') await page.locator('canvas[data-camera-progress="0.30000"]').waitFor()
+        if (name === 'share') {
+          await page.evaluate(() => window.__rkv.setProgress(1))
+          await page.getByRole('button', { name: 'Share my depth' }).click()
+          const save = page.getByRole('button', { name: 'Save image' })
+          await save.click({ trial: true })
+          if (width === 390) {
+            const download = page.waitForEvent('download')
+            await save.click()
+            await (await download).saveAs(resolve(directory, 'share-card-1080x1350.png'))
+          }
+        }
         if (['phase-2', 'phase-3', 'phase-4'].includes(phase)) {
           await page.locator(`canvas[data-camera-progress="${Number(progress).toFixed(5)}"]`).waitFor()
         }

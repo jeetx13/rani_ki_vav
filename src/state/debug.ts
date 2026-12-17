@@ -1,4 +1,5 @@
 import { isQuality, type Quality } from '../lib/quality'
+import { stillAt } from '../lib/stills'
 import { scrollRange, updateProgress } from './progress'
 import { useStore, type Store } from './store'
 
@@ -32,7 +33,9 @@ export function setDebugProgress(value: number) {
   const progress = clamp(value, 1)
   window.scrollTo(0, progress * scrollRange())
   debugScrollY = window.scrollY
-  updateProgress(progress, progress)
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  const pose = reduced ? stillAt(progress) : progress
+  updateProgress(progress, pose, pose)
 }
 
 export function hasDebugScrollPosition() {

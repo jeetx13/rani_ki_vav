@@ -18,3 +18,19 @@ export const claimRestrictions = [
   "Visiting hours, ticket prices, or distances.",
   "How many levels or storeys survive, beyond \"some pavilion storeys are missing.\""
 ] as const
+
+function referenceText(id: keyof typeof factBank) {
+  return factBank[id].replace(/^[^:]+: /, '').replace(/(?: whc\.unesco\.org)?(?: Wikipedia)?$/, '')
+}
+
+export const factNotes = {
+  F1: referenceText('F1'),
+  F2: referenceText('F2'),
+  F3: 'The tank measures about 9.5 m by 9.4 m at a depth of about 23 m. The shaft at the western end is about 10 m wide and 30 m deep. The whole monument measures about 65 m by 20 m by 28 m.',
+  F4: referenceText('F4'),
+  F5: referenceText('F5').split(' Whether')[0],
+  F6: referenceText('F6'),
+  F7: referenceText('F7'),
+  F8: referenceText('F8'),
+  F9: referenceText('F9'),
+} as const

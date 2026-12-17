@@ -2,7 +2,7 @@ import {
   Component, lazy, Suspense, useCallback, useEffect, useLayoutEffect, useState, type ReactNode,
 } from 'react'
 import { startDescentAudio, setDescentMuted } from './audio/engine'
-import { gateCopy } from './content/copy'
+import { gateCopy, statusCopy } from './content/copy'
 import { initialQuality } from './lib/quality'
 import { debug, initDebug, skipGate, syncDebugScroll } from './state/debug'
 import { useStore } from './state/store'
@@ -31,7 +31,8 @@ class SceneBoundary extends Component<{ children: ReactNode; onUnavailable: () =
   }
 }
 
-const initialMode = window.location.hash === '#reading' ? 'reading' : skipGate ? 'experience' : 'gate'
+const readingHash = () => ['#reading', '#reading-sources'].includes(window.location.hash)
+const initialMode = readingHash() ? 'reading' : skipGate ? 'experience' : 'gate'
 const deviceMemory = (navigator as Navigator & { deviceMemory?: number }).deviceMemory
 useStore.setState({ mode: initialMode, quality: initialQuality(navigator.hardwareConcurrency, deviceMemory) })
 
@@ -42,16 +43,19 @@ export default function App() {
   const [showGate, setShowGate] = useState(!skipGate)
   const [canScroll, setCanScroll] = useState(skipGate)
   const [readingFade, setReadingFade] = useState(false)
-  const [fallback, setFallback] = useState(false)
+  const [fallback, setFallback] = useState<keyof typeof statusCopy>()
   const inExperience = mode === 'experience'
 
   useScrollProgress(inExperience && canScroll && !readingFade && !interactionPaused)
 
-  const onUnavailable = useCallback(() => {
-    setFallback(true)
+  const onUnavailable = useCallback((reason: keyof typeof statusCopy = 'readingFallback') => {
+    setFallback(reason)
+    setReadingFade(false)
     setDescentMuted(true)
+    window.history.replaceState(null, '', '#reading')
     useStore.setState({ mode: 'reading', audioOn: false })
   }, [])
+  const onContextLost = useCallback(() => onUnavailable('contextLost'), [onUnavailable])
 
   useLayoutEffect(() => {
     initDebug()
@@ -65,11 +69,17 @@ export default function App() {
   }, [inExperience, canScroll, readingFade])
 
   useEffect(() => {
-    if (mode === 'reading') return
+    if (mode === 'reading' || ready) return
     let alive = true
     let frame = requestAnimationFrame(() => {
       // Allow the HTML Gate a paint before asking for the 3D bundle.
       frame = requestAnimationFrame(() => {
+        const probe = document.createElement('canvas').getContext('webgl2')
+        if (!probe) {
+          onUnavailable('noWebgl')
+          return
+        }
+        probe.getExtension('WEBGL_lose_context')?.loseContext()
         void loadScene().then(() => {
           if (alive) setReady(true)
         }, () => {
@@ -81,7 +91,7 @@ export default function App() {
       alive = false
       cancelAnimationFrame(frame)
     }
-  }, [mode, onUnavailable])
+  }, [mode, onUnavailable, ready])
 
   useEffect(() => {
     if (!inExperience || !showGate) return
@@ -98,16 +108,18 @@ export default function App() {
     let timer: ReturnType<typeof setTimeout> | undefined
     function onHashChange() {
       clearTimeout(timer)
-      if (window.location.hash === '#reading') {
-        if (inExperience && !motionPreference.matches) {
+      if (readingHash()) {
+        if (mode === 'reading') return
+        if (!motionPreference.matches) {
           setReadingFade(true)
           timer = setTimeout(openReading, 300)
         } else {
           openReading()
         }
       } else if (mode === 'reading') {
-        setFallback(false)
+        setFallback(undefined)
         setReadingFade(false)
+        setReady(false)
         setShowGate(true)
         setCanScroll(false)
         window.scrollTo(0, 0)
@@ -129,7 +141,11 @@ export default function App() {
       window.removeEventListener('hashchange', onHashChange)
       clearTimeout(timer)
     }
-  }, [mode, inExperience])
+  }, [mode])
+
+  useLayoutEffect(() => {
+    if (mode === 'reading' && window.location.hash !== '#reading-sources') window.scrollTo(0, 0)
+  }, [mode])
 
   function descend(lite = false) {
     if (!ready || inExperience) return
@@ -138,26 +154,29 @@ export default function App() {
     startDescentAudio()
   }
 
-  if (mode === 'reading') return <ListView fallback={fallback} />
-
   return (
-    <main id="scroll" className={inExperience ? 'descent' : undefined} aria-label={gateCopy.title}>
-      {inExperience && (
-        <div className={`descent__experience${readingFade ? ' descent__experience--leaving' : ''}`}>
-          <div className="descent__stage" aria-hidden="true">
-            {ready && (
-              <SceneBoundary onUnavailable={onUnavailable}>
-                <Suspense fallback={null}>
-                  <Scene debug={debug} onUnavailable={onUnavailable} />
-                </Suspense>
-              </SceneBoundary>
+    <>
+      {mode !== 'reading' && (
+        <SceneBoundary onUnavailable={onUnavailable}>
+          <main id="scroll" className={inExperience ? 'descent' : undefined} aria-label={gateCopy.title}
+            ref={(node) => { node?.toggleAttribute('inert', readingFade) }}>
+            {inExperience && (
+              <div className={`descent__experience${readingFade ? ' descent__experience--leaving' : ''}`}>
+                <div className="descent__stage" aria-hidden="true">
+                  {ready && (
+                    <Suspense fallback={null}>
+                      <Scene debug={debug} onContextLost={onContextLost} />
+                    </Suspense>
+                  )}
+                </div>
+                {ready && canScroll && <Hud focusOnMount={!skipGate} />}
+              </div>
             )}
-          </div>
-          {ready && canScroll && <Hud focusOnMount={!skipGate} />}
-        </div>
+            {showGate && <Gate onDescend={descend} ready={ready} leaving={inExperience} />}
+          </main>
+        </SceneBoundary>
       )}
-      {showGate && <Gate onDescend={descend} ready={ready} leaving={inExperience} />}
-      {readingFade && <ListView fallback={false} overlay />}
-    </main>
+      {(mode === 'reading' || readingFade) && <ListView fallback={fallback} overlay={readingFade} />}
+    </>
   )
 }

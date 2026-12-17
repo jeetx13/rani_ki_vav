@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useStore } from '../state/store'
 
-type Panel = 'niche' | 'sources' | 'about'
+type Panel = 'niche' | 'sources' | 'about' | 'share'
 
 export function useDetailPanel() {
   const [panel, setPanel] = useState<Panel | null>(null)

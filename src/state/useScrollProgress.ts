@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { damp } from '../lib/damp'
+import { stillAt } from '../lib/stills'
 import { hasDebugScrollPosition } from './debug'
 import { scrollRange, updateProgress } from './progress'
 import { useStore } from './store'
@@ -19,8 +20,10 @@ export function useScrollProgress(enabled: boolean) {
       const progress = range ? Math.min(1, Math.max(0, window.scrollY / range)) : 0
       const { smooth } = useStore.getState()
       const dt = previousTime ? Math.min(0.05, (time - previousTime) / 1000) : 1 / 60
-      const atTarget = motionPreference.matches || Math.abs(progress - smooth) < 0.0001
-      updateProgress(progress, atTarget ? progress : damp(smooth, progress, dt, 6))
+      const reduced = motionPreference.matches
+      const atTarget = reduced || Math.abs(progress - smooth) < 0.0001
+      const pose = reduced ? stillAt(progress) : atTarget ? progress : damp(smooth, progress, dt, 6)
+      updateProgress(progress, pose, reduced ? pose : progress)
       if (!atTarget) {
         previousTime = time
         frame = requestAnimationFrame(tick)
