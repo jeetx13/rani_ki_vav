@@ -41,13 +41,14 @@ function FrameSupport({ debug, onUnavailable }: { debug: boolean; onUnavailable:
 
 export default function Scene({ debug, onUnavailable }: { debug: boolean; onUnavailable: () => void }) {
   const quality = useStore((state) => state.quality)
+  const audioStarted = useStore((state) => state.audioStatus !== 'idle')
   const antialias = quality !== 'lite'
 
   return (
     <Canvas
       key={String(antialias)}
       aria-hidden="true"
-      frameloop={debug ? 'demand' : 'always'}
+      frameloop={debug && !audioStarted ? 'demand' : 'always'}
       camera={{ near: .1, far: 220 }}
       gl={{ antialias, alpha: false, powerPreference: 'high-performance' }}
       dpr={[1, quality === 'high' ? 2 : quality === 'medium' ? 1.5 : 1]}

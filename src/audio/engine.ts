@@ -1,48 +1,193 @@
-type AudioWindow = Window & { webkitAudioContext?: typeof AudioContext }
-let muted = false
-let playback: { context: AudioContext; output: GainNode } | undefined
+import { useStore } from '../state/store'
+import { dripTime } from './dripClock'
+import { dripsBetween } from './dripScheduler'
+import { createReverb } from './impulse'
+import { createLayers } from './layers'
+import { audioMix } from './mix'
 
-export function setDescentMuted(next: boolean) {
-  muted = next
-  if (!playback) return
-  const { context, output } = playback
-  const now = context.currentTime
-  const level = output.gain.value
-  output.gain.cancelScheduledValues(now)
-  output.gain.setValueAtTime(level, now)
-  output.gain.linearRampToValueAtTime(next ? 0 : 1, now + 0.4)
+type AudioWindow = Window & { webkitAudioContext?: typeof AudioContext }
+const masterLevel = .6
+const lookahead = .16
+let session: ReturnType<typeof createSession> | undefined
+let unlocked = false
+let resuming = false
+let activation = 0
+let silentHintShown = false
+
+function createSession(context: AudioContext) {
+  const dry = context.createGain()
+  const wet = context.createGain()
+  const master = context.createGain()
+  const compressor = context.createDynamicsCompressor()
+  const ceiling = context.createWaveShaper()
+  const split = context.createChannelSplitter(2)
+  const meters = [context.createAnalyser(), context.createAnalyser()]
+  const samples = new Float32Array(4096)
+
+  master.gain.value = 0
+  compressor.threshold.value = -14
+  compressor.knee.value = 0
+  compressor.ratio.value = 20
+  compressor.attack.value = .003
+  compressor.release.value = .18
+  // Bound both channels independently even during a compressor transient.
+  ceiling.curve = Float32Array.from({ length: 2049 }, (_, index) => {
+    const x = index / 1024 - 1
+    return .86 * Math.tanh(x / .86)
+  })
+  dry.connect(master).connect(compressor).connect(ceiling).connect(context.destination)
+  ceiling.connect(split)
+  meters.forEach((meter, index) => {
+    meter.fftSize = samples.length
+    split.connect(meter, index)
+  })
+
+  const reverb = createReverb(context, wet, master)
+  const layers = createLayers(context, dry, wet)
+  let scheduledThrough = 0
+
+  function update() {
+    const { depth, smooth, mode } = useStore.getState()
+    if (mode !== 'experience') return
+    const time = dripTime(smooth)
+    if (time === undefined) scheduledThrough = 0
+    if (context.state !== 'running') return
+    const now = context.currentTime
+    const mix = audioMix(depth, smooth)
+    for (const [parameter, value] of [
+      [layers.wind.frequency, mix.windFrequency], [layers.wind.gain, mix.windGain],
+      [layers.water.frequency, mix.waterFrequency], [layers.water.gain, mix.waterGain],
+      [layers.room, mix.roomGain], [layers.swell, mix.swellGain], [reverb.send, mix.reverbSend],
+    ] as const) parameter.setTargetAtTime(value, now, .085)
+    reverb.select(mix.reverbBucket, now)
+
+    if (time === undefined) return
+    const end = time + lookahead
+    for (const event of dripsBetween(Math.max(time, scheduledThrough), end)) {
+      if (mix.dripGain > 0) layers.drip(event, depth, mix.dripGain, now + event.time - time)
+    }
+    scheduledThrough = end
+  }
+
+  window.setInterval(update, 35)
+  useStore.subscribe((state, previous) => {
+    if (state.mode !== 'experience' && previous.mode === 'experience') {
+      dripTime(0)
+      scheduledThrough = 0
+      void context.suspend().catch(() => {})
+    }
+    if (state.activeNiche !== null && previous.activeNiche === null &&
+        state.audioOn && context.state === 'running') layers.tick(context.currentTime)
+  })
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) void context.suspend().catch(() => {})
+    else if (unlocked && useStore.getState().mode === 'experience') void recoverAudio()
+  })
+  context.addEventListener('statechange', () => {
+    if (document.hidden || useStore.getState().mode !== 'experience') return
+    if (context.state === 'running') {
+      unlocked = true
+      useStore.setState({ audioStatus: 'ready' })
+    } else if (!resuming) useStore.setState({ audioStatus: 'blocked' })
+  })
+
+  return {
+    context,
+    ramp(enabled: boolean, seconds: number) {
+      const time = context.currentTime
+      const parameter = master.gain
+      if (typeof parameter.cancelAndHoldAtTime === 'function') parameter.cancelAndHoldAtTime(time)
+      else {
+        const gain = parameter.value
+        parameter.cancelScheduledValues(time)
+        parameter.setValueAtTime(gain, time)
+      }
+      parameter.linearRampToValueAtTime(enabled ? masterLevel : 0, time + seconds)
+    },
+    peak() {
+      let peak = 0
+      for (const meter of meters) {
+        meter.getFloatTimeDomainData(samples)
+        for (const sample of samples) peak = Math.max(peak, Math.abs(sample))
+      }
+      return peak
+    },
+  }
 }
 
-export async function playDescentTone() {
-  const Context = window.AudioContext ?? (window as AudioWindow).webkitAudioContext
-  if (!Context) return
-
-  let context: AudioContext | undefined
+function offerSilentModeHint() {
+  const ios = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
+  if (!ios || silentHintShown) return
+  silentHintShown = true
   try {
-    // Create and resume within the user's tap.
-    context = new Context()
-    await context.resume()
+    if (sessionStorage.getItem('rkv-silent-hint')) return
+    sessionStorage.setItem('rkv-silent-hint', '1')
+  } catch { /* Private browsing can deny storage. */ }
+  useStore.setState({ audioSilentHint: true })
+}
 
-    const tone = context.createOscillator()
-    const volume = context.createGain()
-    const output = context.createGain()
-    const start = context.currentTime
-    playback = { context, output }
+async function resumeAudio(seconds: number) {
+  const current = session
+  if (!current) return
+  const attempt = ++activation
+  resuming = true
+  useStore.setState({ audioStatus: 'starting' })
+  const timer = window.setTimeout(() => {
+    if (activation === attempt && current.context.state !== 'running' && !document.hidden) {
+      useStore.setState({ audioStatus: 'blocked' })
+    }
+  }, 900)
+  try {
+    await current.context.resume()
+    if (activation !== attempt) return
+    unlocked = current.context.state === 'running'
+    if (unlocked && useStore.getState().mode === 'experience' && !document.hidden) {
+      current.ramp(useStore.getState().audioOn, seconds)
+      useStore.setState({ audioStatus: 'ready' })
+    } else if (!document.hidden) useStore.setState({ audioStatus: 'blocked' })
+  } catch {
+    if (activation === attempt && !document.hidden) useStore.setState({ audioStatus: 'blocked' })
+  } finally {
+    clearTimeout(timer)
+    if (activation === attempt) resuming = false
+  }
+}
 
-    tone.frequency.value = 220
-    output.gain.value = muted ? 0 : 1
-    volume.gain.setValueAtTime(0, start)
-    volume.gain.linearRampToValueAtTime(0.08, start + 1.2)
-    volume.gain.linearRampToValueAtTime(0, start + 2)
-    tone.connect(volume).connect(output).connect(context.destination)
-    tone.onended = () => {
-      if (playback?.context === context) playback = undefined
+export function startDescentAudio() {
+  offerSilentModeHint()
+  if (!session) {
+    const Context = window.AudioContext ?? (window as AudioWindow).webkitAudioContext
+    let context: AudioContext | undefined
+    try {
+      if (Context) {
+        // The only constructor call site. Descend and Lite invoke this directly from the Gate gesture.
+        context = new Context()
+        session = createSession(context)
+      }
+    } catch {
       void context?.close().catch(() => {})
     }
-    tone.start(start)
-    tone.stop(start + 2)
-  } catch {
-    if (playback?.context === context) playback = undefined
-    await context?.close().catch(() => {})
+    if (!session) {
+      useStore.setState({ audioStatus: 'blocked' })
+      return
+    }
   }
+  void resumeAudio(1.2)
+}
+
+export function recoverAudio() {
+  return resumeAudio(.4)
+}
+
+export function setDescentMuted(muted: boolean) {
+  session?.ramp(!muted, .4)
+}
+
+export function readAudioPeak() {
+  return session?.context.state === 'running' ? session.peak() : 0
+}
+
+export function audioSessionStarted() {
+  return session !== undefined
 }

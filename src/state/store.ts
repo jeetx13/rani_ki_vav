@@ -10,6 +10,8 @@ export type Store = {
   maxDepth: number
   sun: number
   audioOn: boolean
+  audioStatus: 'idle' | 'starting' | 'ready' | 'blocked'
+  audioSilentHint: boolean
   activeNiche: number | null
   interactionPaused: boolean
   captionId: string | null
@@ -24,6 +26,8 @@ export const useStore = create<Store>(() => ({
   maxDepth: 0,
   sun: 30,
   audioOn: false,
+  audioStatus: 'idle',
+  audioSilentHint: false,
   activeNiche: null,
   interactionPaused: false,
   captionId: null,

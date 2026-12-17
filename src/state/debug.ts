@@ -17,6 +17,7 @@ declare global {
 
 const params = new URLSearchParams(window.location.search)
 export const debug = params.get('debug') === '1'
+export const debugAudioMeter = debug && params.get('hud') === '1'
 export const skipGate = debug && params.get('skipGate') === '1'
 export const autoplay = params.get('autoplay') === '1'
 

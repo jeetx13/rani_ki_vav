@@ -19,7 +19,9 @@ const browser = await chromium.launch({
   args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'],
 })
 
-const shots = phase === 'phase-4'
+const shots = phase === 'phase-5'
+  ? [['audio-meter', '0.74']]
+  : phase === 'phase-4'
   ? [['s7', '0.461'], ['niche-card', '0.461'], ['closing', '1.00']]
   : phase === 'phase-3'
   ? [['s8', '0.62'], ['s9', '0.68'], ['s10', '0.80'], ['s11', '0.88'], ['s12', '1.00']]
@@ -37,14 +39,18 @@ try {
       if (progress !== null) {
         const ascent = name === 's12' || name === 'closing'
         target.searchParams.set('p', ascent ? '0.88' : progress)
-        target.searchParams.set('skipGate', '1')
+        target.searchParams.set('skipGate', phase === 'phase-5' ? '0' : '1')
         target.searchParams.set('hud', '1')
-        if (['phase-2', 'phase-3', 'phase-4'].includes(phase) && !target.searchParams.has('quality')) {
+        if (['phase-2', 'phase-3', 'phase-4', 'phase-5'].includes(phase) && !target.searchParams.has('quality')) {
           target.searchParams.set('quality', ascent ? 'high' : 'medium')
         }
         if (phase === 'phase-4') target.searchParams.set('sun', '30')
       }
       await page.goto(target.href, { waitUntil: 'domcontentloaded' })
+      if (phase === 'phase-5') {
+        await page.getByRole('button', { name: 'Descend', exact: true }).click()
+        await page.waitForFunction(() => document.querySelector('.audio-meter meter')?.value > 0)
+      }
       if (progress !== null) {
         await page.locator('#sun').waitFor({ state: 'visible' })
         await page.locator('canvas[data-draw-calls]').waitFor({ state: 'visible' })

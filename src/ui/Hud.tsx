@@ -6,6 +6,7 @@ import { useStore } from '../state/store'
 import { useAutoDescent } from '../state/useAutoDescent'
 import { useReplay } from '../state/useReplay'
 import About from './About'
+import AudioHud from './AudioHud'
 import Caption from './Caption'
 import Closing from './Closing'
 import DepthRuler from './DepthRuler'
@@ -66,6 +67,7 @@ export default function Hud({ focusOnMount }: { focusOnMount: boolean }) {
       <div className="hud__depth hud__enter"><DepthRuler /></div>
       <Hotspots onOpen={(index) => detail.open('niche', index)} />
       <Caption />
+      <AudioHud />
       <Closing replaying={replaying} onSources={() => detail.open('sources')} onAbout={() => detail.open('about')}
         onReplay={() => { auto.stop(); heading.current?.focus({ preventScroll: true }); replay() }} />
       <div className="hud__sun hud__enter"><SunSlider showHint={!skipGate} /></div>

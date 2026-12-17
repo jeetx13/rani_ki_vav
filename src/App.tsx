@@ -1,7 +1,7 @@
 import {
   Component, lazy, Suspense, useCallback, useEffect, useLayoutEffect, useState, type ReactNode,
 } from 'react'
-import { playDescentTone, setDescentMuted } from './audio/engine'
+import { startDescentAudio, setDescentMuted } from './audio/engine'
 import { gateCopy } from './content/copy'
 import { initialQuality } from './lib/quality'
 import { debug, initDebug, skipGate, syncDebugScroll } from './state/debug'
@@ -134,9 +134,8 @@ export default function App() {
   function descend(lite = false) {
     if (!ready || inExperience) return
     if (lite) useStore.setState({ quality: 'lite' })
-    setDescentMuted(false)
-    void playDescentTone()
     useStore.setState({ mode: 'experience', audioOn: true })
+    startDescentAudio()
   }
 
   if (mode === 'reading') return <ListView fallback={fallback} />

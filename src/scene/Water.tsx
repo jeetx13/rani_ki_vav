@@ -2,6 +2,8 @@ import { useFrame } from '@react-three/fiber'
 import { useEffect, useMemo } from 'react'
 import type { Vector3, Vector4 } from 'three'
 import { dripsBetween, rippleLifetime } from '../audio/dripScheduler'
+import { dripTime } from '../audio/dripClock'
+import { audioSessionStarted } from '../audio/engine'
 import type { Quality } from '../lib/quality'
 import { useStore } from '../state/store'
 import { motionPreference } from '../state/useScrollProgress'
@@ -22,13 +24,16 @@ export default function Water({ quality, debug, direction }: { quality: Quality;
     const { smooth } = useStore.getState()
     const time = debug ? smooth * 15 + 1.38 : motionPreference.matches ? 1.38 : clock.elapsedTime
     const grade = gradeAt(smooth)
-    const events = quality === 'lite' ? [] : dripsBetween(time - rippleLifetime, time)
+    const rippleTime = debug && !audioSessionStarted() ? time : dripTime(smooth)
+    const events = quality === 'lite' || rippleTime === undefined || (!debug && motionPreference.matches)
+      ? [] : dripsBetween(rippleTime - rippleLifetime, rippleTime)
     for (const material of [tankMaterial, wellMaterial]) {
       const well = material === wellMaterial
       const uniforms = material.uniforms
       const light = well ? wellLight : tankLight
       uniforms.uLight.value.set(light[0], light[2])
       uniforms.uTime.value = time
+      uniforms.uRippleTime.value = rippleTime ?? 0
       uniforms.uTier.value = tiers[quality]
       uniforms.uSunIntensity.value = grade.sunIntensity
       uniforms.uFog.value.setRGB(...grade.fog)

@@ -9,7 +9,7 @@ export function createWaterMaterial(shaftPool: boolean) {
       uDark: { value: new Color(palette.teal900) }, uTeal: { value: new Color(palette.teal700) },
       uAqua: { value: new Color(palette.aqua300) }, uGold: { value: new Color(palette.gold300) },
       uSun: { value: new Vector3(0, 1, 0) }, uFog: { value: new Color(palette.teal900) },
-      uLight: { value: new Vector2() }, uTime: { value: 0 }, uTier: { value: 1 },
+      uLight: { value: new Vector2() }, uTime: { value: 0 }, uRippleTime: { value: 0 }, uTier: { value: 1 },
       uSunIntensity: { value: 1 }, uFogNear: { value: 7 }, uFogFar: { value: 55 },
       uPool: { value: shaftPool ? 1 : 0 },
       uRipples: { value: Array.from({ length: maxRipples }, () => new Vector4(0, 0, 0, 0)) },
@@ -27,7 +27,7 @@ export function createWaterMaterial(shaftPool: boolean) {
       uniform vec3 uDark,uTeal,uAqua,uGold,uSun,uFog;
       uniform vec2 uLight;
       uniform vec4 uRipples[${maxRipples}];
-      uniform float uTime,uTier,uSunIntensity,uFogNear,uFogFar,uPool;
+      uniform float uTime,uRippleTime,uTier,uSunIntensity,uFogNear,uFogFar,uPool;
       ${noiseGlsl}
 
       float waveHeight(vec2 xy) {
@@ -49,7 +49,7 @@ export function createWaterMaterial(shaftPool: boolean) {
           slope*=.82;
           for(int i=0;i<${maxRipples};i++) {
             vec4 source=uRipples[i];
-            float elapsed=uTime-source.z;
+            float elapsed=uRippleTime-source.z;
             vec2 delta=xz-source.xy;
             float distanceToDrip=length(delta);
             float wave=distanceToDrip-elapsed*1.28;

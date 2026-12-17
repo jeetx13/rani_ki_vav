@@ -588,3 +588,47 @@
   .info-panel { animation: caption-fade 180ms ease-out both; }
   .info-panel::backdrop { animation: none; }
 }
+
+.audio-meter {
+  position: absolute;
+  top: calc(65px + var(--safe-top));
+  right: calc(15px + var(--safe-right));
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 112px;
+  padding: 4px 7px;
+  border: var(--border-subtle);
+  border-radius: 5px;
+  background: rgba(27, 18, 12, .87);
+  color: var(--cream-100);
+  font: 400 10px/1.4 var(--font-mono);
+}
+
+.audio-meter meter { width: 40px; height: 8px; accent-color: var(--gold-300); }
+
+.audio-notice {
+  position: absolute;
+  bottom: calc(139px + var(--safe-bottom));
+  left: 50%;
+  translate: -50% 0;
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  width: max-content;
+  max-width: calc(100% - 32px);
+  color: var(--cream-100);
+  text-align: center;
+  font-size: .82rem;
+}
+
+.audio-notice button, .audio-notice p {
+  margin: 0;
+  padding: 6px 12px;
+  border: var(--border-subtle);
+  border-radius: 18px;
+  background: var(--umber-950);
+  color: inherit;
+}
+
+.audio-notice button { min-height: 44px; cursor: pointer; pointer-events: auto; }
