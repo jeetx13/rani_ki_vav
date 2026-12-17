@@ -1,4 +1,5 @@
 import { useFrame } from '@react-three/fiber'
+import { useRef } from 'react'
 import { PerspectiveCamera } from 'three'
 import { trackDepth } from '../lib/depth'
 import { useStore } from '../state/store'
@@ -6,10 +7,13 @@ import { motionPreference } from '../state/useScrollProgress'
 import { cameraFov, frameCamera } from './camera/path'
 
 export default function CameraRig({ debug }: { debug: boolean }) {
-  useFrame(({ camera, size, clock, gl }) => {
+  const driftTime = useRef(0)
+  useFrame(({ camera, size, gl }, dt) => {
     if (!(camera instanceof PerspectiveCamera)) return
-    const { smooth, depth, maxDepth } = useStore.getState()
-    const pose = frameCamera(smooth, clock.elapsedTime, debug || motionPreference.matches)
+    const { smooth, depth, maxDepth, interactionPaused } = useStore.getState()
+    if (interactionPaused) return
+    driftTime.current += Math.min(dt, .05)
+    const pose = frameCamera(smooth, driftTime.current, debug || motionPreference.matches)
     const fov = cameraFov(size.width / size.height)
     if (camera.fov !== fov) {
       camera.fov = fov

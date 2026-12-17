@@ -12,6 +12,7 @@ import { createDustGeometry, createDustMaterial } from './Dust'
 import { gradeAt } from './grade'
 import { beamShape, createShaftMaterial, entranceAnchor, pavilionAnchor, tankBeam, tankLight, wellBeam, wellLight } from './LightShafts'
 import { createStoneMaterial } from './materials/stone'
+import Niches from './Niches'
 import { palette } from './palette'
 import { pavilionBlocks } from './Pavilions'
 import { plateauBlocks } from './Plateau'
@@ -118,6 +119,7 @@ export default function World({ quality, debug }: { quality: Quality; debug: boo
       ))}
       <StoneBatch blocks={pavilionBlocks} cube={resource.cutStone} material={resource.stone} />
       <StoneBatch blocks={recessBlocks} cube={resource.cutStone} material={resource.stone} />
+      <Niches stone={resource.stone} lite={quality === 'lite'} debug={debug} />
       <StoneBatch blocks={tankBlocks} cube={resource.box} material={resource.stone} />
       <StoneBatch blocks={bracketBlocks} cube={resource.box} material={resource.stone} />
       <mesh args={[resource.shaft, resource.stone]} dispose={null} />

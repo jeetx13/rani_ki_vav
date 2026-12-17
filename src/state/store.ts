@@ -11,6 +11,7 @@ export type Store = {
   sun: number
   audioOn: boolean
   activeNiche: number | null
+  interactionPaused: boolean
   captionId: string | null
 }
 
@@ -24,5 +25,6 @@ export const useStore = create<Store>(() => ({
   sun: 30,
   audioOn: false,
   activeNiche: null,
+  interactionPaused: false,
   captionId: null,
 }))

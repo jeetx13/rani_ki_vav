@@ -37,6 +37,7 @@ useStore.setState({ mode: initialMode, quality: initialQuality(navigator.hardwar
 
 export default function App() {
   const mode = useStore((state) => state.mode)
+  const interactionPaused = useStore((state) => state.interactionPaused)
   const [ready, setReady] = useState(false)
   const [showGate, setShowGate] = useState(!skipGate)
   const [canScroll, setCanScroll] = useState(skipGate)
@@ -44,7 +45,7 @@ export default function App() {
   const [fallback, setFallback] = useState(false)
   const inExperience = mode === 'experience'
 
-  useScrollProgress(inExperience && canScroll && !readingFade)
+  useScrollProgress(inExperience && canScroll && !readingFade && !interactionPaused)
 
   const onUnavailable = useCallback(() => {
     setFallback(true)

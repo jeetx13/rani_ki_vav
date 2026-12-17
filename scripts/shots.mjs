@@ -19,7 +19,9 @@ const browser = await chromium.launch({
   args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'],
 })
 
-const shots = phase === 'phase-3'
+const shots = phase === 'phase-4'
+  ? [['s7', '0.461'], ['niche-card', '0.461'], ['closing', '1.00']]
+  : phase === 'phase-3'
   ? [['s8', '0.62'], ['s9', '0.68'], ['s10', '0.80'], ['s11', '0.88'], ['s12', '1.00']]
   : phase === 'phase-2'
   ? [['s1', '0.00'], ['s2', '0.06'], ['s3', '0.12'], ['s4', '0.20'], ['s5', '0.28'], ['s6', '0.36']]
@@ -33,21 +35,32 @@ try {
     for (const [name, progress] of shots) {
       const target = new URL(url)
       if (progress !== null) {
-        target.searchParams.set('p', name === 's12' ? '0.88' : progress)
+        const ascent = name === 's12' || name === 'closing'
+        target.searchParams.set('p', ascent ? '0.88' : progress)
         target.searchParams.set('skipGate', '1')
         target.searchParams.set('hud', '1')
-        if ((phase === 'phase-2' || phase === 'phase-3') && !target.searchParams.has('quality')) {
-          target.searchParams.set('quality', name === 's12' ? 'high' : 'medium')
+        if (['phase-2', 'phase-3', 'phase-4'].includes(phase) && !target.searchParams.has('quality')) {
+          target.searchParams.set('quality', ascent ? 'high' : 'medium')
         }
+        if (phase === 'phase-4') target.searchParams.set('sun', '30')
       }
       await page.goto(target.href, { waitUntil: 'domcontentloaded' })
       if (progress !== null) {
         await page.locator('#sun').waitFor({ state: 'visible' })
         await page.locator('canvas[data-draw-calls]').waitFor({ state: 'visible' })
-        if (name === 's12') await page.evaluate(() => window.__rkv.setProgress(1))
-        if (phase === 'phase-2' || phase === 'phase-3') {
+        if (name === 's12' || name === 'closing') await page.evaluate(() => window.__rkv.setProgress(1))
+        if (['phase-2', 'phase-3', 'phase-4'].includes(phase)) {
           await page.locator(`canvas[data-camera-progress="${Number(progress).toFixed(5)}"]`).waitFor()
         }
+        if (name === 's7' || name === 'niche-card') {
+          const hotspot = page.locator('[data-niche="3"]')
+          await hotspot.waitFor()
+          if (name === 'niche-card') {
+            await hotspot.click()
+            await page.getByRole('dialog', { name: 'The cosmic form.' }).waitFor()
+          }
+        }
+        if (name === 'closing') await page.getByRole('heading', { name: 'Rani ki Vav today.' }).waitFor()
       } else if (phase === 'phase-1') {
         await page.getByRole('button', { name: 'Descend', exact: true }).waitFor()
       } else {

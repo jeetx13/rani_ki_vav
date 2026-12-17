@@ -4,16 +4,25 @@ import { gateCopy, hudCopy } from '../content/copy'
 import { autoplay, skipGate } from '../state/debug'
 import { useStore } from '../state/store'
 import { useAutoDescent } from '../state/useAutoDescent'
+import { useReplay } from '../state/useReplay'
+import About from './About'
 import Caption from './Caption'
 import Closing from './Closing'
 import DepthRuler from './DepthRuler'
 import Icon from './Icon'
+import Hotspots from './Hotspots'
+import InfoPanel from './InfoPanel'
+import NicheCard from './NicheCard'
+import Sources from './Sources'
 import SunSlider from './SunSlider'
+import { useDetailPanel } from './useDetailPanel'
 
 export default function Hud({ focusOnMount }: { focusOnMount: boolean }) {
   const audioOn = useStore((state) => state.audioOn)
   const grade = useStore(({ progress }) => progress < .087 ? 'plateau' : progress < .145 ? 'threshold' : 'inside')
   const auto = useAutoDescent(autoplay)
+  const { replaying, replay } = useReplay()
+  const detail = useDetailPanel()
   const heading = useRef<HTMLDivElement>(null)
   const [scrollHint, setScrollHint] = useState(true)
 
@@ -55,12 +64,24 @@ export default function Hud({ focusOnMount }: { focusOnMount: boolean }) {
         </a>
       </div>
       <div className="hud__depth hud__enter"><DepthRuler /></div>
+      <Hotspots onOpen={(index) => detail.open('niche', index)} />
       <Caption />
-      <Closing />
+      <Closing replaying={replaying} onSources={() => detail.open('sources')} onAbout={() => detail.open('about')}
+        onReplay={() => { auto.stop(); heading.current?.focus({ preventScroll: true }); replay() }} />
       <div className="hud__sun hud__enter"><SunSlider showHint={!skipGate} /></div>
       <div className="hud__scroll hud__enter" aria-hidden="true">
         <div data-visible={scrollHint}><Icon><path d="M12 4v15m-5-5 5 5 5-5" /></Icon></div>
       </div>
+      {detail.panel && (
+        <InfoPanel kind={detail.panel} onClose={detail.close}
+          onBack={detail.panel === 'sources' && detail.activeNiche !== null ? () => detail.open('niche') : undefined}>
+          {detail.panel === 'niche' && detail.activeNiche !== null && (
+            <NicheCard index={detail.activeNiche} onSource={() => detail.open('sources')} />
+          )}
+          {detail.panel === 'sources' && <Sources />}
+          {detail.panel === 'about' && <About />}
+        </InfoPanel>
+      )}
     </div>
   )
 }

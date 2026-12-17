@@ -63,6 +63,7 @@ export function useAutoDescent(startAutomatically: boolean) {
     }
 
     function step(now: number) {
+      if (useStore.getState().interactionPaused) { stop(); return }
       const t = Math.min(1, (now - start) / 75_000)
       window.scrollTo(0, scrollRange() * Math.max(initial, autoProgress(t)))
       if (t < 1) frame = requestAnimationFrame(step)
@@ -82,5 +83,5 @@ export function useAutoDescent(startAutomatically: boolean) {
     }
   }, [active, reduced])
 
-  return { active, reduced, toggle: () => setActive((current) => !current) }
+  return { active, reduced, stop: () => setActive(false), toggle: () => setActive((current) => !current) }
 }

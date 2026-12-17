@@ -33,6 +33,13 @@ for (const { start, end, top, bottom } of descentSections) {
         const [left, right] = side < 0 ? [-outside, -inside] : [inside, outside]
         wallBlocks.push(span(a, b, Math.min(-.075, y), low, left, right))
       }
+      const reliefBay = niches.some(({ position: [x, , z] }) => (
+        Math.sign(z) === side && Math.abs((a + b) / 2 - x) < 2.45
+      ))
+      if (reliefBay) {
+        ledge(inner, 7.7, floor - .32, skirt)
+        continue
+      }
       ledge(inner, 5.25, floor + height, skirt)
       ledge(5.25, 6.7, floor + height + .76, skirt)
       ledge(6.7, a < 18 ? 8.4 : 7.7, floor + height + 1.6, skirt)

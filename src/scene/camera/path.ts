@@ -1,3 +1,5 @@
+import { niches } from '../layout'
+
 type Point = readonly [number, number, number]
 type Waypoint = { p: number; position: Point; lookAt: Point }
 
@@ -66,17 +68,34 @@ function ease(p: number, start: number, end: number) {
 
 const interpolate = (from: number, to: number, weight: number) => from + (to - from) * weight
 
-const nicheHeadings = [[.37, 0], [.44, -1.47], [.50, 1.45], [.56, -1.43], [.62, .17], [.68, 0]] as const
+export const nicheStops = [.385, .423, .461, .499, .537, .575, .613, .651] as const
+const carveClearing = (p: number) => 1.28 * influence(p, nicheStops[2], .030)
 
-function nicheYaw(p: number) {
-  for (let index = 1; index < nicheHeadings.length; index++) {
-    const [end, heading] = nicheHeadings[index]
-    if (p <= end) {
-      const [start, previous] = nicheHeadings[index - 1]
-      return interpolate(previous, heading, ease(p, start, end))
-    }
+function angles(from: Point, to: Point) {
+  const [x, y, z] = [to[0] - from[0], to[1] - from[1], to[2] - from[2]]
+  return [Math.atan2(z, x), Math.atan2(y, Math.hypot(x, z))] as const
+}
+
+const reliefAngles = nicheStops.map((p, index) => {
+  const [x, y, z] = sampleCamera(p).position
+  const approach = influence(p, .622, .059)
+  return angles([x - approach * 1.34 + carveClearing(p), y, z - approach * .34], niches[index].position)
+})
+
+function reliefAim(p: number) {
+  if (p <= nicheStops[0]) return reliefAngles[0]
+  for (let i = 1; i < nicheStops.length; i++) {
+    if (p > nicheStops[i]) continue
+    const t = (p - nicheStops[i - 1]) / (nicheStops[i] - nicheStops[i - 1])
+    // Ease both ends without accelerating sharply in the middle of a full turn.
+    const edge = .10
+    const distance = t < edge ? t * t / (2 * edge)
+      : t > 1 - edge ? 1 - edge - (1 - t) ** 2 / (2 * edge) : t - edge / 2
+    const weight = distance / (1 - edge)
+    return [interpolate(reliefAngles[i - 1][0], reliefAngles[i][0], weight),
+      interpolate(reliefAngles[i - 1][1], reliefAngles[i][1], weight)] as const
   }
-  return 0
+  return reliefAngles[reliefAngles.length - 1]
 }
 
 function ascentHeight(p: number) {
@@ -95,10 +114,11 @@ export function frameCamera(p: number, time = 0, reducedMotion = true) {
   const lowerFlight = influence(p, .36, .064)
   // Clear Pavilion B's entrance lintel and the close tread noses below it.
   const clearance = -.46 * influence(p, .249, .030) + .53 * influence(p, .336, .055)
+    - .27 * influence(p, .451, .021)
   const approach = influence(p, .622, .059)
   const bottom = influence(p, .881, .090)
   const height = p <= .88 ? pose.position[1] + clearance : ascentHeight(p) + verticalSway(time, reducedMotion)
-  const position: Point = [pose.position[0] - bottom * 3.0 - approach * 1.34,
+  const position: Point = [pose.position[0] - bottom * 3.0 - approach * 1.34 + carveClearing(p),
     height, pose.position[2] + bottom * .40 - approach * .34]
   let authored: Point = [
     interpolate(pose.lookAt[0] - skyWindow * 6.1, 50.5, approach * .88),
@@ -106,14 +126,12 @@ export function frameCamera(p: number, time = 0, reducedMotion = true) {
       -19.9, approach * .88),
     interpolate(pose.lookAt[2] - skyWindow * .30 - lowerFlight * .45, .30, approach * .92),
   ]
-  const nicheWeight = ease(p, .368, .415) * (1 - ease(p, .623, .681))
+  const nicheWeight = ease(p, .356, nicheStops[0]) * (1 - ease(p, nicheStops[7], .682))
   if (nicheWeight > 0) {
-    // Interpolate the heading around corners instead of dragging the aim through the camera's near field.
-    const x = authored[0] - position[0]
-    const y = authored[1] - position[1]
-    const z = authored[2] - position[2]
-    const yaw = interpolate(Math.atan2(z, x), nicheYaw(p), nicheWeight)
-    const pitch = interpolate(Math.atan2(y, Math.hypot(x, z)), -.17, nicheWeight)
+    const [yawFrom, pitchFrom] = angles(position, authored)
+    const [yawTo, pitchTo] = reliefAim(p)
+    const yaw = interpolate(yawFrom, yawTo, nicheWeight)
+    const pitch = interpolate(pitchFrom, pitchTo, nicheWeight)
     authored = [position[0] + 9 * Math.cos(pitch) * Math.cos(yaw), position[1] + 9 * Math.sin(pitch),
       position[2] + 9 * Math.cos(pitch) * Math.sin(yaw)]
   }

@@ -5,7 +5,7 @@
 - [x] Phase 1 — Foundation engines, Gate, native scroll, debug harness and HUD shell
 - [x] Phase 2 — Plateau, seven flights, four pavilions, stone, sky, entrance light and camera through p=0.68
 - [x] Phase 3 — Tank, passage, shaft, water, and the camera ascent
-- [ ] Phase 4 — Mobile polish, Lite mode, share card and accessibility
+- [x] Phase 4 — Carvings, hotspots, captions, closing card, Sources and About
 - [ ] Phase 5 — Final deploy and submission
 - [ ] Phase 6 — Reading mode content
 - [ ] Phase 7 — Reserved
@@ -22,5 +22,7 @@
 - The camera table remains the spline reference. Smooth framing offsets open the pavilion ceiling and clear a lintel and the nearby stair noses. The plateau includes a horizon surround.
 - An auxiliary beam through the pavilion roof uses the same sun direction as the entrance cone. The low sky glare is art-directed so it remains visible from the threshold at the default slider position.
 - The ascent ends below the shaft rim so the sky disc and bracket rings share the frame. The ruler shows camera depth, and the closing readout holds the deepest point reached.
-- The tank and shaft pool use procedural reflections and a deterministic drip scheduler that audio can share. The niche reliefs and spatial drip audio remain upcoming work.
+- The tank and shaft pool use procedural reflections and a deterministic drip scheduler that audio can share. Spatial drip audio remains upcoming work.
+- Phase 4 lights an abstract relief with one gold rim. The camera gives each niche a clear sightline, and physical masonry hides obstructed hotspots. The caption and closing card remain secondary to the scene.
+- Hotspot pulses mark the carvings. The cream card rises over the paused frame and the Sources view stays in the same dialog. Closing the dialog restores exact scroll and focus. The About byline uses Jeet Prajapati, the repository author. Share remains disabled for Phase 6.
 - Phases 7–8 remain reserved.

@@ -149,7 +149,7 @@ export const closingCopy = {
   ]
 } as const
 
-export const aboutCopy = "Built by [your name] for the Embarko Student Challenge. Everything you see and hear is generated in your browser, with no stock images or audio files. Facts come from the sources listed. This is an educational reconstruction, not an official representation, and is not affiliated with UNESCO or the Archaeological Survey of India." as const
+export const aboutCopy = "Built by Jeet Prajapati for the Embarko Student Challenge. Everything you see and hear is generated in your browser, with no stock images or audio files. Facts come from the sources listed. This is an educational reconstruction, not an official representation, and is not affiliated with UNESCO or the Archaeological Survey of India." as const
 
 export const metaCopy = {
   "title": "Rani ki Vav: a descent into an 11th-century stepwell",

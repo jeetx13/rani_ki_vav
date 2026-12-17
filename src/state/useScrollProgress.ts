@@ -14,7 +14,7 @@ export function useScrollProgress(enabled: boolean) {
 
     function tick(time: number) {
       frame = 0
-      if (hasDebugScrollPosition()) return
+      if (hasDebugScrollPosition() || useStore.getState().interactionPaused) return
       const range = scrollRange()
       const progress = range ? Math.min(1, Math.max(0, window.scrollY / range)) : 0
       const { smooth } = useStore.getState()

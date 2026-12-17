@@ -12,6 +12,7 @@ export default function Caption() {
   // Keep a departing line just long enough to fade out. A new line replaces it immediately.
   if (active && active !== previous) setPrevious(active)
   const line = active ?? previous
+  const Text = line && 'hint' in line ? 'h2' : 'p'
 
   return (
     <div className="caption" aria-live="polite" aria-atomic="true">
@@ -24,13 +25,13 @@ export default function Caption() {
             if (!active && event.target === event.currentTarget) setPrevious(undefined)
           }}
         >
-          <p>
+          <Text className="caption__words">
             {line.text.split(' ').map((word, index, words) => (
               <span key={index} style={{ '--word': index } as CSSProperties}>
                 {word}{index < words.length - 1 ? ' ' : ''}
               </span>
             ))}
-          </p>
+          </Text>
           {'hint' in line && <p className="caption__hint">{line.hint}</p>}
         </div>
       )}

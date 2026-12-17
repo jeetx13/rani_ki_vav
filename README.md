@@ -18,8 +18,9 @@ npx playwright install chromium
 | `npm run preview` | Serve the production build locally |
 | `npm run test` | Run Vitest once |
 | `npm run lint` | Run ESLint |
-| `npm run shots -- http://127.0.0.1:4173/ phase-3` | Capture S8–S12 at both review sizes |
+| `npm run shots -- http://127.0.0.1:4173/ phase-4` | Capture S7, the niche card and the closing card at both review sizes |
 | `npm run sweep -- http://127.0.0.1:4173/` | Sweep the full camera route in 400 steps and measure Medium and Lite |
+| `node scripts/check-niches.mjs http://127.0.0.1:4173/` | Check the eight hotspots, dialogs, and exact scroll restoration in Chromium |
 
 Append `?debug=1&skipGate=1&hud=1&p=0.2&sun=30&quality=medium` to the preview URL to inspect the HUD. `window.__rkv` provides `setProgress`, `setSun`, `setQuality` and `state()` for browser checks.
 

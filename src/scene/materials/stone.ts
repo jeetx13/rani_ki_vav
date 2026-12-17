@@ -46,6 +46,8 @@ const fragmentShader = /* glsl */`
   uniform vec3 uSand, uMid, uShade, uUmber, uPlateau, uAmbient, uFog, uSun, uEntryBeam, uBayBeam;
   uniform vec3 uRoofs[4];
   uniform vec2 uWell;
+  uniform vec3 uNicheTarget, uReliefGold;
+  uniform float uRelief, uPanelSide, uNicheLight;
   uniform float uAmbientStrength, uSunIntensity, uFogNear, uFogFar, uProgress;
   ${noiseGlsl}
 
@@ -85,7 +87,7 @@ const fragmentShader = /* glsl */`
     float grain = fbm(p*9.0)-.5;
     float tint = 1.0 + (hash3(vec3(block, floor(dot(p, abs(normal))*.8)))-.5)*.12;
     vec3 stone = mix(mix(uSand,uMid,smoothstep(.21,.74,mottling)),uShade,smoothstep(.59,.93,mottling)*.27);
-    stone *= (1.0 + grain*.15)*tint*mix(.74,1.0,joint);
+    stone *= (1.0 + grain*.15)*mix(tint,1.0,uRelief*.8)*mix(.74,1.0,mix(joint,1.0,uRelief*.97));
     float ground = smoothstep(-.18,-.008,p.y) * up *
       clamp(1.0-smoothstep(-.025,.025,p.x)+smoothstep(9.94,10.05,abs(p.z))+smoothstep(63.,66.,p.x),0.0,1.0);
     vec3 dustedGround = uPlateau * (.82 + .20*fbm(p*.41)+ .115*grain);
@@ -121,6 +123,18 @@ const fragmentShader = /* glsl */`
     float arc = .24+.76*smoothstep(-.35,.95,dot(wellOffset/max(.03,length(wellOffset)),vec2(.88,-.48)));
     float relief = (.045+.107*up)*arc*(.68+.42*mottling)*bore;
     lit += mix(uMid,uSand,up*.58)*relief * (1.0-smoothstep(.91,1.,uProgress)*.36);
+    vec3 panelDelta = p-uNicheTarget;
+    float reveal = smoothstep(.365,.415,uProgress)*(1.0-smoothstep(.635,.686,uProgress));
+    float surround = exp(-dot(panelDelta.xy*vec2(1.05,.76), panelDelta.xy*vec2(1.05,.76))*1.88);
+    float highlight = surround * (1.0-smoothstep(.30,.78,abs(panelDelta.z))) * reveal;
+    lit += highlight * uReliefGold * (.045+.065*up) * (1.0-uRelief);
+    if(uRelief>.5) {
+      float rake = max(0.,dot(normal,normalize(vec3(-.74,.51,-uPanelSide*.48))));
+      float bevel = 1.0-smoothstep(.54,.97,abs(normal.z));
+      vec3 carving = stone*(.53+.59*rake + .16*up);
+      carving += uReliefGold*uNicheLight*(.080+.35*bevel)*(.33+.67*rake);
+      lit = carving*mix(.60,1.0,uNicheLight);
+    }
     lit = mix(lit, stone*(.60 + .16*sun*uSunIntensity), ground);
     float distanceToEye = length(cameraPosition-p);
     float fog = smoothstep(uFogNear,uFogFar,distanceToEye);
@@ -145,6 +159,8 @@ export function createStoneMaterial(entry: readonly [number, number, number], ba
       uEntryBeam: { value: new Vector3(...entry) }, uBayBeam: { value: new Vector3(...bay) },
       uRoofs: { value: pavilions.map(({ start, end, y }) => new Vector3(y + pavilionScale.storey, start, end)) },
       uWell: { value: [shaft.x, shaft.radius] },
+      uNicheTarget: { value: new Vector3() }, uReliefGold: { value: new Color(palette.gold300) },
+      uRelief: { value: 0 }, uPanelSide: { value: 0 }, uNicheLight: { value: 0 },
       uAmbientStrength: { value: 0 }, uSunIntensity: { value: 0 },
       uFogNear: { value: 40 }, uFogFar: { value: 160 }, uProgress: { value: 0 },
     },
