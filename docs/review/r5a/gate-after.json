@@ -1,0 +1,137 @@
+{
+  "pass": "after",
+  "viewports": [
+    {
+      "width": 390,
+      "height": 844,
+      "before": {
+        "fcp": 1880,
+        "stageOpacity": "1",
+        "live": true,
+        "metrics": {
+          "fpsAverage": 4.846948286747116,
+          "fps1PercentLow": 4.159733777450814,
+          "frameMs": 207.39999997615814,
+          "gpuMs": 196.8959,
+          "sampleCount": 13,
+          "drawCalls": 39,
+          "triangles": 87374,
+          "pixelRatio": 1,
+          "canvasSize": [
+            390,
+            844
+          ],
+          "tier": "medium",
+          "longtasks": 26,
+          "canvasMounts": 1,
+          "descendToFirstUnder40Ms": null,
+          "worstStartupFrameMs": null,
+          "programCount": 22,
+          "warmupProgramCount": 22,
+          "warmupMs": 2115.2000000476837,
+          "programPeakAfterWarmup": 22,
+          "worstTransitionFrameMs": null,
+          "renderedFrames": 15,
+          "cameraProgress": 0
+        }
+      },
+      "after": {
+        "fpsAverage": 3.4815910871990665,
+        "fps1PercentLow": 1.4040999718239924,
+        "frameMs": 219.19999992847443,
+        "gpuMs": 217.5574,
+        "sampleCount": 4,
+        "drawCalls": 39,
+        "triangles": 87374,
+        "pixelRatio": 1,
+        "canvasSize": [
+          390,
+          844
+        ],
+        "tier": "medium",
+        "longtasks": 58,
+        "canvasMounts": 1,
+        "descendToFirstUnder40Ms": 730,
+        "worstStartupFrameMs": 712.2000000476837,
+        "programCount": 22,
+        "warmupProgramCount": 22,
+        "warmupMs": 2115.2000000476837,
+        "programPeakAfterWarmup": 22,
+        "worstTransitionFrameMs": 116.69999999999891,
+        "renderedFrames": 49,
+        "cameraProgress": 0
+      },
+      "breathingFrames": 20,
+      "sameCanvas": true,
+      "errors": []
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "before": {
+        "fcp": 36,
+        "stageOpacity": "1",
+        "live": true,
+        "metrics": {
+          "fpsAverage": 1.453065969262121,
+          "fps1PercentLow": 1.23747061021905,
+          "frameMs": 635.0999999046326,
+          "gpuMs": 617.7697,
+          "sampleCount": 3,
+          "drawCalls": 56,
+          "triangles": 96111,
+          "pixelRatio": 1,
+          "canvasSize": [
+            1440,
+            900
+          ],
+          "tier": "high",
+          "longtasks": 21,
+          "canvasMounts": 1,
+          "descendToFirstUnder40Ms": null,
+          "worstStartupFrameMs": null,
+          "programCount": 22,
+          "warmupProgramCount": 22,
+          "warmupMs": 4814,
+          "programPeakAfterWarmup": 22,
+          "worstTransitionFrameMs": null,
+          "renderedFrames": 5,
+          "cameraProgress": 0
+        }
+      },
+      "after": {
+        "fpsAverage": 2.733734281384239,
+        "fps1PercentLow": 1.3986013986013985,
+        "frameMs": 16.59999990463257,
+        "gpuMs": 693.0841,
+        "sampleCount": 2,
+        "drawCalls": 56,
+        "triangles": 96111,
+        "pixelRatio": 1,
+        "canvasSize": [
+          1440,
+          900
+        ],
+        "tier": "high",
+        "longtasks": 48,
+        "canvasMounts": 1,
+        "descendToFirstUnder40Ms": 731.5999999046326,
+        "worstStartupFrameMs": 715,
+        "programCount": 22,
+        "warmupProgramCount": 22,
+        "warmupMs": 4814,
+        "programPeakAfterWarmup": 22,
+        "worstTransitionFrameMs": 83.40000000000146,
+        "renderedFrames": 33,
+        "cameraProgress": 0
+      },
+      "breathingFrames": 16,
+      "sameCanvas": true,
+      "errors": []
+    }
+  ],
+  "reducedMotion": "pass",
+  "failures": [
+    "390: transition frame 116.69999999999891 ms"
+  ]
+}
