@@ -78,7 +78,9 @@ try {
   await page.getByRole('link', { name: 'Replay' }).click()
   await page.getByRole('button', { name: 'Descend' }).waitFor()
   assert.equal(await originalCanvas.evaluate((canvas) => canvas === document.querySelector('.descent__stage canvas')), true)
+  await page.waitForFunction(() => document.activeElement?.classList.contains('gate__button'))
   await page.keyboard.press('Tab')
+  assert.equal(await page.evaluate(() => document.activeElement?.textContent), 'Reading mode')
   assert.equal(await page.evaluate(() => getComputedStyle(document.activeElement).outlineWidth), '2px')
 
   await page.emulateMedia({ reducedMotion: 'reduce' })

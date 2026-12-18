@@ -1,5 +1,5 @@
 import {
-  Component, lazy, Suspense, useCallback, useEffect, useLayoutEffect, useState, type ReactNode,
+  Component, lazy, Suspense, useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode,
 } from 'react'
 import { startDescentAudio, setDescentMuted } from './audio/engine'
 import { gateCopy, statusCopy } from './content/copy'
@@ -50,6 +50,7 @@ export default function App() {
   const [canScroll, setCanScroll] = useState(skipGate)
   const [readingFade, setReadingFade] = useState(false)
   const [fallback, setFallback] = useState<keyof typeof statusCopy>()
+  const restoreGateFocus = useRef(false)
   const inExperience = mode === 'experience'
 
   useScrollProgress(inExperience && canScroll && !readingFade && !interactionPaused)
@@ -77,6 +78,12 @@ export default function App() {
     error?.message.includes('Error creating WebGL context') ? 'noWebgl' : 'readingFallback',
   ), [onUnavailable])
   const onReady = useCallback(() => setReady(true), [])
+
+  useEffect(() => {
+    if (mode !== 'gate' || !ready || !restoreGateFocus.current) return
+    restoreGateFocus.current = false
+    document.querySelector<HTMLButtonElement>('.gate__button')?.focus({ preventScroll: true })
+  }, [mode, ready])
 
   useLayoutEffect(() => {
     initDebug()
@@ -155,6 +162,7 @@ export default function App() {
           openReading()
         }
       } else if (mode === 'reading') {
+        restoreGateFocus.current = true
         setFallback(undefined)
         setReadingFade(false)
         setReady(false)
