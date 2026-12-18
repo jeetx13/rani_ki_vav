@@ -48,3 +48,8 @@
 
 - All six gates passed. 50 tests, lint, build; 22 stable programs and one Canvas/context across quality swaps, reading, hidden and idle; Medium 312.907 ms (+4.77% vs R3); Gate 299,685 raw bytes and 262,709 lazy gzip bytes, Lighthouse 68 vs 69. Full Phase 6 and release checks passed, both layout viewports had zero violations, and all 24 before/after images plus measured numbers are saved under `docs/review/r4a/`.
 - S1 top/bottom gaps 20.01 and 18.40 percentage points, S1 hue 1.96×/1.64× R0, S3 hue 2.24×/2.43× R0. Reviewed the displaced ring, soft horizon, procedural shrubs, sky and split-tone grade. All objectives passed. Tick item 2 and tag `r4a`. Next: R5a live Gate.
+
+## 2026-12-18 23:12 +05:30 — R5a started
+
+- Prior tag `r4a` at `5b18638`, worktree clean at item start. Saved before measurements, sheet and Lighthouse under `docs/review/r5a/`. Medium budget 344.197 ms and Lighthouse minimum 65. R4a Lighthouse FCP 1,805.25 ms. Capturing static Gate baseline before changing its choreography.
+- R5a static Gate test baseline: no live frames, stage opacity 0, transition worst 125.73 ms portrait and 16.8 ms desktop, one Canvas and 22 programs. The new Gate reveals the warmed S1 behind the static fallback over 700 ms, pre-mounts the hidden HUD, and breathes at a maximum of 12 fps while draining queued GPU work before the gesture. Keyboard and reduced-motion behavior will be tested in the same harness.
