@@ -1,13 +1,14 @@
-import { BackSide, Color, ShaderMaterial, Vector3 } from 'three'
+import { BackSide, Color, ShaderMaterial, Vector3, type Data3DTexture } from 'three'
 import { palette } from './palette'
-import { noiseGlsl } from './materials/stone'
+import { noiseGlsl } from './materials/noise'
 
-export function createSkyMaterial(zenith: string) {
+export function createSkyMaterial(zenith: string, noise: Data3DTexture) {
   return new ShaderMaterial({
     side: BackSide,
     depthWrite: false,
     uniforms: {
       uZenith: { value: new Color(zenith) },
+      uNoiseField: { value: noise },
       uHorizon: { value: new Color(palette.sand100) },
       uGlare: { value: new Color(palette.gold300) },
       uSun: { value: new Vector3() },
@@ -20,6 +21,8 @@ export function createSkyMaterial(zenith: string) {
         vec4 world = modelMatrix * vec4(position,1.0);
         vRay = world.xyz-cameraPosition;
         gl_Position = projectionMatrix * viewMatrix * world;
+        // Paint only pixels left by opaque architecture, including distant ground.
+        gl_Position.z = gl_Position.w;
       }
     `,
     fragmentShader: /* glsl */`

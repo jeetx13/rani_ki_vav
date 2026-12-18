@@ -5,11 +5,11 @@ import { chromium } from 'playwright'
 import { imageMetrics } from './image-metrics.mjs'
 
 const address = process.argv[2] ?? 'http://127.0.0.1:4173/'
-const phase = process.argv[3] ?? 'r1'
-if (!['r0', 'r1'].includes(phase)) throw new Error('Expected r0 or r1')
+const phase = process.argv[3] ?? 'r2'
+if (!['r0', 'r1', 'r2'].includes(phase)) throw new Error('Expected r0, r1 or r2')
 const directory = resolve('docs/review', phase)
 const reference = address === '--reference'
-const source = reference ? resolve('docs/review', phase === 'r1' ? 'r0' : 'final') : directory
+const source = reference ? resolve('docs/review', phase === 'r2' ? 'r1' : phase === 'r1' ? 'r0' : 'final') : directory
 const prefix = reference ? 'before-' : ''
 if (!reference) execFileSync(process.execPath, ['scripts/shots.mjs', address, phase], { stdio: 'inherit' })
 

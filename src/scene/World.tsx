@@ -12,6 +12,8 @@ import { createDustGeometry, createDustMaterial } from './Dust'
 import { gradeAt } from './grade'
 import { beamShape, createShaftMaterial, entranceAnchor, pavilionAnchor, tankBeam, tankLight, wellBeam, wellLight } from './LightShafts'
 import { createStoneMaterial } from './materials/stone'
+import { createStoneTextures } from './materials/stoneTextures'
+import { createNoiseTexture } from './materials/noise'
 import Niches from './Niches'
 import { palette } from './palette'
 import { pavilionBlocks } from './Pavilions'
@@ -31,30 +33,44 @@ const roundedBatches = [...partitionMasonry(pavilionBlocks), ...partitionMasonry
 export default function World({ plan, debug }: { plan: FramePlan; debug: boolean }) {
   const entrance = useRef<Group>(null)
   const pavilion = useRef<Group>(null)
+  const tankColumn = useRef<Group>(null)
+  const wellColumn = useRef<Group>(null)
   const dome = useRef<Mesh>(null)
   const sunValue = useRef(useStore.getState().sun)
   const variants = useMemo(() => {
-    const high = createStoneMaterial(entranceAnchor, pavilionAnchor, 'high')
-    const medium = createStoneMaterial(entranceAnchor, pavilionAnchor, 'medium')
-    const lite = createStoneMaterial(entranceAnchor, pavilionAnchor, 'lite')
-    medium.uniforms = lite.uniforms = high.uniforms
+    const textures = createStoneTextures()
+    const high = createStoneMaterial(entranceAnchor, pavilionAnchor, 'high', textures.high)
+    const medium = createStoneMaterial(entranceAnchor, pavilionAnchor, 'medium', textures.medium)
+    const lite = createStoneMaterial(entranceAnchor, pavilionAnchor, 'lite', textures.lite)
+    // Animated lighting uniforms are shared, texture samplers belong to each tier.
+    for (const material of [medium, lite]) {
+      material.uniforms = { ...high.uniforms, uAlbedo: material.uniforms.uAlbedo, uReliefMap: material.uniforms.uReliefMap }
+    }
     return { high, medium, lite }
   }, [])
   const stone = variants.high
-  useEffect(() => () => Object.values(variants).forEach((material) => material.dispose()), [variants])
+  useEffect(() => () => {
+    variants.high.uniforms.uMacro.value.dispose()
+    Object.values(variants).forEach((material) => {
+      material.uniforms.uAlbedo.value.dispose()
+      material.uniforms.uReliefMap.value.dispose()
+      material.dispose()
+    })
+  }, [variants])
   const resource = useMemo(() => {
     const zenith = getComputedStyle(document.documentElement).getPropertyValue('--sky-zenith').trim()
+    const noise = createNoiseTexture()
     return {
-      sky: createSkyMaterial(zenith || palette.skyZenith),
+      noise, sky: createSkyMaterial(zenith || palette.skyZenith, noise),
       box: new BoxGeometry(), cutStone: new RoundedBoxGeometry(1, 1, 1, 1, .042), sun: new Vector3(),
       cone: new CylinderGeometry(beamShape.topRadius, beamShape.baseRadius, beamShape.length, 32, 1, true),
       tankCone: new CylinderGeometry(tankBeam.topRadius, tankBeam.baseRadius, tankBeam.length, 28, 1, true),
       wellCone: new CylinderGeometry(wellBeam.topRadius, wellBeam.baseRadius, wellBeam.length, 38, 1, true),
       shaft: createShaftGeometry(),
-      entryLight: createShaftMaterial(entranceAnchor, .88),
-      bayLight: createShaftMaterial(pavilionAnchor, .84),
-      tankShaft: createShaftMaterial(tankLight, .88, tankBeam),
-      wellShaft: createShaftMaterial(wellLight, .61, wellBeam),
+      entryLight: createShaftMaterial(entranceAnchor, .88, noise),
+      bayLight: createShaftMaterial(pavilionAnchor, .84, noise),
+      tankShaft: createShaftMaterial(tankLight, .88, noise, tankBeam),
+      wellShaft: createShaftMaterial(wellLight, .61, noise, wellBeam),
       dust: createDustMaterial(),
       entryDust: createDustGeometry(290, 77),
       bayDust: createDustGeometry(160, 783),
@@ -115,6 +131,8 @@ export default function World({ plan, debug }: { plan: FramePlan; debug: boolean
       shaft.uniforms.uOpacity.value = grade.shaftOpacity
     }
     const deepLight = Math.max(0, Math.min(1, (smooth - .51) / .12))
+    if (tankColumn.current) tankColumn.current.visible = deepLight > 0
+    if (wellColumn.current) wellColumn.current.visible = deepLight > 0
     for (const column of [resource.tankShaft, resource.wellShaft]) {
       column.uniforms.uTime.value = time
       column.uniforms.uProgress.value = smooth
@@ -128,7 +146,7 @@ export default function World({ plan, debug }: { plan: FramePlan; debug: boolean
 
   return (
     <>
-      <mesh ref={dome} frustumCulled={false} renderOrder={-100}>
+      <mesh ref={dome} frustumCulled={false} renderOrder={100}>
         <sphereGeometry args={[175, 32, 20]} />
         <primitive object={resource.sky} attach="material" />
       </mesh>
@@ -142,11 +160,11 @@ export default function World({ plan, debug }: { plan: FramePlan; debug: boolean
       <StoneBatch blocks={tankBlocks} cube={resource.box} material={stone} variants={variants} />
       <StoneBatch blocks={bracketBlocks} cube={resource.box} material={stone} variants={variants} />
       <mesh args={[resource.shaft, stone]} userData={{ tierMaterials: variants }} dispose={null} />
-      <Water plan={plan} debug={debug} direction={resource.sun} />
-      <group position={[...tankLight]}>
+      <Water plan={plan} debug={debug} direction={resource.sun} noise={resource.noise} />
+      <group ref={tankColumn} position={[...tankLight]}>
         <mesh args={[resource.tankCone, resource.tankShaft]} position-y={tankBeam.length / 2} renderOrder={2} dispose={null} />
       </group>
-      <group position={[...wellLight]}>
+      <group ref={wellColumn} position={[...wellLight]}>
         <mesh args={[resource.wellCone, resource.wellShaft]} position-y={wellBeam.length / 2} renderOrder={2} dispose={null} />
       </group>
       <group ref={entrance} position={[...entranceAnchor]}>

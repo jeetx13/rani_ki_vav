@@ -31,7 +31,7 @@ for (const { start, end, top, bottom } of descentSections) {
     for (const side of [-1, 1]) {
       const ledge = (inside: number, outside: number, y: number, low: number) => {
         const [left, right] = side < 0 ? [-outside, -inside] : [inside, outside]
-        wallBlocks.push(span(a, b, Math.min(-.075, y), low, left, right))
+        wallBlocks.push(span(a, b, Math.min(-.075, y), low, left, right, 1))
       }
       const reliefBay = niches.some(({ position: [x, , z] }) => (
         Math.sign(z) === side && Math.abs((a + b) / 2 - x) < 2.45
@@ -61,7 +61,7 @@ for (const side of [-1, 1]) {
     const height = Math.min(0, section.top + 5.1)
     const opening = openings.find(({ position: [x] }) => Math.abs((a + b) / 2 - x) < panelWidth / 2)
     if (!opening) {
-      wallBlocks.push(span(a, b, height, skirt, left, right))
+      wallBlocks.push(span(a, b, height, skirt, left, right, 1))
       continue
     }
     const [, y] = opening.position

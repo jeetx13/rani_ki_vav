@@ -1,0 +1,28 @@
+import { readFileSync } from 'node:fs'
+import { expect, it } from 'vitest'
+import { bakeStone, packStoneRelief, stoneTextureSize } from './stoneTextures'
+
+it('bakes repeatable, bounded albedo, height and cavity maps', () => {
+  const a = bakeStone(64)
+  const b = bakeStone(64)
+  expect(a.albedo).toEqual(b.albedo)
+  expect(a.height).toEqual(b.height)
+  expect(a.cavity).toEqual(b.cavity)
+  expect(a.albedo.length).toBe(64 * 64 * 4)
+  expect(Math.max(...a.height)).toBeLessThanOrEqual(1)
+  expect(Math.min(...a.height)).toBeGreaterThanOrEqual(0)
+  expect(Math.min(...a.cavity)).toBeGreaterThanOrEqual(0)
+  expect(Math.max(...a.cavity) - Math.min(...a.cavity)).toBeGreaterThan(.1)
+  const packed = packStoneRelief(a)
+  expect(packed.length).toBe(a.albedo.length)
+  expect(packed[2]).toBe(Math.round(a.height[0] * 255))
+  expect(packed[3]).toBe(Math.round(a.cavity[0] * 255))
+})
+
+it('keeps the tier resolutions and the loop-free three-fetch stone shader budget', () => {
+  expect(stoneTextureSize).toEqual({ high: 1024, medium: 512, lite: 256 })
+  const source = readFileSync('src/scene/materials/stone.ts', 'utf8')
+  const fragment = source.split('const fragmentShader')[1].split('export function createStoneMaterial')[0]
+  expect(fragment).not.toMatch(/\b(?:noise3|fbm|for|while)\s*\(/)
+  expect(fragment.match(/\btexture2D(?:GradEXT)?\s*\(/g)).toHaveLength(3)
+})

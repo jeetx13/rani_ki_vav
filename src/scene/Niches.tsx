@@ -22,12 +22,12 @@ export default function Niches({ variants, plan, debug }: {
 }) {
   const parts = useMemo(() => niches.map(({ position }, index) => {
     const side = Math.sign(position[2])
-    const uniforms = { ...variants.high.uniforms, uRelief: { value: 1 }, uPanelSide: { value: side }, uNicheLight: { value: 0 } }
+    const uniforms = { uRelief: { value: 1 }, uPanelSide: { value: side }, uNicheLight: { value: 0 } }
     const materials = {} as Record<Quality, ShaderMaterial>
     const geometries = {} as TierGeometries
     for (const quality of qualityTiers) {
       const material = variants[quality].clone()
-      material.uniforms = uniforms
+      material.uniforms = { ...variants[quality].uniforms, ...uniforms }
       materials[quality] = material
       const geometry = sculptNiche(index, quality)
       if (!geometry) throw new Error('Could not merge niche geometry')

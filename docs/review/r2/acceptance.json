@@ -1,0 +1,114 @@
+{
+  "mediumCost": {
+    "baselineMs": 518.5883333315452,
+    "previousMs": 628.2583333293597,
+    "currentMs": 530.5483333339293,
+    "targetMs": 259.2941666657726,
+    "relativeReduction": -0.023062609074812945,
+    "relativeReductionVsR1": 0.15552519530880082,
+    "passed": false
+  },
+  "imageChecks": [
+    {
+      "shot": "s3-390x844.png",
+      "baseline": 0.023531236436549585,
+      "current": 0.07736467884828037,
+      "ratio": 3.287743891269338,
+      "threshold": 1.5,
+      "passed": true
+    },
+    {
+      "shot": "s3-1440x900.png",
+      "baseline": 0.007093742080798142,
+      "current": 0.023167957582714532,
+      "ratio": 3.265971234762996,
+      "threshold": 1.5,
+      "passed": true
+    },
+    {
+      "shot": "s5-390x844.png",
+      "baseline": 0.0312401697602478,
+      "current": 0.059272621247362475,
+      "ratio": 1.8973207156763003,
+      "threshold": 1.5,
+      "passed": true
+    },
+    {
+      "shot": "s5-1440x900.png",
+      "baseline": 0.011396792322571913,
+      "current": 0.024441309362596284,
+      "ratio": 2.144577936564577,
+      "threshold": 1.5,
+      "passed": true
+    },
+    {
+      "shot": "s6-390x844.png",
+      "baseline": 0.03197178528676317,
+      "current": 0.049443968526372555,
+      "ratio": 1.5464875696773537,
+      "threshold": 1.5,
+      "passed": true
+    },
+    {
+      "shot": "s6-1440x900.png",
+      "baseline": 0.01016902445031806,
+      "current": 0.02860093043877576,
+      "ratio": 2.8125540044189,
+      "threshold": 1.5,
+      "passed": true
+    },
+    {
+      "shot": "s7-390x844.png",
+      "baseline": 0.0153957474057932,
+      "current": 0.022587990652193878,
+      "ratio": 1.467157784343379,
+      "threshold": 1.5,
+      "passed": false
+    },
+    {
+      "shot": "s7-1440x900.png",
+      "baseline": 0.0031941954460454093,
+      "current": 0.008685141185058209,
+      "ratio": 2.719038747554065,
+      "threshold": 1.5,
+      "passed": true
+    }
+  ],
+  "visualTiling": {
+    "shots": [
+      "S3",
+      "S4"
+    ],
+    "viewports": [
+      "390x844",
+      "1440x900"
+    ],
+    "assessment": "No obvious repeating material motif in full-size visual review",
+    "passed": true
+  },
+  "stability": [
+    {
+      "quality": "medium",
+      "canvasMounts": 1,
+      "programsBefore": 18,
+      "programsAfter": 18,
+      "peak": {
+        "calls": 37,
+        "triangles": 78902,
+        "points": 150
+      }
+    },
+    {
+      "quality": "lite",
+      "canvasMounts": 1,
+      "programsBefore": 18,
+      "programsAfter": 18,
+      "peak": {
+        "calls": 35,
+        "triangles": 71336,
+        "points": 0
+      }
+    }
+  ],
+  "allNumericTargetsPassed": false
+}

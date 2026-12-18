@@ -4,7 +4,7 @@ import { span, type Block } from './StoneBatch'
 const rim = tank.width / 2
 const { start, end, floorY } = tank
 export const tankBlocks: Block[] = [
-  span(start, end, floorY, floorY - .8, -rim, rim),
+  span(start, end, floorY, floorY - .8, -rim, rim, 2),
   span(start, start + .23, tank.waterY + .055, floorY - .12, -rim, rim),
   span(passage.start, passage.end, floorY, floorY - .85, -passage.halfWidth, passage.halfWidth),
   span(passage.start, 55.34, passage.soffitY + .72, passage.soffitY, -2.05, 2.05),

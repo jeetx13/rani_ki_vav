@@ -1,6 +1,6 @@
 import { useFrame } from '@react-three/fiber'
 import { useEffect, useMemo } from 'react'
-import type { Vector3, Vector4 } from 'three'
+import type { Data3DTexture, Vector3, Vector4 } from 'three'
 import { dripsBetween, rippleLifetime } from '../audio/dripScheduler'
 import { dripTime } from '../audio/dripClock'
 import { audioSessionStarted } from '../audio/engine'
@@ -14,9 +14,9 @@ import { createWaterMaterial } from './materials/water'
 
 const tiers = { lite: 0, medium: 1, high: 2 }
 
-export default function Water({ plan, debug, direction }: { plan: FramePlan; debug: boolean; direction: Vector3 }) {
-  const tankMaterial = useMemo(() => createWaterMaterial(false), [])
-  const wellMaterial = useMemo(() => createWaterMaterial(true), [])
+export default function Water({ plan, debug, direction, noise }: { plan: FramePlan; debug: boolean; direction: Vector3; noise: Data3DTexture }) {
+  const tankMaterial = useMemo(() => createWaterMaterial(false, noise), [noise])
+  const wellMaterial = useMemo(() => createWaterMaterial(true, noise), [noise])
   useEffect(() => () => { tankMaterial.dispose(); wellMaterial.dispose() }, [tankMaterial, wellMaterial])
 
   const x = tank.start + tank.length / 2

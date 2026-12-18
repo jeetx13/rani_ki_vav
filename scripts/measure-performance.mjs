@@ -4,9 +4,9 @@ import assert from 'node:assert/strict'
 import { chromium } from 'playwright'
 
 const address = process.argv[2] ?? 'http://127.0.0.1:4173/'
-const pass = process.argv[3] ?? (process.env.npm_lifecycle_event === 'bench' ? 'r1' : 'after')
+const pass = process.argv[3] ?? (process.env.npm_lifecycle_event === 'bench' ? 'r2' : 'after')
 const steps = Number(process.argv[4] ?? 120)
-if (!['before', 'after', 'r0', 'r1'].includes(pass) || !Number.isInteger(steps) || steps < 40) throw new Error('Expected before/after/r0/r1 and at least 40 steps')
+if (!['before', 'after', 'r0', 'r1', 'r2'].includes(pass) || !Number.isInteger(steps) || steps < 40) throw new Error('Expected before/after/r0/r1/r2 and at least 40 steps')
 const browser = await chromium.launch({
   args: ['--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'],
 })
@@ -37,7 +37,7 @@ async function startup(quality) {
     await page.waitForFunction(() => Math.abs(window.__rkvPerf().cameraProgress - .7) < .001, null, { timeout: 90_000 })
     await page.waitForTimeout(1000)
     const afterScroll = await page.evaluate(() => window.__rkvPerf())
-    if (pass === 'r1') {
+    if (pass === 'r1' || pass === 'r2') {
       assert.equal(afterScroll.canvasMounts, 1)
       assert.equal(beforeScroll.programCount, afterScroll.warmupProgramCount)
       assert.equal(afterScroll.programCount, afterScroll.warmupProgramCount)
@@ -59,7 +59,7 @@ async function startup(quality) {
 }
 try {
   for (const quality of ['medium', 'lite']) {
-    const startupMetrics = ['r0', 'r1'].includes(pass) ? await startup(quality) : undefined
+    const startupMetrics = ['r0', 'r1', 'r2'].includes(pass) ? await startup(quality) : undefined
     const page = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true })
     const cdp = await page.context().newCDPSession(page)
     await cdp.send('Emulation.setCPUThrottlingRate', { rate: report.cpuThrottleRate })
@@ -118,15 +118,15 @@ try {
     assert.ok(result.peak.calls < 150)
     assert.ok(result.peak.triangles < (quality === 'medium' ? 250_000 : 120_000))
     assert.equal(result.peak.points, quality === 'medium' ? 150 : 0)
-    if (pass === 'r1') assert.equal(result.programCountAfterSweep, result.programCountBeforeSweep)
+    if (pass === 'r1' || pass === 'r2') assert.equal(result.programCountAfterSweep, result.programCountBeforeSweep)
     report.tiers.push({ quality, startup: startupMetrics, ...result })
     const summary = { ...result }
     delete summary.frames
     console.log(JSON.stringify({ quality, startup: startupMetrics, ...summary }, null, 2))
     await page.close()
   }
-  const output = pass === 'r1' ? 'docs/review/r1/after.json' : pass === 'r0' ? 'docs/review/r0/baseline.json' : `docs/review/phase-8/performance-${pass}.json`
-  await mkdir(pass === 'r1' ? 'docs/review/r1' : pass === 'r0' ? 'docs/review/r0' : 'docs/review/phase-8', { recursive: true })
+  const output = pass === 'r2' || pass === 'r1' ? `docs/review/${pass}/after.json` : pass === 'r0' ? 'docs/review/r0/baseline.json' : `docs/review/phase-8/performance-${pass}.json`
+  await mkdir(pass === 'r2' || pass === 'r1' || pass === 'r0' ? `docs/review/${pass}` : 'docs/review/phase-8', { recursive: true })
   await writeFile(output, JSON.stringify(report, null, 2) + '\n')
 } finally {
   await browser.close()

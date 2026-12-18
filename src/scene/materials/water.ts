@@ -1,12 +1,13 @@
-import { Color, ShaderMaterial, Vector2, Vector3, Vector4 } from 'three'
+import { Color, ShaderMaterial, Vector2, Vector3, Vector4, type Data3DTexture } from 'three'
 import { maxRipples } from '../../audio/dripScheduler'
 import { palette } from '../palette'
-import { noiseGlsl } from './stone'
+import { noiseGlsl } from './noise'
 
-export function createWaterMaterial(shaftPool: boolean) {
+export function createWaterMaterial(shaftPool: boolean, noise: Data3DTexture) {
   return new ShaderMaterial({
     uniforms: {
       uDark: { value: new Color(palette.teal900) }, uTeal: { value: new Color(palette.teal700) },
+      uNoiseField: { value: noise },
       uAqua: { value: new Color(palette.aqua300) }, uGold: { value: new Color(palette.gold300) },
       uSun: { value: new Vector3(0, 1, 0) }, uFog: { value: new Color(palette.teal900) },
       uLight: { value: new Vector2() }, uTime: { value: 0 }, uRippleTime: { value: 0 }, uTier: { value: 1 },

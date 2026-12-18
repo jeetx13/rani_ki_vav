@@ -2,33 +2,21 @@ import { Color, ShaderMaterial, Vector3 } from 'three'
 import type { Quality } from '../../lib/quality'
 import { pavilions, pavilionScale, shaft } from '../layout'
 import { palette } from '../palette'
-
-export const noiseGlsl = /* glsl */`
-  float hash3(vec3 p) {
-    p = fract(p * .1031);
-    p += dot(p, p.yzx + 33.33);
-    return fract((p.x + p.y) * p.z);
-  }
-  float noise3(vec3 p) {
-    vec3 i = floor(p), f = fract(p);
-    f = f*f*(3.0-2.0*f);
-    return mix(
-      mix(mix(hash3(i), hash3(i+vec3(1,0,0)),f.x), mix(hash3(i+vec3(0,1,0)),hash3(i+vec3(1,1,0)),f.x), f.y),
-      mix(mix(hash3(i+vec3(0,0,1)),hash3(i+vec3(1,0,1)),f.x), mix(hash3(i+vec3(0,1,1)),hash3(i+vec3(1,1,1)),f.x), f.y), f.z
-    );
-  }
-  float fbm(vec3 p) {
-    return noise3(p)*.57 + noise3(p*2.03+6.4)*.28 + noise3(p*4.06-3.8)*.15;
-  }
-`
+import type { StoneTextureSet } from './stoneTextures'
 
 const vertexShader = /* glsl */`
   varying vec3 vWorld;
   varying vec3 vNormal;
+  varying float vBlockClass;
+  #ifdef USE_INSTANCING
+    attribute float stoneClass;
+  #endif
   void main() {
     vec4 point = vec4(position, 1.0);
     vec3 surfaceNormal = normal;
+    vBlockClass = 0.0;
     #ifdef USE_INSTANCING
+      vBlockClass = stoneClass;
       point = instanceMatrix * point;
       mat3 matrix = mat3(instanceMatrix);
       surfaceNormal /= vec3(dot(matrix[0],matrix[0]), dot(matrix[1],matrix[1]), dot(matrix[2],matrix[2]));
@@ -44,38 +32,25 @@ const vertexShader = /* glsl */`
 const fragmentShader = /* glsl */`
   varying vec3 vWorld;
   varying vec3 vNormal;
-  uniform vec3 uSand, uMid, uShade, uUmber, uPlateau, uAmbient, uFog, uSun, uEntryBeam, uBayBeam;
+  varying float vBlockClass;
+  uniform sampler2D uAlbedo, uReliefMap, uMacro;
+  uniform vec3 uSand, uMid, uUmber, uPlateau, uAmbient, uFog, uSun, uEntryBeam, uBayBeam;
   uniform vec3 uRoofs[4];
   uniform vec2 uWell;
   uniform vec3 uNicheTarget, uReliefGold;
   uniform float uRelief, uPanelSide, uNicheLight;
   uniform float uAmbientStrength, uSunIntensity, uFogNear, uFogFar, uProgress;
-  ${noiseGlsl}
-
-  float surfaceNoise(vec3 p) {
-    #if STONE_DETAIL == 2
-      return fbm(p);
-    #elif STONE_DETAIL == 1
-      return noise3(p)*.69 + noise3(p*2.03+6.4)*.31;
-    #else
-      return noise3(p);
-    #endif
+  float blockHash(vec3 p) {
+    p = fract(p * .1031);
+    p += dot(p, p.yzx + 33.33);
+    return fract((p.x + p.y) * p.z);
   }
 
-  float surfaceGrain(vec3 p) {
-    #if STONE_DETAIL == 2
-      return fbm(p*10.0)-.5;
-    #elif STONE_DETAIL == 1
-      return noise3(p*10.0)-.5;
-    #else
-      return (hash3(floor(p*12.0))-.5)*.65;
-    #endif
-  }
-
-  float roofShadow(vec3 p, float y, float from, float to) {
+  float roofShadow(vec3 p, vec3 roof, vec2 slope, float reciprocalSunY) {
+    float y = roof.x, from = roof.y, to = roof.z;
     if (p.y >= y) return 0.0;
-    float t = (y-p.y)/max(.09,uSun.y);
-    vec2 hit = p.xz+uSun.xz*t;
+    float t = (y-p.y)*reciprocalSunY;
+    vec2 hit = p.xz+slope*(y-p.y);
     if (hit.x < from-.22 || hit.x > to+.22 || abs(hit.y) > 4.45) return 0.0;
     float mask = smoothstep(from-.22, from+.15, hit.x) * (1.0-smoothstep(to-.15,to+.22,hit.x));
     float atSides = smoothstep(1.86,2.18,abs(hit.y));
@@ -86,6 +61,7 @@ const fragmentShader = /* glsl */`
 
   float beamPool(vec3 p, vec3 base, float radius) {
     vec3 offset = p-base;
+    if (abs(offset.x) > 10.0 || abs(offset.z) > 10.0) return 0.0;
     float height = dot(offset,uSun);
     if (abs(height) >= 7.0) return 0.0;
     float radial = length(offset-height*uSun);
@@ -98,14 +74,31 @@ const fragmentShader = /* glsl */`
     float up = max(0.0, normal.y);
     float ground = smoothstep(-.18,-.008,p.y) * up *
       clamp(1.0-smoothstep(-.025,.025,p.x)+smoothstep(9.94,10.05,abs(p.z))+smoothstep(63.,66.,p.x),0.0,1.0);
-    float sun = max(0.0,dot(normal,uSun));
     float distanceToEye = length(cameraPosition-p);
     float fog = smoothstep(uFogNear,uFogFar,distanceToEye);
     vec3 fogColor = mix(uFog*.43, vec3(.012,.051,.061), smoothstep(.20,.40,uProgress)*.77);
-    float grain = surfaceGrain(p);
+
+    // Dominant-axis box projection uses one UV and one sample per map.
+    vec3 axes = abs(normal);
+    bool horizontal = axes.y >= max(axes.x,axes.z);
+    bool alongX = axes.z >= axes.x;
+    vec2 course = horizontal ? p.zx : alongX ? p.xy : p.zy;
+    vec3 tangent = horizontal ? vec3(0.,0.,1.) : alongX ? vec3(1.,0.,0.) : vec3(0.,0.,1.);
+    vec3 bitangent = horizontal ? vec3(1.,0.,0.) : vec3(0.,1.,0.);
+    vec2 wellOffset = vec2(p.x-uWell.x,p.z);
+    float bore = p.x >= 56.0 ? 1.0-smoothstep(uWell.y+.04,uWell.y+.45,length(wellOffset)) : 0.0;
+    // Cylindrical courses follow the shaft wall continuously around its circumference.
+    if (bore > .5 && !horizontal) {
+      course = vec2(atan(wellOffset.y,wellOffset.x)*uWell.y,p.y);
+      tangent = normalize(vec3(-wellOffset.y,0.,wellOffset.x));
+    }
+    vec2 uv = course / 2.7;
+    uv += horizontal ? vec2(.17,.51) : bore > .5 ? vec2(.28,.77) : alongX ? vec2(.63,.09) : vec2(.28,.77);
+    vec2 macroUV = vec2(dot(uv,vec2(.135,.073)),dot(uv,vec2(-.073,.135)))+vec2(.37,.71);
+    float macro = texture2D(uMacro,macroUV).r;
     if (ground > .999) {
-      vec3 groundColor = uPlateau * (.84 + .16*surfaceNoise(p*.46)+ .10*grain);
-      groundColor *= .60 + .16*sun*uSunIntensity;
+      vec3 groundColor = uPlateau * (.88+.12*macro);
+      groundColor *= .60 + .16*max(0.0,dot(normal,uSun))*uSunIntensity;
       groundColor = mix(groundColor,fogColor,fog*.91);
       groundColor = mix(groundColor,uPlateau*.94,smoothstep(57.,155.,distanceToEye));
       gl_FragColor = vec4(groundColor,1.0);
@@ -113,48 +106,54 @@ const fragmentShader = /* glsl */`
       #include <colorspace_fragment>
       return;
     }
-    vec2 wall = abs(normal.z) > abs(normal.x) ? p.xy : p.zy;
-    vec2 course = abs(normal.y)>.65 ? vec2(p.z,p.x) : wall;
-    vec2 wellOffset = vec2(p.x-uWell.x,p.z);
-    float bore = p.x >= 56.0 ? 1.0-smoothstep(uWell.y+.04,uWell.y+.45,length(wellOffset)) : 0.0;
-    if (bore>.5 && abs(normal.y)<.65) course = vec2(atan(wellOffset.y,wellOffset.x)*uWell.y,p.y);
-    #if STONE_DETAIL > 0
-      float worn = noise3(p*4.1)-.5;
-    #else
-      float worn = 0.0;
-    #endif
-    course += vec2(.023,.011)*worn;
-    float row = floor(course.y/.30);
-    vec2 br = vec2(course.x + mod(row,2.0)*.30,course.y);
-    vec2 block = floor(br/vec2(.60,.30));
-    vec2 edge = vec2(.30,.15)-abs(mod(br,vec2(.60,.30))-vec2(.30,.15));
+    vec2 dimensions = vBlockClass < .5 ? vec2(.60,.30) : vBlockClass < 1.5 ? vec2(.90,.45) : vec2(1.20,.45);
+    float row = floor(course.y/dimensions.y);
+    vec2 br = vec2(course.x + mod(row,2.0)*dimensions.x*.5,course.y);
+    vec2 grid = br/dimensions;
+    vec2 block = floor(grid);
+    vec2 cell = fract(grid);
+    float face = horizontal ? floor(p.y*.8)+17.0 : bore > .5 ? 71.0 : alongX ? floor(p.z*.8)+29.0 : floor(p.x*.8)+53.0;
+    float tint = blockHash(vec3(block,face));
+    vec2 microUV = uv + fract(tint*vec2(19.73,47.17))*(1.0-uRelief);
+    // Projected derivatives stay continuous across randomized blocks to retain sensible mip levels.
+    vec2 dx = dFdx(uv)*.85, dy = dFdy(uv)*.85;
+    vec4 albedo = texture2DGradEXT(uAlbedo,microUV,dx,dy);
+    float mottling = macro*.64+albedo.a*.36;
+    // At distance the mipmapped micro-relief converges to a smooth surface.
+    // Fade it before skipping the packed fetch to avoid a visible LOD boundary.
+    float detail = 1.0-smoothstep(20.0,32.0,distanceToEye);
+    vec4 relief = vec4(.5,.5,.5,.94);
+    if (detail > 0.0) relief = mix(relief,texture2DGradEXT(uReliefMap,microUV,dx,dy),detail);
+    float dry = 1.0-smoothstep(.52,.71,uProgress);
+    // Height variation erodes the joint's edges and drives the chamfer normal.
+    vec2 edge = min(cell,1.0-cell)*dimensions + vec2(.024,.018)*(relief.b-.5);
     float jointDistance = min(edge.x,edge.y);
-    float joint = smoothstep(.0075,.0125+min(.023,fwidth(jointDistance)*.65),jointDistance);
-    float mottling = surfaceNoise(p*vec3(2.2,1.48,2.2));
-    float tint = hash3(vec3(block, floor(dot(p, abs(normal))*.8)));
-    #if STONE_DETAIL > 0
-      float patina = noise3(p*vec3(.85,.55,.85))-.5;
-    #else
-      float patina = (mottling-.5)*.35;
-    #endif
-    vec3 stone = mix(uSand,uMid,clamp(.32 + (mottling-.5)*.95 + (tint-.5)*.29 + patina*.38,0.06,.80));
-    stone = mix(stone,uShade,smoothstep(.62,.89,mottling)*.24);
-    float bevel = smoothstep(.013,.024,jointDistance) * (1.0-smoothstep(.028,.047,jointDistance));
-    float edgeLight = bevel*(step(.15,mod(br.y,.30))-.32);
-    stone *= (1.0 + grain*.22) * mix(.65,1.0,mix(joint,1.0,uRelief*.97));
-    stone *= 1.0+edgeLight*.12*(1.0-uRelief);
-    if (ground > .001) {
-      vec3 dustedGround = uPlateau * (.84 + .16*surfaceNoise(p*.46)+ .10*grain);
-      stone = mix(stone,dustedGround,ground);
-    }
+    float aa = min(.025,fwidth(jointDistance)*.55);
+    float joint = smoothstep(.004,.015+aa,jointDistance);
+    float chamfer = smoothstep(.005,.017,jointDistance)*(1.0-smoothstep(.022,.046+aa,jointDistance));
+    vec2 edgeNormal = edge.x < edge.y ? vec2(sign(cell.x-.5),0.) : vec2(0.,sign(cell.y-.5));
+    vec2 bump = (relief.rg*2.0-1.0)*mix(.58,1.0,dry)*(STONE_DETAIL == 2 ? 1.04 : STONE_DETAIL == 1 ? .91 : .79)
+      + edgeNormal*chamfer*(1.0-uRelief)*.60;
+    normal = normalize(normal + tangent*bump.x + bitangent*bump.y);
+    float sun = max(0.0,dot(normal,uSun));
+    vec3 stone = mix(mix(uSand,uMid,.46+.12*macro),albedo.rgb,.58+.42*dry)*(.77+macro*.36+tint*.16);
+    float cavity = mix(mix(.48,.18,dry),1.0,relief.a);
+    float mortar = mix(.30,1.0,mix(joint,1.0,uRelief));
+    float lip = 1.0+chamfer*(.12+.14*edgeNormal.y)*(1.0-uRelief);
     float depth = smoothstep(0.,22.,-p.y);
     float bottomWeather = (1.0-smoothstep(-19.,-2.,p.y))*(.16+.25*mottling);
-    stone = mix(stone, uUmber*(1.0 + .24*mottling), depth*.70+bottomWeather*.16);
+    stone = mix(stone, uUmber*(1.0 + .24*mottling), depth*mix(.70,.28,dry)+bottomWeather*.16);
+    // Pale minerals stay legible through the dry descent; damp lower masonry keeps its umber cast.
+    stone *= cavity*mortar*lip*mix(1.0,1.90+albedo.g*.50,depth*dry);
+    stone = mix(stone,uPlateau*(.88+.12*macro),ground);
     float open = smoothstep(-20.,.5,p.y);
     float inside = (1.0-smoothstep(10.01,10.25,abs(p.z))) * smoothstep(-.06,.08,p.x) * (1.0-smoothstep(65.58,66.5,p.x));
     float roof = 0.0;
     if (p.x < 43. && inside > .001) {
-      for (int i=0;i<4;i++) roof=max(roof,roofShadow(p,uRoofs[i].x,uRoofs[i].y,uRoofs[i].z));
+      float reciprocalSunY = 1.0/max(.09,uSun.y);
+      vec2 slope = uSun.xz*reciprocalSunY;
+      roof = max(max(roofShadow(p,uRoofs[0],slope,reciprocalSunY),roofShadow(p,uRoofs[1],slope,reciprocalSunY)),
+        max(roofShadow(p,uRoofs[2],slope,reciprocalSunY),roofShadow(p,uRoofs[3],slope,reciprocalSunY)));
     }
     float beam = max(beamPool(p,uEntryBeam,2.8),beamPool(p,uBayBeam,2.25)*.76);
     vec2 exitPoint = p.xz + uSun.xz * (max(0.0,-p.y)/max(.10,uSun.y));
@@ -215,12 +214,14 @@ const fragmentShader = /* glsl */`
   }
 `
 
-export function createStoneMaterial(entry: readonly [number, number, number], bay: readonly [number, number, number], quality: Quality) {
+export function createStoneMaterial(entry: readonly [number, number, number], bay: readonly [number, number, number],
+  quality: Quality, textures: StoneTextureSet) {
   return new ShaderMaterial({
     defines: { STONE_DETAIL: quality === 'high' ? 2 : quality === 'medium' ? 1 : 0 },
     uniforms: {
       uSand: { value: new Color(palette.sand300) }, uMid: { value: new Color(palette.sand500) },
-      uShade: { value: new Color(palette.sand700) }, uUmber: { value: new Color(palette.umber800) },
+      uUmber: { value: new Color(palette.umber800) },
+      uAlbedo: { value: textures.albedo }, uReliefMap: { value: textures.relief }, uMacro: { value: textures.macro },
       uPlateau: { value: new Color(palette.sand100) }, uAmbient: { value: new Color() },
       uFog: { value: new Color() }, uSun: { value: new Vector3() },
       uEntryBeam: { value: new Vector3(...entry) }, uBayBeam: { value: new Vector3(...bay) },
