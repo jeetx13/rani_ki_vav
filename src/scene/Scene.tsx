@@ -1,6 +1,6 @@
 import { addAfterEffect, Canvas, useFrame, useThree } from '@react-three/fiber'
 import { useEffect, useMemo, useState } from 'react'
-import { createQualityGovernor } from '../lib/quality'
+import { createQualityGovernor, qualityPixelCap } from '../lib/quality'
 import { useStore } from '../state/store'
 import { motionPreference } from '../state/useScrollProgress'
 import CameraRig from './CameraRig'
@@ -44,6 +44,7 @@ export default function Scene({ debug, onContextLost }: { debug: boolean; onCont
   const quality = useStore((state) => state.quality)
   const audioStarted = useStore((state) => state.audioStatus !== 'idle')
   const antialias = quality !== 'lite'
+  const handheld = window.matchMedia('(pointer: coarse)').matches
   const [still, setStill] = useState(motionPreference.matches)
   useEffect(() => {
     const change = () => setStill(motionPreference.matches)
@@ -58,7 +59,7 @@ export default function Scene({ debug, onContextLost }: { debug: boolean; onCont
       frameloop={still || (debug && !audioStarted) ? 'demand' : 'always'}
       camera={{ near: .1, far: 220 }}
       gl={{ antialias, alpha: false, powerPreference: 'high-performance' }}
-      dpr={[1, quality === 'high' ? 2 : quality === 'medium' ? 1.5 : 1]}
+      dpr={[1, qualityPixelCap(quality, handheld)]}
       style={{ pointerEvents: 'none' }}
     >
       <CameraRig debug={debug} />

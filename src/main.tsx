@@ -7,7 +7,6 @@ import '@fontsource/inter/latin-500.css'
 import '@fontsource/ibm-plex-mono/latin-400.css'
 import './styles/tokens.css'
 import './styles/global.css'
-import './styles/hud.css'
 import App from './App'
 import { useStore } from './state/store'
 

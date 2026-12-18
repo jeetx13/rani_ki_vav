@@ -85,7 +85,6 @@ button {
 
 .gate__content {
   width: min(100%, 40rem);
-  animation: gate-appear calc(700ms * var(--motion-factor)) var(--ease-out) both;
 }
 
 .gate h1 {
@@ -143,7 +142,7 @@ button {
 .gate__hint,
 .gate__note {
   font-family: var(--font-mono);
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   letter-spacing: 0.035em;
   color: var(--sand-300);
 }
@@ -285,6 +284,7 @@ button {
 .reading__notes { margin-top: 24px; color: var(--sand-300); font-size: 14px; }
 .reading__sources .source-credits { margin: 0; color: var(--cream-100); }
 .reading__sources .source-credits p { margin: 8px 0; }
+.reading__sources .source-credits li > p:first-child { color: var(--sand-300); }
 .reading__sources a { display: inline-flex; min-height: 44px; align-items: center; }
 
 @media (max-width: 680px) {
@@ -316,3 +316,52 @@ button {
   .gate__note { bottom: max(64px, env(safe-area-inset-bottom)); }
   .gate__subtitle { margin-bottom: 16px; }
 }
+
+.scroll-locked { overflow: hidden; }
+
+.descent {
+  height: 700vh;
+  height: 700svh;
+}
+
+.descent__experience,
+.descent__stage,
+.hud {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+
+.descent__experience--leaving {
+  animation: fade-out calc(300ms * var(--motion-factor)) var(--ease-out) both;
+}
+
+.descent__stage {
+  background: radial-gradient(ellipse at 49% 28%, var(--umber-800), var(--umber-950) 78%);
+  animation: gate-appear calc(900ms * var(--motion-factor)) var(--ease-out) both;
+}
+
+.descent__stage::after {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 159 159'%3E%3Cfilter id='film'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.83' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23F6EBDD' filter='url(%23film)' d='M0 0h159v159H0z'/%3E%3C/svg%3E");
+  background-size: 159px;
+  mix-blend-mode: soft-light;
+  opacity: 0.03;
+  content: '';
+}
+
+.descent__stage::before {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% 45%, transparent 39%, rgba(27, 18, 12, .19) 100%);
+  content: '';
+}
+
+.source-credits { display: grid; gap: 16px; margin: 16px 0 8px; padding: 0; list-style: none; }
+.source-credits li { display: grid; gap: 3px; padding-top: 13px; border-top: 1px solid var(--sand-300); }
+.source-credits li > p:first-child { font-weight: 500; }
+.source-credits li > p:last-child { font-size: 13px; }

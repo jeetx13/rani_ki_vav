@@ -18,23 +18,27 @@ import { pavilionBlocks } from './Pavilions'
 import { plateauBlocks } from './Plateau'
 import { createShaftGeometry } from './Shaft'
 import { createSkyMaterial } from './Sky'
-import StoneBatch from './StoneBatch'
+import StoneBatch, { partitionMasonry } from './StoneBatch'
 import { aimSun } from './Sun'
 import { tankBlocks } from './Tank'
 import Water from './Water'
 
 const up = new Vector3(0, 1, 0)
 const dustCounts = { high: 450, medium: 150, lite: 0 }
+const squareBatches = [plateauBlocks, ...partitionMasonry(stairBlocks), ...partitionMasonry(wallBlocks)]
+const roundedBatches = [...partitionMasonry(pavilionBlocks), ...partitionMasonry(recessBlocks)]
 
 export default function World({ quality, debug }: { quality: Quality; debug: boolean }) {
   const entrance = useRef<Group>(null)
   const pavilion = useRef<Group>(null)
   const dome = useRef<Mesh>(null)
   const sunValue = useRef(useStore.getState().sun)
+  const stone = useMemo(() => createStoneMaterial(entranceAnchor, pavilionAnchor, quality), [quality])
+  useEffect(() => () => stone.dispose(), [stone])
   const resource = useMemo(() => {
     const zenith = getComputedStyle(document.documentElement).getPropertyValue('--sky-zenith').trim()
     return {
-      stone: createStoneMaterial(entranceAnchor, pavilionAnchor), sky: createSkyMaterial(zenith || palette.skyZenith),
+      sky: createSkyMaterial(zenith || palette.skyZenith),
       box: new BoxGeometry(), cutStone: new RoundedBoxGeometry(1, 1, 1, 1, .042), sun: new Vector3(),
       cone: new CylinderGeometry(beamShape.topRadius, beamShape.baseRadius, beamShape.length, 32, 1, true),
       tankCone: new CylinderGeometry(tankBeam.topRadius, tankBeam.baseRadius, tankBeam.length, 28, 1, true),
@@ -70,7 +74,7 @@ export default function World({ quality, debug }: { quality: Quality; debug: boo
     const reduced = motionPreference.matches
     const time = debug ? smooth * 12 : reduced ? 0 : clock.elapsedTime
     sunValue.current = debug || reduced ? sun : damp(sunValue.current, sun, Math.min(dt, .05), 8)
-    const { stone, sky, sun: direction, entryLight, bayLight, dust } = resource
+    const { sky, sun: direction, entryLight, bayLight, dust } = resource
     aimSun(sunValue.current, direction)
     const grade = gradeAt(smooth)
     const uniforms = stone.uniforms
@@ -114,15 +118,16 @@ export default function World({ quality, debug }: { quality: Quality; debug: boo
         <sphereGeometry args={[175, 32, 20]} />
         <primitive object={resource.sky} attach="material" />
       </mesh>
-      {[plateauBlocks, stairBlocks, wallBlocks].map((blocks, index) => (
-        <StoneBatch key={index} blocks={blocks} cube={resource.box} material={resource.stone} />
+      {squareBatches.map((blocks, index) => (
+        <StoneBatch key={index} blocks={blocks} cube={resource.box} material={stone} />
       ))}
-      <StoneBatch blocks={pavilionBlocks} cube={resource.cutStone} material={resource.stone} />
-      <StoneBatch blocks={recessBlocks} cube={resource.cutStone} material={resource.stone} />
-      <Niches stone={resource.stone} lite={quality === 'lite'} debug={debug} />
-      <StoneBatch blocks={tankBlocks} cube={resource.box} material={resource.stone} />
-      <StoneBatch blocks={bracketBlocks} cube={resource.box} material={resource.stone} />
-      <mesh args={[resource.shaft, resource.stone]} dispose={null} />
+      {roundedBatches.map((blocks, index) => (
+        <StoneBatch key={index} blocks={blocks} cube={resource.cutStone} material={stone} />
+      ))}
+      <Niches stone={stone} quality={quality} debug={debug} />
+      <StoneBatch blocks={tankBlocks} cube={resource.box} material={stone} />
+      <StoneBatch blocks={bracketBlocks} cube={resource.box} material={stone} />
+      <mesh args={[resource.shaft, stone]} dispose={null} />
       <Water quality={quality} debug={debug} direction={resource.sun} />
       <group position={[...tankLight]}>
         <mesh args={[resource.tankCone, resource.tankShaft]} position-y={tankBeam.length / 2} renderOrder={2} dispose={null} />

@@ -9,7 +9,8 @@
 - [x] Phase 5 — Synthesized sound, depth-aware mix, and synchronized drips
 - [x] Phase 6 — Share card, social preview, reading mode, accessibility fallbacks, and auto-descend
 - [x] Phase 7 — Art direction, motion, and mobile review
-- [ ] Phase 8 — Reserved
+- [x] Phase 8 — Local release build, bundle, performance measurements, QA, and final captures
+  - [ ] Verify physical iOS Safari, Android and desktop frame rates, and the retained Embarko deployment with live share previews
 
 ## Decisions
 
@@ -29,4 +30,5 @@
 - Reading mode groups the approved captions, carvings, and public fact notes by act. Reduced-motion scroll holds the beginning of each caption window until the next authored still.
 - The share card uses the current page URL without session parameters or anchors. Static social metadata and the preview image use the planned `https://rani-ki-vav.embarko.app/` deployment address.
 - The art-direction pass uses Medium for the portrait comparison and High for desktop. Wider lenses around the shaft and an upward screen offset at the mobile closing frame keep the sky opening clear of the card.
-- Phase 8 remains reserved.
+- The release inlines the Gate stylesheet, loads the HUD lazily, partitions instanced masonry, and compiles separate stone detail variants for each tier. Medium on touch screens caps pixel ratio at 1.25. The 4× CPU benchmark describes SwiftShader performance; hardware FPS remains pending.
+- The planned Embarko address returned 404 and the dashboard required sign-in. The static output and upload ZIP are ready; deployment and retention remain open.

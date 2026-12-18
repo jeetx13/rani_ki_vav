@@ -1,11 +1,20 @@
 import { expect, it } from 'vitest'
-import { createQualityGovernor, initialQuality, qualityForFps, type Quality } from './quality'
+import { createQualityGovernor, initialQuality, qualityForFps, qualityPixelCap, type Quality } from './quality'
 
 it('starts at Lite at either hardware threshold and defaults to Medium', () => {
   expect(initialQuality(4, 8)).toBe('lite')
   expect(initialQuality(8, 2)).toBe('lite')
   expect(initialQuality(5, 3)).toBe('medium')
   expect(initialQuality()).toBe('medium')
+  expect(initialQuality(8, 4, true)).toBe('high')
+  expect(initialQuality(4, 8, true)).toBe('lite')
+})
+
+it('caps pixel density by tier and lowers Medium fill cost on touch screens', () => {
+  expect(qualityPixelCap('high', true)).toBe(2)
+  expect(qualityPixelCap('medium', false)).toBe(1.5)
+  expect(qualityPixelCap('medium', true)).toBe(1.25)
+  expect(qualityPixelCap('lite', true)).toBe(1)
 })
 
 it('drops one tier below 24 fps and never upgrades', () => {

@@ -1,0 +1,170 @@
+{
+  "gate": {
+    "htmlBytes": 4105,
+    "paints": {
+      "first-paint": 1564,
+      "first-contentful-paint": 1564
+    },
+    "sceneStart": 1594.6000000238419,
+    "resources": [
+      {
+        "name": "/assets/cormorant-garamond-latin-600-normal-Co1r35X9.woff2",
+        "startTime": 211.79999995231628,
+        "transferSize": 23696,
+        "encodedBodySize": 23396,
+        "initiatorType": "link"
+      },
+      {
+        "name": "/assets/index-DL1ZG4BI.js",
+        "startTime": 213,
+        "transferSize": 59211,
+        "encodedBodySize": 58911,
+        "initiatorType": "script"
+      },
+      {
+        "name": "/assets/cormorant-garamond-latin-500-normal-BsRWmXhO.woff2",
+        "startTime": 861.2000000476837,
+        "transferSize": 23612,
+        "encodedBodySize": 23312,
+        "initiatorType": "css"
+      },
+      {
+        "name": "/assets/inter-latin-500-normal-Cerq10X2.woff2",
+        "startTime": 861.7999999523163,
+        "transferSize": 24572,
+        "encodedBodySize": 24272,
+        "initiatorType": "css"
+      },
+      {
+        "name": "/assets/inter-latin-400-normal-C38fXH4l.woff2",
+        "startTime": 862.2000000476837,
+        "transferSize": 23964,
+        "encodedBodySize": 23664,
+        "initiatorType": "css"
+      },
+      {
+        "name": "/assets/ibm-plex-mono-latin-400-normal-B6RhGwqP.woff2",
+        "startTime": 863.7000000476837,
+        "transferSize": 14948,
+        "encodedBodySize": 14648,
+        "initiatorType": "css"
+      },
+      {
+        "name": "/assets/Scene-CNIW3J9G.js",
+        "startTime": 1594.6000000238419,
+        "transferSize": 76771,
+        "encodedBodySize": 76471,
+        "initiatorType": "script"
+      },
+      {
+        "name": "/assets/three-DSlCeR6m.js",
+        "startTime": 1595.3999999761581,
+        "transferSize": 179052,
+        "encodedBodySize": 178752,
+        "initiatorType": "script"
+      },
+      {
+        "name": "/assets/hotspotProjection-DlBYKfvl.js",
+        "startTime": 1596.2000000476837,
+        "transferSize": 886,
+        "encodedBodySize": 586,
+        "initiatorType": "script"
+      },
+      {
+        "name": "/assets/Hud-CKxdcpXH.js",
+        "startTime": 1597.6000000238419,
+        "transferSize": 5306,
+        "encodedBodySize": 5006,
+        "initiatorType": "script"
+      },
+      {
+        "name": "/assets/Hud-ydLuQf9Y.css",
+        "startTime": 1598.2999999523163,
+        "transferSize": 3990,
+        "encodedBodySize": 3690,
+        "initiatorType": "link"
+      }
+    ],
+    "gateRaw": 297195,
+    "gateCompressed": 172308,
+    "fileSizes": [
+      {
+        "file": "index.html",
+        "rawBytes": 13098,
+        "gzipOrFontBytes": 4105
+      },
+      {
+        "file": "cormorant-garamond-latin-600-normal-Co1r35X9.woff2",
+        "rawBytes": 23396,
+        "gzipOrFontBytes": 23396
+      },
+      {
+        "file": "index-DL1ZG4BI.js",
+        "rawBytes": 174805,
+        "gzipOrFontBytes": 58911
+      },
+      {
+        "file": "cormorant-garamond-latin-500-normal-BsRWmXhO.woff2",
+        "rawBytes": 23312,
+        "gzipOrFontBytes": 23312
+      },
+      {
+        "file": "inter-latin-500-normal-Cerq10X2.woff2",
+        "rawBytes": 24272,
+        "gzipOrFontBytes": 24272
+      },
+      {
+        "file": "inter-latin-400-normal-C38fXH4l.woff2",
+        "rawBytes": 23664,
+        "gzipOrFontBytes": 23664
+      },
+      {
+        "file": "ibm-plex-mono-latin-400-normal-B6RhGwqP.woff2",
+        "rawBytes": 14648,
+        "gzipOrFontBytes": 14648
+      }
+    ],
+    "lazyAssets": [
+      "Scene-CNIW3J9G.js",
+      "three-DSlCeR6m.js"
+    ],
+    "lazyGzip": 255223
+  },
+  "consoleMessages": [],
+  "keyboard": {
+    "tabOrder": [
+      "Auto",
+      "Sound",
+      "Reading mode",
+      "sun"
+    ],
+    "sunBefore": "30",
+    "sunAfter": "31",
+    "readingActivated": true
+  },
+  "relativeMount": {
+    "url": "http://127.0.0.1:4200/stepwell/",
+    "requests": [
+      "index.html",
+      "assets/cormorant-garamond-latin-600-normal-Co1r35X9.woff2",
+      "assets/index-DL1ZG4BI.js",
+      "assets/cormorant-garamond-latin-500-normal-BsRWmXhO.woff2",
+      "assets/inter-latin-400-normal-C38fXH4l.woff2",
+      "assets/inter-latin-500-normal-Cerq10X2.woff2",
+      "assets/ibm-plex-mono-latin-400-normal-B6RhGwqP.woff2",
+      "index.html",
+      "assets/cormorant-garamond-latin-600-normal-Co1r35X9.woff2",
+      "assets/index-DL1ZG4BI.js",
+      "assets/inter-latin-400-normal-C38fXH4l.woff2",
+      "assets/cormorant-garamond-latin-500-normal-BsRWmXhO.woff2",
+      "assets/inter-latin-500-normal-Cerq10X2.woff2",
+      "assets/ibm-plex-mono-latin-400-normal-B6RhGwqP.woff2",
+      "assets/Scene-CNIW3J9G.js",
+      "assets/Hud-ydLuQf9Y.css",
+      "assets/hotspotProjection-DlBYKfvl.js",
+      "assets/Hud-CKxdcpXH.js",
+      "assets/three-DSlCeR6m.js"
+    ],
+    "missingStatus": 404
+  }
+}

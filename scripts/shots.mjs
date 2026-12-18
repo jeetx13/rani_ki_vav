@@ -13,14 +13,16 @@ if (!['http:', 'https:'].includes(url.protocol) || !/^phase-[0-9]+$/.test(phase)
 url.searchParams.set('debug', '1')
 if (!url.searchParams.has('p')) url.searchParams.set('p', '0')
 
-const directory = resolve('docs', 'review', phase, pass ?? '')
+const finalSweep = phase === 'phase-8'
+const artSweep = phase === 'phase-7' || finalSweep
+const directory = resolve('docs', 'review', finalSweep ? 'final' : phase, pass ?? '')
 await mkdir(directory, { recursive: true })
 
 const browser = await chromium.launch({
   args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'],
 })
 
-const shots = phase === 'phase-7'
+const shots = artSweep
   ? ['0.00', '0.06', '0.12', '0.20', '0.28', '0.36', '0.461', '0.62', '0.68', '0.80', '0.88', '1.00']
       .map((progress, index) => [`s${index + 1}`, progress])
   : phase === 'phase-6'
@@ -46,8 +48,8 @@ try {
         const ascent = name === 's12' || name === 'closing' || name === 'share'
         target.searchParams.set('p', ascent ? '0.88' : progress)
         target.searchParams.set('skipGate', phase === 'phase-5' ? '0' : '1')
-        target.searchParams.set('hud', ['phase-6', 'phase-7'].includes(phase) ? '0' : '1')
-        if (phase === 'phase-7') {
+        target.searchParams.set('hud', phase === 'phase-6' || artSweep ? '0' : '1')
+        if (artSweep) {
           target.searchParams.set('quality', width === 390 ? 'medium' : 'high')
           target.searchParams.set('sun', '30')
         } else if (['phase-2', 'phase-3', 'phase-4', 'phase-5', 'phase-6'].includes(phase) && !target.searchParams.has('quality')) {
@@ -59,7 +61,7 @@ try {
       if (phase === 'phase-6') {
         await page.emulateMedia({ reducedMotion: name === 'reduced-motion' ? 'reduce' : 'no-preference' })
       }
-      if (phase === 'phase-7' && name !== 's1') {
+      if (artSweep && name !== 's1') {
         await page.evaluate((p) => window.__rkv.setProgress(Number(p)), progress)
       } else {
         await page.goto(target.href, { waitUntil: 'domcontentloaded' })
@@ -84,7 +86,7 @@ try {
             await (await download).saveAs(resolve(directory, 'share-card-1080x1350.png'))
           }
         }
-        if (['phase-2', 'phase-3', 'phase-4', 'phase-7'].includes(phase)) {
+        if (['phase-2', 'phase-3', 'phase-4'].includes(phase) || artSweep) {
           await page.locator(`canvas[data-camera-progress="${Number(progress).toFixed(5)}"]`).waitFor()
         }
         if (name === 's7' || name === 'niche-card') {

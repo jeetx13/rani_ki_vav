@@ -1,0 +1,2 @@
+# Keep generated Lighthouse and visualizer reports verbatim.
+docs/review/phase-8/*.html -diff -whitespace

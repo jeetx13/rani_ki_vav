@@ -18,6 +18,7 @@ import ShareModal from './ShareModal'
 import Sources from './Sources'
 import SunSlider from './SunSlider'
 import { useDetailPanel } from './useDetailPanel'
+import '../styles/hud.css'
 
 export default function Hud({ focusOnMount }: { focusOnMount: boolean }) {
   const audioOn = useStore((state) => state.audioOn)

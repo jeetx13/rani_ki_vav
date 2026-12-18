@@ -4,10 +4,13 @@ export function isQuality(value: unknown): value is Quality {
   return value === 'high' || value === 'medium' || value === 'lite'
 }
 
-export function initialQuality(hardwareConcurrency?: number, deviceMemory?: number): Quality {
-  return (hardwareConcurrency ?? Infinity) <= 4 || (deviceMemory ?? Infinity) <= 2
-    ? 'lite'
-    : 'medium'
+export function initialQuality(hardwareConcurrency?: number, deviceMemory?: number, desktop = false): Quality {
+  if ((hardwareConcurrency ?? Infinity) <= 4 || (deviceMemory ?? Infinity) <= 2) return 'lite'
+  return desktop && (hardwareConcurrency ?? 0) >= 8 && (deviceMemory ?? 4) >= 4 ? 'high' : 'medium'
+}
+
+export function qualityPixelCap(quality: Quality, handheld: boolean) {
+  return quality === 'high' ? 2 : quality === 'medium' ? handheld ? 1.25 : 1.5 : 1
 }
 
 export function qualityForFps(quality: Quality, fps: number): Quality {

@@ -1,0 +1,83 @@
+/* global document, window, requestAnimationFrame */
+import { mkdir, writeFile } from 'node:fs/promises'
+import assert from 'node:assert/strict'
+import { chromium } from 'playwright'
+
+const address = process.argv[2] ?? 'http://127.0.0.1:4173/'
+const pass = process.argv[3] ?? 'after'
+const steps = Number(process.argv[4] ?? 120)
+if (!['before', 'after'].includes(pass) || !Number.isInteger(steps) || steps < 40) throw new Error('Expected before/after and at least 40 steps')
+const browser = await chromium.launch({
+  args: ['--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'],
+})
+
+const report = { cpuThrottleRate: 4, viewport: { width: 390, height: 844, deviceScaleFactor: 2 }, steps, tiers: [] }
+try {
+  for (const quality of ['medium', 'lite']) {
+    const page = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true })
+    const cdp = await page.context().newCDPSession(page)
+    await cdp.send('Emulation.setCPUThrottlingRate', { rate: report.cpuThrottleRate })
+    const url = new URL(address)
+    url.search = new URLSearchParams({ debug: '1', skipGate: '1', p: '0', quality }).toString()
+    const errors = []
+    page.on('pageerror', (error) => errors.push(error.message))
+    page.on('console', (message) => { if (message.type() === 'error') errors.push(message.text()) })
+    await page.goto(url.href)
+    await page.locator('canvas[data-camera-progress][data-draw-calls]').waitFor({ timeout: 90_000 })
+    const canvasBounds = await page.locator('.descent__stage canvas').boundingBox()
+    assert.equal(Math.round(canvasBounds.width), report.viewport.width)
+    assert.equal(Math.round(canvasBounds.height), report.viewport.height)
+
+    const result = await page.evaluate(async (steps) => {
+      const canvas = document.querySelector('.descent__stage canvas')
+      const gl = canvas.getContext('webgl2')
+      const rendererInfo = gl.getExtension('WEBGL_debug_renderer_info')
+      const wait = () => new Promise((resolve) => requestAnimationFrame(resolve))
+      const peak = { calls: 0, triangles: 0, points: 0 }
+
+      async function render(progress) {
+        const expected = progress.toFixed(5)
+        const started = performance.now()
+        window.__rkv.setProgress(progress)
+        do { await wait() } while (canvas.dataset.cameraProgress !== expected)
+        return performance.now() - started
+      }
+
+      // Warm the shaders before timing the complete forward route.
+      for (const p of [0, .28, .461, .68, .88, 1, 0]) await render(p)
+      const frames = []
+      for (let index = 1; index <= steps; index++) {
+        const progress = index / steps
+        const milliseconds = await render(progress)
+        frames.push({ progress, milliseconds })
+        peak.calls = Math.max(peak.calls, Number(canvas.dataset.drawCalls))
+        peak.triangles = Math.max(peak.triangles, Number(canvas.dataset.triangles))
+        peak.points = Math.max(peak.points, Number(canvas.dataset.points))
+      }
+
+      const descending = frames.toSorted((a, b) => b.milliseconds - a.milliseconds)
+      const averageMs = frames.reduce((sum, frame) => sum + frame.milliseconds, 0) / frames.length
+      return {
+        renderer: rendererInfo ? gl.getParameter(rendererInfo.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER),
+        drawingBuffer: [gl.drawingBufferWidth, gl.drawingBufferHeight],
+        averageMs, fps: 1000 / averageMs, p95Ms: descending[Math.floor(frames.length * .05)].milliseconds,
+        worst: descending.slice(0, 5), peak, frames,
+      }
+    }, steps)
+    assert.ok(result.drawingBuffer[0] >= report.viewport.width && result.drawingBuffer[1] >= report.viewport.height,
+      'Full-size drawing buffer required for comparable measurements')
+    assert.deepEqual(errors, [])
+    assert.ok(result.peak.calls < 150)
+    assert.ok(result.peak.triangles < (quality === 'medium' ? 250_000 : 120_000))
+    assert.equal(result.peak.points, quality === 'medium' ? 150 : 0)
+    report.tiers.push({ quality, ...result })
+    const summary = { ...result }
+    delete summary.frames
+    console.log(JSON.stringify({ quality, ...summary }, null, 2))
+    await page.close()
+  }
+  await mkdir('docs/review/phase-8', { recursive: true })
+  await writeFile(`docs/review/phase-8/performance-${pass}.json`, JSON.stringify(report, null, 2) + '\n')
+} finally {
+  await browser.close()
+}

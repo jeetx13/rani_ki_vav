@@ -8,12 +8,14 @@ import { debug, initDebug, skipGate, syncDebugScroll } from './state/debug'
 import { useStore } from './state/store'
 import { motionPreference, useScrollProgress } from './state/useScrollProgress'
 import Gate from './ui/Gate'
-import Hud from './ui/Hud'
 import ListView from './ui/ListView'
 
 let sceneRequest: Promise<typeof import('./scene/Scene')> | undefined
 const loadScene = () => (sceneRequest ??= import('./scene/Scene'))
 const Scene = lazy(loadScene)
+let hudRequest: Promise<typeof import('./ui/Hud')> | undefined
+const loadHud = () => (hudRequest ??= import('./ui/Hud'))
+const Hud = lazy(loadHud)
 
 class SceneBoundary extends Component<{ children: ReactNode; onUnavailable: () => void }> {
   state = { failed: false }
@@ -34,7 +36,8 @@ class SceneBoundary extends Component<{ children: ReactNode; onUnavailable: () =
 const readingHash = () => ['#reading', '#reading-sources'].includes(window.location.hash)
 const initialMode = readingHash() ? 'reading' : skipGate ? 'experience' : 'gate'
 const deviceMemory = (navigator as Navigator & { deviceMemory?: number }).deviceMemory
-useStore.setState({ mode: initialMode, quality: initialQuality(navigator.hardwareConcurrency, deviceMemory) })
+const desktop = window.matchMedia('(min-width: 768px) and (pointer: fine)').matches
+useStore.setState({ mode: initialMode, quality: initialQuality(navigator.hardwareConcurrency, deviceMemory, desktop) })
 
 export default function App() {
   const mode = useStore((state) => state.mode)
@@ -80,7 +83,7 @@ export default function App() {
           return
         }
         probe.getExtension('WEBGL_lose_context')?.loseContext()
-        void loadScene().then(() => {
+        void Promise.all([loadScene(), loadHud()]).then(() => {
           if (alive) setReady(true)
         }, () => {
           if (alive) onUnavailable()
@@ -169,7 +172,9 @@ export default function App() {
                     </Suspense>
                   )}
                 </div>
-                {ready && canScroll && <Hud focusOnMount={!skipGate} />}
+                {ready && canScroll && (
+                  <Suspense fallback={null}><Hud focusOnMount={!skipGate} /></Suspense>
+                )}
               </div>
             )}
             {showGate && <Gate onDescend={descend} ready={ready} leaving={inExperience} />}

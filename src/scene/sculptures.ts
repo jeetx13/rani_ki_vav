@@ -1,5 +1,6 @@
 import { ExtrudeGeometry, Path, Shape } from 'three'
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
+import type { Quality } from '../lib/quality'
 
 type Point = readonly [number, number]
 type Piece = { shape: Shape; depth: number }
@@ -196,18 +197,18 @@ function pattern(): Piece[] {
 
 const presets = [standing, reclining, cosmic, battle, dancer, serpent, everyday, pattern]
 
-export function sculptNiche(index: number, lite: boolean) {
+export function sculptNiche(index: number, quality: Quality) {
   const pieces: Piece[] = [
     { shape: cartouche(.65, .82), depth: .073 },
-    { shape: cartouche(.577, .744), depth: .043 },
+    ...(quality === 'lite' ? [] : [{ shape: cartouche(.577, .744), depth: .043 }]),
     { shape: polygon([[-.65,-.70],[.65,-.70],[.58,-.762],[-.58,-.762]]), depth: .091 },
     ...presets[index](),
   ]
   const layers = new Map<number, Shape[]>()
   for (const { depth, shape } of pieces) layers.set(depth, [...(layers.get(depth) ?? []), shape])
   const volumes = [...layers].map(([depth, shapes]) => new ExtrudeGeometry(shapes, {
-    depth, steps: 1, curveSegments: lite ? 3 : 5,
-    bevelEnabled: true, bevelSegments: lite ? 1 : 2, bevelThickness: .012, bevelSize: .013,
+    depth, steps: 1, curveSegments: quality === 'high' ? 5 : quality === 'medium' ? 4 : 3,
+    bevelEnabled: quality !== 'lite', bevelSegments: quality === 'high' ? 2 : 1, bevelThickness: .012, bevelSize: .013,
   }))
   const relief = mergeGeometries(volumes)
   volumes.forEach((volume) => volume.dispose())

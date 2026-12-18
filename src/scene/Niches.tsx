@@ -2,6 +2,7 @@ import { useFrame } from '@react-three/fiber'
 import { useEffect, useMemo, useRef } from 'react'
 import { Box3, Ray, Vector3, type ShaderMaterial } from 'three'
 import { getSun } from '../lib/sun'
+import type { Quality } from '../lib/quality'
 import { hotspotProjection, type Hotspot } from '../state/hotspotProjection'
 import { useStore } from '../state/store'
 import { niches } from './layout'
@@ -15,13 +16,13 @@ const touchViewport = window.matchMedia('(pointer: coarse), (max-width: 767px)')
 const obstructions = [...wallBlocks, ...recessBlocks, ...pavilionBlocks].map(([x, y, z, w, h, d]) =>
   new Box3(new Vector3(x - w / 2, y - h / 2, z - d / 2), new Vector3(x + w / 2, y + h / 2, z + d / 2)))
 
-export default function Niches({ stone, lite, debug }: { stone: ShaderMaterial; lite: boolean; debug: boolean }) {
+export default function Niches({ stone, quality, debug }: { stone: ShaderMaterial; quality: Quality; debug: boolean }) {
   const parts = useMemo(() => niches.map(({ position }, index) => {
     const material = stone.clone()
     const side = Math.sign(position[2])
     material.uniforms = { ...stone.uniforms, uRelief: { value: 1 }, uPanelSide: { value: side }, uNicheLight: { value: 0 } }
-    return { geometry: sculptNiche(index, lite), material, position, side }
-  }), [lite, stone])
+    return { geometry: sculptNiche(index, quality), material, position, side }
+  }), [quality, stone])
   const scratch = useMemo(() => new Vector3(), [])
   const sightline = useMemo(() => new Ray(), [])
   const lastProjection = useRef(-Infinity)
