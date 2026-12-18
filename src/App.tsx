@@ -18,15 +18,15 @@ let hudRequest: Promise<typeof import('./ui/Hud')> | undefined
 const loadHud = () => (hudRequest ??= import('./ui/Hud'))
 const Hud = lazy(loadHud)
 
-class SceneBoundary extends Component<{ children: ReactNode; onUnavailable: () => void }> {
+class SceneBoundary extends Component<{ children: ReactNode; onUnavailable: (error: Error) => void }> {
   state = { failed: false }
 
   static getDerivedStateFromError() {
     return { failed: true }
   }
 
-  componentDidCatch() {
-    this.props.onUnavailable()
+  componentDidCatch(error: Error) {
+    this.props.onUnavailable(error)
   }
 
   render() {
@@ -43,7 +43,9 @@ useStore.setState({ mode: initialMode, quality: initialQuality(navigator.hardwar
 export default function App() {
   const mode = useStore((state) => state.mode)
   const interactionPaused = useStore((state) => state.interactionPaused)
+  const [sceneLoaded, setSceneLoaded] = useState(false)
   const [ready, setReady] = useState(false)
+  const [warmProgress, setWarmProgress] = useState(0)
   const [showGate, setShowGate] = useState(!skipGate)
   const [canScroll, setCanScroll] = useState(skipGate)
   const [readingFade, setReadingFade] = useState(false)
@@ -61,6 +63,10 @@ export default function App() {
     useStore.setState({ mode: 'reading', audioOn: false })
   }, [])
   const onContextLost = useCallback(() => onUnavailable('contextLost'), [onUnavailable])
+  const onSceneFailure = useCallback((error?: Error) => onUnavailable(
+    error?.message.includes('Error creating WebGL context') ? 'noWebgl' : 'readingFallback',
+  ), [onUnavailable])
+  const onReady = useCallback(() => setReady(true), [])
 
   useLayoutEffect(() => {
     initDebug()
@@ -74,19 +80,13 @@ export default function App() {
   }, [inExperience, canScroll, readingFade])
 
   useEffect(() => {
-    if (mode === 'reading' || ready) return
+    if (mode === 'reading' || sceneLoaded) return
     let alive = true
     let frame = requestAnimationFrame(() => {
       // Allow the HTML Gate a paint before asking for the 3D bundle.
       frame = requestAnimationFrame(() => {
-        const probe = document.createElement('canvas').getContext('webgl2')
-        if (!probe) {
-          onUnavailable('noWebgl')
-          return
-        }
-        probe.getExtension('WEBGL_lose_context')?.loseContext()
         void Promise.all([loadScene(), loadHud()]).then(() => {
-          if (alive) setReady(true)
+          if (alive) setSceneLoaded(true)
         }, () => {
           if (alive) onUnavailable()
         })
@@ -96,7 +96,7 @@ export default function App() {
       alive = false
       cancelAnimationFrame(frame)
     }
-  }, [mode, onUnavailable, ready])
+  }, [mode, onUnavailable, sceneLoaded])
 
   useEffect(() => {
     if (!inExperience || !showGate) return
@@ -162,25 +162,27 @@ export default function App() {
 
   return (
     <>
-      {mode !== 'reading' && (
-        <SceneBoundary onUnavailable={onUnavailable}>
+      {(mode !== 'reading' || sceneLoaded) && (
+        <SceneBoundary onUnavailable={onSceneFailure}>
           <main id="scroll" className={inExperience ? 'descent' : undefined} aria-label={gateCopy.title}
-            ref={(node) => { node?.toggleAttribute('inert', readingFade) }}>
-            {inExperience && (
-              <div className={`descent__experience${readingFade ? ' descent__experience--leaving' : ''}`}>
+            aria-hidden={mode === 'reading' || undefined}
+            ref={(node) => { node?.toggleAttribute('inert', readingFade || mode === 'reading') }}>
+            {(sceneLoaded || inExperience) && (
+              <div className={`descent__experience${readingFade ? ' descent__experience--leaving' : ''}${!inExperience || !ready ? ' descent__experience--hidden' : ''}`}>
                 <div className="descent__stage" aria-hidden="true">
-                  {ready && (
+                  {sceneLoaded && (
                     <Suspense fallback={null}>
-                      <Scene debug={debug} onContextLost={onContextLost} />
+                      <Scene debug={debug} onContextLost={onContextLost} onReady={onReady}
+                        onProgress={setWarmProgress} onFailure={onSceneFailure} />
                     </Suspense>
                   )}
                 </div>
-                {ready && canScroll && (
+                {inExperience && ready && canScroll && (
                   <Suspense fallback={null}><Hud focusOnMount={!skipGate} /></Suspense>
                 )}
               </div>
             )}
-            {showGate && <Gate onDescend={descend} ready={ready} leaving={inExperience} />}
+            {mode !== 'reading' && showGate && <Gate onDescend={descend} ready={ready} leaving={inExperience} progress={warmProgress} />}
           </main>
         </SceneBoundary>
       )}

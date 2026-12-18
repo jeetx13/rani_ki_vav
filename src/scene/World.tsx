@@ -1,9 +1,9 @@
 import { useFrame } from '@react-three/fiber'
 import { useEffect, useMemo, useRef } from 'react'
-import { BoxGeometry, CylinderGeometry, Group, Mesh, Vector3 } from 'three'
+import { BoxGeometry, CylinderGeometry, Group, Mesh, Points, Vector3 } from 'three'
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js'
 import { damp } from '../lib/damp'
-import type { Quality } from '../lib/quality'
+import type { FramePlan } from './frame'
 import { useStore } from '../state/store'
 import { motionPreference } from '../state/useScrollProgress'
 import { bracketBlocks } from './Brackets'
@@ -28,13 +28,20 @@ const dustCounts = { high: 450, medium: 150, lite: 0 }
 const squareBatches = [plateauBlocks, ...partitionMasonry(stairBlocks), ...partitionMasonry(wallBlocks)]
 const roundedBatches = [...partitionMasonry(pavilionBlocks), ...partitionMasonry(recessBlocks)]
 
-export default function World({ quality, debug }: { quality: Quality; debug: boolean }) {
+export default function World({ plan, debug }: { plan: FramePlan; debug: boolean }) {
   const entrance = useRef<Group>(null)
   const pavilion = useRef<Group>(null)
   const dome = useRef<Mesh>(null)
   const sunValue = useRef(useStore.getState().sun)
-  const stone = useMemo(() => createStoneMaterial(entranceAnchor, pavilionAnchor, quality), [quality])
-  useEffect(() => () => stone.dispose(), [stone])
+  const variants = useMemo(() => {
+    const high = createStoneMaterial(entranceAnchor, pavilionAnchor, 'high')
+    const medium = createStoneMaterial(entranceAnchor, pavilionAnchor, 'medium')
+    const lite = createStoneMaterial(entranceAnchor, pavilionAnchor, 'lite')
+    medium.uniforms = lite.uniforms = high.uniforms
+    return { high, medium, lite }
+  }, [])
+  const stone = variants.high
+  useEffect(() => () => Object.values(variants).forEach((material) => material.dispose()), [variants])
   const resource = useMemo(() => {
     const zenith = getComputedStyle(document.documentElement).getPropertyValue('--sky-zenith').trim()
     return {
@@ -62,18 +69,25 @@ export default function World({ quality, debug }: { quality: Quality; debug: boo
     }
   }, [resource])
 
-  const count = dustCounts[quality]
-  useEffect(() => {
-    const entry = Math.round(count * 290 / 450)
-    resource.entryDust.setDrawRange(0, entry)
-    resource.bayDust.setDrawRange(0, count - entry)
-  }, [count, resource])
+  const entryPoints = useRef<Points>(null)
+  const bayPoints = useRef<Points>(null)
+  const previousCount = useRef(-1)
 
   useFrame(({ camera, clock, gl, size }, dt) => {
-    const { smooth, sun } = useStore.getState()
+    const { smooth: current, sun } = useStore.getState()
+    const smooth = plan.pose ?? current
+    const count = dustCounts[plan.quality]
+    if (previousCount.current !== count) {
+      const entry = Math.round(count * 290 / 450)
+      resource.entryDust.setDrawRange(0, entry)
+      resource.bayDust.setDrawRange(0, count - entry)
+      if (entryPoints.current) entryPoints.current.visible = count > 0
+      if (bayPoints.current) bayPoints.current.visible = count > 0
+      previousCount.current = count
+    }
     const reduced = motionPreference.matches
-    const time = debug ? smooth * 12 : reduced ? 0 : clock.elapsedTime
-    sunValue.current = debug || reduced ? sun : damp(sunValue.current, sun, Math.min(dt, .05), 8)
+    const time = debug || plan.warming ? smooth * 12 : reduced ? 0 : clock.elapsedTime
+    sunValue.current = debug || reduced || plan.warming ? sun : damp(sunValue.current, sun, Math.min(dt, .05), 8)
     const { sky, sun: direction, entryLight, bayLight, dust } = resource
     aimSun(sunValue.current, direction)
     const grade = gradeAt(smooth)
@@ -119,16 +133,16 @@ export default function World({ quality, debug }: { quality: Quality; debug: boo
         <primitive object={resource.sky} attach="material" />
       </mesh>
       {squareBatches.map((blocks, index) => (
-        <StoneBatch key={index} blocks={blocks} cube={resource.box} material={stone} />
+        <StoneBatch key={index} blocks={blocks} cube={resource.box} material={stone} variants={variants} />
       ))}
       {roundedBatches.map((blocks, index) => (
-        <StoneBatch key={index} blocks={blocks} cube={resource.cutStone} material={stone} />
+        <StoneBatch key={index} blocks={blocks} cube={resource.cutStone} material={stone} variants={variants} />
       ))}
-      <Niches stone={stone} quality={quality} debug={debug} />
-      <StoneBatch blocks={tankBlocks} cube={resource.box} material={stone} />
-      <StoneBatch blocks={bracketBlocks} cube={resource.box} material={stone} />
-      <mesh args={[resource.shaft, stone]} dispose={null} />
-      <Water quality={quality} debug={debug} direction={resource.sun} />
+      <Niches variants={variants} plan={plan} debug={debug} />
+      <StoneBatch blocks={tankBlocks} cube={resource.box} material={stone} variants={variants} />
+      <StoneBatch blocks={bracketBlocks} cube={resource.box} material={stone} variants={variants} />
+      <mesh args={[resource.shaft, stone]} userData={{ tierMaterials: variants }} dispose={null} />
+      <Water plan={plan} debug={debug} direction={resource.sun} />
       <group position={[...tankLight]}>
         <mesh args={[resource.tankCone, resource.tankShaft]} position-y={tankBeam.length / 2} renderOrder={2} dispose={null} />
       </group>
@@ -137,11 +151,11 @@ export default function World({ quality, debug }: { quality: Quality; debug: boo
       </group>
       <group ref={entrance} position={[...entranceAnchor]}>
         <mesh args={[resource.cone, resource.entryLight]} position-y={beamShape.length / 2} renderOrder={1} dispose={null} />
-        {count > 0 && <points args={[resource.entryDust, resource.dust]} renderOrder={3} dispose={null} />}
+        <points ref={entryPoints} args={[resource.entryDust, resource.dust]} renderOrder={3} dispose={null} />
       </group>
       <group ref={pavilion} position={[...pavilionAnchor]}>
         <mesh args={[resource.cone, resource.bayLight]} position-y={beamShape.length / 2} renderOrder={1} dispose={null} />
-        {count > 0 && <points args={[resource.bayDust, resource.dust]} renderOrder={3} dispose={null} />}
+        <points ref={bayPoints} args={[resource.bayDust, resource.dust]} renderOrder={3} dispose={null} />
       </group>
     </>
   )

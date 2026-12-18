@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef } from 'react'
 import { Object3D, type BoxGeometry, type InstancedMesh, type Material } from 'three'
+import type { TierMaterials } from './frame'
 
 export type Block = readonly [
   x: number, y: number, z: number,
@@ -22,8 +23,8 @@ export function partitionMasonry(blocks: readonly Block[], cellLength = 10) {
   return [...cells.values()]
 }
 
-export default function StoneBatch({ blocks, cube, material }: {
-  blocks: readonly Block[]; cube: BoxGeometry; material: Material
+export default function StoneBatch({ blocks, cube, material, variants }: {
+  blocks: readonly Block[]; cube: BoxGeometry; material: Material; variants: TierMaterials
 }) {
   const mesh = useRef<InstancedMesh>(null)
   useLayoutEffect(() => {
@@ -39,5 +40,5 @@ export default function StoneBatch({ blocks, cube, material }: {
     batch.instanceMatrix.needsUpdate = true
     batch.computeBoundingSphere()
   }, [blocks, cube, material])
-  return <instancedMesh ref={mesh} args={[cube, material, blocks.length]} dispose={null} />
+  return <instancedMesh ref={mesh} args={[cube, material, blocks.length]} userData={{ tierMaterials: variants }} dispose={null} />
 }

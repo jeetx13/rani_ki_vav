@@ -1,0 +1,146 @@
+{
+  "s1-1440x900.png": {
+    "pixels": 1296000,
+    "changedPixels": 0,
+    "maxChannelDelta": 0,
+    "meanAbsoluteChannelDelta": 0
+  },
+  "s1-390x844.png": {
+    "pixels": 329160,
+    "changedPixels": 2,
+    "maxChannelDelta": 1,
+    "meanAbsoluteChannelDelta": 0.000004050714951188885
+  },
+  "s10-1440x900.png": {
+    "pixels": 1296000,
+    "changedPixels": 0,
+    "maxChannelDelta": 0,
+    "meanAbsoluteChannelDelta": 0
+  },
+  "s10-390x844.png": {
+    "pixels": 329160,
+    "changedPixels": 0,
+    "maxChannelDelta": 0,
+    "meanAbsoluteChannelDelta": 0
+  },
+  "s11-1440x900.png": {
+    "pixels": 1296000,
+    "changedPixels": 0,
+    "maxChannelDelta": 0,
+    "meanAbsoluteChannelDelta": 0
+  },
+  "s11-390x844.png": {
+    "pixels": 329160,
+    "changedPixels": 0,
+    "maxChannelDelta": 0,
+    "meanAbsoluteChannelDelta": 0
+  },
+  "s12-1440x900.png": {
+    "pixels": 1296000,
+    "changedPixels": 0,
+    "maxChannelDelta": 0,
+    "meanAbsoluteChannelDelta": 0
+  },
+  "s12-390x844.png": {
+    "pixels": 329160,
+    "changedPixels": 0,
+    "maxChannelDelta": 0,
+    "meanAbsoluteChannelDelta": 0
+  },
+  "s2-1440x900.png": {
+    "pixels": 1296000,
+    "changedPixels": 0,
+    "maxChannelDelta": 0,
+    "meanAbsoluteChannelDelta": 0
+  },
+  "s2-390x844.png": {
+    "pixels": 329160,
+    "changedPixels": 3,
+    "maxChannelDelta": 2,
+    "meanAbsoluteChannelDelta": 0.00000911410864017499
+  },
+  "s3-1440x900.png": {
+    "pixels": 1296000,
+    "changedPixels": 62,
+    "maxChannelDelta": 112,
+    "meanAbsoluteChannelDelta": 0.0030025720164609053
+  },
+  "s3-390x844.png": {
+    "pixels": 329160,
+    "changedPixels": 0,
+    "maxChannelDelta": 0,
+    "meanAbsoluteChannelDelta": 0
+  },
+  "s4-1440x900.png": {
+    "pixels": 1296000,
+    "changedPixels": 0,
+    "maxChannelDelta": 0,
+    "meanAbsoluteChannelDelta": 0
+  },
+  "s4-390x844.png": {
+    "pixels": 329160,
+    "changedPixels": 0,
+    "maxChannelDelta": 0,
+    "meanAbsoluteChannelDelta": 0
+  },
+  "s5-1440x900.png": {
+    "pixels": 1296000,
+    "changedPixels": 0,
+    "maxChannelDelta": 0,
+    "meanAbsoluteChannelDelta": 0
+  },
+  "s5-390x844.png": {
+    "pixels": 329160,
+    "changedPixels": 0,
+    "maxChannelDelta": 0,
+    "meanAbsoluteChannelDelta": 0
+  },
+  "s6-1440x900.png": {
+    "pixels": 1296000,
+    "changedPixels": 0,
+    "maxChannelDelta": 0,
+    "meanAbsoluteChannelDelta": 0
+  },
+  "s6-390x844.png": {
+    "pixels": 329160,
+    "changedPixels": 62,
+    "maxChannelDelta": 187,
+    "meanAbsoluteChannelDelta": 0.02059788552679548
+  },
+  "s7-1440x900.png": {
+    "pixels": 1296000,
+    "changedPixels": 0,
+    "maxChannelDelta": 0,
+    "meanAbsoluteChannelDelta": 0
+  },
+  "s7-390x844.png": {
+    "pixels": 329160,
+    "changedPixels": 0,
+    "maxChannelDelta": 0,
+    "meanAbsoluteChannelDelta": 0
+  },
+  "s8-1440x900.png": {
+    "pixels": 1296000,
+    "changedPixels": 0,
+    "maxChannelDelta": 0,
+    "meanAbsoluteChannelDelta": 0
+  },
+  "s8-390x844.png": {
+    "pixels": 329160,
+    "changedPixels": 0,
+    "maxChannelDelta": 0,
+    "meanAbsoluteChannelDelta": 0
+  },
+  "s9-1440x900.png": {
+    "pixels": 1296000,
+    "changedPixels": 0,
+    "maxChannelDelta": 0,
+    "meanAbsoluteChannelDelta": 0
+  },
+  "s9-390x844.png": {
+    "pixels": 329160,
+    "changedPixels": 0,
+    "maxChannelDelta": 0,
+    "meanAbsoluteChannelDelta": 0
+  }
+}

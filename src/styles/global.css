@@ -160,6 +160,13 @@ button {
   animation: spinner-turn calc(1s * var(--motion-factor)) var(--ease-in-out) infinite;
 }
 
+.gate__spinner[data-progress="true"] {
+  border: 0;
+  animation: none;
+  background: conic-gradient(var(--cream-100) var(--warmup-progress), rgba(246, 235, 221, .35) 0);
+  mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 0);
+}
+
 .gate__hint,
 .gate__note {
   font-family: var(--font-mono);
@@ -357,8 +364,15 @@ button {
   animation: fade-out calc(300ms * var(--motion-factor)) var(--ease-out) both;
 }
 
+.descent__experience--hidden {
+  opacity: 0;
+}
+
 .descent__stage {
   background: radial-gradient(ellipse at 49% 28%, var(--umber-800), var(--umber-950) 78%);
+}
+
+.descent__experience:not(.descent__experience--hidden) .descent__stage {
   animation: gate-appear calc(900ms * var(--motion-factor)) var(--ease-out) both;
 }
 

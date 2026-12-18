@@ -12,6 +12,7 @@
 - [x] Phase 8 — Local release build, bundle, performance measurements, QA, and final captures
   - [ ] Verify physical iOS Safari, Android and desktop frame rates, and the retained Embarko deployment with live share previews
 - [x] R0 — Baseline instrumentation, performance benchmark and shot contact sheet
+- [x] R1 — Single-Canvas warm-up, adaptive resolution, visibility and idle scheduling, velocity-aware scroll damping
 
 ## Decisions
 
@@ -34,3 +35,4 @@
 - The release inlines the Gate stylesheet, loads the HUD lazily, partitions instanced masonry, and compiles separate stone detail variants for each tier. Medium on touch screens caps pixel ratio at 1.25. The 4× CPU benchmark describes SwiftShader performance; hardware FPS remains pending.
 - The planned Embarko address returned 404 and the dashboard required sign-in. The static output and upload ZIP are ready; deployment and retention remain open.
 - R0 measures actual completed render intervals in a rolling 120-frame window, including the initial Descend-to-render interval. The benchmark retains the warmed debug sweep and adds a normal Gate journey with the quality governor active. Image metrics use linear Rec. 709 luminance, a central four-neighbour Laplacian, and circular hue deviation in degrees, excluding achromatic pixels. The R0 work intentionally retains the existing scene and startup behavior for the baseline.
+- R1 warms every tier at DPR 0.6 at the five required poses, drains queued raster work behind the Gate and presents the selected tier at its initial DPR before enabling Descend. All tier material and niche geometry variants persist. The preparation frame is held during the existing 700 ms Gate fade so the compositor can run independently of expensive scene redraws. The normal animation continues at a capped cadence when idle and resumes after visibility changes. Deliberate idle/demand frame spacing is excluded from the frame-time EMA.

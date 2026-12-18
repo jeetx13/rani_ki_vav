@@ -2,7 +2,8 @@ import { useFrame } from '@react-three/fiber'
 import { useEffect, useMemo, useRef } from 'react'
 import { Box3, Ray, Vector3, type ShaderMaterial } from 'three'
 import { getSun } from '../lib/sun'
-import type { Quality } from '../lib/quality'
+import { qualityTiers, type Quality } from '../lib/quality'
+import type { FramePlan, TierGeometries } from './frame'
 import { hotspotProjection, type Hotspot } from '../state/hotspotProjection'
 import { useStore } from '../state/store'
 import { niches } from './layout'
@@ -16,19 +17,33 @@ const touchViewport = window.matchMedia('(pointer: coarse), (max-width: 767px)')
 const obstructions = [...wallBlocks, ...recessBlocks, ...pavilionBlocks].map(([x, y, z, w, h, d]) =>
   new Box3(new Vector3(x - w / 2, y - h / 2, z - d / 2), new Vector3(x + w / 2, y + h / 2, z + d / 2)))
 
-export default function Niches({ stone, quality, debug }: { stone: ShaderMaterial; quality: Quality; debug: boolean }) {
+export default function Niches({ variants, plan, debug }: {
+  variants: Record<Quality, ShaderMaterial>; plan: FramePlan; debug: boolean
+}) {
   const parts = useMemo(() => niches.map(({ position }, index) => {
-    const material = stone.clone()
     const side = Math.sign(position[2])
-    material.uniforms = { ...stone.uniforms, uRelief: { value: 1 }, uPanelSide: { value: side }, uNicheLight: { value: 0 } }
-    return { geometry: sculptNiche(index, quality), material, position, side }
-  }), [quality, stone])
+    const uniforms = { ...variants.high.uniforms, uRelief: { value: 1 }, uPanelSide: { value: side }, uNicheLight: { value: 0 } }
+    const materials = {} as Record<Quality, ShaderMaterial>
+    const geometries = {} as TierGeometries
+    for (const quality of qualityTiers) {
+      const material = variants[quality].clone()
+      material.uniforms = uniforms
+      materials[quality] = material
+      const geometry = sculptNiche(index, quality)
+      if (!geometry) throw new Error('Could not merge niche geometry')
+      geometries[quality] = geometry
+    }
+    return { geometries, materials, uniforms, position, side }
+  }), [variants])
   const scratch = useMemo(() => new Vector3(), [])
   const sightline = useMemo(() => new Ray(), [])
   const lastProjection = useRef(-Infinity)
 
   useEffect(() => () => {
-    parts.forEach(({ geometry, material }) => { geometry?.dispose(); material.dispose() })
+    parts.forEach(({ geometries, materials }) => {
+      Object.values(geometries).forEach((geometry) => geometry.dispose())
+      Object.values(materials).forEach((material) => material.dispose())
+    })
   }, [parts])
 
   useEffect(() => () => hotspotProjection.publish([]), [])
@@ -36,8 +51,9 @@ export default function Niches({ stone, quality, debug }: { stone: ShaderMateria
   useFrame(({ camera, size, clock, gl }) => {
     const { sun } = useStore.getState()
     const selected = getSun(sun).niche - 1
-    stone.uniforms.uNicheTarget.value.set(...niches[selected].position)
-    parts.forEach(({ material }, index) => { material.uniforms.uNicheLight.value = Number(selected === index) })
+    variants.high.uniforms.uNicheTarget.value.set(...niches[selected].position)
+    parts.forEach(({ uniforms }, index) => { uniforms.uNicheLight.value = Number(selected === index) })
+    if (plan.warming) return
     if (debug) gl.domElement.dataset.nicheHighlight = String(selected + 1)
 
     if (!debug && touchViewport.matches && clock.elapsedTime - lastProjection.current < 1 / 30) return
@@ -61,8 +77,8 @@ export default function Niches({ stone, quality, debug }: { stone: ShaderMateria
     hotspotProjection.publish(visible)
   }, -.5)
 
-  return parts.map(({ geometry, material, position: [x, y], side }, index) => (
-    geometry && <mesh key={index} args={[geometry, material]} position={[x, y, side * 9.98]}
-      rotation-y={side > 0 ? Math.PI : 0} dispose={null} />
+  return parts.map(({ geometries, materials, position: [x, y], side }, index) => (
+    <mesh key={index} args={[geometries.high, materials.high]} position={[x, y, side * 9.98]}
+      rotation-y={side > 0 ? Math.PI : 0} userData={{ tierMaterials: materials, tierGeometries: geometries }} dispose={null} />
   ))
 }

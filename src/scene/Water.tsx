@@ -4,7 +4,7 @@ import type { Vector3, Vector4 } from 'three'
 import { dripsBetween, rippleLifetime } from '../audio/dripScheduler'
 import { dripTime } from '../audio/dripClock'
 import { audioSessionStarted } from '../audio/engine'
-import type { Quality } from '../lib/quality'
+import type { FramePlan } from './frame'
 import { useStore } from '../state/store'
 import { motionPreference } from '../state/useScrollProgress'
 import { gradeAt } from './grade'
@@ -14,17 +14,18 @@ import { createWaterMaterial } from './materials/water'
 
 const tiers = { lite: 0, medium: 1, high: 2 }
 
-export default function Water({ quality, debug, direction }: { quality: Quality; debug: boolean; direction: Vector3 }) {
+export default function Water({ plan, debug, direction }: { plan: FramePlan; debug: boolean; direction: Vector3 }) {
   const tankMaterial = useMemo(() => createWaterMaterial(false), [])
   const wellMaterial = useMemo(() => createWaterMaterial(true), [])
   useEffect(() => () => { tankMaterial.dispose(); wellMaterial.dispose() }, [tankMaterial, wellMaterial])
 
   const x = tank.start + tank.length / 2
   useFrame(({ clock }) => {
-    const { smooth } = useStore.getState()
-    const time = debug ? smooth * 15 + 1.38 : motionPreference.matches ? 1.38 : clock.elapsedTime
+    const smooth = plan.pose ?? useStore.getState().smooth
+    const quality = plan.quality
+    const time = debug || plan.warming ? smooth * 15 + 1.38 : motionPreference.matches ? 1.38 : clock.elapsedTime
     const grade = gradeAt(smooth)
-    const rippleTime = debug && !audioSessionStarted() ? time : dripTime(smooth)
+    const rippleTime = (debug && !audioSessionStarted()) || plan.warming ? time : dripTime(smooth)
     const events = quality === 'lite' || rippleTime === undefined || (!debug && motionPreference.matches)
       ? [] : dripsBetween(rippleTime - rippleLifetime, rippleTime)
     for (const material of [tankMaterial, wellMaterial]) {

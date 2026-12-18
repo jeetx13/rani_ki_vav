@@ -5,15 +5,17 @@ import { trackDepth } from '../lib/depth'
 import { useStore } from '../state/store'
 import { motionPreference } from '../state/useScrollProgress'
 import { frameCamera, frameOptics } from './camera/path'
+import type { FramePlan } from './frame'
 
-export default function CameraRig({ debug }: { debug: boolean }) {
+export default function CameraRig({ debug, plan }: { debug: boolean; plan: FramePlan }) {
   const driftTime = useRef(0)
   useFrame(({ camera, size, gl }, dt) => {
     if (!(camera instanceof PerspectiveCamera)) return
-    const { smooth, depth, maxDepth, interactionPaused } = useStore.getState()
-    if (interactionPaused) return
-    driftTime.current += Math.min(dt, .05)
-    const pose = frameCamera(smooth, driftTime.current, debug || motionPreference.matches)
+    const { smooth: current, depth, maxDepth, interactionPaused } = useStore.getState()
+    const smooth = plan.pose ?? current
+    if (interactionPaused && !plan.warming) return
+    if (!plan.warming) driftTime.current += Math.min(dt, .05)
+    const pose = frameCamera(smooth, driftTime.current, debug || motionPreference.matches || plan.warming)
     const { fov, centerY } = frameOptics(smooth, size.width / size.height)
     const offset = size.height * centerY
     if (camera.fov !== fov || camera.view?.offsetY !== offset ||
@@ -25,6 +27,7 @@ export default function CameraRig({ debug }: { debug: boolean }) {
     camera.up.set(...pose.up)
     camera.lookAt(...pose.lookAt)
 
+    if (plan.warming) return
     const next = trackDepth(pose.position[1], maxDepth)
     if (depth !== next.depth || maxDepth !== next.maxDepth) useStore.setState(next)
     if (debug) Object.assign(gl.domElement.dataset, {

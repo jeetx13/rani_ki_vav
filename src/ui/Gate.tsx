@@ -1,12 +1,14 @@
 import { gateCopy } from '../content/copy'
+import type { CSSProperties } from 'react'
 
 type GateProps = {
   onDescend: (lite?: boolean) => void
   ready: boolean
   leaving: boolean
+  progress?: number
 }
 
-export default function Gate({ onDescend, ready, leaving }: GateProps) {
+export default function Gate({ onDescend, ready, leaving, progress = 0 }: GateProps) {
   return (
     <section className={`gate${leaving ? ' gate--leaving' : ''}`} aria-labelledby="gate-title">
       <div className="gate__shaft" aria-hidden="true" />
@@ -21,7 +23,8 @@ export default function Gate({ onDescend, ready, leaving }: GateProps) {
             tabIndex={leaving ? -1 : undefined}
             disabled={!ready}
           >
-            {!ready && <span className="gate__spinner" aria-hidden="true" />}
+            {!ready && <span className="gate__spinner" aria-hidden="true"
+              data-progress={progress > 0} style={{ '--warmup-progress': `${progress * 100}%` } as CSSProperties} />}
             {ready ? gateCopy.descend : gateCopy.preparing}
           </button>
           <div className="gate__alternatives">

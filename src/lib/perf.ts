@@ -15,6 +15,21 @@ let worstStartupFrame: number | null = null
 let gpuMs: number | null = null
 let renderer: WebGLRenderer | null = null
 let tier: Quality | null = null
+let warmupProgramCount: number | null = null
+let warmupMs: number | null = null
+let programPeakAfterWarmup: number | null = null
+let worstTransitionFrameMs: number | null = null
+let renderedFrames = 0
+let transitionPrevious: number | null = null
+
+export function markWarmup(gl: WebGLRenderer, ms: number) {
+  if (!perfEnabled) return
+  warmupProgramCount = gl.info.programs?.length ?? null
+  programPeakAfterWarmup = warmupProgramCount
+  warmupMs = ms
+  samples.length = 0
+  previousFrame = null
+}
 
 export function markDescend() {
   if (!perfEnabled) return
@@ -22,7 +37,19 @@ export function markDescend() {
   previousFrame = null
   firstFastFrame = null
   worstStartupFrame = null
+  worstTransitionFrameMs = null
+  transitionPrevious = clickedAt
   samples.length = 0
+}
+
+export function markTransitionFrame(now: number) {
+  if (!perfEnabled || clickedAt === null || transitionPrevious === null) return
+  if (transitionPrevious < clickedAt + 700) {
+    worstTransitionFrameMs = Math.max(worstTransitionFrameMs ?? 0, now - transitionPrevious)
+    transitionPrevious = now
+  } else {
+    transitionPrevious = null
+  }
 }
 
 export function perfReport() {
@@ -43,6 +70,8 @@ export function perfReport() {
     descendToFirstUnder40Ms: firstFastFrame,
     worstStartupFrameMs: worstStartupFrame,
     programCount: renderer?.info.programs?.length ?? null,
+    warmupProgramCount, warmupMs, programPeakAfterWarmup, worstTransitionFrameMs,
+    renderedFrames,
     cameraProgress: useStore.getState().smooth,
   }
 }
@@ -92,12 +121,14 @@ export function connectPerf(gl: WebGLRenderer) {
     end() {
       if (!rendered) return
       rendered = false
+      renderedFrames++
       if (extension && active) {
         context.endQuery(extension.TIME_ELAPSED_EXT)
         pending.push(active)
         active = null
       }
       const now = performance.now()
+      if (programPeakAfterWarmup !== null) programPeakAfterWarmup = Math.max(programPeakAfterWarmup, gl.info.programs?.length ?? 0)
       const start = previousFrame ?? clickedAt
       if (start !== null && now > start) {
         const ms = now - start
@@ -109,6 +140,11 @@ export function connectPerf(gl: WebGLRenderer) {
         }
       }
       previousFrame = now
+    },
+    resume() {
+      previousFrame = null
+      if (clickedAt !== null) previousFrame = performance.now()
+      samples.length = 0
     },
     dispose() {
       if (extension && active) {

@@ -1,87 +1,255 @@
-import { addAfterEffect, Canvas, useFrame, useThree } from '@react-three/fiber'
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
-import { connectPerf, perfEnabled } from '../lib/perf'
-import { createQualityGovernor, qualityPixelCap } from '../lib/quality'
+import { Canvas, useThree } from '@react-three/fiber'
+import { memo, useEffect, useMemo, useState } from 'react'
+import { NoToneMapping } from 'three'
+import { connectPerf, markTransitionFrame, markWarmup, perfEnabled } from '../lib/perf'
+import { createQualityGovernor, qualityPixelCap, qualityTiers } from '../lib/quality'
 import { useStore } from '../state/store'
 import { motionPreference } from '../state/useScrollProgress'
 import CameraRig from './CameraRig'
+import { applyTier, type FramePlan } from './frame'
 import PostFx from './PostFx'
 import World from './World'
 
-function FrameSupport({ debug, still, onContextLost }: { debug: boolean; still: boolean; onContextLost: () => void }) {
+const warmPoses = [0, .2, .45, .7, .88]
+const idleInterval = 1000 / 30
+const inputEvents = ['scroll', 'wheel', 'pointermove', 'pointerdown', 'touchstart', 'keydown', 'input', 'change'] as const
+const handheld = window.matchMedia('(pointer: coarse)').matches
+const capFor = (quality: FramePlan['quality']) => Math.max(1, Math.min(window.devicePixelRatio, qualityPixelCap(quality, handheld)))
+
+type SceneProps = {
+  debug: boolean
+  onContextLost: () => void
+  onReady: () => void
+  onProgress: (progress: number) => void
+  onFailure: () => void
+}
+
+function FrameSupport({ plan, debug, onContextLost, onReady, onProgress, onFailure, setRatio }: SceneProps & {
+  plan: FramePlan; setRatio: (ratio: number) => void
+}) {
   const gl = useThree((state) => state.gl)
-  const invalidate = useThree((state) => state.invalidate)
-  const govern = useMemo(createQualityGovernor, [])
-  const perf = useRef<ReturnType<typeof connectPerf> | null>(null)
+  const scene = useThree((state) => state.scene)
+  const camera = useThree((state) => state.camera)
+  const advance = useThree((state) => state.advance)
+  const setDpr = useThree((state) => state.setDpr)
 
-  useLayoutEffect(() => {
-    if (!perfEnabled) return
-    const tracker = connectPerf(gl)
-    perf.current = tracker
-    const after = addAfterEffect(tracker.end)
-    return () => {
-      after()
-      tracker.dispose()
-      perf.current = null
+  useEffect(() => {
+    let alive = true
+    let frame = 0
+    let wake: (() => void) | undefined
+    let dirty = true
+    let lastInput = performance.now()
+    let lastRendered = 0
+    let previousActive = false
+    let animationTime = 0
+    let transitionUntil = 0
+    let gateNeedsFrame = false
+    let ratio = gl.getPixelRatio()
+    let governor: ReturnType<typeof createQualityGovernor> | undefined
+    const directToneMapping = gl.toneMapping
+    const tracker = perfEnabled ? connectPerf(gl) : undefined
+    const initialTier = useStore.getState().quality
+
+    function changeRatio(next: number) {
+      ratio = next
+      setDpr(next)
+      setRatio(next)
     }
-  }, [gl])
 
-  useFrame(() => perf.current?.begin(useStore.getState().quality), -100)
+    function changeTier(quality: FramePlan['quality']) {
+      plan.quality = quality
+      applyTier(scene, quality)
+    }
 
-  useEffect(() => {
+    function render(time: number, report = true) {
+      if (report) tracker?.begin(plan.quality)
+      advance(time)
+      if (report) tracker?.end()
+      if (debug && report) {
+        const { calls, triangles, points } = gl.info.render
+        Object.assign(gl.domElement.dataset, { drawCalls: calls, triangles, points, programs: gl.info.programs?.length })
+      }
+    }
+
+    function schedule() {
+      if (alive && !document.hidden && !frame) frame = requestAnimationFrame(tick)
+    }
+
+    function tick(now: number) {
+      frame = 0
+      if (!alive || document.hidden) return
+      const state = useStore.getState()
+      if (state.mode === 'reading') return
+      if (transitionUntil) {
+        markTransitionFrame(now)
+        if (now < transitionUntil) {
+          // Keep the prepared plateau frame available to the compositor during the Gate fade.
+          schedule()
+          return
+        }
+        transitionUntil = 0
+        lastRendered = 0
+      }
+      const demand = motionPreference.matches || (debug && state.audioStatus === 'idle') || state.mode === 'gate'
+      const active = !demand && now - lastInput < 1500
+      if (!demand && active !== previousActive) governor?.reset(now)
+      previousActive = active
+      const elapsed = lastRendered ? now - lastRendered : 0
+      if ((demand && !dirty) || (!demand && !active && !dirty && elapsed < idleInterval)) {
+        if (!demand) schedule()
+        return
+      }
+      if (state.quality !== plan.quality) {
+        changeTier(state.quality)
+        changeRatio(debug ? capFor(state.quality) : Math.min(ratio, capFor(state.quality)))
+        governor?.reset(now)
+      }
+      if (active && !debug && elapsed > 0) {
+        const next = governor?.sample(state.quality, ratio, capFor(state.quality), elapsed, now)
+        if (next) {
+          if (next.ratio !== ratio) changeRatio(next.ratio)
+          if (next.quality !== state.quality) {
+            changeTier(next.quality)
+            useStore.setState({ quality: next.quality })
+          }
+        }
+      }
+      dirty = false
+      lastRendered = now
+      animationTime += elapsed / 1000
+      render(animationTime)
+      if (state.mode === 'gate') {
+        drainGPU()
+        gateNeedsFrame = false
+        onReady()
+      }
+      if (!demand) schedule()
+    }
+
+    function activity() {
+      lastInput = performance.now()
+      dirty = true
+      if (!plan.warming && useStore.getState().mode === 'experience') schedule()
+    }
+
+    function visibility() {
+      if (plan.warming) return
+      cancelAnimationFrame(frame)
+      frame = 0
+      lastRendered = 0
+      tracker?.resume()
+      governor?.reset(performance.now(), 1500)
+      if (!document.hidden) {
+        activity()
+        if (gateNeedsFrame) schedule()
+      }
+    }
+
+    function nextFrame() {
+      return new Promise<void>((resolve) => {
+        wake = resolve
+        frame = requestAnimationFrame(() => { frame = 0; wake = undefined; resolve() })
+      })
+    }
+
+    function drainGPU() {
+      // A synchronous one-pixel readback behind the Gate waits for actual raster work,
+      // including the software renderer's command queue, without changing the scene.
+      const context = gl.getContext()
+      context.readPixels(0, 0, 1, 1, context.RGBA, context.UNSIGNED_BYTE, new Uint8Array(4))
+    }
+
+    async function warm() {
+      const started = performance.now()
+      await nextFrame()
+      if (!alive) return
+      changeRatio(.6)
+      const tiers = [...qualityTiers.filter((tier) => tier !== initialTier), initialTier]
+      let completed = 0
+      for (const quality of tiers) {
+        changeTier(quality)
+        gl.toneMapping = quality === 'high' ? NoToneMapping : directToneMapping
+        gl.setRenderTarget(quality === 'high' ? plan.compileTarget : null)
+        if (typeof gl.compileAsync === 'function') await gl.compileAsync(scene, camera)
+        else gl.compile(scene, camera)
+        if (!alive) return
+        gl.setRenderTarget(null)
+        for (const pose of warmPoses) {
+          await nextFrame()
+          if (!alive) return
+          plan.pose = pose
+          render(0, false)
+          drainGPU()
+          onProgress(++completed / (tiers.length * warmPoses.length + 1))
+        }
+      }
+      await nextFrame()
+      if (!alive) return
+      changeRatio(capFor(initialTier))
+      plan.pose = null
+      plan.warming = false
+      // Present the real initial pose and drain warm-up work before enabling the Gate.
+      render(0)
+      drainGPU()
+      markWarmup(gl, performance.now() - started)
+      gl.domElement.dataset.warmed = 'true'
+      governor = createQualityGovernor(performance.now())
+      lastRendered = performance.now()
+      lastInput = lastRendered
+      onProgress(1)
+      onReady()
+      if (useStore.getState().mode === 'experience') activity()
+    }
+
     const canvas = gl.domElement
-    canvas.addEventListener('webglcontextlost', onContextLost)
-    return () => canvas.removeEventListener('webglcontextlost', onContextLost)
-  }, [gl, onContextLost])
-
-  useEffect(() => {
-    if (!debug && !still) return
     const unsubscribe = useStore.subscribe((state, previous) => {
-      if (state.smooth !== previous.smooth || state.sun !== previous.sun || state.quality !== previous.quality) invalidate()
+      if (state.mode !== previous.mode) {
+        lastRendered = 0
+        if (state.mode === 'experience' && previous.mode === 'gate' && !motionPreference.matches) {
+          transitionUntil = performance.now() + 700
+        } else transitionUntil = 0
+        if (state.mode === 'gate' && !plan.warming) {
+          gateNeedsFrame = true
+          schedule()
+        }
+      }
+      if (state.smooth !== previous.smooth || state.sun !== previous.sun || state.quality !== previous.quality ||
+          state.mode !== previous.mode || state.audioStatus !== previous.audioStatus) activity()
     })
-    const after = debug ? addAfterEffect(() => {
-      const { calls, triangles, points } = gl.info.render
-      Object.assign(gl.domElement.dataset, { drawCalls: calls, triangles, points })
-    }) : undefined
-    invalidate()
-    return () => { unsubscribe(); after?.() }
-  }, [debug, still, gl, invalidate])
-
-  useFrame((_, dt) => {
-    if (debug || still || dt <= 0) return
-    const { quality } = useStore.getState()
-    const next = govern(quality, dt)
-    if (next !== quality) useStore.setState({ quality: next })
-  })
+    inputEvents.forEach((event) => window.addEventListener(event, activity, { passive: true }))
+    window.addEventListener('resize', activity)
+    motionPreference.addEventListener('change', activity)
+    document.addEventListener('visibilitychange', visibility)
+    canvas.addEventListener('webglcontextlost', onContextLost)
+    void warm().catch(() => { if (alive) onFailure() })
+    return () => {
+      alive = false
+      cancelAnimationFrame(frame)
+      wake?.()
+      tracker?.dispose()
+      unsubscribe()
+      inputEvents.forEach((event) => window.removeEventListener(event, activity))
+      window.removeEventListener('resize', activity)
+      motionPreference.removeEventListener('change', activity)
+      document.removeEventListener('visibilitychange', visibility)
+      canvas.removeEventListener('webglcontextlost', onContextLost)
+    }
+  }, [gl, scene, camera, advance, setDpr, plan, debug, onContextLost, onReady, onProgress, onFailure, setRatio])
   return null
 }
 
-export default function Scene({ debug, onContextLost }: { debug: boolean; onContextLost: () => void }) {
-  const quality = useStore((state) => state.quality)
-  const audioStarted = useStore((state) => state.audioStatus !== 'idle')
-  const antialias = quality !== 'lite'
-  const handheld = window.matchMedia('(pointer: coarse)').matches
-  const [still, setStill] = useState(motionPreference.matches)
-  useEffect(() => {
-    const change = () => setStill(motionPreference.matches)
-    motionPreference.addEventListener('change', change)
-    return () => motionPreference.removeEventListener('change', change)
-  }, [])
-
+export default memo(function Scene(props: SceneProps) {
+  const [initialTier] = useState(() => useStore.getState().quality)
+  const [ratio, setRatio] = useState(() => capFor(initialTier))
+  const plan = useMemo<FramePlan>(() => ({ quality: initialTier, pose: 0, warming: true, compileTarget: null }), [initialTier])
+  const glOptions = useMemo(() => ({ antialias: initialTier !== 'lite', alpha: false, powerPreference: 'high-performance' as const }), [initialTier])
   return (
-    <Canvas
-      key={String(antialias)}
-      aria-hidden="true"
-      frameloop={still || (debug && !audioStarted) ? 'demand' : 'always'}
-      camera={{ near: .1, far: 220 }}
-      gl={{ antialias, alpha: false, powerPreference: 'high-performance' }}
-      dpr={[1, qualityPixelCap(quality, handheld)]}
-      style={{ pointerEvents: 'none' }}
-    >
-      <CameraRig debug={debug} />
-      <World quality={quality} debug={debug || still} />
-      {quality === 'high' && <PostFx />}
-      <FrameSupport debug={debug} still={still} onContextLost={onContextLost} />
+    <Canvas aria-hidden="true" frameloop="never" camera={{ near: .1, far: 220 }} gl={glOptions}
+      dpr={ratio} style={{ pointerEvents: 'none' }}>
+      <CameraRig debug={props.debug} plan={plan} />
+      <World plan={plan} debug={props.debug} />
+      <PostFx plan={plan} />
+      <FrameSupport {...props} plan={plan} setRatio={setRatio} />
     </Canvas>
   )
-}
+})

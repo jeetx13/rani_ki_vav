@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { damp } from '../lib/damp'
+import { dampScroll } from '../lib/damp'
 import { stillAt } from '../lib/stills'
 import { hasDebugScrollPosition } from './debug'
 import { scrollRange, updateProgress } from './progress'
@@ -12,6 +12,8 @@ export function useScrollProgress(enabled: boolean) {
     if (!enabled) return
     let frame = 0
     let previousTime = 0
+    let previousTarget = useStore.getState().progress
+    let stepSize = Math.abs(previousTarget - useStore.getState().smooth)
 
     function tick(time: number) {
       frame = 0
@@ -19,10 +21,13 @@ export function useScrollProgress(enabled: boolean) {
       const range = scrollRange()
       const progress = range ? Math.min(1, Math.max(0, window.scrollY / range)) : 0
       const { smooth } = useStore.getState()
-      const dt = previousTime ? Math.min(0.05, (time - previousTime) / 1000) : 1 / 60
+      const dt = previousTime ? Math.min(0.1, (time - previousTime) / 1000) : 1 / 60
+      const velocity = (progress - previousTarget) / Math.max(dt, 1 / 120)
+      if (progress !== previousTarget) stepSize = Math.abs(progress - smooth)
+      previousTarget = progress
       const reduced = motionPreference.matches
       const atTarget = reduced || Math.abs(progress - smooth) < 0.0001
-      const pose = reduced ? stillAt(progress) : atTarget ? progress : damp(smooth, progress, dt, 6)
+      const pose = reduced ? stillAt(progress) : atTarget ? progress : dampScroll(smooth, progress, dt, velocity, stepSize)
       updateProgress(progress, pose, reduced ? pose : progress)
       if (!atTarget) {
         previousTime = time

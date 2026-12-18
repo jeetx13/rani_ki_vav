@@ -13,36 +13,38 @@ export function qualityPixelCap(quality: Quality, handheld: boolean) {
   return quality === 'high' ? 2 : quality === 'medium' ? handheld ? 1.25 : 1.5 : 1
 }
 
-export function qualityForFps(quality: Quality, fps: number): Quality {
-  if (fps >= 24 || quality === 'lite') return quality
-  return quality === 'high' ? 'medium' : 'lite'
-}
+export const qualityTiers = ['high', 'medium', 'lite'] as const
+export const pixelFloor = .6
 
-export function createQualityGovernor() {
-  let elapsed = 0
-  let sampledSeconds = 0
-  let frames = 0
-  let firstCheckDone = false
-  let followUpDone = false
+export function createQualityGovernor(start: number) {
+  let average: number | undefined
+  let slow = 0
+  let fast = 0
+  let ignoreUntil = start + 1500
 
-  return (quality: Quality, seconds: number): Quality => {
-    if (followUpDone || quality === 'lite') return quality
-    elapsed += seconds
-    frames++
-    sampledSeconds += seconds
+  function reset(now: number, grace = 0) {
+    average = undefined
+    slow = fast = 0
+    ignoreUntil = Math.max(ignoreUntil, now + grace)
+  }
 
-    // Use the first 90 frames, then measure a fresh sample at five seconds.
-    if (!firstCheckDone && frames === 90) {
-      firstCheckDone = true
-      const next = qualityForFps(quality, frames / sampledSeconds)
-      frames = 0
-      sampledSeconds = 0
-      return next
-    }
-    if (firstCheckDone && elapsed >= 5 && sampledSeconds >= 0.5) {
-      followUpDone = true
-      return qualityForFps(quality, frames / sampledSeconds)
-    }
-    return quality
+  return {
+    reset,
+    sample(quality: Quality, ratio: number, cap: number, ms: number, now: number) {
+      if (now < ignoreUntil || ms <= 0) return null
+      average = average === undefined ? ms : average + .1 * (ms - average)
+      slow = average > 20 ? slow + 1 : 0
+      fast = average < 13 ? fast + 1 : 0
+      if (slow >= 20) {
+        reset(now)
+        if (ratio > pixelFloor) return { quality, ratio: Math.max(pixelFloor, Math.round((ratio - .1) * 100) / 100) }
+        if (quality !== 'lite') return { quality: quality === 'high' ? 'medium' as const : 'lite' as const, ratio }
+      }
+      if (fast >= 90 && ratio < cap) {
+        reset(now)
+        return { quality, ratio: Math.min(cap, Math.round((ratio + .1) * 100) / 100) }
+      }
+      return null
+    },
   }
 }

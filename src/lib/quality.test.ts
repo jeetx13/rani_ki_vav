@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest'
-import { createQualityGovernor, initialQuality, qualityForFps, qualityPixelCap, type Quality } from './quality'
+import { createQualityGovernor, initialQuality, qualityPixelCap } from './quality'
 
 it('starts at Lite at either hardware threshold and defaults to Medium', () => {
   expect(initialQuality(4, 8)).toBe('lite')
@@ -17,30 +17,22 @@ it('caps pixel density by tier and lowers Medium fill cost on touch screens', ()
   expect(qualityPixelCap('lite', true)).toBe(1)
 })
 
-it('drops one tier below 24 fps and never upgrades', () => {
-  expect(qualityForFps('high', 23.99)).toBe('medium')
-  expect(qualityForFps('medium', 23.99)).toBe('lite')
-  expect(qualityForFps('high', 24)).toBe('high')
-  expect(qualityForFps('lite', 60)).toBe('lite')
+it('waits for warm-up grace and 20 slow EMA samples before scaling', () => {
+  const governor = createQualityGovernor(0)
+  for (let i = 0; i < 30; i++) expect(governor.sample('high', 1, 2, 30, i * 40)).toBeNull()
+  for (let i = 0; i < 19; i++) expect(governor.sample('high', 1, 2, 25, 1500 + i * 25)).toBeNull()
+  expect(governor.sample('high', 1, 2, 25, 2000)).toEqual({ quality: 'high', ratio: .9 })
+  for (let i = 0; i < 19; i++) governor.sample('high', .7, 2, 25, 2100 + i * 25)
+  expect(governor.sample('high', .7, 2, 25, 2600)).toEqual({ quality: 'high', ratio: .6 })
+  for (let i = 0; i < 19; i++) governor.sample('high', .6, 2, 25, 2700 + i * 25)
+  expect(governor.sample('high', .6, 2, 25, 3200)).toEqual({ quality: 'medium', ratio: .6 })
 })
 
-it('checks 90 frames and rechecks at five seconds with a fresh sample', () => {
-  const govern = createQualityGovernor()
-  let quality: Quality = 'high'
-  for (let frame = 0; frame < 89; frame++) quality = govern(quality, 0.05)
-  expect(quality).toBe('high')
-  quality = govern(quality, 0.05)
-  expect(quality).toBe('medium')
-  for (let frame = 0; frame < 11; frame++) quality = govern(quality, 0.05)
-  expect(quality).toBe('lite')
-  for (let frame = 0; frame < 90; frame++) quality = govern(quality, 1 / 60)
-  expect(quality).toBe('lite')
-})
-
-it('keeps the dropped tier when the follow-up interval recovers', () => {
-  const govern = createQualityGovernor()
-  let quality: Quality = 'high'
-  for (let frame = 0; frame < 90; frame++) quality = govern(quality, 0.05)
-  for (let frame = 0; frame < 40; frame++) quality = govern(quality, 1 / 60)
-  expect(quality).toBe('medium')
+it('raises resolution only after 90 fast frames and ignores resumed-tab samples', () => {
+  const governor = createQualityGovernor(0)
+  governor.reset(2000, 1500)
+  for (let i = 0; i < 30; i++) expect(governor.sample('lite', .6, 1, 300, 2000 + i * 40)).toBeNull()
+  for (let i = 0; i < 89; i++) expect(governor.sample('lite', .6, 1, 10, 3500 + i * 10)).toBeNull()
+  expect(governor.sample('lite', .6, 1, 10, 4400)).toEqual({ quality: 'lite', ratio: .7 })
+  for (let i = 0; i < 100; i++) expect(governor.sample('lite', 1, 1, 10, 4500 + i * 10)).toBeNull()
 })
