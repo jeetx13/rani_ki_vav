@@ -4,7 +4,6 @@ import {
 import { startDescentAudio, setDescentMuted } from './audio/engine'
 import { gateCopy, statusCopy } from './content/copy'
 import { initialQuality } from './lib/quality'
-import { markDescend, mountPerfOverlay } from './lib/perf'
 import { debug, initDebug, skipGate, syncDebugScroll } from './state/debug'
 import { useStore } from './state/store'
 import { motionPreference, useScrollProgress } from './state/useScrollProgress'
@@ -17,6 +16,7 @@ const Scene = lazy(loadScene)
 let hudRequest: Promise<typeof import('./ui/Hud')> | undefined
 const loadHud = () => (hudRequest ??= import('./ui/Hud'))
 const Hud = lazy(loadHud)
+let perfRuntime: typeof import('./lib/perf') | undefined
 
 class SceneBoundary extends Component<{ children: ReactNode; onUnavailable: (error: Error) => void }> {
   state = { failed: false }
@@ -53,7 +53,17 @@ export default function App() {
   const inExperience = mode === 'experience'
 
   useScrollProgress(inExperience && canScroll && !readingFade && !interactionPaused)
-  useEffect(mountPerfOverlay, [])
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).get('perf') !== '1') return
+    let alive = true
+    let dispose: (() => void) | undefined
+    void import('./lib/perf').then((runtime) => {
+      if (!alive) return
+      perfRuntime = runtime
+      dispose = runtime.mountPerfOverlay()
+    })
+    return () => { alive = false; dispose?.() }
+  }, [])
 
   const onUnavailable = useCallback((reason: keyof typeof statusCopy = 'readingFallback') => {
     setFallback(reason)
@@ -82,16 +92,23 @@ export default function App() {
   useEffect(() => {
     if (mode === 'reading' || sceneLoaded) return
     let alive = true
-    let frame = requestAnimationFrame(() => {
-      // Allow the HTML Gate a paint before asking for the 3D bundle.
+    let frame = 0
+    function afterPaint() {
+      if (!alive) return
       frame = requestAnimationFrame(() => {
-        void Promise.all([loadScene(), loadHud()]).then(() => {
-          if (alive) setSceneLoaded(true)
-        }, () => {
-          if (alive) onUnavailable()
+        // Give the static Gate, including the loaded title font, a paint before
+        // the lazy 3D modules occupy the main thread.
+        frame = requestAnimationFrame(() => {
+          void Promise.all([loadScene(), loadHud()]).then(() => {
+            if (alive) setSceneLoaded(true)
+          }, () => {
+            if (alive) onUnavailable()
+          })
         })
       })
-    })
+    }
+    if (mode === 'gate') void document.fonts.ready.then(afterPaint)
+    else afterPaint()
     return () => {
       alive = false
       cancelAnimationFrame(frame)
@@ -154,7 +171,7 @@ export default function App() {
 
   function descend(lite = false) {
     if (!ready || inExperience) return
-    markDescend()
+    perfRuntime?.markDescend()
     if (lite) useStore.setState({ quality: 'lite' })
     useStore.setState({ mode: 'experience', audioOn: true })
     startDescentAudio()
