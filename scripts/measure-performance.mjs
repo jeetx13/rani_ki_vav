@@ -4,16 +4,53 @@ import assert from 'node:assert/strict'
 import { chromium } from 'playwright'
 
 const address = process.argv[2] ?? 'http://127.0.0.1:4173/'
-const pass = process.argv[3] ?? 'after'
+const pass = process.argv[3] ?? (process.env.npm_lifecycle_event === 'bench' ? 'r0' : 'after')
 const steps = Number(process.argv[4] ?? 120)
-if (!['before', 'after'].includes(pass) || !Number.isInteger(steps) || steps < 40) throw new Error('Expected before/after and at least 40 steps')
+if (!['before', 'after', 'r0'].includes(pass) || !Number.isInteger(steps) || steps < 40) throw new Error('Expected before/after/r0 and at least 40 steps')
 const browser = await chromium.launch({
   args: ['--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'],
 })
 
-const report = { cpuThrottleRate: 4, viewport: { width: 390, height: 844, deviceScaleFactor: 2 }, steps, tiers: [] }
+const report = { note: 'SwiftShader measurements are relative only; hardware performance will differ.', cpuThrottleRate: 4, viewport: { width: 390, height: 844, deviceScaleFactor: 2 }, steps, tiers: [] }
+
+async function startup(quality) {
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true })
+  try {
+    const cdp = await page.context().newCDPSession(page)
+    await cdp.send('Emulation.setCPUThrottlingRate', { rate: report.cpuThrottleRate })
+    const url = new URL(address)
+    url.search = new URLSearchParams({ perf: '1' }).toString()
+    await page.addInitScript(() => {
+      Object.defineProperty(navigator, 'hardwareConcurrency', { value: 8 })
+      Object.defineProperty(navigator, 'deviceMemory', { value: 4 })
+    })
+    await page.goto(url.href)
+    const button = page.getByRole('button', { name: quality === 'lite' ? 'Lite' : 'Descend', exact: true })
+    await button.click({ timeout: 90_000 })
+    await page.waitForFunction(() => window.__rkvPerf?.().worstStartupFrameMs !== null &&
+      window.__rkvPerf?.().programCount > 0, null, { timeout: 90_000 })
+    await page.waitForTimeout(3000)
+    const beforeScroll = await page.evaluate(() => window.__rkvPerf())
+    await page.locator('#sun').waitFor({ timeout: 90_000 })
+    await page.evaluate(() => window.scrollTo(0, .7 * (document.documentElement.scrollHeight - window.innerHeight)))
+    // Wait for native scrolling and the damped camera, including first-use compilation.
+    await page.waitForFunction(() => Math.abs(window.__rkvPerf().cameraProgress - .7) < .001, null, { timeout: 90_000 })
+    await page.waitForTimeout(1000)
+    const afterScroll = await page.evaluate(() => window.__rkvPerf())
+    return {
+      worstFrameFirst3sMs: beforeScroll.worstStartupFrameMs,
+      programCountBeforeScroll: beforeScroll.programCount,
+      programCountAfterScroll: afterScroll.programCount,
+      canvasMounts: afterScroll.canvasMounts,
+      beforeScroll, afterScroll,
+    }
+  } finally {
+    await page.close()
+  }
+}
 try {
   for (const quality of ['medium', 'lite']) {
+    const startupMetrics = pass === 'r0' ? await startup(quality) : undefined
     const page = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true })
     const cdp = await page.context().newCDPSession(page)
     await cdp.send('Emulation.setCPUThrottlingRate', { rate: report.cpuThrottleRate })
@@ -70,14 +107,15 @@ try {
     assert.ok(result.peak.calls < 150)
     assert.ok(result.peak.triangles < (quality === 'medium' ? 250_000 : 120_000))
     assert.equal(result.peak.points, quality === 'medium' ? 150 : 0)
-    report.tiers.push({ quality, ...result })
+    report.tiers.push({ quality, startup: startupMetrics, ...result })
     const summary = { ...result }
     delete summary.frames
-    console.log(JSON.stringify({ quality, ...summary }, null, 2))
+    console.log(JSON.stringify({ quality, startup: startupMetrics, ...summary }, null, 2))
     await page.close()
   }
-  await mkdir('docs/review/phase-8', { recursive: true })
-  await writeFile(`docs/review/phase-8/performance-${pass}.json`, JSON.stringify(report, null, 2) + '\n')
+  const output = pass === 'r0' ? 'docs/review/r0/baseline.json' : `docs/review/phase-8/performance-${pass}.json`
+  await mkdir(pass === 'r0' ? 'docs/review/r0' : 'docs/review/phase-8', { recursive: true })
+  await writeFile(output, JSON.stringify(report, null, 2) + '\n')
 } finally {
   await browser.close()
 }

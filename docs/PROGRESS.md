@@ -11,6 +11,7 @@
 - [x] Phase 7 — Art direction, motion, and mobile review
 - [x] Phase 8 — Local release build, bundle, performance measurements, QA, and final captures
   - [ ] Verify physical iOS Safari, Android and desktop frame rates, and the retained Embarko deployment with live share previews
+- [x] R0 — Baseline instrumentation, performance benchmark and shot contact sheet
 
 ## Decisions
 
@@ -32,3 +33,4 @@
 - The art-direction pass uses Medium for the portrait comparison and High for desktop. Wider lenses around the shaft and an upward screen offset at the mobile closing frame keep the sky opening clear of the card.
 - The release inlines the Gate stylesheet, loads the HUD lazily, partitions instanced masonry, and compiles separate stone detail variants for each tier. Medium on touch screens caps pixel ratio at 1.25. The 4× CPU benchmark describes SwiftShader performance; hardware FPS remains pending.
 - The planned Embarko address returned 404 and the dashboard required sign-in. The static output and upload ZIP are ready; deployment and retention remain open.
+- R0 measures actual completed render intervals in a rolling 120-frame window, including the initial Descend-to-render interval. The benchmark retains the warmed debug sweep and adds a normal Gate journey with the quality governor active. Image metrics use linear Rec. 709 luminance, a central four-neighbour Laplacian, and circular hue deviation in degrees, excluding achromatic pixels. The R0 work intentionally retains the existing scene and startup behavior for the baseline.

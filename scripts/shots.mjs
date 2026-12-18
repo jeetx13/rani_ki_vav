@@ -5,7 +5,7 @@ import { chromium } from 'playwright'
 
 const [address = 'http://127.0.0.1:4173/', phase = 'phase-0', pass] = process.argv.slice(2)
 const url = new URL(address)
-if (!['http:', 'https:'].includes(url.protocol) || !/^phase-[0-9]+$/.test(phase) ||
+if (!['http:', 'https:'].includes(url.protocol) || !/^(phase-[0-9]+|r0)$/.test(phase) ||
     (phase === 'phase-7' ? !['before', 'after'].includes(pass) : pass !== undefined)) {
   throw new Error('Usage: npm run shots -- <http(s) URL> [phase-N] [before|after for phase-7]')
 }
@@ -14,7 +14,7 @@ url.searchParams.set('debug', '1')
 if (!url.searchParams.has('p')) url.searchParams.set('p', '0')
 
 const finalSweep = phase === 'phase-8'
-const artSweep = phase === 'phase-7' || finalSweep
+const artSweep = phase === 'phase-7' || finalSweep || phase === 'r0'
 const directory = resolve('docs', 'review', finalSweep ? 'final' : phase, pass ?? '')
 await mkdir(directory, { recursive: true })
 
@@ -42,6 +42,7 @@ const shots = artSweep
 try {
   for (const [width, height] of [[390, 844], [1440, 900]]) {
     const page = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: 1 })
+    page.setDefaultTimeout(90_000)
     for (const [name, progress] of shots) {
       const target = new URL(url)
       if (progress !== null) {

@@ -21,6 +21,27 @@ button {
   font: inherit;
 }
 
+.perf-overlay {
+  position: fixed;
+  right: max(12px, env(safe-area-inset-right));
+  bottom: max(12px, env(safe-area-inset-bottom));
+  z-index: 1000;
+  padding: 8px;
+  color: var(--cream-100);
+  background: #1b120ce8;
+  font: 400 11px/1.4 var(--font-mono);
+  text-align: left;
+}
+
+.perf-overlay pre { margin: 0 0 6px; font: inherit; }
+.perf-overlay button {
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 1px solid var(--gold-300);
+  cursor: pointer;
+}
+
 :focus-visible {
   outline: 2px solid var(--gold-300);
   outline-offset: 4px;

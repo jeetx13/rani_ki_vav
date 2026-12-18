@@ -4,6 +4,7 @@ import {
 import { startDescentAudio, setDescentMuted } from './audio/engine'
 import { gateCopy, statusCopy } from './content/copy'
 import { initialQuality } from './lib/quality'
+import { markDescend, mountPerfOverlay } from './lib/perf'
 import { debug, initDebug, skipGate, syncDebugScroll } from './state/debug'
 import { useStore } from './state/store'
 import { motionPreference, useScrollProgress } from './state/useScrollProgress'
@@ -50,6 +51,7 @@ export default function App() {
   const inExperience = mode === 'experience'
 
   useScrollProgress(inExperience && canScroll && !readingFade && !interactionPaused)
+  useEffect(mountPerfOverlay, [])
 
   const onUnavailable = useCallback((reason: keyof typeof statusCopy = 'readingFallback') => {
     setFallback(reason)
@@ -152,6 +154,7 @@ export default function App() {
 
   function descend(lite = false) {
     if (!ready || inExperience) return
+    markDescend()
     if (lite) useStore.setState({ quality: 'lite' })
     useStore.setState({ mode: 'experience', audioOn: true })
     startDescentAudio()

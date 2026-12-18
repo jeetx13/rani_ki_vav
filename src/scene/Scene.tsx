@@ -1,5 +1,6 @@
 import { addAfterEffect, Canvas, useFrame, useThree } from '@react-three/fiber'
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { connectPerf, perfEnabled } from '../lib/perf'
 import { createQualityGovernor, qualityPixelCap } from '../lib/quality'
 import { useStore } from '../state/store'
 import { motionPreference } from '../state/useScrollProgress'
@@ -11,6 +12,21 @@ function FrameSupport({ debug, still, onContextLost }: { debug: boolean; still: 
   const gl = useThree((state) => state.gl)
   const invalidate = useThree((state) => state.invalidate)
   const govern = useMemo(createQualityGovernor, [])
+  const perf = useRef<ReturnType<typeof connectPerf> | null>(null)
+
+  useLayoutEffect(() => {
+    if (!perfEnabled) return
+    const tracker = connectPerf(gl)
+    perf.current = tracker
+    const after = addAfterEffect(tracker.end)
+    return () => {
+      after()
+      tracker.dispose()
+      perf.current = null
+    }
+  }, [gl])
+
+  useFrame(() => perf.current?.begin(useStore.getState().quality), -100)
 
   useEffect(() => {
     const canvas = gl.domElement

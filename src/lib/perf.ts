@@ -1,0 +1,171 @@
+import type { WebGLRenderer } from 'three'
+import type { Quality } from './quality'
+import { useStore } from '../state/store'
+
+export const perfEnabled = new URLSearchParams(window.location.search).get('perf') === '1'
+
+const samples: number[] = []
+const canvases = new WeakSet<HTMLCanvasElement>()
+let mounts = 0
+let longtasks = 0
+let clickedAt: number | null = null
+let previousFrame: number | null = null
+let firstFastFrame: number | null = null
+let worstStartupFrame: number | null = null
+let gpuMs: number | null = null
+let renderer: WebGLRenderer | null = null
+let tier: Quality | null = null
+
+export function markDescend() {
+  if (!perfEnabled) return
+  clickedAt = performance.now()
+  previousFrame = null
+  firstFastFrame = null
+  worstStartupFrame = null
+  samples.length = 0
+}
+
+export function perfReport() {
+  const sorted = [...samples].sort((a, b) => b - a)
+  const slowest = sorted.slice(0, Math.ceil(sorted.length * .01))
+  const fps = (frames: number[]) => frames.length
+    ? 1000 * frames.length / frames.reduce((sum, ms) => sum + ms, 0)
+    : null
+  return {
+    fpsAverage: fps(samples), fps1PercentLow: fps(slowest),
+    frameMs: samples.at(-1) ?? null, gpuMs,
+    sampleCount: samples.length,
+    drawCalls: renderer?.info.render.calls ?? null,
+    triangles: renderer?.info.render.triangles ?? null,
+    pixelRatio: renderer?.getPixelRatio() ?? null,
+    canvasSize: renderer ? [renderer.domElement.width, renderer.domElement.height] : null,
+    tier, longtasks, canvasMounts: mounts,
+    descendToFirstUnder40Ms: firstFastFrame,
+    worstStartupFrameMs: worstStartupFrame,
+    programCount: renderer?.info.programs?.length ?? null,
+    cameraProgress: useStore.getState().smooth,
+  }
+}
+
+declare global {
+  interface Window {
+    __rkvPerf?: typeof perfReport
+  }
+}
+
+// The query uses the renderer's existing WebGL2 context.
+export function connectPerf(gl: WebGLRenderer) {
+  renderer = gl
+  if (!canvases.has(gl.domElement)) {
+    canvases.add(gl.domElement)
+    mounts++
+  }
+  const context = gl.getContext() as WebGL2RenderingContext
+  const extension = context.getExtension('EXT_disjoint_timer_query_webgl2') as {
+    TIME_ELAPSED_EXT: number; GPU_DISJOINT_EXT: number
+  } | null
+  const pending: WebGLQuery[] = []
+  let active: WebGLQuery | null = null
+  let rendered = false
+  gpuMs = null
+
+  return {
+    begin(quality: Quality) {
+      tier = quality
+      rendered = true
+      if (!extension || context.isContextLost()) return
+      if (context.getParameter(extension.GPU_DISJOINT_EXT)) {
+        for (const query of pending.splice(0)) context.deleteQuery(query)
+        gpuMs = null
+      } else {
+        while (pending.length && context.getQueryParameter(pending[0], context.QUERY_RESULT_AVAILABLE)) {
+          const query = pending.shift()!
+          gpuMs = Number(context.getQueryParameter(query, context.QUERY_RESULT)) / 1e6
+          context.deleteQuery(query)
+        }
+      }
+      if (pending.length < 8) {
+        active = context.createQuery()
+        if (active) context.beginQuery(extension.TIME_ELAPSED_EXT, active)
+      }
+    },
+    end() {
+      if (!rendered) return
+      rendered = false
+      if (extension && active) {
+        context.endQuery(extension.TIME_ELAPSED_EXT)
+        pending.push(active)
+        active = null
+      }
+      const now = performance.now()
+      const start = previousFrame ?? clickedAt
+      if (start !== null && now > start) {
+        const ms = now - start
+        samples.push(ms)
+        if (samples.length > 120) samples.shift()
+        if (clickedAt !== null) {
+          if (start < clickedAt + 3000) worstStartupFrame = Math.max(worstStartupFrame ?? 0, ms)
+          if (firstFastFrame === null && ms < 40) firstFastFrame = now - clickedAt
+        }
+      }
+      previousFrame = now
+    },
+    dispose() {
+      if (extension && active) {
+        context.endQuery(extension.TIME_ELAPSED_EXT)
+        context.deleteQuery(active)
+      }
+      for (const query of pending) context.deleteQuery(query)
+      if (renderer === gl) renderer = null
+    },
+  }
+}
+
+export function mountPerfOverlay() {
+  if (!perfEnabled) return
+  window.__rkvPerf = perfReport
+  let observer: PerformanceObserver | undefined
+  if (typeof PerformanceObserver !== 'undefined' && PerformanceObserver.supportedEntryTypes.includes('longtask')) {
+    observer = new PerformanceObserver((list) => { longtasks += list.getEntries().length })
+    observer.observe({ type: 'longtask', buffered: true })
+  }
+  const overlay = document.createElement('aside')
+  overlay.className = 'perf-overlay'
+  const metrics = document.createElement('pre')
+  const copy = document.createElement('button')
+  copy.type = 'button'
+  copy.textContent = 'Copy report'
+  copy.onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(JSON.stringify(perfReport(), null, 2))
+      copy.textContent = 'Copied'
+    } catch {
+      copy.textContent = 'Copy failed'
+    }
+  }
+  overlay.append(metrics, copy)
+  document.body.append(overlay)
+
+  const fmt = (value: number | null) => value === null ? 'n/a' : value.toFixed(1)
+  function update() {
+    const r = perfReport()
+    metrics.textContent = [
+      `FPS avg / 1% low  ${fmt(r.fpsAverage)} / ${fmt(r.fps1PercentLow)}`,
+      `Frame / GPU ms    ${fmt(r.frameMs)} / ${fmt(r.gpuMs)}`,
+      `Draws / triangles ${r.drawCalls ?? 'n/a'} / ${r.triangles ?? 'n/a'}`,
+      `DPR / canvas      ${fmt(r.pixelRatio)} / ${r.canvasSize?.join('×') ?? 'n/a'}`,
+      `Tier              ${r.tier ?? 'n/a'}`,
+      `Longtasks         ${r.longtasks}`,
+      `Canvas mounts     ${r.canvasMounts}`,
+      `Descend → <40 ms  ${fmt(r.descendToFirstUnder40Ms)} ms`,
+    ].join('\n')
+  }
+  update()
+  const interval = window.setInterval(update, 250)
+  return () => {
+    clearInterval(interval)
+    observer?.disconnect()
+    overlay.remove()
+    delete window.__rkvPerf
+  }
+}
