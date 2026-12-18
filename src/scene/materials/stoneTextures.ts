@@ -13,7 +13,7 @@ const linearBytes = Uint8Array.from({ length: 256 }, (_, byte) => {
 })
 
 // Periodic value fields are generated on the CPU and sampled only while baking.
-function field(width: number, height: number, seed: number) {
+export function field(width: number, height: number, seed: number) {
   const cells = new Float32Array(width * height)
   let state = seed
   for (let i = 0; i < cells.length; i++) {

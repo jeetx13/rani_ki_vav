@@ -184,6 +184,9 @@ const fragmentShader = /* glsl */`
       lit = carving*mix(.60,1.0,uNicheLight);
     }
     lit = mix(lit, stone*(.60 + .16*sun*uSunIntensity), ground);
+    // Split the warm incident light from the muted cool occluded masonry.
+    float shadowGrade = smoothstep(.14,.83,(1.-visibility)*.77+(1.-ao)*.36)*(.28+.72*dry);
+    lit = mix(lit*vec3(1.04,.99,.94),lit*vec3(.44,1.03,1.35),shadowGrade*.84);
     lit = mix(lit, fogColor, fog*.91);
     float haze = smoothstep(10.,44.,distanceToEye) * smoothstep(.16,.36,uProgress) * inside * (1.0-.84*bore);
     lit = mix(lit, fogColor, haze*.74);

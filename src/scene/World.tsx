@@ -25,6 +25,7 @@ import { createSkyMaterial } from './Sky'
 import StoneBatch, { partitionMasonry } from './StoneBatch'
 import { aimSun } from './Sun'
 import { tankBlocks } from './Tank'
+import { createTerrain } from './Terrain'
 import Water from './Water'
 
 const up = new Vector3(0, 1, 0)
@@ -67,6 +68,7 @@ export default function World({ plan, debug, lighting }: { plan: FramePlan; debu
     const noise = createNoiseTexture()
     return {
       noise, sky: createSkyMaterial(zenith || palette.skyZenith, noise),
+      terrain: createTerrain(lighting.medium),
       box: new BoxGeometry(), cutStone: new RoundedBoxGeometry(1, 1, 1, 1, .042), sun: new Vector3(),
       cone: new CylinderGeometry(beamShape.topRadius, beamShape.baseRadius, beamShape.length, 32),
       tankCone: new CylinderGeometry(tankBeam.topRadius, tankBeam.baseRadius, tankBeam.length, 28),
@@ -80,7 +82,7 @@ export default function World({ plan, debug, lighting }: { plan: FramePlan; debu
       entryDust: createDustGeometry(290, 77),
       bayDust: createDustGeometry(160, 783),
     }
-  }, [])
+  }, [lighting])
 
   useEffect(() => () => {
     const { dust } = resource
@@ -128,6 +130,7 @@ export default function World({ plan, debug, lighting }: { plan: FramePlan; debu
       variants[quality].uniforms.uSunVolumeA.value = lighting[quality].sun[key]
       variants[quality].uniforms.uSunVolumeB.value = lighting[quality].sun[key + 1]
     }
+    resource.terrain.update(direction, key, uniforms.uSunBlend.value)
 
     dome.current?.position.copy(camera.position)
     sky.uniforms.uSun.value.copy(direction)
@@ -157,6 +160,8 @@ export default function World({ plan, debug, lighting }: { plan: FramePlan; debu
 
   return (
     <>
+      <primitive object={resource.terrain.ground} />
+      <primitive object={resource.terrain.cards} />
       <mesh ref={dome} frustumCulled={false} renderOrder={100}>
         <sphereGeometry args={[175, 32, 20]} />
         <primitive object={resource.sky} attach="material" />
