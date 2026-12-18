@@ -69,7 +69,11 @@ export function createShaftMaterial(origin: readonly [number, number, number], s
         float radius = mix(uRadius,uTip,clamp(height/uLength,0.,1.));
         float radial = length(center-uAxis*height)/radius;
         float core = pow(max(0.,1.-radial),2.45);
-        float endpoints = smoothstep(-.85,1.0,height)*(1.0-smoothstep(.70,1.,height/uLength));
+        float endpoints = smoothstep(0.,1.12,height)*(1.0-smoothstep(.70,1.,height/uLength));
+        float surfaceHeight = dot(offset,uAxis);
+        // Fade the proxy itself at both ends. The closest point on the ray can
+        // still be in the bright core when the ray leaves through an end cap.
+        endpoints *= smoothstep(0.,1.5,surfaceHeight)*(1.0-smoothstep(.88,1.,surfaceHeight/uLength));
         float nearFade = smoothstep(.18,2.0,length(center+uOrigin-cameraPosition));
         float mask = core*endpoints*nearFade*uOpacity*uStrength;
         if (mask <= .0001) discard;

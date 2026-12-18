@@ -68,9 +68,9 @@ export default function World({ plan, debug, lighting }: { plan: FramePlan; debu
     return {
       noise, sky: createSkyMaterial(zenith || palette.skyZenith, noise),
       box: new BoxGeometry(), cutStone: new RoundedBoxGeometry(1, 1, 1, 1, .042), sun: new Vector3(),
-      cone: new CylinderGeometry(beamShape.topRadius, beamShape.baseRadius, beamShape.length, 32, 1, true),
-      tankCone: new CylinderGeometry(tankBeam.topRadius, tankBeam.baseRadius, tankBeam.length, 28, 1, true),
-      wellCone: new CylinderGeometry(wellBeam.topRadius, wellBeam.baseRadius, wellBeam.length, 38, 1, true),
+      cone: new CylinderGeometry(beamShape.topRadius, beamShape.baseRadius, beamShape.length, 32),
+      tankCone: new CylinderGeometry(tankBeam.topRadius, tankBeam.baseRadius, tankBeam.length, 28),
+      wellCone: new CylinderGeometry(wellBeam.topRadius, wellBeam.baseRadius, wellBeam.length, 38),
       shaft: createShaftGeometry(),
       entryLight: createShaftMaterial(entranceAnchor, .88, noise),
       bayLight: createShaftMaterial(pavilionAnchor, .84, noise),
