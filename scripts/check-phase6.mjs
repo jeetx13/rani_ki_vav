@@ -31,6 +31,7 @@ try {
   await page.goto(target('?debug=1&skipGate=1&quality=medium&p=.88'))
   const stage = page.locator('.descent__stage canvas[data-draw-calls]')
   await stage.waitFor()
+  const originalCanvas = await stage.elementHandle()
   const depth = await page.evaluate(() => Math.round(window.__rkv.state().maxDepth))
   assert.ok(depth >= 24)
   await page.evaluate(() => window.__rkv.setProgress(1))
@@ -61,7 +62,10 @@ try {
   await page.getByRole('link', { name: 'Reading mode' }).click()
   await page.locator('.reading--overlay').waitFor()
   assert.equal(await stage.count(), 1)
-  await stage.waitFor({ state: 'detached' })
+  await page.locator('.reading:not(.reading--overlay)').waitFor()
+  await page.locator('#scroll[aria-hidden=true][inert]').waitFor({ state: 'attached' })
+  assert.equal(await originalCanvas.evaluate((canvas) => canvas === document.querySelector('.descent__stage canvas')), true)
+  assert.equal(await page.locator('.descent__experience').evaluate((node) => getComputedStyle(node).opacity), '0')
   await page.waitForFunction(() => document.activeElement.id === 'reading-title')
   assert.equal(await page.locator('.reading__act').count(), 6)
   assert.equal(await page.locator('.reading__caption').count(), 11)
@@ -73,6 +77,7 @@ try {
   assert.equal(new URL(page.url()).hash, '#reading-sources')
   await page.getByRole('link', { name: 'Replay' }).click()
   await page.getByRole('button', { name: 'Descend' }).waitFor()
+  assert.equal(await originalCanvas.evaluate((canvas) => canvas === document.querySelector('.descent__stage canvas')), true)
   await page.keyboard.press('Tab')
   assert.equal(await page.evaluate(() => getComputedStyle(document.activeElement).outlineWidth), '2px')
 
@@ -122,7 +127,8 @@ try {
     canvas.getContext('webgl2').getExtension('WEBGL_lose_context').loseContext()
   })
   await page.getByRole('status').filter({ hasText: 'lost its connection' }).waitFor()
-  assert.equal(await page.locator('.descent__stage canvas').count(), 0)
+  await page.locator('#scroll[aria-hidden=true][inert]').waitFor({ state: 'attached' })
+  assert.equal(await page.locator('.descent__stage canvas').count(), 1)
   assert.deepEqual(errors, [])
 
   for (const [throws, message] of [[false, 'could not start WebGL2'], [true, '3D scene is unavailable']]) {
