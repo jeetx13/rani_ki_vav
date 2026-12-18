@@ -52,6 +52,8 @@ export default function App() {
   const [fallback, setFallback] = useState<keyof typeof statusCopy>()
   const restoreGateFocus = useRef(false)
   const inExperience = mode === 'experience'
+  const liveGate = mode === 'gate' && ready
+  const hudActive = inExperience && canScroll
 
   useScrollProgress(inExperience && canScroll && !readingFade && !interactionPaused)
   useEffect(() => {
@@ -209,7 +211,7 @@ export default function App() {
             aria-hidden={mode === 'reading' || undefined}
             ref={(node) => { node?.toggleAttribute('inert', readingFade || mode === 'reading') }}>
             {(sceneLoaded || inExperience) && (
-              <div className={`descent__experience${readingFade ? ' descent__experience--leaving' : ''}${!inExperience || !ready ? ' descent__experience--hidden' : ''}`}>
+              <div className={`descent__experience${readingFade ? ' descent__experience--leaving' : ''}${(!inExperience && !liveGate) || !ready ? ' descent__experience--hidden' : ''}`}>
                 <div className="descent__stage" aria-hidden="true">
                   {sceneLoaded && (
                     <Suspense fallback={null}>
@@ -218,8 +220,10 @@ export default function App() {
                     </Suspense>
                   )}
                 </div>
-                {inExperience && ready && canScroll && (
-                  <Suspense fallback={null}><Hud focusOnMount={!skipGate} /></Suspense>
+                {ready && (inExperience || liveGate) && (
+                  <div hidden={!hudActive}>
+                    <Suspense fallback={null}><Hud active={hudActive} focusOnMount={!skipGate} /></Suspense>
+                  </div>
                 )}
               </div>
             )}

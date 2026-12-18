@@ -20,16 +20,17 @@ import SunSlider from './SunSlider'
 import { useDetailPanel } from './useDetailPanel'
 import '../styles/hud.css'
 
-export default function Hud({ focusOnMount }: { focusOnMount: boolean }) {
+export default function Hud({ active, focusOnMount }: { active: boolean; focusOnMount: boolean }) {
   const audioOn = useStore((state) => state.audioOn)
   const grade = useStore(({ smooth }) => smooth < .087 ? 'plateau' : 'inside')
-  const auto = useAutoDescent(autoplay)
+  const auto = useAutoDescent(autoplay, active)
   const { replaying, replay } = useReplay()
   const detail = useDetailPanel()
   const heading = useRef<HTMLDivElement>(null)
   const [scrollHint, setScrollHint] = useState(true)
 
   useEffect(() => {
+    if (!active) return
     if (focusOnMount) heading.current?.focus({ preventScroll: true })
     let timer: ReturnType<typeof setTimeout> | undefined
     function scrolled() {
@@ -42,7 +43,7 @@ export default function Hud({ focusOnMount }: { focusOnMount: boolean }) {
       window.removeEventListener('scroll', scrolled)
       clearTimeout(timer)
     }
-  }, [focusOnMount])
+  }, [active, focusOnMount])
 
   function toggleSound() {
     setDescentMuted(audioOn)
@@ -73,7 +74,7 @@ export default function Hud({ focusOnMount }: { focusOnMount: boolean }) {
       <Closing replaying={replaying} onSources={() => detail.open('sources')} onAbout={() => detail.open('about')}
         onShare={() => detail.open('share')}
         onReplay={() => { auto.stop(); heading.current?.focus({ preventScroll: true }); replay() }} />
-      <div className="hud__sun hud__enter"><SunSlider showHint={!skipGate} /></div>
+      <div className="hud__sun hud__enter"><SunSlider showHint={active && !skipGate} /></div>
       <div className="hud__scroll hud__enter" aria-hidden="true">
         <div data-visible={scrollHint}><Icon><path d="M12 4v15m-5-5 5 5 5-5" /></Icon></div>
       </div>

@@ -63,7 +63,29 @@ button {
   padding: max(64px, env(safe-area-inset-top)) max(24px, env(safe-area-inset-right)) max(96px, env(safe-area-inset-bottom)) max(24px, env(safe-area-inset-left));
   overflow: hidden;
   text-align: center;
+}
+
+.gate::before {
+  position: absolute;
+  z-index: -3;
+  inset: 0;
   background: radial-gradient(120% 80% at 50% 110%, #3a2a1e 0%, #2b1d14 55%, #1b120c 100%);
+  content: '';
+}
+
+.gate::before,
+.gate::after,
+.gate__shaft,
+.gate__threshold {
+  transition: opacity calc(700ms * var(--motion-factor)) var(--ease-in-out);
+}
+
+.gate--live::before,
+.gate--live::after,
+.gate--live .gate__shaft,
+.gate--live .gate__threshold {
+  animation: none;
+  opacity: 0;
 }
 
 .gate::after {
@@ -105,8 +127,24 @@ button {
 }
 
 .gate__content {
+  position: relative;
+  isolation: isolate;
   width: min(100%, 40rem);
 }
+
+.gate__content::before {
+  position: absolute;
+  z-index: -1;
+  inset: -56px -64px;
+  background: radial-gradient(ellipse, #1b120cd9 0%, #1b120c88 42%, transparent 76%);
+  opacity: 0;
+  content: '';
+  transition: opacity calc(700ms * var(--motion-factor)) var(--ease-in-out);
+  pointer-events: none;
+}
+
+.gate--live .gate__content::before { opacity: 1; }
+.gate--live .gate__note { color: var(--umber-950); text-shadow: 0 0 14px var(--sand-100); }
 
 .gate h1 {
   margin: 0;
@@ -185,6 +223,7 @@ button {
   bottom: max(72px, calc(env(safe-area-inset-bottom) + 24px));
   left: 24px;
   margin: 0;
+  transition: color calc(700ms * var(--motion-factor)) var(--ease-in-out);
 }
 
 @media (min-width: 768px) {
@@ -370,10 +409,6 @@ button {
 
 .descent__stage {
   background: radial-gradient(ellipse at 49% 28%, var(--umber-800), var(--umber-950) 78%);
-}
-
-.descent__experience:not(.descent__experience--hidden) .descent__stage {
-  animation: gate-appear calc(900ms * var(--motion-factor)) var(--ease-out) both;
 }
 
 .descent__stage::after {

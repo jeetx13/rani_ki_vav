@@ -1,7 +1,6 @@
 import { useLayoutEffect, useRef } from 'react'
 import { captions, closingCopy, gateCopy, nicheCards, readingActs, statusCopy } from '../content/copy'
 import { factNotes } from '../content/facts'
-import { drawSection, sectionLayout } from '../lib/shareCard'
 import Sources from './Sources'
 
 export default function ListView({ fallback, overlay }: { fallback?: keyof typeof statusCopy; overlay: boolean }) {
@@ -9,8 +8,12 @@ export default function ListView({ fallback, overlay }: { fallback?: keyof typeo
   const illustration = useRef<HTMLCanvasElement>(null)
 
   useLayoutEffect(() => {
-    const ctx = illustration.current?.getContext('2d')
-    if (ctx) drawSection(ctx, sectionLayout(20, 30, 10, 0), false)
+    let alive = true
+    void import('../lib/shareCard').then(({ drawSection, sectionLayout }) => {
+      const ctx = alive ? illustration.current?.getContext('2d') : null
+      if (ctx) drawSection(ctx, sectionLayout(20, 30, 10, 0), false)
+    })
+    return () => { alive = false }
   }, [])
 
   useLayoutEffect(() => {

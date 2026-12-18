@@ -10,7 +10,7 @@ type GateProps = {
 
 export default function Gate({ onDescend, ready, leaving, progress = 0 }: GateProps) {
   return (
-    <section className={`gate${leaving ? ' gate--leaving' : ''}`} aria-labelledby="gate-title">
+    <section className={`gate${ready ? ' gate--live' : ''}${leaving ? ' gate--leaving' : ''}`} aria-labelledby="gate-title">
       <div className="gate__shaft" aria-hidden="true" />
       <div className="gate__threshold" aria-hidden="true" />
       <div className="gate__content">

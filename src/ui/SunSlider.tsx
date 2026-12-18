@@ -9,6 +9,8 @@ export default function SunSlider({ showHint }: { showHint: boolean }) {
   const sun = useStore((state) => state.sun)
   const [hint, setHint] = useState(showHint && !hasShownHint)
 
+  useEffect(() => { setHint(showHint && !hasShownHint) }, [showHint])
+
   useEffect(() => {
     if (!hint) return
     const hide = window.setTimeout(() => {

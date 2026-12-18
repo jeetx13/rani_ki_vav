@@ -4,7 +4,7 @@ import { scrollRange } from './progress'
 import { useStore } from './store'
 import { motionPreference } from './useScrollProgress'
 
-export function useAutoDescent(startAutomatically: boolean) {
+export function useAutoDescent(startAutomatically: boolean, enabled = true) {
   const [active, setActive] = useState(startAutomatically && !motionPreference.matches)
   const [reduced, setReduced] = useState(motionPreference.matches)
 
@@ -18,7 +18,7 @@ export function useAutoDescent(startAutomatically: boolean) {
   }, [])
 
   useEffect(() => {
-    if (!active || reduced) return
+    if (!enabled || !active || reduced) return
     const initial = useStore.getState().progress
     const start = performance.now() - autoTimeAt(initial) * 75_000
     let frame = 0
@@ -53,7 +53,7 @@ export function useAutoDescent(startAutomatically: boolean) {
       unsubscribe()
       cancelEvents.forEach((event) => window.removeEventListener(event, cancel))
     }
-  }, [active, reduced])
+  }, [active, enabled, reduced])
 
   return { active, reduced, stop: () => setActive(false), toggle: () => setActive((current) => !current) }
 }

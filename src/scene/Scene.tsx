@@ -13,6 +13,7 @@ import World from './World'
 
 const warmPoses = [0, .2, .45, .7, .88]
 const idleInterval = 1000 / 30
+const gateInterval = 1000 / 12
 const inputEvents = ['scroll', 'wheel', 'pointermove', 'pointerdown', 'touchstart', 'keydown', 'input', 'change'] as const
 const handheld = window.matchMedia('(pointer: coarse)').matches
 const capFor = (quality: FramePlan['quality']) => Math.max(1, Math.min(window.devicePixelRatio, qualityPixelCap(quality, handheld)))
@@ -45,6 +46,7 @@ function FrameSupport({ plan, debug, onContextLost, onReady, onProgress, onFailu
     let animationTime = 0
     let transitionUntil = 0
     let gateNeedsFrame = false
+    let gateFreezeUntil = 0
     let ratio = gl.getPixelRatio()
     let governor: ReturnType<typeof createQualityGovernor> | undefined
     const directToneMapping = gl.toneMapping
@@ -91,12 +93,14 @@ function FrameSupport({ plan, debug, onContextLost, onReady, onProgress, onFailu
         transitionUntil = 0
         lastRendered = 0
       }
-      const demand = motionPreference.matches || (debug && state.audioStatus === 'idle') || state.mode === 'gate'
-      const active = !demand && now - lastInput < 1500
+      const gate = state.mode === 'gate'
+      const demand = motionPreference.matches || (debug && state.audioStatus === 'idle')
+      const active = !gate && !demand && now - lastInput < 1500
       if (!demand && active !== previousActive) governor?.reset(now)
       previousActive = active
       const elapsed = lastRendered ? now - lastRendered : 0
-      if ((demand && !dirty) || (!demand && !active && !dirty && elapsed < idleInterval)) {
+      if ((gate && !gateNeedsFrame && (now < gateFreezeUntil || (!demand && elapsed < gateInterval))) ||
+          (demand && !dirty) || (!demand && !active && !dirty && elapsed < (gate ? gateInterval : idleInterval))) {
         if (!demand) schedule()
         return
       }
@@ -119,18 +123,23 @@ function FrameSupport({ plan, debug, onContextLost, onReady, onProgress, onFailu
       lastRendered = now
       animationTime += elapsed / 1000
       render(animationTime)
-      if (state.mode === 'gate') {
+      if (gate) {
+        // The live Gate breathes without accumulating GPU work during a gesture.
         drainGPU()
-        gateNeedsFrame = false
-        onReady()
+        if (gateNeedsFrame) {
+          gateNeedsFrame = false
+          onReady()
+        }
       }
       if (!demand) schedule()
     }
 
-    function activity() {
+    function activity(event?: Event) {
       lastInput = performance.now()
       dirty = true
-      if (!plan.warming && useStore.getState().mode === 'experience') schedule()
+      const mode = useStore.getState().mode
+      if (mode === 'gate' && (event?.type === 'pointerdown' || event?.type === 'keydown')) gateFreezeUntil = lastInput + 1200
+      if (!plan.warming && mode !== 'reading') schedule()
     }
 
     function visibility() {
@@ -200,6 +209,10 @@ function FrameSupport({ plan, debug, onContextLost, onReady, onProgress, onFailu
       onProgress(1)
       onReady()
       if (useStore.getState().mode === 'experience') activity()
+      else if (!motionPreference.matches && !debug) {
+        dirty = false
+        schedule()
+      }
     }
 
     const canvas = gl.domElement
