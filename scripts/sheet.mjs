@@ -6,10 +6,10 @@ import { imageMetrics } from './image-metrics.mjs'
 
 const address = process.argv[2] ?? 'http://127.0.0.1:4173/'
 const phase = process.argv[3] ?? 'r2'
-if (!['r0', 'r1', 'r2'].includes(phase)) throw new Error('Expected r0, r1 or r2')
+if (!/^(r[0123]|r[45][ab]|p3|release-2\.1)$/.test(phase)) throw new Error('Expected a review phase')
 const directory = resolve('docs/review', phase)
 const reference = address === '--reference'
-const source = reference ? resolve('docs/review', phase === 'r2' ? 'r1' : phase === 'r1' ? 'r0' : 'final') : directory
+const source = reference ? resolve('docs/review', process.argv[4] ?? (phase === 'r2' ? 'r1' : phase === 'r1' ? 'r0' : 'final')) : directory
 const prefix = reference ? 'before-' : ''
 if (!reference) execFileSync(process.execPath, ['scripts/shots.mjs', address, phase], { stdio: 'inherit' })
 

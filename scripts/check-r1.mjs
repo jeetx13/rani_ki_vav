@@ -4,6 +4,7 @@ import { mkdir, writeFile } from 'node:fs/promises'
 import { chromium } from 'playwright'
 
 const address = process.argv[2] ?? 'http://127.0.0.1:4173/'
+const directory = process.argv[3] ?? 'docs/review/r1'
 const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] })
 const report = {}
 
@@ -88,8 +89,8 @@ try {
   assert.equal(await page.evaluate(() => window.__rkvPerf().canvasMounts), 1)
   report.scheduling = { idle, hiddenFramesIn800Ms: hiddenFrames, resumed: true, canvasMountsAfterReading: 1 }
   assert.deepEqual(errors, [])
-  await mkdir('docs/review/r1', { recursive: true })
-  await writeFile('docs/review/r1/stability.json', JSON.stringify(report, null, 2) + '\n')
+  await mkdir(directory, { recursive: true })
+  await writeFile(`${directory}/stability.json`, JSON.stringify(report, null, 2) + '\n')
   console.log(JSON.stringify(report, null, 2))
 } finally {
   await browser.close()

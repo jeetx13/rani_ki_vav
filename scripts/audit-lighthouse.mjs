@@ -4,6 +4,7 @@ import { chromium } from 'playwright'
 
 const address = process.argv[2] ?? 'http://127.0.0.1:4173/'
 const pass = process.argv[3] ?? 'after'
+const directory = process.argv[4] ?? 'docs/review/phase-8'
 if (!['before', 'after'].includes(pass)) throw new Error('Expected before or after')
 const port = 9228
 const chrome = await chromium.launch({
@@ -18,10 +19,10 @@ try {
     formFactor: 'mobile',
   })
   if (!result || result.lhr.runtimeError) throw new Error(JSON.stringify(result?.lhr.runtimeError))
-  await mkdir('docs/review/phase-8', { recursive: true })
+  await mkdir(directory, { recursive: true })
   const [json, html] = result.report
-  await writeFile(`docs/review/phase-8/lighthouse-${pass}.json`, json)
-  await writeFile(`docs/review/phase-8/lighthouse-${pass}.html`, html)
+  await writeFile(`${directory}/lighthouse-${pass}.json`, json)
+  await writeFile(`${directory}/lighthouse-${pass}.html`, html)
   const { categories, audits, configSettings } = result.lhr
   console.log(JSON.stringify({
     scores: Object.fromEntries(Object.entries(categories).map(([key, item]) => [key, Math.round(item.score * 100)])),

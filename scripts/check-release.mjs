@@ -6,6 +6,7 @@ import { gzipSync } from 'node:zlib'
 import { chromium } from 'playwright'
 
 const address = new URL(process.argv[2] ?? 'http://127.0.0.1:4173/')
+const directory = process.argv[3] ?? 'docs/review/phase-8'
 const browser = await chromium.launch({ args: ['--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] })
 const assets = await readdir('dist/assets')
 assert.ok(!assets.some((name) => name.endsWith('.map')))
@@ -133,8 +134,8 @@ try {
   assert.ok(responses.some((file) => /assets\/Scene-/.test(file)))
   report.relativeMount = { url: mount.href, requests: responses, missingStatus: 404 }
   await nested.close()
-  await mkdir('docs/review/phase-8', { recursive: true })
-  await writeFile('docs/review/phase-8/release-check.json', JSON.stringify(report, null, 2) + '\n')
+  await mkdir(directory, { recursive: true })
+  await writeFile(`${directory}/release-check.json`, JSON.stringify(report, null, 2) + '\n')
   console.log(JSON.stringify({ firstContentfulPaint: timings.paints['first-contentful-paint'],
     sceneStart: timings.sceneStart, gateRaw, gateCompressed, lazyGzip, keyboard: report.keyboard, nested: 'passed' }, null, 2))
 } finally {
