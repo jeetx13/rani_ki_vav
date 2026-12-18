@@ -4,6 +4,8 @@ import { BoxGeometry, CylinderGeometry, Group, Mesh, Points, Vector3 } from 'thr
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js'
 import { damp } from '../lib/damp'
 import type { FramePlan } from './frame'
+import type { SceneLighting } from './lighting'
+import { qualityTiers } from '../lib/quality'
 import { useStore } from '../state/store'
 import { motionPreference } from '../state/useScrollProgress'
 import { bracketBlocks } from './Brackets'
@@ -30,7 +32,7 @@ const dustCounts = { high: 450, medium: 150, lite: 0 }
 const squareBatches = [plateauBlocks, ...partitionMasonry(stairBlocks), ...partitionMasonry(wallBlocks)]
 const roundedBatches = [...partitionMasonry(pavilionBlocks), ...partitionMasonry(recessBlocks)]
 
-export default function World({ plan, debug }: { plan: FramePlan; debug: boolean }) {
+export default function World({ plan, debug, lighting }: { plan: FramePlan; debug: boolean; lighting: SceneLighting }) {
   const entrance = useRef<Group>(null)
   const pavilion = useRef<Group>(null)
   const tankColumn = useRef<Group>(null)
@@ -39,15 +41,18 @@ export default function World({ plan, debug }: { plan: FramePlan; debug: boolean
   const sunValue = useRef(useStore.getState().sun)
   const variants = useMemo(() => {
     const textures = createStoneTextures()
-    const high = createStoneMaterial(entranceAnchor, pavilionAnchor, 'high', textures.high)
-    const medium = createStoneMaterial(entranceAnchor, pavilionAnchor, 'medium', textures.medium)
-    const lite = createStoneMaterial(entranceAnchor, pavilionAnchor, 'lite', textures.lite)
+    const high = createStoneMaterial('high', textures.high, lighting.high)
+    const medium = createStoneMaterial('medium', textures.medium, lighting.medium)
+    const lite = createStoneMaterial('lite', textures.lite, lighting.lite)
     // Animated lighting uniforms are shared, texture samplers belong to each tier.
     for (const material of [medium, lite]) {
-      material.uniforms = { ...high.uniforms, uAlbedo: material.uniforms.uAlbedo, uReliefMap: material.uniforms.uReliefMap }
+      const local = material.uniforms
+      material.uniforms = { ...high.uniforms, uAlbedo: local.uAlbedo, uReliefMap: local.uReliefMap,
+        uAoVolume: local.uAoVolume, uSunVolumeA: local.uSunVolumeA, uSunVolumeB: local.uSunVolumeB,
+        uLightInvSize: local.uLightInvSize, uLightStep: local.uLightStep }
     }
     return { high, medium, lite }
-  }, [])
+  }, [lighting])
   const stone = variants.high
   useEffect(() => () => {
     variants.high.uniforms.uMacro.value.dispose()
@@ -117,6 +122,12 @@ export default function World({ plan, debug }: { plan: FramePlan; debug: boolean
     uniforms.uSun.value.copy(direction)
     uniforms.uSunIntensity.value = grade.sunIntensity
     uniforms.uProgress.value = smooth
+    const key = Math.min(3, Math.floor(sunValue.current / 25))
+    uniforms.uSunBlend.value = sunValue.current / 25 - key
+    for (const quality of qualityTiers) {
+      variants[quality].uniforms.uSunVolumeA.value = lighting[quality].sun[key]
+      variants[quality].uniforms.uSunVolumeB.value = lighting[quality].sun[key + 1]
+    }
 
     dome.current?.position.copy(camera.position)
     sky.uniforms.uSun.value.copy(direction)

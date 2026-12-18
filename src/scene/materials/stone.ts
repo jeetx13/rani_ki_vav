@@ -1,6 +1,7 @@
 import { Color, ShaderMaterial, Vector3 } from 'three'
 import type { Quality } from '../../lib/quality'
-import { pavilions, pavilionScale, shaft } from '../layout'
+import { shaft } from '../layout'
+import type { LightTextures } from '../lighting'
 import { palette } from '../palette'
 import type { StoneTextureSet } from './stoneTextures'
 
@@ -34,8 +35,9 @@ const fragmentShader = /* glsl */`
   varying vec3 vNormal;
   varying float vBlockClass;
   uniform sampler2D uAlbedo, uReliefMap, uMacro;
-  uniform vec3 uSand, uMid, uUmber, uPlateau, uAmbient, uFog, uSun, uEntryBeam, uBayBeam;
-  uniform vec3 uRoofs[4];
+  uniform highp sampler3D uAoVolume, uSunVolumeA, uSunVolumeB;
+  uniform vec3 uSand, uMid, uUmber, uPlateau, uAmbient, uFog, uSun, uLightInvSize;
+  uniform float uLightStep, uSunBlend;
   uniform vec2 uWell;
   uniform vec3 uNicheTarget, uReliefGold;
   uniform float uRelief, uPanelSide, uNicheLight;
@@ -46,31 +48,20 @@ const fragmentShader = /* glsl */`
     return fract((p.x + p.y) * p.z);
   }
 
-  float roofShadow(vec3 p, vec3 roof, vec2 slope, float reciprocalSunY) {
-    float y = roof.x, from = roof.y, to = roof.z;
-    if (p.y >= y) return 0.0;
-    float t = (y-p.y)*reciprocalSunY;
-    vec2 hit = p.xz+slope*(y-p.y);
-    if (hit.x < from-.22 || hit.x > to+.22 || abs(hit.y) > 4.45) return 0.0;
-    float mask = smoothstep(from-.22, from+.15, hit.x) * (1.0-smoothstep(to-.15,to+.22,hit.x));
-    float atSides = smoothstep(1.86,2.18,abs(hit.y));
-    float atEnds = 1.0-smoothstep(.57,.88,min(abs(hit.x-from-.5),abs(hit.x-to+.5)));
-    mask *= (1.0-smoothstep(3.7,4.45,abs(hit.y))) * max(atSides,atEnds);
-    return mask*smoothstep(.03,.27,t);
-  }
-
-  float beamPool(vec3 p, vec3 base, float radius) {
-    vec3 offset = p-base;
-    if (abs(offset.x) > 10.0 || abs(offset.z) > 10.0) return 0.0;
-    float height = dot(offset,uSun);
-    if (abs(height) >= 7.0) return 0.0;
-    float radial = length(offset-height*uSun);
-    return (1.0-smoothstep(radius*.42,radius,radial)) * (1.0-smoothstep(2.0,7.0,abs(height)));
+  vec2 bakedLight(vec3 p, vec3 normal) {
+    vec3 coord = (p+normal*uLightStep*.92-vec3(-8.,-32.,-12.))*uLightInvSize;
+    if (any(lessThan(coord,vec3(0.))) || any(greaterThan(coord,vec3(1.)))) return vec2(1.);
+    float ao = texture(uAoVolume,coord).r;
+    float direct = mix(texture(uSunVolumeA,coord).r,texture(uSunVolumeB,coord).r,uSunBlend);
+    return vec2(ao,direct);
   }
 
   void main() {
     vec3 p = vWorld;
     vec3 normal = normalize(vNormal);
+    vec2 lighting = bakedLight(p,normal);
+    float ao = lighting.x;
+    float visibility = lighting.y;
     float up = max(0.0, normal.y);
     float ground = smoothstep(-.18,-.008,p.y) * up *
       clamp(1.0-smoothstep(-.025,.025,p.x)+smoothstep(9.94,10.05,abs(p.z))+smoothstep(63.,66.,p.x),0.0,1.0);
@@ -98,7 +89,7 @@ const fragmentShader = /* glsl */`
     float macro = texture2D(uMacro,macroUV).r;
     if (ground > .999) {
       vec3 groundColor = uPlateau * (.88+.12*macro);
-      groundColor *= .60 + .16*max(0.0,dot(normal,uSun))*uSunIntensity;
+      groundColor *= .54+.06*ao + .16*max(0.0,dot(normal,uSun))*uSunIntensity*visibility;
       groundColor = mix(groundColor,fogColor,fog*.91);
       groundColor = mix(groundColor,uPlateau*.94,smoothstep(57.,155.,distanceToEye));
       gl_FragColor = vec4(groundColor,1.0);
@@ -146,31 +137,20 @@ const fragmentShader = /* glsl */`
     // Pale minerals stay legible through the dry descent; damp lower masonry keeps its umber cast.
     stone *= cavity*mortar*lip*mix(1.0,1.90+albedo.g*.50,depth*dry);
     stone = mix(stone,uPlateau*(.88+.12*macro),ground);
-    float open = smoothstep(-20.,.5,p.y);
     float inside = (1.0-smoothstep(10.01,10.25,abs(p.z))) * smoothstep(-.06,.08,p.x) * (1.0-smoothstep(65.58,66.5,p.x));
-    float roof = 0.0;
-    if (p.x < 43. && inside > .001) {
-      float reciprocalSunY = 1.0/max(.09,uSun.y);
-      vec2 slope = uSun.xz*reciprocalSunY;
-      roof = max(max(roofShadow(p,uRoofs[0],slope,reciprocalSunY),roofShadow(p,uRoofs[1],slope,reciprocalSunY)),
-        max(roofShadow(p,uRoofs[2],slope,reciprocalSunY),roofShadow(p,uRoofs[3],slope,reciprocalSunY)));
-    }
-    float beam = max(beamPool(p,uEntryBeam,2.8),beamPool(p,uBayBeam,2.25)*.76);
-    vec2 exitPoint = p.xz + uSun.xz * (max(0.0,-p.y)/max(.10,uSun.y));
-    float exposed = (1.0-smoothstep(9.35,10.04,abs(exitPoint.y))) * smoothstep(-.25,.35,exitPoint.x);
-    float exposure = mix(1., (.15+.38*exposed*open)*(1.0-.82*roof)+beam*.58,inside);
     float hemisphere = .40 + .60*(normal.y*.5+.5);
-    vec3 warmBounce = vec3(.18,.079,.031) * (.18+.82*up) * (1.0-.50*depth);
-    float contact = mix(.76,1.0,1.0-smoothstep(1.5,3.6,abs(p.z)));
-    float occlusion = mix(.68,.255,inside) * (1.0-.48*roof);
-    vec3 lit = stone * ((uAmbient * hemisphere*uAmbientStrength*occlusion + warmBounce)*contact
-      + sun*uSunIntensity*exposure*.51);
+    vec3 warmBounce = vec3(.18,.079,.031) * (.25+.75*visibility) * (.32+.68*up) * (1.0-.50*depth);
+    vec3 coolSky = vec3(.05,.105,.125)*ao*uAmbientStrength;
+    float contact = .52+.48*ao;
+    float occlusion = .16+.58*ao;
+    vec3 lit = stone * ((uAmbient * hemisphere*uAmbientStrength*occlusion + warmBounce + coolSky)*contact
+      + sun*uSunIntensity*visibility*.51);
     float deepWall = smoothstep(51.,62.,p.x) * inside * (1.0-up);
     float doorway = smoothstep(5.7,6.05,p.x) * (1.0-smoothstep(7.,7.2,p.x));
     lit *= (1.0-deepWall*.82*(1.0-bore)) * (1.0-doorway*(1.0-up)*.44);
     float entrance = inside * (1.0-smoothstep(.012,.176,uProgress));
     float recess = (1.0-smoothstep(-1.7,-.04,p.y)) * smoothstep(-.02,1.4,p.x);
-    lit *= 1.0-entrance*(.37+.46*recess)*(1.0-.48*beam);
+    lit *= 1.0-entrance*(.30+.35*recess)*(1.0-.55*visibility);
     lit += stone*warmBounce*entrance*.7*(1.0-smoothstep(0.0,.28,abs(p.x)))*up;
     if (uProgress > .54 && p.x > 42. && p.x < 63.) {
       float basinBounce = smoothstep(42.,50.,p.x) * (1.0-smoothstep(56.,63.,p.x));
@@ -214,18 +194,17 @@ const fragmentShader = /* glsl */`
   }
 `
 
-export function createStoneMaterial(entry: readonly [number, number, number], bay: readonly [number, number, number],
-  quality: Quality, textures: StoneTextureSet) {
+export function createStoneMaterial(quality: Quality, textures: StoneTextureSet, lighting: LightTextures) {
   return new ShaderMaterial({
     defines: { STONE_DETAIL: quality === 'high' ? 2 : quality === 'medium' ? 1 : 0 },
     uniforms: {
       uSand: { value: new Color(palette.sand300) }, uMid: { value: new Color(palette.sand500) },
       uUmber: { value: new Color(palette.umber800) },
       uAlbedo: { value: textures.albedo }, uReliefMap: { value: textures.relief }, uMacro: { value: textures.macro },
+      uAoVolume: { value: lighting.ao }, uSunVolumeA: { value: lighting.sun[1] }, uSunVolumeB: { value: lighting.sun[2] },
+      uLightInvSize: { value: lighting.invSize }, uLightStep: { value: lighting.step }, uSunBlend: { value: .2 },
       uPlateau: { value: new Color(palette.sand100) }, uAmbient: { value: new Color() },
       uFog: { value: new Color() }, uSun: { value: new Vector3() },
-      uEntryBeam: { value: new Vector3(...entry) }, uBayBeam: { value: new Vector3(...bay) },
-      uRoofs: { value: pavilions.map(({ start, end, y }) => new Vector3(y + pavilionScale.storey, start, end)) },
       uWell: { value: [shaft.x, shaft.radius] },
       uNicheTarget: { value: new Vector3() }, uReliefGold: { value: new Color(palette.gold300) },
       uRelief: { value: 0 }, uPanelSide: { value: 0 }, uNicheLight: { value: 0 },

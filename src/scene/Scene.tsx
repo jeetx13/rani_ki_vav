@@ -7,6 +7,7 @@ import { useStore } from '../state/store'
 import { motionPreference } from '../state/useScrollProgress'
 import CameraRig from './CameraRig'
 import { applyTier, type FramePlan } from './frame'
+import { disposeLighting, lightTextures, requestLightBake, type SceneLighting } from './lighting'
 import PostFx from './PostFx'
 import World from './World'
 
@@ -242,12 +243,37 @@ export default memo(function Scene(props: SceneProps) {
   const [initialTier] = useState(() => useStore.getState().quality)
   const [ratio, setRatio] = useState(() => capFor(initialTier))
   const plan = useMemo<FramePlan>(() => ({ quality: initialTier, pose: 0, warming: true, compileTarget: null }), [initialTier])
+  const [lighting, setLighting] = useState<{ textures: SceneLighting; milliseconds: number; reduced: boolean }>()
+  const { onFailure } = props
+  useEffect(() => {
+    let alive = true
+    let textures: SceneLighting | undefined
+    const job = requestLightBake()
+    void job.result.then((bake) => {
+      if (!alive) return
+      textures = lightTextures(bake)
+      setLighting({ textures, milliseconds: bake.milliseconds, reduced: bake.reduced })
+      job.cancel()
+    }, () => { if (alive) onFailure() })
+    return () => {
+      alive = false
+      job.cancel()
+      if (textures) disposeLighting(textures)
+    }
+  }, [onFailure])
   const glOptions = useMemo(() => ({ antialias: initialTier !== 'lite', alpha: false, powerPreference: 'high-performance' as const }), [initialTier])
+  if (!lighting) return null
   return (
     <Canvas aria-hidden="true" frameloop="never" camera={{ near: .1, far: 220 }} gl={glOptions}
-      dpr={ratio} style={{ pointerEvents: 'none' }}>
+      onCreated={({ gl }) => {
+        Object.assign(gl.domElement.dataset, { lightBakeMs: lighting.milliseconds, lightBakeReduced: lighting.reduced })
+        for (const field of new Set(Object.values(lighting.textures))) {
+          gl.initTexture(field.ao)
+          field.sun.forEach(texture => gl.initTexture(texture))
+        }
+      }} dpr={ratio} style={{ pointerEvents: 'none' }}>
       <CameraRig debug={props.debug} plan={plan} />
-      <World plan={plan} debug={props.debug} />
+      <World plan={plan} debug={props.debug} lighting={lighting.textures} />
       <PostFx plan={plan} />
       <FrameSupport {...props} plan={plan} setRatio={setRatio} />
     </Canvas>
