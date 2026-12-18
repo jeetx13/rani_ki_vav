@@ -137,11 +137,12 @@ try {
     const fallback = await browser.newPage()
     await fallback.addInitScript((throwOnRenderer) => {
       const create = HTMLCanvasElement.prototype.getContext
-      let calls = 0
       HTMLCanvasElement.prototype.getContext = function (type, ...options) {
         if (type === 'webgl2') {
           if (!throwOnRenderer) return null
-          if (++calls > 1) throw new Error('Injected WebGL renderer failure')
+          // The renderer now creates exactly one context. Inject the error at
+          // that call, rather than relying on the old capability probe.
+          throw new Error('Injected WebGL renderer failure')
         }
         return create.call(this, type, ...options)
       }
