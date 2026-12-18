@@ -18,7 +18,17 @@ for (const flight of flights) {
   }
 }
 
+// Keep the full prisms for lighting occupancy. At render time only the exposed
+// tread and its riser are needed; the buried faces otherwise cause overdraw.
+export const stairRenderBlocks: Block[] = stairBlocks.map((block, index) => {
+  if (index % 2) return block
+  const [x, y, z, length, height, width] = block
+  const exposed = .35
+  return [x, y + height / 2 - exposed / 2, z, length, exposed, width]
+})
+
 export const wallBlocks: Block[] = []
+export const wallRenderBlocks: Block[] = []
 export const recessBlocks: Block[] = []
 
 for (const { start, end, top, bottom } of descentSections) {
@@ -31,7 +41,12 @@ for (const { start, end, top, bottom } of descentSections) {
     for (const side of [-1, 1]) {
       const ledge = (inside: number, outside: number, y: number, low: number) => {
         const [left, right] = side < 0 ? [-outside, -inside] : [inside, outside]
-        wallBlocks.push(span(a, b, Math.min(-.075, y), low, left, right, 1))
+        const ceiling = Math.min(-.075, y)
+        wallBlocks.push(span(a, b, ceiling, low, left, right, 1))
+        // The ledges remain solid below the walkable profile in the bake;
+        // stop their render faces below the adjacent tread instead of the tank floor.
+        const visibleBottom = Math.min(ceiling - .2, floor - .8)
+        wallRenderBlocks.push(span(a, b, ceiling, Math.max(low, visibleBottom), left, right, 1))
       }
       const reliefBay = niches.some(({ position: [x, , z] }) => (
         Math.sign(z) === side && Math.abs((a + b) / 2 - x) < 2.45
@@ -61,7 +76,9 @@ for (const side of [-1, 1]) {
     const height = Math.min(0, section.top + 5.1)
     const opening = openings.find(({ position: [x] }) => Math.abs((a + b) / 2 - x) < panelWidth / 2)
     if (!opening) {
-      wallBlocks.push(span(a, b, height, skirt, left, right, 1))
+      const casing = span(a, b, height, skirt, left, right, 1)
+      wallBlocks.push(casing)
+      wallRenderBlocks.push(casing)
       continue
     }
     const [, y] = opening.position

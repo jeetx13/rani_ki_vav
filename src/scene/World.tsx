@@ -9,7 +9,7 @@ import { qualityTiers } from '../lib/quality'
 import { useStore } from '../state/store'
 import { motionPreference } from '../state/useScrollProgress'
 import { bracketBlocks } from './Brackets'
-import { recessBlocks, stairBlocks, wallBlocks } from './Corridor'
+import { recessBlocks, stairRenderBlocks, wallRenderBlocks } from './Corridor'
 import { createDustGeometry, createDustMaterial } from './Dust'
 import { gradeAt } from './grade'
 import { beamShape, createShaftMaterial, entranceAnchor, pavilionAnchor, tankBeam, tankLight, wellBeam, wellLight } from './LightShafts'
@@ -29,7 +29,7 @@ import Water from './Water'
 
 const up = new Vector3(0, 1, 0)
 const dustCounts = { high: 450, medium: 150, lite: 0 }
-const squareBatches = [plateauBlocks, ...partitionMasonry(stairBlocks), ...partitionMasonry(wallBlocks)]
+const squareBatches = [plateauBlocks, ...partitionMasonry(stairRenderBlocks), ...partitionMasonry(wallRenderBlocks)]
 const roundedBatches = [...partitionMasonry(pavilionBlocks), ...partitionMasonry(recessBlocks)]
 
 export default function World({ plan, debug, lighting }: { plan: FramePlan; debug: boolean; lighting: SceneLighting }) {

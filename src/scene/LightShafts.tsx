@@ -1,4 +1,4 @@
-import { AdditiveBlending, BackSide, Color, ShaderMaterial, Vector3, type Data3DTexture } from 'three'
+import { AdditiveBlending, Color, DoubleSide, ShaderMaterial, Vector3, type Data3DTexture } from 'three'
 import { noiseGlsl } from './materials/noise'
 import { palette } from './palette'
 import { shaft, tank } from './layout'
@@ -21,25 +21,43 @@ export function createShaftMaterial(origin: readonly [number, number, number], s
       uTip: { value: shape.topRadius }, uTime: { value: 0 }, uProgress: { value: 0 },
       uOpacity: { value: strength }, uStrength: { value: strength },
     },
-    side: BackSide,
+    side: DoubleSide,
+    forceSinglePass: true,
     transparent: true,
     depthWrite: false,
     blending: AdditiveBlending,
     vertexShader: /* glsl */`
       varying vec3 vWorld;
+      varying float vInside;
+      uniform vec3 uOrigin, uAxis;
+      uniform float uLength, uRadius, uTip;
       void main() {
         vec4 point = modelMatrix * vec4(position,1.0);
         vWorld = point.xyz;
         gl_Position = projectionMatrix * viewMatrix * point;
+        vec3 eye = cameraPosition-uOrigin;
+        float eyeHeight = dot(eye,uAxis);
+        float eyeRadius = mix(uRadius,uTip,clamp(eyeHeight/uLength,0.,1.));
+        float radial = length(eye-uAxis*eyeHeight)/eyeRadius;
+        vInside = float(eyeHeight >= 0. && eyeHeight <= uLength && radial < 1.);
+        // When the viewer is within the volume, the medium is in front of
+        // the masonry. Ease its depth toward the near plane to avoid
+        // clipping the glow at the far exit surface of the cone.
+        float insideWeight = vInside*(1.0-smoothstep(.72,1.0,radial));
+        gl_Position.z = mix(gl_Position.z,-.995*gl_Position.w,insideWeight);
       }
     `,
     fragmentShader: /* glsl */`
       varying vec3 vWorld;
+      varying float vInside;
       uniform vec3 uOrigin, uAxis, uGold;
       uniform float uLength, uRadius, uTip, uOpacity, uStrength, uTime, uProgress;
       ${noiseGlsl}
       void main() {
         if (uOpacity <= .0) discard;
+        // The entry surface of the volume stays visible in front of a stone
+        // surface even when its exit is behind it. From inside use the exit.
+        if (gl_FrontFacing == (vInside > .5)) discard;
         vec3 view = normalize(vWorld-cameraPosition);
         vec3 offset = vWorld-uOrigin;
         vec3 radialView = view-uAxis*dot(view,uAxis);
