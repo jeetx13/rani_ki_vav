@@ -93,6 +93,7 @@ export default function App() {
     if (mode === 'reading' || sceneLoaded) return
     let alive = true
     let frame = 0
+    let paintObserver: PerformanceObserver | undefined
     function afterPaint() {
       if (!alive) return
       frame = requestAnimationFrame(() => {
@@ -107,10 +108,25 @@ export default function App() {
         })
       })
     }
-    if (mode === 'gate') void document.fonts.ready.then(afterPaint)
+    function afterContentfulPaint() {
+      if (!alive) return
+      if (performance.getEntriesByName('first-contentful-paint').length ||
+          typeof PerformanceObserver === 'undefined' || !PerformanceObserver.supportedEntryTypes.includes('paint')) {
+        afterPaint()
+        return
+      }
+      paintObserver = new PerformanceObserver((entries) => {
+        if (!entries.getEntriesByName('first-contentful-paint').length) return
+        paintObserver?.disconnect()
+        afterPaint()
+      })
+      paintObserver.observe({ type: 'paint', buffered: true })
+    }
+    if (mode === 'gate') void document.fonts.ready.then(afterContentfulPaint)
     else afterPaint()
     return () => {
       alive = false
+      paintObserver?.disconnect()
       cancelAnimationFrame(frame)
     }
   }, [mode, onUnavailable, sceneLoaded])
