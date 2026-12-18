@@ -16,6 +16,7 @@
 - [x] R2 — Procedural stone texture bake, three-fetch material shader, masonry classes and visual review
   - [ ] Medium mean benchmark cost at least 50% below R0 and portrait S7 Laplacian ratio at least 1.5×
 - [x] R3 — Worker-baked sky visibility and five sun volumes, softened shafts and performance gates
+- [x] R4a — Procedural earth ring, atmospheric sky, haze silhouettes and split-tone grade
 
 ## Decisions
 

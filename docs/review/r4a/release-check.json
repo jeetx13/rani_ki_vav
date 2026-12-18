@@ -1,0 +1,207 @@
+{
+  "gate": {
+    "htmlBytes": 4319,
+    "paints": {
+      "first-paint": 1576,
+      "first-contentful-paint": 1576
+    },
+    "sceneStart": 1620.2000000476837,
+    "resources": [
+      {
+        "name": "/assets/cormorant-garamond-latin-600-normal-Co1r35X9.woff2",
+        "startTime": 186.20000004768372,
+        "transferSize": 23696,
+        "encodedBodySize": 23396,
+        "initiatorType": "link"
+      },
+      {
+        "name": "/assets/index-B-Dz8PzZ.js",
+        "startTime": 186.89999997615814,
+        "transferSize": 59846,
+        "encodedBodySize": 59546,
+        "initiatorType": "script"
+      },
+      {
+        "name": "/assets/cormorant-garamond-latin-500-normal-BsRWmXhO.woff2",
+        "startTime": 797.7000000476837,
+        "transferSize": 23612,
+        "encodedBodySize": 23312,
+        "initiatorType": "css"
+      },
+      {
+        "name": "/assets/inter-latin-500-normal-Cerq10X2.woff2",
+        "startTime": 797.8999999761581,
+        "transferSize": 24572,
+        "encodedBodySize": 24272,
+        "initiatorType": "css"
+      },
+      {
+        "name": "/assets/inter-latin-400-normal-C38fXH4l.woff2",
+        "startTime": 798.2000000476837,
+        "transferSize": 23964,
+        "encodedBodySize": 23664,
+        "initiatorType": "css"
+      },
+      {
+        "name": "/assets/ibm-plex-mono-latin-400-normal-B6RhGwqP.woff2",
+        "startTime": 798.5,
+        "transferSize": 14948,
+        "encodedBodySize": 14648,
+        "initiatorType": "css"
+      },
+      {
+        "name": "/assets/Scene-Cpk8ZyeK.js",
+        "startTime": 1620.2000000476837,
+        "transferSize": 84226,
+        "encodedBodySize": 83926,
+        "initiatorType": "script"
+      },
+      {
+        "name": "/assets/three-CsI5c6uy.js",
+        "startTime": 1620.5,
+        "transferSize": 179083,
+        "encodedBodySize": 178783,
+        "initiatorType": "script"
+      },
+      {
+        "name": "/assets/perf-OnpSm8kv.js",
+        "startTime": 1621.3999999761581,
+        "transferSize": 2080,
+        "encodedBodySize": 1780,
+        "initiatorType": "script"
+      },
+      {
+        "name": "/assets/hotspotProjection-DlBYKfvl.js",
+        "startTime": 1621.8000000715256,
+        "transferSize": 886,
+        "encodedBodySize": 586,
+        "initiatorType": "script"
+      },
+      {
+        "name": "/assets/Hud-C5ieae7O.js",
+        "startTime": 1623.2000000476837,
+        "transferSize": 5307,
+        "encodedBodySize": 5007,
+        "initiatorType": "script"
+      },
+      {
+        "name": "/assets/Hud-ydLuQf9Y.css",
+        "startTime": 1624,
+        "transferSize": 3990,
+        "encodedBodySize": 3690,
+        "initiatorType": "link"
+      },
+      {
+        "name": "/assets/lighting.worker-BDf7a6pG.js",
+        "startTime": 3434.3000000715256,
+        "transferSize": 2327,
+        "encodedBodySize": 2027,
+        "initiatorType": "other"
+      }
+    ],
+    "gateRaw": 299685,
+    "gateCompressed": 173157,
+    "fileSizes": [
+      {
+        "file": "index.html",
+        "rawBytes": 13883,
+        "gzipOrFontBytes": 4319
+      },
+      {
+        "file": "cormorant-garamond-latin-600-normal-Co1r35X9.woff2",
+        "rawBytes": 23396,
+        "gzipOrFontBytes": 23396
+      },
+      {
+        "file": "index-B-Dz8PzZ.js",
+        "rawBytes": 176510,
+        "gzipOrFontBytes": 59546
+      },
+      {
+        "file": "cormorant-garamond-latin-500-normal-BsRWmXhO.woff2",
+        "rawBytes": 23312,
+        "gzipOrFontBytes": 23312
+      },
+      {
+        "file": "inter-latin-500-normal-Cerq10X2.woff2",
+        "rawBytes": 24272,
+        "gzipOrFontBytes": 24272
+      },
+      {
+        "file": "inter-latin-400-normal-C38fXH4l.woff2",
+        "rawBytes": 23664,
+        "gzipOrFontBytes": 23664
+      },
+      {
+        "file": "ibm-plex-mono-latin-400-normal-B6RhGwqP.woff2",
+        "rawBytes": 14648,
+        "gzipOrFontBytes": 14648
+      }
+    ],
+    "lazyAssets": [
+      "Scene-Cpk8ZyeK.js",
+      "three-CsI5c6uy.js"
+    ],
+    "lazyGzip": 262709
+  },
+  "consoleMessages": [
+    {
+      "type": "warning",
+      "message": "THREE.WebGLRenderer: KHR_parallel_shader_compile extension not supported."
+    },
+    {
+      "type": "warning",
+      "message": "[.WebGL-0x67bc0063ae00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels"
+    },
+    {
+      "type": "warning",
+      "message": "[.WebGL-0x67bc0063ae00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels"
+    },
+    {
+      "type": "warning",
+      "message": "[.WebGL-0x67bc0063ae00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels"
+    },
+    {
+      "type": "warning",
+      "message": "[.WebGL-0x67bc0063ae00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+    }
+  ],
+  "keyboard": {
+    "tabOrder": [
+      "Auto",
+      "Sound",
+      "Reading mode",
+      "sun"
+    ],
+    "sunBefore": "30",
+    "sunAfter": "31",
+    "readingActivated": true
+  },
+  "relativeMount": {
+    "url": "http://127.0.0.1:4184/stepwell/",
+    "requests": [
+      "index.html",
+      "assets/cormorant-garamond-latin-600-normal-Co1r35X9.woff2",
+      "assets/index-B-Dz8PzZ.js",
+      "assets/cormorant-garamond-latin-500-normal-BsRWmXhO.woff2",
+      "assets/inter-latin-500-normal-Cerq10X2.woff2",
+      "assets/ibm-plex-mono-latin-400-normal-B6RhGwqP.woff2",
+      "assets/inter-latin-400-normal-C38fXH4l.woff2",
+      "index.html",
+      "assets/cormorant-garamond-latin-600-normal-Co1r35X9.woff2",
+      "assets/index-B-Dz8PzZ.js",
+      "assets/cormorant-garamond-latin-500-normal-BsRWmXhO.woff2",
+      "assets/inter-latin-500-normal-Cerq10X2.woff2",
+      "assets/inter-latin-400-normal-C38fXH4l.woff2",
+      "assets/ibm-plex-mono-latin-400-normal-B6RhGwqP.woff2",
+      "assets/Scene-Cpk8ZyeK.js",
+      "assets/hotspotProjection-DlBYKfvl.js",
+      "assets/perf-OnpSm8kv.js",
+      "assets/Hud-C5ieae7O.js",
+      "assets/Hud-ydLuQf9Y.css",
+      "assets/three-CsI5c6uy.js",
+      "assets/lighting.worker-BDf7a6pG.js"
+    ],
+    "missingStatus": 404
+  }
+}

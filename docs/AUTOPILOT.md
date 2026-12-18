@@ -64,7 +64,7 @@ Objective: no for-loops in the stone fragment shader; Medium cost down >= 30% vs
 
 
 
-\### \[ ] 2. R4a environment, start frame and grade (tag r4a)
+\### \[x] 2. R4a environment, start frame and grade (tag r4a)
 
 Terrain ring (large displaced plane, baked dry-earth albedo and normal, low undulations away from the cut), distant haze band and a procedural silhouette line (instanced cards), a few shrubs for scale, an analytic atmospheric sky (Rayleigh/Mie gradient, sun disc, halo, thin drifting clouds), soft long shadows near the cut. Split-tone grade (warm light, cool teal shadow), subtle filmic curve, 3% grain, cheap vignette.
 
