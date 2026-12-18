@@ -56,7 +56,7 @@ Failure policy: up to 3 fix attempts per failing gate. If still failing, revert 
 
 
 
-\### \[ ] 1. R3 baked lighting (tag r3)
+\### \[x] 1. R3 baked lighting (tag r3)
 
 In a Web Worker at warm-up, voxelize all block lists (stairs, walls, pavilions, recesses, tank, brackets, plateau, shaft) into an occupancy grid, x -8..70, y -32..12, z -12..12, at 0.5 m (High) or 0.75 m (Medium/Lite). Bake: (a) ambient/sky-visibility AO (24 cosine rays per voxel); (b) sun-visibility volumes at five slider keys (0, 25, 50, 75, 100) with jitter for soft penumbra. Upload as R8 3D textures. The stone shader samples AO and interpolates the two nearest sun volumes by slider value; delete roofShadow, beamPool and any loops; add a warm bounce term from sun visibility and a cool sky term from AO. Keep the visible light-shaft meshes. Bake time budget 1.5 s in headless Chromium here; if above 4 s, lower resolution.
 

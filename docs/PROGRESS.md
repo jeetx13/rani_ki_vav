@@ -15,6 +15,7 @@
 - [x] R1 — Single-Canvas warm-up, adaptive resolution, visibility and idle scheduling, velocity-aware scroll damping
 - [x] R2 — Procedural stone texture bake, three-fetch material shader, masonry classes and visual review
   - [ ] Medium mean benchmark cost at least 50% below R0 and portrait S7 Laplacian ratio at least 1.5×
+- [x] R3 — Worker-baked sky visibility and five sun volumes, softened shafts and performance gates
 
 ## Decisions
 
