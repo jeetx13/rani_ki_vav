@@ -1,0 +1,42 @@
+{
+  "s1-390x844.png": {
+    "width": 390,
+    "height": 844,
+    "meanLuminanceTopThird": 0.5188468956099057,
+    "meanLuminanceBottomThird": 0.33063049493937396,
+    "laplacianVarianceCentral": 0.04348147061713383,
+    "hueStdDevDegrees": 5.070247771584115,
+    "gap": 0.18821640067053175,
+    "hueRatio": 1.05760433099191
+  },
+  "s3-390x844.png": {
+    "width": 390,
+    "height": 844,
+    "meanLuminanceTopThird": 0.3626269113024159,
+    "meanLuminanceBottomThird": 0.0798587996340668,
+    "laplacianVarianceCentral": 0.09486389818834785,
+    "hueStdDevDegrees": 8.159561553897234,
+    "gap": 0.28276811166834914,
+    "hueRatio": 1.4063846645329234
+  },
+  "s1-1440x900.png": {
+    "width": 1440,
+    "height": 900,
+    "meanLuminanceTopThird": 0.4961849029593141,
+    "meanLuminanceBottomThird": 0.3215600808294863,
+    "laplacianVarianceCentral": 0.048466414588816786,
+    "hueStdDevDegrees": 3.220717769944938,
+    "gap": 0.17462482212982783,
+    "hueRatio": 0.9022804158736287
+  },
+  "s3-1440x900.png": {
+    "width": 1440,
+    "height": 900,
+    "meanLuminanceTopThird": 0.3214111755210534,
+    "meanLuminanceBottomThird": 0.07375903617694571,
+    "laplacianVarianceCentral": 0.04387358209693011,
+    "hueStdDevDegrees": 6.621764914312986,
+    "gap": 0.2476521393441077,
+    "hueRatio": 1.5296649043010813
+  }
+}

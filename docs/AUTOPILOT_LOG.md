@@ -35,3 +35,8 @@
 - G1 48 tests, lint and build passed. G2 one Canvas and one context, all 18 programs stable after warm-up, quality swaps and reading replay; hidden pause and idle passed. G3 final Medium 298.648 ms vs R2 530.548 ms (43.71% reduction); Lite 138.925 ms; unchanged pixel dimensions. Bake 219.4/212.1 ms, peak 37/35 calls and 79,030/71,464 triangles. G4 raw Gate 299,685 bytes, lazy Scene + Three 260,471 gzip bytes, Lighthouse 69 vs 68. G5 full Phase 6 and release browser checks passed, including fallback, keyboard, reduced motion; 18 poses at both mobile widths had zero layout or keep-out violations. G6 24 images and before/after reports under `docs/review/r3/`.
 - R3 objectives passed: no stone loops, soft S3 gradient and corner contact shadows, bake inside 1.5 s, and >30% Medium cost reduction. `docs/review/r3.md` records the details. SwiftShader measurements are relative; device FPS remains pending.
 - Tick item 1 and tag `r3`. Next: item 2, R4a environment, start frame and grade.
+
+## 2026-12-18 23:03 +05:30 — R4a started
+
+- Prior tag `r3` at `656cd64`; worktree clean before item. Before sheet, metrics, benchmark and Lighthouse are copied under `docs/review/r4a/`. Medium budget 328.512 ms; mobile Lighthouse threshold 66. Compare S1 luminance gap and S1/S3 hue deviation at both viewport sizes against R0.
+- R4a initial smoke built and rendered 22 pre-warmed programs without errors. S1 luminance gaps passed at 0.188 portrait and 0.175 desktop, but hue ratios were 1.06/0.90 for S1 and 1.41/1.53 for S3. The first visual correction uses a bright muted aqua scattering tint, slightly cooler stone contact shadows and a baked irregular value field in place of the visible periodic earth pattern.
