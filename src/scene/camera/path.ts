@@ -68,7 +68,18 @@ function ease(p: number, start: number, end: number) {
 
 const interpolate = (from: number, to: number, weight: number) => from + (to - from) * weight
 
-export const nicheStops = [.385, .423, .461, .499, .537, .575, .613, .651] as const
+export function frameOptics(p: number, aspect: number) {
+  const portrait = aspect < 1
+  return {
+    fov: cameraFov(aspect) + (portrait ? 5 : 2) * influence(p, .46, .043)
+      + 11 * influence(p, .80, .060) + 7 * influence(p, .88, .060)
+      + (portrait ? 5 : 0) * ease(p, .94, 1),
+    // Give the closing card its own space beneath the aperture on narrow screens.
+    centerY: portrait ? .15 * ease(p, .91, .985) : 0,
+  }
+}
+
+export const nicheStops = [.385, .423, .461, .499, .534, .568, .603, .641] as const
 const carveClearing = (p: number) => 1.28 * influence(p, nicheStops[2], .030)
 
 function angles(from: Point, to: Point) {
@@ -88,7 +99,7 @@ function reliefAim(p: number) {
     if (p > nicheStops[i]) continue
     const t = (p - nicheStops[i - 1]) / (nicheStops[i] - nicheStops[i - 1])
     // Ease both ends without accelerating sharply in the middle of a full turn.
-    const edge = .10
+    const edge = .055
     const distance = t < edge ? t * t / (2 * edge)
       : t > 1 - edge ? 1 - edge - (1 - t) ** 2 / (2 * edge) : t - edge / 2
     const weight = distance / (1 - edge)
@@ -108,6 +119,8 @@ function ascentHeight(p: number) {
 
 export function frameCamera(p: number, time = 0, reducedMotion = true) {
   const pose = sampleCamera(p, time, reducedMotion)
+  const plateau = influence(p, 0, .064)
+  const lip = influence(p, .06, .056)
   const entry = influence(p, .12, .070)
   const nave = influence(p, .20, .068)
   const skyWindow = influence(p, .28, .065)
@@ -117,29 +130,34 @@ export function frameCamera(p: number, time = 0, reducedMotion = true) {
     - .27 * influence(p, .451, .021)
   const approach = influence(p, .622, .059)
   const bottom = influence(p, .881, .090)
-  const height = p <= .88 ? pose.position[1] + clearance : ascentHeight(p) + verticalSway(time, reducedMotion)
-  const position: Point = [pose.position[0] - bottom * 3.0 - approach * 1.34 + carveClearing(p),
-    height, pose.position[2] + bottom * .40 - approach * .34]
+  const height = p <= .88 ? pose.position[1] + clearance - plateau * 1.16 - lip * .22
+    : ascentHeight(p) + verticalSway(time, reducedMotion)
+  const position: Point = [pose.position[0] - bottom * 3.0 - approach * 1.34 + carveClearing(p) + plateau * 1.65 + lip * .70,
+    height, pose.position[2] + bottom * .40 - approach * .34 - plateau * 1.65 - lip * .40]
   let authored: Point = [
     interpolate(pose.lookAt[0] - skyWindow * 6.1, 50.5, approach * .88),
-    interpolate(pose.lookAt[1] + clearance + entry * 2.35 + nave * 2.2 + skyWindow * 7.05 + lowerFlight * 1.95,
+    interpolate(pose.lookAt[1] + clearance - plateau * .36 - lip * .88 + entry * 1.86 + nave * .18 + skyWindow * 5.55 + lowerFlight * 1.95,
       -19.9, approach * .88),
-    interpolate(pose.lookAt[2] - skyWindow * .30 - lowerFlight * .45, .30, approach * .92),
+    interpolate(pose.lookAt[2] - plateau * .30 - skyWindow * .58 - lowerFlight * .45, .30, approach * .92),
   ]
-  const nicheWeight = ease(p, .356, nicheStops[0]) * (1 - ease(p, nicheStops[7], .682))
+  const tankFraming = influence(p, .622, .019)
+  const nicheWeight = ease(p, .350, nicheStops[0]) * (1 - ease(p, nicheStops[7], .683))
   if (nicheWeight > 0) {
     const [yawFrom, pitchFrom] = angles(position, authored)
     const [yawTo, pitchTo] = reliefAim(p)
     const yaw = interpolate(yawFrom, yawTo, nicheWeight)
-    const pitch = interpolate(pitchFrom, pitchTo, nicheWeight)
+    // The adjacent reliefs pan through the tank's bearing on their own.
+    // Tilt toward the water through that crossing without adding a second yaw.
+    const pitch = interpolate(pitchFrom, pitchTo, nicheWeight * (1 - tankFraming * .90))
     authored = [position[0] + 9 * Math.cos(pitch) * Math.cos(yaw), position[1] + 9 * Math.sin(pitch),
       position[2] + 9 * Math.cos(pitch) * Math.sin(yaw)]
   }
 
   const well = ease(p, .748, .803)
-  let pitch = interpolate(-.24, -.465, ease(p, .80, .88))
-  if (p > .88) pitch = interpolate(-.465, Math.PI / 2, ease(p, .883, .981))
-  const yaw = -.22 * bottom
+  const upperRings = ease(p, .752, .80) * (1 - ease(p, .802, .872))
+  let pitch = interpolate(-.25, -.405, ease(p, .805, .88)) + .98 * upperRings
+  if (p > .88) pitch = interpolate(-.405, Math.PI / 2, ease(p, .880, .981))
+  const yaw = -.31 * bottom + .16 * upperRings
   const bore: Point = [position[0] + 9 * Math.cos(pitch) * Math.cos(yaw),
     position[1] + 9 * Math.sin(pitch), position[2] + 9 * Math.cos(pitch) * Math.sin(yaw)]
   const up: Point = p >= .803 ? [-Math.sin(pitch) * Math.cos(yaw), Math.cos(pitch),

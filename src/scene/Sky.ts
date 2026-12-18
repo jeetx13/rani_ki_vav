@@ -29,10 +29,10 @@ export function createSkyMaterial(zenith: string) {
       ${noiseGlsl}
       void main() {
         vec3 ray = normalize(vRay);
-        float ripple = (noise3(vec3(ray.z*73.0, ray.y*36.0-uTime*.24, uTime*.31))-.5)*.009;
+        float ripple = (noise3(vec3(ray.z*73.0, ray.y*44.0-uTime*.24, uTime*.31))-.5)*.012;
         float horizon = exp(-abs(ray.y+ripple)*12.);
         float height = smoothstep(-.02,.68,ray.y+ripple*horizon);
-        vec3 color = mix(uHorizon*.94,uZenith*.66,height);
+        vec3 color = mix(uHorizon*.93,uZenith*.74,height);
         float towardSun = max(0.0,dot(ray,uSun));
         float disk = smoothstep(.99931,.99986,towardSun);
         float halo = pow(towardSun,42.)*.55 + pow(towardSun,220.)*.73;
@@ -43,8 +43,8 @@ export function createSkyMaterial(zenith: string) {
           * (1.0-smoothstep(.04,.38,uSun.x));
         color += uGlare*(disk*2.4+halo+diffuseGlare+reflectedGlare);
         float zenith = max(0.0,ray.y);
-        float aperture = .65*pow(zenith,15.) + 2.7*pow(zenith,87.) + 2.1*smoothstep(.996,.9995,zenith);
-        color += mix(uGlare,uHorizon,.72)*aperture*uAscent;
+        float aperture = .84*pow(zenith,12.) + 1.98*pow(zenith,58.) + .45*smoothstep(.994,.9996,zenith);
+        color += mix(uGlare,uHorizon,.43)*aperture*uAscent;
         color *= 1.0-.94*smoothstep(.026,.32,-ray.y);
         gl_FragColor = vec4(color,1.0);
         #include <tonemapping_fragment>

@@ -39,7 +39,7 @@ export function createDustMaterial() {
         vec4 eye = modelViewMatrix*vec4(p,1.);
         vOpacity = (1.-smoothstep(.34,1.,ratio)) * smoothstep(0.,.08,t) * (1.-smoothstep(.55,.99,t));
         vOpacity *= smoothstep(.7,2.,-eye.z) * (.44+.56*aSeed);
-        gl_PointSize = clamp(uPixels * (.018 + aSeed*.024) / max(1.,-eye.z), 1.0, 4.5);
+        gl_PointSize = clamp(uPixels * (.012 + aSeed*.025) / max(1.,-eye.z), 1.0, 4.0);
         gl_Position = projectionMatrix*eye;
       }
     `,

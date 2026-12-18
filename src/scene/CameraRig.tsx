@@ -4,7 +4,7 @@ import { PerspectiveCamera } from 'three'
 import { trackDepth } from '../lib/depth'
 import { useStore } from '../state/store'
 import { motionPreference } from '../state/useScrollProgress'
-import { cameraFov, frameCamera } from './camera/path'
+import { frameCamera, frameOptics } from './camera/path'
 
 export default function CameraRig({ debug }: { debug: boolean }) {
   const driftTime = useRef(0)
@@ -14,10 +14,12 @@ export default function CameraRig({ debug }: { debug: boolean }) {
     if (interactionPaused) return
     driftTime.current += Math.min(dt, .05)
     const pose = frameCamera(smooth, driftTime.current, debug || motionPreference.matches)
-    const fov = cameraFov(size.width / size.height)
-    if (camera.fov !== fov) {
+    const { fov, centerY } = frameOptics(smooth, size.width / size.height)
+    const offset = size.height * centerY
+    if (camera.fov !== fov || camera.view?.offsetY !== offset ||
+      camera.view?.fullWidth !== size.width || camera.view?.fullHeight !== size.height) {
       camera.fov = fov
-      camera.updateProjectionMatrix()
+      camera.setViewOffset(size.width, size.height, 0, offset, size.width, size.height)
     }
     camera.position.set(...pose.position)
     camera.up.set(...pose.up)

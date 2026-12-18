@@ -40,10 +40,10 @@ export default function World({ quality, debug }: { quality: Quality; debug: boo
       tankCone: new CylinderGeometry(tankBeam.topRadius, tankBeam.baseRadius, tankBeam.length, 28, 1, true),
       wellCone: new CylinderGeometry(wellBeam.topRadius, wellBeam.baseRadius, wellBeam.length, 38, 1, true),
       shaft: createShaftGeometry(),
-      entryLight: createShaftMaterial(entranceAnchor, .84),
-      bayLight: createShaftMaterial(pavilionAnchor, .72),
-      tankShaft: createShaftMaterial(tankLight, .96, tankBeam),
-      wellShaft: createShaftMaterial(wellLight, .86, wellBeam),
+      entryLight: createShaftMaterial(entranceAnchor, .88),
+      bayLight: createShaftMaterial(pavilionAnchor, .84),
+      tankShaft: createShaftMaterial(tankLight, .88, tankBeam),
+      wellShaft: createShaftMaterial(wellLight, .61, wellBeam),
       dust: createDustMaterial(),
       entryDust: createDustGeometry(290, 77),
       bayDust: createDustGeometry(160, 783),
@@ -104,7 +104,7 @@ export default function World({ quality, debug }: { quality: Quality; debug: boo
     }
     dust.uniforms.uTime.value = time
     dust.uniforms.uPixels.value = size.height * gl.getPixelRatio()
-    dust.uniforms.uOpacity.value = grade.shaftOpacity * 1.32
+    dust.uniforms.uOpacity.value = grade.shaftOpacity * 1.55
     if (debug) Object.assign(gl.domElement.dataset, { dustCount: count, sun: sunValue.current })
   }, -1.5)
 

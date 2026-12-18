@@ -15,11 +15,11 @@ export default function PostFx() {
     gl.toneMapping = NoToneMapping
     gl.info.autoReset = false
     const composer = new EffectComposer(gl, { frameBufferType: HalfFloatType, multisampling: 2 })
-    const bloom = new BloomEffect({ intensity: .35, luminanceThreshold: .86, luminanceSmoothing: .24, mipmapBlur: true })
+    const bloom = new BloomEffect({ intensity: .35, luminanceThreshold: 1.07, luminanceSmoothing: .31, mipmapBlur: true })
     composer.addPass(new RenderPass(scene, camera))
     composer.addPass(new EffectPass(camera, bloom,
       new ToneMappingEffect({ mode: ToneMappingMode.ACES_FILMIC }),
-      new VignetteEffect({ offset: .27, darkness: .28 }),
+      new VignetteEffect({ offset: .37, darkness: .37 }),
     ))
     pipeline.current = { composer, bloom }
 

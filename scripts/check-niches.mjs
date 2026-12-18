@@ -4,7 +4,7 @@ import { chromium } from 'playwright'
 
 const url = new URL(process.argv[2] ?? 'http://127.0.0.1:4173/')
 url.search = 'debug=1&skipGate=1&hud=1&quality=medium&p=.385'
-const stops = [.385, .423, .461, .499, .537, .575, .613, .651]
+const stops = [.385, .423, .461, .499, .534, .568, .603, .641]
 const titles = ['The ten avatars.', 'On the cosmic serpent.', 'The cosmic form.', 'The goddess.',
   'Celestial beings.', 'Serpent princess and dancers.', 'Everyday life.', 'Patterns and beasts.']
 const browser = await chromium.launch({
@@ -59,7 +59,7 @@ try {
     await page.evaluate(() => window.__rkv.setProgress(.95))
     const closing = page.getByRole('region', { name: 'Rani ki Vav today.' })
     await closing.waitFor()
-    assert.equal(await closing.getByRole('button', { name: 'Share my depth' }).isDisabled(), true)
+    assert.equal(await closing.getByRole('button', { name: 'Share my depth' }).isEnabled(), true)
     await closing.getByRole('button', { name: 'About' }).click()
     const about = page.getByRole('dialog', { name: 'About' })
     assert.match(await about.textContent(), /Built by Jeet Prajapati for the Embarko Student Challenge/)

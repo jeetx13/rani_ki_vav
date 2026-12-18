@@ -8,7 +8,7 @@
 - [x] Phase 4 — Carvings, hotspots, captions, closing card, Sources and About
 - [x] Phase 5 — Synthesized sound, depth-aware mix, and synchronized drips
 - [x] Phase 6 — Share card, social preview, reading mode, accessibility fallbacks, and auto-descend
-- [ ] Phase 7 — Reserved
+- [x] Phase 7 — Art direction, motion, and mobile review
 - [ ] Phase 8 — Reserved
 
 ## Decisions
@@ -28,4 +28,5 @@
 - The Phase 5 mixer keeps one context per page and fades the master in over 1.2 s. Five impulse lengths share two crossfading convolvers. The limiter feeds a bounded waveshaper and stereo debug peak readout.
 - Reading mode groups the approved captions, carvings, and public fact notes by act. Reduced-motion scroll holds the beginning of each caption window until the next authored still.
 - The share card uses the current page URL without session parameters or anchors. Static social metadata and the preview image use the planned `https://rani-ki-vav.embarko.app/` deployment address.
-- Phases 7–8 remain reserved.
+- The art-direction pass uses Medium for the portrait comparison and High for desktop. Wider lenses around the shaft and an upward screen offset at the mobile closing frame keep the sky opening clear of the card.
+- Phase 8 remains reserved.

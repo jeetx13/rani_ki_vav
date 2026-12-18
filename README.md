@@ -19,6 +19,7 @@ npx playwright install chromium
 | `npm run test` | Run Vitest once |
 | `npm run lint` | Run ESLint |
 | `npm run shots -- http://127.0.0.1:4173/ phase-6` | Capture reading mode, the reduced-motion experience and the share dialog at both review sizes |
+| `npm run shots -- http://127.0.0.1:4173/ phase-7 after` | Capture the twelve art-direction shots on Medium mobile and High desktop |
 | `npm run og` | Regenerate the 1200×630 social preview from the share-card drawing code |
 | `npm run sweep -- http://127.0.0.1:4173/` | Sweep the full camera route in 400 steps and measure Medium and Lite |
 | `node scripts/check-niches.mjs http://127.0.0.1:4173/` | Check the eight hotspots, dialogs, and exact scroll restoration in Chromium |

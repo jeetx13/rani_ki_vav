@@ -21,7 +21,7 @@ import { useDetailPanel } from './useDetailPanel'
 
 export default function Hud({ focusOnMount }: { focusOnMount: boolean }) {
   const audioOn = useStore((state) => state.audioOn)
-  const grade = useStore(({ progress }) => progress < .087 ? 'plateau' : progress < .145 ? 'threshold' : 'inside')
+  const grade = useStore(({ smooth }) => smooth < .087 ? 'plateau' : 'inside')
   const auto = useAutoDescent(autoplay)
   const { replaying, replay } = useReplay()
   const detail = useDetailPanel()

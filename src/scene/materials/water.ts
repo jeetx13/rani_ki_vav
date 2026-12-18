@@ -46,14 +46,14 @@ export function createWaterMaterial(shaftPool: boolean) {
         if(uTier>.5) {
           float height=waveHeight(xz);
           slope=vec2(waveHeight(xz+vec2(.055,0.)),waveHeight(xz+vec2(0.,.055)))-height;
-          slope*=.82;
+          slope*=.67;
           for(int i=0;i<${maxRipples};i++) {
             vec4 source=uRipples[i];
             float elapsed=uRippleTime-source.z;
             vec2 delta=xz-source.xy;
             float distanceToDrip=length(delta);
             float wave=distanceToDrip-elapsed*1.28;
-            float band=exp(-abs(wave)*4.5)*exp(-max(0.,elapsed)*.65)*source.w;
+            float band=exp(-abs(wave)*4.5)*exp(-max(0.,elapsed)*.72)*source.w;
             band*=step(0.,elapsed)*smoothstep(-.91,-.58,wave);
             float radial=cos(wave*27.);
             slope+=delta/max(.04,distanceToDrip)*radial*band*.13;
@@ -65,7 +65,7 @@ export function createWaterMaterial(shaftPool: boolean) {
         vec3 view=normalize(cameraPosition-vWorld);
         vec3 mirrored=reflect(-view,normal);
         float fresnel=pow(1.-clamp(dot(view,normal),0.,1.),3.2);
-        vec3 color=mix(uDark*.47,uTeal*.67,fresnel);
+        vec3 color=mix(uDark*.51,uTeal*.73,fresnel);
         color=mix(color,uAqua*.39,pow(fresnel,4.)*.40);
         float edgeGlow=.74+.24*noise3(vec3(xz*.68,1.));
         color*=edgeGlow;
@@ -77,8 +77,8 @@ export function createWaterMaterial(shaftPool: boolean) {
         float spread=exp(-landing*.30);
         float poolReflection=pow(max(0.,mirrored.y),4.)*.44;
         float breathing=.83+.17*noise3(vec3(xz*3.6+vec2(.43,-.18)*uTime,2.));
-        float emissive=(glowCore*(.62+poolReflection)+spread*.10)*breathing*(.76+.24*uSunIntensity);
-        color+=uGold*(emissive*mix(.84,.60,uPool)+glint*.42);
+        float emissive=(glowCore*(.50+poolReflection)+spread*.15)*breathing*(.76+.24*uSunIntensity);
+        color+=uGold*(emissive*mix(.79,.66,uPool)+glint*.50);
 
         if(uTier>.5) {
           // Soft silhouettes in the reflected sky, projected from the basin's rim.
@@ -87,8 +87,8 @@ export function createWaterMaterial(shaftPool: boolean) {
           float edge=smoothstep(3.0,4.0,abs(mirror.y));
           float pillared=.51+.49*smoothstep(.20,.36,abs(fract((mirror.x-38.2)*.49)-.5));
           vec3 reflection=mix(uTeal*.66,uGold*.13,1.-edge*pillared);
-          color=mix(color,reflection,fresnel*.27*(1.-uPool));
-          color+=uAqua*crests*.15+uGold*rippled*spread*.085;
+          color=mix(color,reflection,fresnel*.33*(1.-uPool));
+          color+=uAqua*crests*.19+uGold*rippled*spread*.072;
         }
         float distanceToEye=length(cameraPosition-vWorld);
         float haze=smoothstep(uFogNear,uFogFar,distanceToEye)*.55;
