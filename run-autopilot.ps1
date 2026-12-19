@@ -12,7 +12,7 @@ $LogFile = ".autopilot/loop.log"
 
 $resume = "Continue. Read $Queue and docs/AUTOPILOT_LOG.md, check git status, and resume at the first [ ] item. Do not redo [x] items. Do not end your turn until every item is [x] or [~] or you are cut off by a usage limit. Break items into sub-steps, keep each foreground command under 4 minutes, commit after every sub-step, and log to docs/AUTOPILOT_LOG.md. Do not ask me questions."
 
-$CodexArgs = @("exec", "--sandbox", "workspace-write", "-c", "approval_policy=never")
+$CodexArgs = @("exec", "--sandbox", "workspace-write", "-c", "approval_policy=on-request")
 if ($Model -ne "") { $CodexArgs += @("-m", $Model) }
 
 $anyPattern  = '^\s*\\*###\s+\\*\['
