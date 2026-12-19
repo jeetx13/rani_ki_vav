@@ -14,7 +14,7 @@ import { createDustGeometry, createDustMaterial } from './Dust'
 import { gradeAt } from './grade'
 import { beamShape, createShaftMaterial, entranceAnchor, pavilionAnchor, tankBeam, tankLight, wellBeam, wellLight } from './LightShafts'
 import { createStoneMaterial } from './materials/stone'
-import { createStoneTextures } from './materials/stoneTextures'
+import { createStoneTextures, type StoneBakeTiers } from './materials/stoneTextures'
 import { createNoiseTexture } from './materials/noise'
 import Niches from './Niches'
 import { palette } from './palette'
@@ -33,7 +33,9 @@ const dustCounts = { high: 450, medium: 150, lite: 0 }
 const squareBatches = [plateauBlocks, ...partitionMasonry(stairRenderBlocks), ...partitionMasonry(wallRenderBlocks)]
 const roundedBatches = [...partitionMasonry(pavilionBlocks), ...partitionMasonry(recessBlocks)]
 
-export default function World({ plan, debug, lighting }: { plan: FramePlan; debug: boolean; lighting: SceneLighting }) {
+export default function World({ plan, debug, lighting, stoneBake }: {
+  plan: FramePlan; debug: boolean; lighting: SceneLighting; stoneBake: StoneBakeTiers
+}) {
   const entrance = useRef<Group>(null)
   const pavilion = useRef<Group>(null)
   const tankColumn = useRef<Group>(null)
@@ -41,7 +43,7 @@ export default function World({ plan, debug, lighting }: { plan: FramePlan; debu
   const dome = useRef<Mesh>(null)
   const sunValue = useRef(useStore.getState().sun)
   const variants = useMemo(() => {
-    const textures = createStoneTextures()
+    const textures = createStoneTextures(stoneBake)
     const high = createStoneMaterial('high', textures.high, lighting.high)
     const medium = createStoneMaterial('medium', textures.medium, lighting.medium)
     const lite = createStoneMaterial('lite', textures.lite, lighting.lite)
@@ -53,7 +55,7 @@ export default function World({ plan, debug, lighting }: { plan: FramePlan; debu
         uLightInvSize: local.uLightInvSize, uLightStep: local.uLightStep }
     }
     return { high, medium, lite }
-  }, [lighting])
+  }, [lighting, stoneBake])
   const stone = variants.high
   useEffect(() => () => {
     variants.high.uniforms.uMacro.value.dispose()

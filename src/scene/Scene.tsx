@@ -9,6 +9,8 @@ import { motionPreference } from '../state/useScrollProgress'
 import CameraRig from './CameraRig'
 import { applyTier, type FramePlan } from './frame'
 import { disposeLighting, lightTextures, requestLightBake, type SceneLighting } from './lighting'
+import { requestStoneBake } from './materials/stoneBakeClient'
+import type { StoneBakeTiers } from './materials/stoneTextures'
 import PostFx from './PostFx'
 import World from './World'
 
@@ -259,24 +261,33 @@ export default memo(function Scene(props: SceneProps) {
   const [initialTier] = useState(() => useStore.getState().quality)
   const [ratio, setRatio] = useState(() => capFor(initialTier))
   const plan = useMemo<FramePlan>(() => ({ quality: initialTier, pose: 0, warming: true, compileTarget: null }), [initialTier])
-  const [lighting, setLighting] = useState<{ textures: SceneLighting; milliseconds: number; reduced: boolean }>()
+  const [lighting, setLighting] = useState<{
+    textures: SceneLighting; milliseconds: number; reduced: boolean; stoneBake: StoneBakeTiers
+  }>()
   const { onFailure } = props
   useEffect(() => {
     let alive = true
     let textures: SceneLighting | undefined
     const job = requestLightBake()
+    const stoneJob = requestStoneBake()
     // Prepare the silent audio graph during the existing worker bake, after
     // the static Gate has painted and before the user can begin the descent.
     if (useStore.getState().mode === 'gate') prepareDescentAudio()
-    void job.result.then((bake) => {
+    void Promise.all([job.result, stoneJob.result]).then(([bake, stoneBake]) => {
       if (!alive) return
       textures = lightTextures(bake)
-      setLighting({ textures, milliseconds: bake.milliseconds, reduced: bake.reduced })
+      setLighting({ textures, milliseconds: bake.milliseconds, reduced: bake.reduced, stoneBake })
       job.cancel()
-    }, () => { if (alive) onFailure() })
+      stoneJob.cancel()
+    }, () => {
+      job.cancel()
+      stoneJob.cancel()
+      if (alive) onFailure()
+    })
     return () => {
       alive = false
       job.cancel()
+      stoneJob.cancel()
       if (textures) disposeLighting(textures)
     }
   }, [onFailure])
@@ -292,7 +303,7 @@ export default memo(function Scene(props: SceneProps) {
         }
       }} dpr={ratio} style={{ pointerEvents: 'none' }}>
       <CameraRig debug={props.debug} plan={plan} />
-      <World plan={plan} debug={props.debug} lighting={lighting.textures} />
+      <World plan={plan} debug={props.debug} lighting={lighting.textures} stoneBake={lighting.stoneBake} />
       <PostFx plan={plan} />
       <FrameSupport {...props} plan={plan} setRatio={setRatio} />
     </Canvas>

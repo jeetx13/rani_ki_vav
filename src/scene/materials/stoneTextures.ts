@@ -154,15 +154,22 @@ function macroTexture() {
 
 export type StoneTextureSet = { albedo: DataTexture; relief: DataTexture; macro: DataTexture }
 
-export function createStoneTextures(): Record<Quality, StoneTextureSet> {
+export type StoneBakeTiers = Record<Quality, { albedo: Uint8Array<ArrayBuffer>; relief: Uint8Array<ArrayBuffer> }>
+
+export function bakeStoneTiers(): StoneBakeTiers {
   const high = bakeStone(stoneTextureSize.high)
   const medium = halve(high)
   const lite = halve(medium)
+  const pack = (bake: StoneBake) => ({ albedo: bake.albedo, relief: packStoneRelief(bake) })
+  return { high: pack(high), medium: pack(medium), lite: pack(lite) }
+}
+
+export function createStoneTextures(bake: StoneBakeTiers): Record<Quality, StoneTextureSet> {
   const macro = macroTexture()
-  const create = (quality: Quality, bake: StoneBake) => ({
-    albedo: texture(bake.albedo, quality, true),
-    relief: texture(packStoneRelief(bake), quality),
+  const create = (quality: Quality) => ({
+    albedo: texture(bake[quality].albedo, quality, true),
+    relief: texture(bake[quality].relief, quality),
     macro,
   })
-  return { high: create('high', high), medium: create('medium', medium), lite: create('lite', lite) }
+  return { high: create('high'), medium: create('medium'), lite: create('lite') }
 }
