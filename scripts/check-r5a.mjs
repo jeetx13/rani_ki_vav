@@ -59,17 +59,23 @@ try {
   }
 
   if (pass === 'after') {
+    await writeFile(`${directory}/gate-${pass}.json`, JSON.stringify({ ...report, failures }, null, 2) + '\n')
     const page = await browser.newPage({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' })
     await page.goto(new URL('?perf=1', address).href)
     await page.getByRole('button', { name: 'Descend', exact: true }).waitFor({ timeout: 120_000 })
     const frames = await page.evaluate(() => window.__rkvPerf().renderedFrames)
     await page.waitForTimeout(750)
-    assert.equal(await page.evaluate(() => window.__rkvPerf().renderedFrames), frames)
+    if (await page.evaluate(() => window.__rkvPerf().renderedFrames) !== frames) failures.push('reduced motion: Gate animated')
+    await page.emulateMedia({ forcedColors: 'active' })
+    await page.keyboard.press('Tab')
+    if (!await page.getByRole('button', { name: 'Descend', exact: true }).evaluate(node => node.matches(':focus-visible'))) failures.push('forced colors: Descend focus ring unavailable')
+    await page.screenshot({ path: `${directory}/gate-after-forced-colors.png` })
     await page.getByRole('button', { name: 'Descend', exact: true }).click()
     await page.locator('.gate').waitFor({ state: 'detached' })
     await page.locator('#sun').waitFor()
-    assert.equal(await page.getByRole('button', { name: 'Auto' }).isDisabled(), true)
-    report.reducedMotion = 'pass'
+    if (!await page.getByRole('button', { name: 'Auto' }).isDisabled()) failures.push('reduced motion: Auto enabled')
+    report.reducedMotion = failures.some(failure => failure.startsWith('reduced motion:')) ? 'fail' : 'pass'
+    report.forcedColors = failures.some(failure => failure.startsWith('forced colors:')) ? 'fail' : 'pass'
     await page.close()
   }
   report.failures = failures

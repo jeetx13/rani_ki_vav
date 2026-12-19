@@ -221,7 +221,9 @@ export default function App() {
                   )}
                 </div>
                 {ready && (inExperience || liveGate) && (
-                  <div hidden={!hudActive}>
+                  <div className={hudActive ? 'descent__hud' : 'descent__hud descent__hud--waiting'}
+                    aria-hidden={!hudActive || undefined}
+                    ref={node => node?.toggleAttribute('inert', !hudActive)}>
                     <Suspense fallback={null}><Hud active={hudActive} focusOnMount={!skipGate} /></Suspense>
                   </div>
                 )}

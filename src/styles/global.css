@@ -69,7 +69,7 @@ button {
   position: absolute;
   z-index: -3;
   inset: 0;
-  background: radial-gradient(120% 80% at 50% 110%, #3a2a1e 0%, #2b1d14 55%, #1b120c 100%);
+  background: radial-gradient(120% 80% at 50% 110%, var(--umber-800) 0%, var(--umber-900) 55%, var(--umber-950) 100%);
   content: '';
 }
 
@@ -77,7 +77,7 @@ button {
 .gate::after,
 .gate__shaft,
 .gate__threshold {
-  transition: opacity calc(700ms * var(--motion-factor)) var(--ease-in-out);
+  transition: opacity calc(var(--duration-gate) * var(--motion-factor)) var(--ease-in-out);
 }
 
 .gate--live::before,
@@ -135,16 +135,17 @@ button {
 .gate__content::before {
   position: absolute;
   z-index: -1;
-  inset: -56px -64px;
-  background: radial-gradient(ellipse, #1b120cd9 0%, #1b120c88 42%, transparent 76%);
+  inset: calc(-1 * var(--gate-scrim-block)) calc(-1 * var(--gate-scrim-inline));
+  background: radial-gradient(ellipse closest-side, color-mix(in srgb, var(--umber-950) 85%, transparent) 0%, color-mix(in srgb, var(--umber-950) 53%, transparent) 50%, transparent 100%);
   opacity: 0;
   content: '';
-  transition: opacity calc(700ms * var(--motion-factor)) var(--ease-in-out);
+  transition: opacity calc(var(--duration-gate) * var(--motion-factor)) var(--ease-in-out);
   pointer-events: none;
 }
 
 .gate--live .gate__content::before { opacity: 1; }
-.gate--live .gate__note { color: var(--umber-950); text-shadow: 0 0 14px var(--sand-100); }
+.gate--live .gate__note { color: var(--umber-950); text-shadow: 0 0 var(--gate-note-glow) var(--sand-100); }
+.gate--live { will-change: opacity; }
 
 .gate h1 {
   margin: 0;
@@ -170,13 +171,12 @@ button {
   font-size: 0.9375rem;
   font-weight: 500;
   cursor: pointer;
-  transition: transform calc(200ms * var(--motion-factor)) var(--ease-out),
-    filter calc(200ms * var(--motion-factor)) var(--ease-out);
+  transition: transform calc(var(--duration-quick) * var(--motion-factor)) var(--ease-out);
 }
 
-@media (hover: hover) {
+@media (hover: hover) and (pointer: fine) {
   .gate__button:hover:enabled {
-    filter: brightness(1.06);
+    background: color-mix(in srgb, var(--madder-600) 94%, var(--cream-100));
     transform: translateY(calc(-1px * var(--motion-factor)));
   }
 }
@@ -223,7 +223,6 @@ button {
   bottom: max(72px, calc(env(safe-area-inset-bottom) + 24px));
   left: 24px;
   margin: 0;
-  transition: color calc(700ms * var(--motion-factor)) var(--ease-in-out);
 }
 
 @media (min-width: 768px) {
@@ -268,9 +267,9 @@ button {
 
 .gate__alternatives button:disabled { cursor: progress; }
 
-.gate__alternatives a:hover,
-.gate__alternatives button:hover {
-  color: var(--gold-300);
+@media (hover: hover) and (pointer: fine) {
+  .gate__alternatives a:hover,
+  .gate__alternatives button:hover { color: var(--gold-300); }
 }
 
 .gate__hint { margin-top: 8px; }
@@ -280,11 +279,18 @@ button {
   z-index: 2;
   inset: 0;
   pointer-events: none;
-  animation: fade-out calc(700ms * var(--motion-factor)) var(--ease-out) both;
+  animation: fade-out calc(var(--duration-gate) * var(--motion-factor)) var(--ease-out) both;
 }
 
 .gate--leaving .gate__button {
-  animation: fade-out calc(200ms * var(--motion-factor)) var(--ease-out) both;
+  animation: fade-out calc(var(--duration-quick) * var(--motion-factor)) var(--ease-out) both;
+}
+
+@media (forced-colors: active) {
+  .gate--live::before { opacity: 1; background: Canvas; }
+  .gate--live .gate__content::before { opacity: 0; }
+  .gate__note, .gate--live .gate__note { color: CanvasText; text-shadow: none; }
+  .gate__button { border: 1px solid ButtonText; }
 }
 
 .reading {
@@ -406,6 +412,13 @@ button {
 .descent__experience--hidden {
   opacity: 0;
 }
+
+.descent__hud {
+  transition: opacity calc(var(--duration-hud-fade) * var(--motion-factor)) var(--ease-out);
+  will-change: opacity;
+}
+
+.descent__hud--waiting { opacity: 0; pointer-events: none; }
 
 .descent__stage {
   background: radial-gradient(ellipse at 49% 28%, var(--umber-800), var(--umber-950) 78%);

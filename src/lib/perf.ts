@@ -21,6 +21,7 @@ let programPeakAfterWarmup: number | null = null
 let worstTransitionFrameMs: number | null = null
 let renderedFrames = 0
 let transitionPrevious: number | null = null
+const transitionFrames: { atMs: number; frameMs: number }[] = []
 
 export function markWarmup(gl: WebGLRenderer, ms: number) {
   if (!perfEnabled) return
@@ -39,13 +40,16 @@ export function markDescend() {
   worstStartupFrame = null
   worstTransitionFrameMs = null
   transitionPrevious = clickedAt
+  transitionFrames.length = 0
   samples.length = 0
 }
 
 export function markTransitionFrame(now: number) {
   if (!perfEnabled || clickedAt === null || transitionPrevious === null) return
   if (transitionPrevious < clickedAt + 700) {
-    worstTransitionFrameMs = Math.max(worstTransitionFrameMs ?? 0, now - transitionPrevious)
+    const frameMs = now - transitionPrevious
+    transitionFrames.push({ atMs: now - clickedAt, frameMs })
+    worstTransitionFrameMs = Math.max(worstTransitionFrameMs ?? 0, frameMs)
     transitionPrevious = now
   } else {
     transitionPrevious = null
@@ -71,7 +75,7 @@ export function perfReport() {
     worstStartupFrameMs: worstStartupFrame,
     programCount: renderer?.info.programs?.length ?? null,
     warmupProgramCount, warmupMs, programPeakAfterWarmup, worstTransitionFrameMs,
-    renderedFrames,
+    renderedFrames, transitionFrames: [...transitionFrames],
     cameraProgress: useStore.getState().smooth,
   }
 }

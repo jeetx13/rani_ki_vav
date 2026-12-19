@@ -18,6 +18,12 @@
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
   --motion-factor: 1;
+  --duration-quick: 200ms;
+  --duration-gate: 700ms;
+  --duration-hud-fade: 220ms;
+  --gate-scrim-block: 84px;
+  --gate-scrim-inline: 100px;
+  --gate-note-glow: 14px;
   --space-unit: 8px;
   --button-height: 44px;
   --radius-pill: 22px;
