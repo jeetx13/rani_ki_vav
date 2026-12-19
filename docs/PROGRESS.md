@@ -61,3 +61,5 @@
 - R5b completed the illustrative time-of-day grade, live SVG section, current-frame 1080×1350 photo export and 75-second letterboxed film mode. Playwright verifies all four, including native scroll, actual PNG pixels, reduced motion, keyboard cancellation and a single Canvas.
 
 - Pol1 uses whole-metre depth subscriptions and containment for projected HUD markers. To satisfy the queue-wide gates, baseline type/spacing uses were tokenized, text received palette-backed scrims, and narrow controls were reflowed. The landscape slider keeps a stable anchor. The archived release and candidate were rebenchmarked side-by-side after SwiftShader host slowdown; the original release report is preserved. The corrected CDP layer observer attaches after warm-up with GPU compositing enabled.
+
+- Pol2 keeps the original warm, cream, gold and teal palette, introduces semantic aliases and one six-step alpha scale, and uses local scrims for readability over the unchanged scene. The Gate theme is the dark surface colour.

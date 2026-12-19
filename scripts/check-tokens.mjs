@@ -4,6 +4,7 @@ import { styleDeclarations } from './style-inventory.mjs'
 const declarations = await styleDeclarations()
 const violations = []
 const literalColour = /#[\da-f]{3,8}\b|\b(?:rgb|hsl|oklch|oklab|lab|lch)a?\(|\b(?:black|white)\b/i
+const paletteReference = /var\(--(?:sand|umber|teal|aqua|gold|cream|madder|indigo)-\d+\)/
 const literalLength = /(?<![\w-])-?(?:\d*\.)?\d+(?:px|rem|em|vw|vh|svh|dvh)\b/i
 const literalDuration = /(?<![\w-])(?:\d*\.)?\d+(?:ms|s)\b/
 const literalEasing = /(?<![\w-])(?:ease(?:-in-out|-in|-out)?\b|linear\b|(?:cubic-bezier|steps)\s*\()/i
@@ -16,6 +17,7 @@ for (const declaration of declarations) {
   const css = value.replace(/url\(["']?[^)]*\)/gi, 'url()').replace(/(?<![\w.-])0(?:px|rem|em|vw|vh|svh|dvh)\b/g, '0')
   const reasons = []
   if (literalColour.test(css)) reasons.push('off-token colour')
+  if (file !== 'src/styles/tokens.css' && paletteReference.test(css)) reasons.push('direct palette reference; use a semantic colour token')
   if ((property === 'font' || property === 'font-size') && literalLength.test(css)) reasons.push('off-scale font size')
   if (/^(?:margin|padding|gap|row-gap|column-gap|text-underline-offset|inset|top|bottom|left|right)(?:-|$)/.test(property) &&
       literalLength.test(css)) reasons.push('untokened spacing')

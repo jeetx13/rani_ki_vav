@@ -169,3 +169,7 @@
 ## 2026-12-19 22:53 +05:30 - Pol1 passed
 
 - All G1-G8 gates passed. Paired current-host SwiftShader runs: archived release-2.1 Medium 346.853 ms and Lite 163.666 ms; candidate 342.155 ms and 161.831 ms (-1.35%/-1.12%). Historical release Medium 281.196 ms and first candidate 497.134 ms are preserved. The exact tagged archive was 23.34% slower under the current conditions, so the relative gate uses the contemporaneous tagged release measurement. Lighthouse 67, Gate 299213 raw, lazy 262376 gzip; no renderer regression. The CDP LayerTree probe recovered with GPU compositing enabled after warm-up, and a fresh 20 s scroll/10 s idle pair measures scroll renders 80.01/s -> 51.28/s, peak layers 44 for both, idle layers 25 for both, idle React 0/s. Peak layer reduction is Pol9. Review saved in docs/review/polish/pol1/REVIEW.md.
+
+## 2026-12-19 23:02 +05:30 - Pol2 in progress
+
+- Added semantic surface, text, accent, focus and border roles and the six specified alpha steps. Converted authored UI styles to semantic colour variables while retaining the PRD palette and all 3D colours. Gate scrim now fades radially to transparent, and the documentary note uses a localized pale gradient. The theme matches the dark surface, and the token check rejects direct CSS palette references. Share canvas colours reuse the palette constants where available. G1 passed 55 tests, lint and build; G2 reports zero. Checking the Gate budget and two main review sizes before running the remaining viewport captures.

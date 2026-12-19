@@ -1,5 +1,6 @@
 import { gateCopy, shareText } from '../content/copy'
 import { descentSections, shaft, tank } from '../scene/layout'
+import { palette } from '../scene/palette'
 
 const profile = [
   [-5, 0], [0, 0],
@@ -29,7 +30,7 @@ export function shareLayout(depth: number, wide = false) {
     : { width: 1080, height: 1350, section: sectionLayout(132, 625, 10.88, depth), center: 540, title: 308, subtitle: 376, link: 1160, credit: 1217 }
 }
 
-const colors = { teal: '#0B2A2E', indigo: '#1F2A5C', gold: '#F5D58A', sand: '#D9B98A', cream: '#F6EBDD' }
+const colors = { teal: palette.teal900, indigo: '#1F2A5C', gold: palette.gold300, sand: palette.sand300, cream: palette.cream100 }
 
 export function drawSection(ctx: CanvasRenderingContext2D, layout: ReturnType<typeof sectionLayout>, marker = true) {
   const { points, base } = layout
