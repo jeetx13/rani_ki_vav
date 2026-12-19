@@ -1,5 +1,7 @@
 # Phase 8 release review
 
+The current acceptance table and release evidence are in [release 2.1](release-2.1.md).
+
 The release keeps the procedural descent, the reading route, and the authored audio. The Gate stylesheet is in the static HTML, the HUD is a separate lazy chunk, the build emits a gzip-sized visualizer report, and all release assets use relative local paths. The new spatial batches allow the renderer to cull sections of the masonry independently. Medium and Lite use lighter surface and relief calculations. The release profile includes a strict subpath hosting check.
 
 **Release status:** 19 of 23 acceptance criteria pass the available checks. Four are open for physical-device verification or authenticated hosting. The complete local browser regression suite passed.
@@ -30,7 +32,7 @@ The release keeps the procedural descent, the reading route, and the authored au
 | AC-12 | PASS | Native Chromium audio-graph test and pure mix tests exercise wind frequency, room tone, water, reverb buckets, synchronized drips and 400 ms mute fades. |
 | AC-13 | PASS | A shaft visit followed by ascent exports the 25 m maximum in a PNG verified as 1080×1350. Pure tests cover clipping and rounding of the depth marker. |
 | AC-14 | PASS — browser contract | Chromium validates the file and text handed to the Web Share API and downloads actual PNG fallback files. Clipboard denial selects the clean URL. Native mobile share sheet remains a device check. |
-| AC-15 | FAIL — hardware target unverified | Both tiers satisfy draw-call and triangle limits. Chromium here uses CPU SwiftShader and 4× CPU throttling; the trace is a measured software-rendering proxy. Actual Android and GPU-accelerated desktop FPS have not been established. |
+| AC-15 | DEVICE PENDING | Both tiers satisfy draw-call and triangle limits. Chromium here uses CPU SwiftShader and 4× CPU throttling; the trace is a measured software-rendering proxy. Actual Android and GPU-accelerated desktop FPS require real `?perf=1` reports. |
 | AC-16 | PASS | Mobile Lighthouse and an independent CDP Fast 4G test measure Gate first contentful paint below 2 s. |
 | AC-17 | PASS | The mobile layout audit, full camera sweep, audio and interaction checks report no application console errors and no 360 px horizontal overflow. |
 | AC-18 | PASS | Both 360×740 and 390×844 runs inspect the 140×64 px lower-left keep-out, 44 px controls and captions at 18 poses. |

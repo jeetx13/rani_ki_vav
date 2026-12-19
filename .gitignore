@@ -1,6 +1,7 @@
 node_modules/
 dist/
 rani-ki-vav-release-1.0.zip
+rani-ki-vav-release-2.1.zip
 .npm-cache/
 .playwright/
 coverage/

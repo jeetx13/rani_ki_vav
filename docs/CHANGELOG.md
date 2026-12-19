@@ -1,5 +1,18 @@
 # Change log and PRD deviations
 
+## 2.1 — Performance, lighting and premium interaction release
+
+- R0 added the `?perf=1` renderer report, startup and scroll benchmarks, two-viewport contact sheets and objective image metrics.
+- R1 keeps a single Canvas and precompiles the quality tiers. The Gate waits for warm-up, the resolution adapts to frame-time measurements, idle rendering slows, hidden tabs pause, and native-scroll damping is velocity-aware.
+- R2 replaces fragment stone noise with deterministic mipmapped mineral and relief maps. The initial R2 benchmark and portrait S7 image target gaps are recorded in the R2 review.
+- R3 bakes ambient and five sun-visibility volumes, softens the shadow transitions and reduces the measured Medium sweep cost relative to R2.
+- R4a adds the procedural terrain ring, atmospheric sky, haze, distant silhouettes and split-tone grade. R5a presents the live plateau behind the static first-paint Gate and prepares the silent audio graph before the gesture.
+- R4b ornament was skipped and its candidate code reverted after portrait S7 reached 1.732× the R0 Laplacian variance against the required 2×. The candidate evidence remains in the review directory.
+- P1–P3 documented the view-only reference observations, restored the HUD's entry stagger, improved press/focus feedback and moved projected markers using transforms. The existing deterministic stone maps now bake in a worker, removing a multi-second main-thread task.
+- R5b adds illustrative time-of-day colour, a live cross-section, a current-scene 1080×1350 photo export, and a 75-second letterboxed film descent. The same Canvas and warmed shader programs are retained.
+- This remains a self-contained static release with procedural visuals and synthesized sound. The release verification and acceptance table are in [release-2.1.md](review/release-2.1.md).
+- AC-15 is device pending until real Android and hardware-accelerated desktop `?perf=1` reports exist. Physical iOS Safari audio, native share UI, authenticated deployment and live link previews also remain pending.
+
 ## 1.0 — Phase 8
 
 - The authored Catmull–Rom waypoint table remains the reference. Framing offsets clear close masonry, expose the upper aperture, and retime relief pans around the water approach. The final camera stays below the shaft rim at about 18.4 m illustrative depth and looks upward. The deepest sampled camera position is about 25.37 m. Portrait framing uses wider lenses at selected stops and an upward picture offset beneath the closing card.

@@ -119,3 +119,7 @@
 ## 2026-12-19 16:25 +05:30 — R5b passed
 
 - All six gates pass: 54 tests, lint and build; one Canvas/context and 22 stable programs over feature use, tier swaps and Reading replay; Medium 287.769 ms vs P3 289.211, Lite 133.473; peak 39/37 calls, 87374/79808 triangles. Gate raw 297297, lazy gzip 262377, Lighthouse 64, Fast-4G FCP 1008 ms. Phase 6 and 18-pose 360/390 layout checks passed without errors or violations; hidden pause and idle passed. Two-viewport feature tests, 24-shot sheet, photos and before/after measured evidence are saved. Tick item 8, tag r5b; next P4 release.
+
+## 2026-12-19 16:25 +05:30 — P4 started
+
+- Prior tag r5b at c824d24, clean status. Medium budget 316.546 ms, Lighthouse minimum 61. Saved baseline sheet, metrics and Lighthouse. Final release verification runs against the same production code, then packages dist contents at ZIP root. AC-15 remains device pending.
