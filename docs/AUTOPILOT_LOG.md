@@ -173,3 +173,5 @@
 ## 2026-12-19 23:02 +05:30 - Pol2 in progress
 
 - Added semantic surface, text, accent, focus and border roles and the six specified alpha steps. Converted authored UI styles to semantic colour variables while retaining the PRD palette and all 3D colours. Gate scrim now fades radially to transparent, and the documentary note uses a localized pale gradient. The theme matches the dark surface, and the token check rejects direct CSS palette references. Share canvas colours reuse the palette constants where available. G1 passed 55 tests, lint and build; G2 reports zero. Checking the Gate budget and two main review sizes before running the remaining viewport captures.
+
+- Pol2 first two viewports passed every captured text run and all layout checks (390 max CLS .009112, 1440 .001565). Release check passed Gate 299973 raw bytes, scene/Three 262378 gzip, FCP 1632 ms, keyboard and nested mount. The before screenshots are copied from the final Pol1 candidate. Remaining seven viewport audits running; no repeat of the 24 passed captures.
