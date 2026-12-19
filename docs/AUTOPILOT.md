@@ -126,7 +126,7 @@ Implement each plan item with a Playwright test, before/after images, and an upd
 
 
 
-\### \[ ] 8. R5b premium features (tag r5b)
+\### \[x] 8. R5b premium features (tag r5b)
 
 Time-of-day grade (slider also drives sky colour, light temperature and shaft colour, interpolating baked sun volumes; label it illustrative); cross-section SVG panel (seven flights, four pavilions, 23 m tank, 30 m shaft with a live marker; only facts F2 and F3); photo mode (1080x1350 frame with "Rani ki Vav, {depth} m" and the hashtag; share or download; must not break the live canvas); film mode (hide HUD, letterbox, 75 s eased auto-descent, ends on the closing card, any touch cancels).
 
