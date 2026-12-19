@@ -111,3 +111,4 @@
 ## 2026-12-19 16:11 +05:30 — R5b started
 
 - Prior tag p3 at 6d4555b, clean tree. Medium budget 318.132 ms, Lighthouse minimum 61. Baseline sheet, measurements and Lighthouse preserved. Implement four features using existing slider, scene, authored layout and auto-descent seam.
+- R5b initial browser feature run passes on 390×844 and 1440×900. Three distinct sky/stone/shaft tint sets; live marker moves translate(68 56) to translate(512 200); seven flights/four pavilions; both PNGs are 1080×1350 with >525 distinct sampled scene colors, download and share complete, same Canvas/22 programs; film midpoint ≈0.5185, completion at 1, touch and keyboard cancellation, reduced/forced colors pass. Inspected all feature images. Refinement moves the section below the depth readout and fades the low-angle entrance beam so no proxy end is visible. 54 tests, lint and build pass before refinement. Final feature and six-gate suite running.

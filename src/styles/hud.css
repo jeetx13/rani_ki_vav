@@ -141,6 +141,7 @@
 .hud__premium {
   top: calc(7.5 * var(--space-unit) + var(--safe-top));
   animation: hud-in calc(var(--duration-hud-entry) * var(--motion-factor)) var(--ease-out) both;
+  animation-delay: calc(var(--duration-hud-stagger) * var(--motion-factor));
 }
 
 .descent__hud--waiting .hud__premium { animation: none; }
@@ -149,7 +150,7 @@
   --section-width: calc(47 * var(--space-unit));
   --section-type: calc(3 * var(--space-unit));
   position: absolute;
-  top: calc(15 * var(--space-unit) + var(--safe-top));
+  top: calc(18 * var(--space-unit) + var(--safe-top));
   right: calc(1.5 * var(--space-unit) + var(--safe-right));
   width: min(var(--section-width), calc(100% - 4 * var(--space-unit) - var(--safe-left) - var(--safe-right)));
   padding: var(--space-unit);

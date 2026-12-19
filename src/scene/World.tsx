@@ -150,12 +150,13 @@ export default function World({ plan, debug, lighting, stoneBake }: {
     sky.uniforms.uAscent.value = Math.min(1, Math.max(0, (smooth - .78) / .13))
     entrance.current?.quaternion.setFromUnitVectors(up, direction)
     pavilion.current?.quaternion.setFromUnitVectors(up, direction)
+    const beamStrength = Math.min(1, direction.y / .55) ** 2
     for (const shaft of [entryLight, bayLight]) {
       shaft.uniforms.uAxis.value.copy(direction)
       shaft.uniforms.uGold.value.copy(resource.lightBase).multiply(tint)
       shaft.uniforms.uTime.value = time
       shaft.uniforms.uProgress.value = smooth
-      shaft.uniforms.uOpacity.value = grade.shaftOpacity
+      shaft.uniforms.uOpacity.value = grade.shaftOpacity * beamStrength
     }
     const deepLight = Math.max(0, Math.min(1, (smooth - .51) / .12))
     if (tankColumn.current) tankColumn.current.visible = deepLight > 0

@@ -32,12 +32,14 @@ try {
     const original = await page.evaluate(() => window.__rkvPerf())
     const slider = page.getByRole('slider', { name: /ILLUSTRATIVE/i })
     await slider.waitFor()
+    await page.waitForTimeout(1000)
     const light = []
     for (const [value, name] of [[0, 'dawn'], [50, 'noon'], [100, 'dusk']]) {
       await slider.fill(String(value))
       await page.locator(`canvas[data-sun="${value}"]`).waitFor()
       const tint = await canvas.evaluate(node => ({ sun: node.dataset.sun, light: node.dataset.lightTint, sky: node.dataset.skyTint, shaft: node.dataset.shaftTint }))
       light.push(tint)
+      await slider.evaluate(node => node.blur())
       await page.screenshot({ path: `${directory}/light-${name}-${size}.png` })
     }
     for (const key of ['light', 'sky', 'shaft']) check(new Set(light.map(value => value[key])).size === 3, `${size}: ${key} grade does not vary`)
