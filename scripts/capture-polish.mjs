@@ -6,6 +6,7 @@ import { chromium } from 'playwright'
 import { measureContrast } from './contrast.mjs'
 
 const [address = 'http://127.0.0.1:4173/', directory = 'docs/review/polish/baseline', selected, repair] = process.argv.slice(2)
+const repairs = repair ? new Set(repair.split(',')) : null
 const sizes = [[320, 700], [360, 740], [390, 844], [430, 932], [768, 1024], [1024, 768], [1440, 900], [1920, 1080], [844, 390]]
 const axePath = createRequire(import.meta.url).resolve('axe-core')
 await mkdir(directory, { recursive: true })
@@ -25,7 +26,7 @@ try {
     }
     const page = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: 1 })
     page.setDefaultTimeout(90000)
-    const report = repair ? previous.filter(entry => entry.state !== repair) : []
+    const report = repairs ? previous.filter(entry => !repairs.has(entry.state)) : previous
     try {
       await page.addInitScript(() => {
         window.__auditShifts = []
@@ -35,12 +36,9 @@ try {
           }
         }).observe({ type: 'layout-shift', buffered: true })
       })
-      const url = new URL('?debug=1&p=0&quality=medium', address)
-      await page.goto(url.href)
-      await page.getByRole('button', { name: 'Descend', exact: true }).waitFor()
       const measureAxe = [390, 1440].includes(width)
-      if (measureAxe) await page.addScriptTag({ path: axePath })
       async function capture(state) {
+        if ((repairs && !repairs.has(state)) || report.some(entry => entry.state === state)) return
         await page.evaluate(() => document.fonts.ready)
         await page.waitForTimeout(850)
         // Inspect the steady state of finite entrances, excluding the intentional
@@ -84,6 +82,7 @@ try {
               }
               if (right <= left || bottom <= top) continue
               text.push({ text: node.textContent.trim(), x: left, y: top, width: right - left, height: bottom - top,
+                clipped: bottom - top < rect.height - .1 || right - left < rect.width - .1,
                 color, opacity, size: parseFloat(style.fontSize), weight: Number(style.fontWeight), disabled: Boolean(element.closest(':disabled')) })
             }
           }
@@ -119,20 +118,25 @@ try {
         await writeFile(reportPath, JSON.stringify(report, null, 2) + '\n')
         console.log(viewport, state)
       }
-      if (!repair) await capture('gate')
-      await page.getByRole('button', { name: 'Descend', exact: true }).click()
+      if ((!repairs || repairs.has('gate')) && !report.some(entry => entry.state === 'gate')) {
+        await page.goto(new URL('?debug=1&p=0&quality=medium', address).href)
+        await page.getByRole('button', { name: 'Descend', exact: true }).waitFor()
+        if (measureAxe) await page.addScriptTag({ path: axePath })
+        await capture('gate')
+      }
+      if (repairs && [...repairs].every(state => report.some(entry => entry.state === state))) continue
+
+      // A fresh debug document renders the authored poses on demand. Unlike
+      // entering with sound enabled, it does not continuously rasterize during
+      // screenshot comparisons on the software renderer.
+      await page.goto(new URL('?debug=1&skipGate=1&p=0&quality=medium', address).href)
       await page.locator('canvas[data-warmed=true]').waitFor()
       await page.locator('#sun').waitFor()
-      await page.locator('.gate').waitFor({ state: 'detached' })
+      if (measureAxe) await page.addScriptTag({ path: axePath })
       await page.waitForFunction(() => [...document.querySelectorAll('.hud__enter, .hud__premium')].every(element => Number(getComputedStyle(element).opacity) === 1))
       async function pose(progress) {
         await page.evaluate(value => window.__rkv.setProgress(value), progress)
         await page.locator('canvas[data-camera-progress="' + progress.toFixed(5) + '"]').waitFor()
-      }
-      if (repair === 'hud-0') {
-        await pose(0)
-        await capture(repair)
-        continue
       }
       for (const progress of [0, .2, .45, .7, .9]) {
         await pose(progress)

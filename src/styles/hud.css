@@ -887,3 +887,20 @@
 @media (min-width: 720px) {
   .info-panel--share { width: 410px; }
 }
+
+@media (max-width: 340px) {
+  .hud__depth { top: calc(var(--space-28) + var(--safe-top)); }
+  .cross-section { top: calc(20 * var(--space-unit) + var(--safe-top)); }
+}
+
+@media (max-width: 360px) {
+  /* The closing card owns the same narrow column. Retain the depth readout
+     while preventing the hidden portions of the ruler from competing. */
+  .hud:has(.closing) :is(.depth-ruler__line, .depth-ruler__landmark) { visibility: hidden; }
+}
+
+@media (max-height: 480px) {
+  .depth-ruler__tick > span, .depth-ruler__landmark { visibility: hidden; }
+  .caption { font-size: var(--type-24); }
+  .hud:has(.closing) .hud__sun { left: var(--space-6); transform: none; width: min(44vw, 320px); }
+}
