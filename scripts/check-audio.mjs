@@ -14,13 +14,14 @@ try {
   page.on('console', (entry) => { if (entry.type() === 'error') errors.push(entry.text()) })
   await page.addInitScript(() => {
     const Native = AudioContext
-    const probe = window.audioProbe = { contexts: [], gains: [], filters: [], convolvers: [], analyzers: [], tones: [], blocked: true }
+    const probe = window.audioProbe = { contexts: [], gains: [], filters: [], convolvers: [], analyzers: [], tones: [], resumeCalls: 0, blocked: true }
     window.AudioContext = class extends Native {
       constructor() {
         super()
         probe.contexts.push(this)
       }
       resume() {
+        probe.resumeCalls++
         if (!probe.blocked) return super.resume()
         return super.suspend().then(() => { throw new Error('Simulated blocked audio') })
       }
@@ -46,7 +47,10 @@ try {
   await page.goto(url.href)
   const descend = page.getByRole('button', { name: 'Descend', exact: true })
   await descend.waitFor()
-  assert.equal(await page.evaluate(() => window.audioProbe.contexts.length), 0)
+  assert.deepEqual(await page.evaluate(() => ({
+    contexts: window.audioProbe.contexts.length, master: window.audioProbe.gains[2].gain.value,
+    resumes: window.audioProbe.resumeCalls, state: window.audioProbe.contexts[0].state,
+  })), { contexts: 1, master: 0, resumes: 0, state: 'suspended' })
   await descend.click()
   const enable = page.getByRole('button', { name: 'Tap to enable sound' })
   await enable.waitFor()

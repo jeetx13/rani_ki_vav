@@ -160,19 +160,19 @@ async function resumeAudio(seconds: number) {
 }
 
 export function prepareDescentAudio() {
-  if (session || preparedAudio || typeof AudioBuffer === 'undefined') return
-  const sampleRate = 48_000
-  try {
-    // AudioBuffer holds silent sampled data and creates no audio context.
-    // The output graph and its context still start directly from the gesture.
-    const noise = fillNoise(new AudioBuffer({ numberOfChannels: 1, length: sampleRate * 5, sampleRate }))
-    const impulse = fillImpulse(new AudioBuffer({ numberOfChannels: 2, length: Math.ceil(sampleRate * reverbLengths[0]), sampleRate }))
-    preparedAudio = { noise, impulse }
-  } catch { /* Older browsers bake into the actual session's buffers. */ }
+  if (session) return
+  if (!preparedAudio && typeof AudioBuffer !== 'undefined') {
+    const sampleRate = 48_000
+    try {
+      const noise = fillNoise(new AudioBuffer({ numberOfChannels: 1, length: sampleRate * 5, sampleRate }))
+      const impulse = fillImpulse(new AudioBuffer({ numberOfChannels: 2, length: Math.ceil(sampleRate * reverbLengths[0]), sampleRate }))
+      preparedAudio = { noise, impulse }
+    } catch { /* Older browsers bake into the actual session's buffers. */ }
+  }
+  createAudioSession(true)
 }
 
-export function startDescentAudio() {
-  offerSilentModeHint()
+function createAudioSession(preparing: boolean) {
   if (!session) {
     const Context = window.AudioContext ?? (window as AudioWindow).webkitAudioContext
     let context: AudioContext | undefined
@@ -181,6 +181,9 @@ export function startDescentAudio() {
         const started = performance.now()
         context = new Context()
         measureAudio('rkv-audio-context', started)
+        // The prepared graph has a zero master gain and no audio is resumed
+        // until Descend. Suspending also protects browsers with autoplay permission.
+        if (preparing) void context.suspend().catch(() => {})
         const building = performance.now()
         session = createSession(context)
         measureAudio('rkv-audio-graph', building)
@@ -190,6 +193,13 @@ export function startDescentAudio() {
       void context?.close().catch(() => {})
     }
   }
+}
+
+export function startDescentAudio() {
+  offerSilentModeHint()
+  // A browser that denied context creation before activation can retry here,
+  // and every successful session is resumed directly from the user's gesture.
+  createAudioSession(false)
   if (!session) {
     useStore.setState({ audioStatus: 'blocked' })
     return

@@ -128,7 +128,12 @@ try {
     report.tiers.push({ quality, startup: startupMetrics, ...result })
     const summary = { ...result }
     delete summary.frames
-    console.log(JSON.stringify({ quality, startup: startupMetrics, ...summary }, null, 2))
+    const startupSummary = startupMetrics && { ...startupMetrics }
+    if (startupSummary) {
+      delete startupSummary.beforeScroll
+      delete startupSummary.afterScroll
+    }
+    console.log(JSON.stringify({ quality, startup: startupSummary, ...summary }, null, 2))
     await page.close()
   }
   const output = pass === 'r0' ? 'docs/review/r0/baseline.json' : reviewPhase ? `docs/review/${pass}/after.json` : `docs/review/phase-8/performance-${pass}.json`

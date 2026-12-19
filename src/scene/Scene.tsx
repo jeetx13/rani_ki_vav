@@ -1,6 +1,7 @@
 import { Canvas, useThree } from '@react-three/fiber'
 import { memo, useEffect, useMemo, useState } from 'react'
 import { NoToneMapping } from 'three'
+import { prepareDescentAudio } from '../audio/engine'
 import { connectPerf, markTransitionFrame, markWarmup, perfEnabled } from '../lib/perf'
 import { createQualityGovernor, qualityPixelCap, qualityTiers } from '../lib/quality'
 import { useStore } from '../state/store'
@@ -262,6 +263,9 @@ export default memo(function Scene(props: SceneProps) {
     let alive = true
     let textures: SceneLighting | undefined
     const job = requestLightBake()
+    // Prepare the silent audio graph during the existing worker bake, after
+    // the static Gate has painted and before the user can begin the descent.
+    if (useStore.getState().mode === 'gate') prepareDescentAudio()
     void job.result.then((bake) => {
       if (!alive) return
       textures = lightTextures(bake)
