@@ -36,7 +36,7 @@
         "fpsAverage": null,
         "fps1PercentLow": null,
         "frameMs": null,
-        "gpuMs": 272.2443,
+        "gpuMs": 272.5216,
         "sampleCount": 0,
         "drawCalls": 39,
         "triangles": 87374,
@@ -52,7 +52,7 @@
         "worstStartupFrameMs": null,
         "programCount": 22,
         "warmupProgramCount": 22,
-        "warmupMs": 2507.2999999523163,
+        "warmupMs": 2519.600000023842,
         "programPeakAfterWarmup": 22,
         "worstTransitionFrameMs": null,
         "renderedFrames": 2,
@@ -60,13 +60,13 @@
         "cameraProgress": 0.015
       },
       "after": {
-        "fpsAverage": 0.22192577322657725,
-        "fps1PercentLow": 0.026018629338606443,
-        "frameMs": 8,
-        "gpuMs": 254.3226,
-        "sampleCount": 18,
-        "drawCalls": 29,
-        "triangles": 77848,
+        "fpsAverage": 0.24427272072199044,
+        "fps1PercentLow": 0.013154606085320776,
+        "frameMs": 16,
+        "gpuMs": 263.2616,
+        "sampleCount": 20,
+        "drawCalls": 23,
+        "triangles": 64782,
         "pixelRatio": 1,
         "canvasSize": [
           390,
@@ -79,12 +79,12 @@
         "worstStartupFrameMs": null,
         "programCount": 22,
         "warmupProgramCount": 22,
-        "warmupMs": 2507.2999999523163,
+        "warmupMs": 2519.600000023842,
         "programPeakAfterWarmup": 22,
         "worstTransitionFrameMs": null,
-        "renderedFrames": 21,
+        "renderedFrames": 23,
         "transitionFrames": [],
-        "cameraProgress": 0.4145259004183533
+        "cameraProgress": 0.6546971197533761
       },
       "errors": []
     },
@@ -124,7 +124,7 @@
         "fpsAverage": null,
         "fps1PercentLow": null,
         "frameMs": null,
-        "gpuMs": 567.3446,
+        "gpuMs": 561.9655,
         "sampleCount": 0,
         "drawCalls": 39,
         "triangles": 87374,
@@ -140,7 +140,7 @@
         "worstStartupFrameMs": null,
         "programCount": 22,
         "warmupProgramCount": 22,
-        "warmupMs": 3660.399999976158,
+        "warmupMs": 3791.399999976158,
         "programPeakAfterWarmup": 22,
         "worstTransitionFrameMs": null,
         "renderedFrames": 2,
@@ -148,10 +148,10 @@
         "cameraProgress": 0.015
       },
       "after": {
-        "fpsAverage": 0.2513478528610506,
-        "fps1PercentLow": 0.016762632739098,
-        "frameMs": 10,
-        "gpuMs": 506.3864,
+        "fpsAverage": 0.25253481823781115,
+        "fps1PercentLow": 0.017039693967096353,
+        "frameMs": 15,
+        "gpuMs": 518.4444,
         "sampleCount": 18,
         "drawCalls": 11,
         "triangles": 26892,
@@ -167,12 +167,12 @@
         "worstStartupFrameMs": null,
         "programCount": 22,
         "warmupProgramCount": 22,
-        "warmupMs": 3660.399999976158,
+        "warmupMs": 3791.399999976158,
         "programPeakAfterWarmup": 22,
         "worstTransitionFrameMs": null,
         "renderedFrames": 20,
         "transitionFrames": [],
-        "cameraProgress": 0.9007387484403543
+        "cameraProgress": 0.9060506996315207
       },
       "errors": []
     }
