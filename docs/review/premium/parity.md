@@ -31,3 +31,5 @@ Reference evidence is in [refs.md](refs.md). DejaQ returned 404 in both viewport
 ### P3 implementation evidence
 
 The interaction test records the before and after entry order, press scale, focus and marker coordinates at 390×844 and 1440×900 in [hud-before.json](../p3/hud-before.json) and [hud-after.json](../p3/hud-after.json). At both sizes all five entry groups start in authored order only after activation, the 0.94 press transform appears during pointer down, the keyboard ring remains visible, and both projected marker positions match the previous view. Reduced motion disables HUD entry and the forced-colors focus ring is visible. Full gate results will be recorded in the P3 review.
+
+Final gate results and the worker warm-up correction are documented in [P3 review](../p3.md). All six gates passed, with Medium 289.211 ms and Lighthouse 64.

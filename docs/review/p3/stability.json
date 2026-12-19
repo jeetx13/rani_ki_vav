@@ -39,8 +39,8 @@
   "scheduling": {
     "idle": {
       "frames": 12,
-      "seconds": 3.010200000047684,
-      "fps": 3.9864460832535746
+      "seconds": 3.01,
+      "fps": 3.98671096345515
     },
     "hiddenFramesIn800Ms": 0,
     "resumed": true,

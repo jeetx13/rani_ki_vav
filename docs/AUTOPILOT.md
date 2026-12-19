@@ -120,7 +120,7 @@ Choose at most 8 improvements. Each must fit the quiet tone, cost <= 5 KB gz or 
 
 
 
-\### \[ ] 7. P3 implement the plan (tag p3)
+\### \[x] 7. P3 implement the plan (tag p3)
 
 Implement each plan item with a Playwright test, before/after images, and an updated parity.md. Run the gates after each item.
 
