@@ -130,3 +130,8 @@
 
 - All six P4 gates pass. 54 tests, lint, build; Medium 281.196 ms (R5b 287.769), Lite 135.582; one WebGL context/Canvas and 22 stable programs, 39/37 calls and 87374/79808 triangles; Gate 297297 raw, lazy Scene/Three gzip 262377, Fast-4G FCP 1620 ms, Lighthouse 66 vs 64. Normal transition 16.8 ms, one stressed Medium 166.7 ms outlier preserved. Audio, all eight niche cards at both sizes, Phase 6 and 18-pose layout audits (360/390, zero violations) passed. Final 24-shot sheet reviewed and saved.
 - Updated current 23-row acceptance table, CHANGELOG and progress. AC-15 is device pending; AC-02 physical Safari, AC-22 deployment and AC-23 live previews remain pending. Archive 622965 bytes, 24 files verified byte-for-byte, SHA-256 B623F3EDABA9C59E5D2AED40B7D756F35385A4CBAB4478470DC9B641CE794468. Tick P4; tag release-2.1. Eight ticked, R4b skipped, zero unhandled queue items. DejaQ 404 recorded under P1. No source changes after r5b.
+
+## 2026-12-19 17:55 +05:30 — AUTOPILOT2 / pol1 started
+
+- Preconditions passed: release-2.1 at 65039af, clean tree, 54 tests/lint/build pass. The nine viewport heights are 320×700, 360×740, 390×844, 430×932, 768×1024, 1024×768, 1440×900, 1920×1080, 844×390. Baseline Medium 281.196 ms (cap 295.256), Lighthouse 66 (minimum 64). Audit records actual violations before remediation, including all named states and R5b modes. Existing hotspots already translate3d; depth readout currently subscribes to unquantized depth.
+

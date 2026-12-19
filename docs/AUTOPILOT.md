@@ -48,7 +48,7 @@ G5 keyboard, reduced-motion and content-lint checks pass; no horizontal overflow
 
 G6 before/after images and numbers saved under docs/review/<item>/.
 
-Failure policy: up to 3 fix attempts per failing gate. If still failing, revert that item to the previous tag, write the cause in docs/AUTOPILOT\_LOG.md, leave it unticked with "(skipped: reason)", and continue.
+Failure policy: up to 3 attempts per failing gate. If still failing, revert that item to the previous tag, log the cause in docs/AUTOPILOT_LOG.md, and mark the heading [~] (skipped) instead of [ ]. Continue to the next item. Mark finished items [x].
 
 
 

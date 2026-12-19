@@ -64,3 +64,7 @@ npm run dev | build | preview | test | lint | shots | bench | sheet | check:rele
 - Add features that are not in the PRD or an autopilot file.
 - Use placeholder text, lorem ipsum, emoji icons, stock images, default three.js materials or default browser controls.
 - Add dependencies, network requests or heavy effects without a documented reason.
+## Persistence protocol
+- Never end your turn while an autopilot file has [ ] items, unless you are cut off by a usage limit.
+- Break each item into sub-steps and tick them as you go. No foreground command longer than about 4 minutes; run long jobs in the background and poll.
+- Make scripts resumable. If a gate stays blocked after 3 attempts, take the minimum viable path, log the limitation, and continue.

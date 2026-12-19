@@ -8,3 +8,5 @@ coverage/
 *.local
 *.tsbuildinfo
 docs/review/premium/refs/
+
+.autopilot/
