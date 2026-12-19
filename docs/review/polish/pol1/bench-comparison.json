@@ -1,0 +1,45 @@
+{
+  "note": "SwiftShader is relative. Both the tagged release archive and candidate were measured sequentially on the current host with the identical protocol after host speed drift was detected. The historical release is retained unmodified.",
+  "tiers": [
+    {
+      "quality": "medium",
+      "originalReleaseMs": 281.1958333353202,
+      "currentReleaseMs": 346.85250000357627,
+      "candidateMs": 342.15499999821185,
+      "percentChange": -1.3543220836857106,
+      "thresholdMs": 364.1951250037551,
+      "pass": true,
+      "drawingBuffer": [
+        487,
+        1055
+      ],
+      "peak": {
+        "calls": 39,
+        "triangles": 87374,
+        "points": 150
+      },
+      "canvasMounts": 1,
+      "programs": 22
+    },
+    {
+      "quality": "lite",
+      "originalReleaseMs": 135.5824999968211,
+      "currentReleaseMs": 163.66583333611487,
+      "candidateMs": 161.83083333770435,
+      "percentChange": -1.121186970430199,
+      "thresholdMs": 171.84912500292063,
+      "pass": true,
+      "drawingBuffer": [
+        390,
+        844
+      ],
+      "peak": {
+        "calls": 37,
+        "triangles": 79808,
+        "points": 0
+      },
+      "canvasMounts": 1,
+      "programs": 22
+    }
+  ]
+}

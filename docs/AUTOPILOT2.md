@@ -43,7 +43,7 @@ Failure policy: up to 3 attempts per failing gate. If still failing, revert that
 
 
 
-### [ ] 1. Audit and baselines (tag pol1)
+### [x] 1. Audit and baselines (tag pol1)
 
 Capture every UI state (Gate, HUD at p 0, 0.2, 0.45, 0.7, 0.9, niche card, Closing, Share modal, Reading mode, Sources, About) at the 9 viewports above into docs/review/polish/baseline/. Write scripts: style-inventory.mjs (every distinct font-size, line-height, letter-spacing, colour, spacing, duration and easing in use, with counts), check-tokens.mjs (G2), contrast.mjs (G3), empty-space.mjs (8x8 grid per non-scene screen, flag 3+ adjacent low-variance cells for review). Record CDP Performance metrics (ScriptDuration, TaskDuration, LayoutCount, RecalcStyleCount per second, composited layer count) over a scripted 20 s scroll and 10 s idle at 4x CPU throttle. Report React renders per second at idle and while scrolling. Known suspects to verify: Hotspots.tsx positions with left/top (move to transform: translate3d plus contain); DepthRuler re-renders when depth changes every frame (quantize to whole metres). Fix those now.
 

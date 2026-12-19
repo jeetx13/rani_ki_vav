@@ -5,7 +5,7 @@ import { chromium } from 'playwright'
 
 const [address = 'http://127.0.0.1:4173/', directory = 'docs/review/polish/baseline'] = process.argv.slice(2)
 await mkdir(directory, { recursive: true })
-const browser = await chromium.launch({ channel: 'chromium', args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] })
+const browser = await chromium.launch({ channel: 'chromium', args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--enable-gpu'] })
 try {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1 })
   page.setDefaultTimeout(90000)
@@ -37,13 +37,15 @@ try {
     layers = event.layers?.length ?? 0
     peakLayers = Math.max(peakLayers, layers)
   })
-  await cdp.send('LayerTree.enable')
   await page.goto(new URL('?debug=1&skipGate=1&p=0&quality=medium', address).href)
   await page.locator('canvas[data-warmed=true]').waitFor()
   await page.locator('#sun').waitFor()
+  await cdp.send('DOM.enable')
+  await cdp.send('LayerTree.enable')
+  await page.screenshot()
   await page.waitForTimeout(1500)
   await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 })
-  const report = { viewport: '390x844', cpuThrottleRate: 4, phases: [] }
+  const report = { viewport: '390x844', cpuThrottleRate: 4, layerMeasurement: 'CDP LayerTree after scene warm-up with GPU compositing enabled', phases: [] }
   async function sample(phase, seconds) {
     peakLayers = layers ?? 0
     const reactBefore = await page.evaluate(() => ({ ...window.__auditReact }))
