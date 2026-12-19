@@ -1,0 +1,445 @@
+{
+  "pass": "after",
+  "viewports": [
+    {
+      "width": 390,
+      "height": 844,
+      "before": {
+        "fcp": 2100,
+        "stageOpacity": "1",
+        "live": true,
+        "metrics": {
+          "fpsAverage": 4.464899024737535,
+          "fps1PercentLow": 3.4188034188034186,
+          "frameMs": 226.79999995231628,
+          "gpuMs": 216.8794,
+          "sampleCount": 13,
+          "drawCalls": 39,
+          "triangles": 87374,
+          "pixelRatio": 1,
+          "canvasSize": [
+            390,
+            844
+          ],
+          "tier": "medium",
+          "longtasks": 29,
+          "canvasMounts": 1,
+          "descendToFirstUnder40Ms": null,
+          "worstStartupFrameMs": null,
+          "programCount": 22,
+          "warmupProgramCount": 22,
+          "warmupMs": 2402.7999999523163,
+          "programPeakAfterWarmup": 22,
+          "worstTransitionFrameMs": null,
+          "renderedFrames": 15,
+          "transitionFrames": [],
+          "cameraProgress": 0
+        }
+      },
+      "after": {
+        "fpsAverage": 4.231550439995863,
+        "fps1PercentLow": 1.4037057833148048,
+        "frameMs": 5.700000047683716,
+        "gpuMs": 228.2334,
+        "sampleCount": 5,
+        "drawCalls": 39,
+        "triangles": 87374,
+        "pixelRatio": 1,
+        "canvasSize": [
+          390,
+          844
+        ],
+        "tier": "medium",
+        "longtasks": 60,
+        "canvasMounts": 1,
+        "descendToFirstUnder40Ms": 730,
+        "worstStartupFrameMs": 712.3999999761581,
+        "programCount": 22,
+        "warmupProgramCount": 22,
+        "warmupMs": 2402.7999999523163,
+        "programPeakAfterWarmup": 22,
+        "worstTransitionFrameMs": 166.60000000000036,
+        "renderedFrames": 50,
+        "transitionFrames": [
+          {
+            "atMs": -22.800000023842586,
+            "frameMs": -22.800000023842586
+          },
+          {
+            "atMs": 143.79999997615778,
+            "frameMs": 166.60000000000036
+          },
+          {
+            "atMs": 160.39999997615814,
+            "frameMs": 16.600000000000364
+          },
+          {
+            "atMs": 177.19999997615741,
+            "frameMs": 16.799999999999272
+          },
+          {
+            "atMs": 193.79999997615778,
+            "frameMs": 16.600000000000364
+          },
+          {
+            "atMs": 210.4999999761585,
+            "frameMs": 16.700000000000728
+          },
+          {
+            "atMs": 227.19999997615741,
+            "frameMs": 16.69999999999891
+          },
+          {
+            "atMs": 243.79999997615778,
+            "frameMs": 16.600000000000364
+          },
+          {
+            "atMs": 260.39999997615814,
+            "frameMs": 16.600000000000364
+          },
+          {
+            "atMs": 277.1999999761574,
+            "frameMs": 16.799999999999272
+          },
+          {
+            "atMs": 293.7999999761578,
+            "frameMs": 16.600000000000364
+          },
+          {
+            "atMs": 310.39999997615814,
+            "frameMs": 16.600000000000364
+          },
+          {
+            "atMs": 327.1999999761574,
+            "frameMs": 16.799999999999272
+          },
+          {
+            "atMs": 343.7999999761578,
+            "frameMs": 16.600000000000364
+          },
+          {
+            "atMs": 360.39999997615814,
+            "frameMs": 16.600000000000364
+          },
+          {
+            "atMs": 377.09999997615887,
+            "frameMs": 16.700000000000728
+          },
+          {
+            "atMs": 393.7999999761578,
+            "frameMs": 16.69999999999891
+          },
+          {
+            "atMs": 410.4999999761585,
+            "frameMs": 16.700000000000728
+          },
+          {
+            "atMs": 427.09999997615887,
+            "frameMs": 16.600000000000364
+          },
+          {
+            "atMs": 443.7999999761578,
+            "frameMs": 16.69999999999891
+          },
+          {
+            "atMs": 460.4999999761585,
+            "frameMs": 16.700000000000728
+          },
+          {
+            "atMs": 477.09999997615887,
+            "frameMs": 16.600000000000364
+          },
+          {
+            "atMs": 493.7999999761578,
+            "frameMs": 16.69999999999891
+          },
+          {
+            "atMs": 510.4999999761585,
+            "frameMs": 16.700000000000728
+          },
+          {
+            "atMs": 527.1999999761574,
+            "frameMs": 16.69999999999891
+          },
+          {
+            "atMs": 543.7999999761578,
+            "frameMs": 16.600000000000364
+          },
+          {
+            "atMs": 560.3999999761581,
+            "frameMs": 16.600000000000364
+          },
+          {
+            "atMs": 577.0999999761589,
+            "frameMs": 16.700000000000728
+          },
+          {
+            "atMs": 593.8999999761581,
+            "frameMs": 16.799999999999272
+          },
+          {
+            "atMs": 610.4999999761585,
+            "frameMs": 16.600000000000364
+          },
+          {
+            "atMs": 627.0999999761589,
+            "frameMs": 16.600000000000364
+          },
+          {
+            "atMs": 643.7999999761578,
+            "frameMs": 16.69999999999891
+          },
+          {
+            "atMs": 660.4999999761585,
+            "frameMs": 16.700000000000728
+          },
+          {
+            "atMs": 677.1999999761574,
+            "frameMs": 16.69999999999891
+          },
+          {
+            "atMs": 693.7999999761578,
+            "frameMs": 16.600000000000364
+          },
+          {
+            "atMs": 710.4999999761585,
+            "frameMs": 16.700000000000728
+          }
+        ],
+        "cameraProgress": 0
+      },
+      "breathingFrames": 20,
+      "sameCanvas": true,
+      "errors": []
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "before": {
+        "fcp": 36,
+        "stageOpacity": "1",
+        "live": true,
+        "metrics": {
+          "fpsAverage": 1.422340223749373,
+          "fps1PercentLow": 1.260716086661478,
+          "frameMs": 668.3999999761581,
+          "gpuMs": 644.2858,
+          "sampleCount": 3,
+          "drawCalls": 56,
+          "triangles": 96111,
+          "pixelRatio": 1,
+          "canvasSize": [
+            1440,
+            900
+          ],
+          "tier": "high",
+          "longtasks": 21,
+          "canvasMounts": 1,
+          "descendToFirstUnder40Ms": null,
+          "worstStartupFrameMs": null,
+          "programCount": 22,
+          "warmupProgramCount": 22,
+          "warmupMs": 4868.399999976158,
+          "programPeakAfterWarmup": 22,
+          "worstTransitionFrameMs": null,
+          "renderedFrames": 5,
+          "transitionFrames": [],
+          "cameraProgress": 0
+        }
+      },
+      "after": {
+        "fpsAverage": 2.738975622938093,
+        "fps1PercentLow": 1.4050864127202476,
+        "frameMs": 18.5,
+        "gpuMs": 725.8971,
+        "sampleCount": 2,
+        "drawCalls": 56,
+        "triangles": 96111,
+        "pixelRatio": 1,
+        "canvasSize": [
+          1440,
+          900
+        ],
+        "tier": "high",
+        "longtasks": 48,
+        "canvasMounts": 1,
+        "descendToFirstUnder40Ms": 730.2000000476837,
+        "worstStartupFrameMs": 711.7000000476837,
+        "programCount": 22,
+        "warmupProgramCount": 22,
+        "warmupMs": 4868.399999976158,
+        "programPeakAfterWarmup": 22,
+        "worstTransitionFrameMs": 100.09999999999854,
+        "renderedFrames": 33,
+        "transitionFrames": [
+          {
+            "atMs": -7.6999999761574145,
+            "frameMs": -7.6999999761574145
+          },
+          {
+            "atMs": 92.40000002384113,
+            "frameMs": 100.09999999999854
+          },
+          {
+            "atMs": 109.00000002384331,
+            "frameMs": 16.600000000002183
+          },
+          {
+            "atMs": 125.60000002384186,
+            "frameMs": 16.599999999998545
+          },
+          {
+            "atMs": 142.30000002384259,
+            "frameMs": 16.700000000000728
+          },
+          {
+            "atMs": 159.0000000238433,
+            "frameMs": 16.700000000000728
+          },
+          {
+            "atMs": 175.7000000238404,
+            "frameMs": 16.69999999999709
+          },
+          {
+            "atMs": 192.30000002384259,
+            "frameMs": 16.600000000002183
+          },
+          {
+            "atMs": 209.0000000238433,
+            "frameMs": 16.700000000000728
+          },
+          {
+            "atMs": 225.60000002384186,
+            "frameMs": 16.599999999998545
+          },
+          {
+            "atMs": 242.30000002384259,
+            "frameMs": 16.700000000000728
+          },
+          {
+            "atMs": 258.90000002384113,
+            "frameMs": 16.599999999998545
+          },
+          {
+            "atMs": 275.7000000238404,
+            "frameMs": 16.799999999999272
+          },
+          {
+            "atMs": 292.3000000238426,
+            "frameMs": 16.600000000002183
+          },
+          {
+            "atMs": 308.90000002384113,
+            "frameMs": 16.599999999998545
+          },
+          {
+            "atMs": 325.7000000238404,
+            "frameMs": 16.799999999999272
+          },
+          {
+            "atMs": 342.3000000238426,
+            "frameMs": 16.600000000002183
+          },
+          {
+            "atMs": 359.0000000238433,
+            "frameMs": 16.700000000000728
+          },
+          {
+            "atMs": 375.7000000238404,
+            "frameMs": 16.69999999999709
+          },
+          {
+            "atMs": 392.3000000238426,
+            "frameMs": 16.600000000002183
+          },
+          {
+            "atMs": 409.0000000238433,
+            "frameMs": 16.700000000000728
+          },
+          {
+            "atMs": 425.60000002384186,
+            "frameMs": 16.599999999998545
+          },
+          {
+            "atMs": 442.40000002384113,
+            "frameMs": 16.799999999999272
+          },
+          {
+            "atMs": 459.0000000238433,
+            "frameMs": 16.600000000002183
+          },
+          {
+            "atMs": 475.60000002384186,
+            "frameMs": 16.599999999998545
+          },
+          {
+            "atMs": 492.3000000238426,
+            "frameMs": 16.700000000000728
+          },
+          {
+            "atMs": 509.0000000238433,
+            "frameMs": 16.700000000000728
+          },
+          {
+            "atMs": 525.6000000238419,
+            "frameMs": 16.599999999998545
+          },
+          {
+            "atMs": 542.3000000238426,
+            "frameMs": 16.700000000000728
+          },
+          {
+            "atMs": 559.0000000238433,
+            "frameMs": 16.700000000000728
+          },
+          {
+            "atMs": 575.7000000238404,
+            "frameMs": 16.69999999999709
+          },
+          {
+            "atMs": 592.4000000238411,
+            "frameMs": 16.700000000000728
+          },
+          {
+            "atMs": 609.0000000238433,
+            "frameMs": 16.600000000002183
+          },
+          {
+            "atMs": 625.7000000238404,
+            "frameMs": 16.69999999999709
+          },
+          {
+            "atMs": 642.3000000238426,
+            "frameMs": 16.600000000002183
+          },
+          {
+            "atMs": 659.0000000238433,
+            "frameMs": 16.700000000000728
+          },
+          {
+            "atMs": 675.6000000238419,
+            "frameMs": 16.599999999998545
+          },
+          {
+            "atMs": 692.4000000238411,
+            "frameMs": 16.799999999999272
+          },
+          {
+            "atMs": 709.0000000238433,
+            "frameMs": 16.600000000002183
+          }
+        ],
+        "cameraProgress": 0
+      },
+      "breathingFrames": 16,
+      "sameCanvas": true,
+      "errors": []
+    }
+  ],
+  "reducedMotion": "pass",
+  "forcedColors": "pass",
+  "failures": [
+    "390: transition frame 166.60000000000036 ms",
+    "1440: transition frame 100.09999999999854 ms"
+  ]
+}
