@@ -29,3 +29,27 @@ The static package is produced from the verified R5b source. The current release
 | AC-23 | live preview pending | Local canonical and social tags plus 1200×630 generated social PNG verified. Live social preview requires deployment. |
 
 R4b is skipped under the queue failure policy. Its third correction achieved 1.732× R0 portrait S7 Laplacian variance, below the 2× threshold. The original scene remains intact and the review is preserved in [R4b](r4b.md). DejaQ returned HTTP 404 during its scheduled reference capture and was documented in [P1](premium/refs.md).
+
+## Final release checks
+
+| Measurement | R5b checkpoint | Release 2.1 |
+| --- | ---: | ---: |
+| Medium sweep mean (ms) | 287.769 | 281.196 |
+| Lite sweep mean (ms) | 133.473 | 135.582 |
+| Medium peak calls / triangles | 39 / 87,374 | 39 / 87,374 |
+| Lite peak calls / triangles | 37 / 79,808 | 37 / 79,808 |
+| WebGL contexts / Canvas mounts | 1 / 1 | 1 / 1 |
+| Warmed and final shader programs | 22 | 22 |
+| Gate raw / compressed (bytes) | 297,297 / 172,064 | 297,297 / 172,064 |
+| Scene + Three gzip (bytes) | 262,377 | 262,377 |
+| Fast 4G FCP (ms) | 1,008 | 1,620 |
+| Lighthouse mobile performance | 64 | 66 |
+| Lighthouse accessibility / best practices / SEO | 100 / 100 / 100 | 100 / 100 / 100 |
+
+All six release gates passed. 54 Vitest tests, ESLint and TypeScript/Vite build passed. The current medium/lite sweep uses software SwiftShader and 4× CPU throttling. The stressed Medium startup had one 166.7 ms transition outlier, with 66.7 ms on Lite. The previous identical R5b build recorded 67.5/33.4 ms; the final ordinary stability check recorded 16.8 ms, with no remount or late compilation. The trace is preserved and physical device performance remains pending.
+
+The final [S1–S12 contact sheet](release-2.1/contact-sheet.png) covers 390×844 and 1440×900. All 24 shots were viewed. The [release check](release-2.1/release-check.json), [bench](release-2.1/after.json), [Lighthouse](release-2.1/lighthouse-after.json), [stability](release-2.1/stability.json), [audio](release-2.1/audio-check.txt), [niches](release-2.1/niches-check.txt), [Phase 6](release-2.1/phase6-check.txt) and [layout](release-2.1/layout-check.txt) checks passed. Two layout audits sampled 18 poses each with zero violations. The four premium features were previously verified on the same production code in [R5b](r5b.md).
+
+The root upload archive `rani-ki-vav-release-2.1.zip` is 622,965 bytes. Its 24 entries match the exact bytes in `dist/` and have `index.html`, `assets/`, favicon, Open Graph image and robots.txt at the archive root. SHA-256: `B623F3EDABA9C59E5D2AED40B7D756F35385A4CBAB4478470DC9B641CE794468`. [Archive manifest](release-2.1/archive.json).
+
+Queue summary: eight items passed (R3, R4a, R5a, P1, P2, P3, R5b, P4). One item (R4b) skipped after the documented failed objective. No unhandled queue items remain. 19 of 23 PRD acceptance criteria pass the available local verification; four remain device/deployment/live-preview pending.

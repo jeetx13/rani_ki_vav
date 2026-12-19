@@ -1,0 +1,2 @@
+{"viewport":"360×740","samples":18,"issues":[]}
+{"viewport":"390×844","samples":18,"issues":[]}

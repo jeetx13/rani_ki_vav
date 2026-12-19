@@ -18,6 +18,13 @@
 - [x] R3 — Worker-baked sky visibility and five sun volumes, softened shafts and performance gates
 - [x] R4a — Procedural earth ring, atmospheric sky, haze silhouettes and split-tone grade
 - [x] R5a — Live S1 Gate, silent audio preparation and compositor-only Descend fade
+- [ ] R4b — Skipped after portrait S7 reached 1.732× R0 against the 2× threshold
+- [x] P1 — View-only reference capture, with DejaQ 404 documented
+- [x] P2 — Craft parity matrix and measurable HUD plan
+- [x] P3 — HUD choreography and interaction polish, worker-backed texture bake
+- [x] R5b — Illustrative light grade, live cross-section, photo and film modes
+- [x] P4 — Release 2.1 local verification, reviewed final sheets and verified static upload archive
+  - [ ] AC-15 device pending until physical `?perf=1` reports are collected; authenticated deployment and live preview remain pending
 
 ## Decisions
 

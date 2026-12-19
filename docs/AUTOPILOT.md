@@ -134,7 +134,7 @@ Objective: each feature has a Playwright test; keyboard and reduced-motion paths
 
 
 
-\### \[ ] 9. P4 release (tag release-2.1)
+\### \[x] 9. P4 release (tag release-2.1)
 
 Run test, lint, build, bench, Lighthouse and check:release. Update the AC table (AC-15 stays "device pending" until real ?perf=1 reports exist). Produce final contact sheets, the CHANGELOG and the upload zip. Print a summary of ticked, skipped and failed items.
 
