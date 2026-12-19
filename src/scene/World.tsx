@@ -17,8 +17,10 @@ import { createStoneMaterial } from './materials/stone'
 import { createStoneTextures } from './materials/stoneTextures'
 import { createNoiseTexture } from './materials/noise'
 import Niches from './Niches'
+import { createOrnaments, wallReliefPanels } from './Ornaments'
 import { palette } from './palette'
-import { pavilionBlocks } from './Pavilions'
+import { createPillarGeometry } from './PillarGeometry'
+import { pavilionMasonry, pavilionShaftBlocks } from './Pavilions'
 import { plateauBlocks } from './Plateau'
 import { createShaftGeometry } from './Shaft'
 import { createSkyMaterial } from './Sky'
@@ -31,7 +33,8 @@ import Water from './Water'
 const up = new Vector3(0, 1, 0)
 const dustCounts = { high: 450, medium: 150, lite: 0 }
 const squareBatches = [plateauBlocks, ...partitionMasonry(stairRenderBlocks), ...partitionMasonry(wallRenderBlocks)]
-const roundedBatches = [...partitionMasonry(pavilionBlocks), ...partitionMasonry(recessBlocks)]
+const roundedBatches = [...partitionMasonry(pavilionMasonry), ...partitionMasonry(recessBlocks)]
+const pillarBatches = partitionMasonry(pavilionShaftBlocks)
 
 export default function World({ plan, debug, lighting }: { plan: FramePlan; debug: boolean; lighting: SceneLighting }) {
   const entrance = useRef<Group>(null)
@@ -69,6 +72,8 @@ export default function World({ plan, debug, lighting }: { plan: FramePlan; debu
     return {
       noise, sky: createSkyMaterial(zenith || palette.skyZenith, noise),
       terrain: createTerrain(lighting.medium),
+      ornaments: createOrnaments(lighting.medium, variants.medium.uniforms.uAlbedo.value, variants.medium.uniforms.uReliefMap.value),
+      pillar: createPillarGeometry(),
       box: new BoxGeometry(), cutStone: new RoundedBoxGeometry(1, 1, 1, 1, .042), sun: new Vector3(),
       cone: new CylinderGeometry(beamShape.topRadius, beamShape.baseRadius, beamShape.length, 32),
       tankCone: new CylinderGeometry(tankBeam.topRadius, tankBeam.baseRadius, tankBeam.length, 28),
@@ -82,7 +87,7 @@ export default function World({ plan, debug, lighting }: { plan: FramePlan; debu
       entryDust: createDustGeometry(290, 77),
       bayDust: createDustGeometry(160, 783),
     }
-  }, [lighting])
+  }, [lighting, variants])
 
   useEffect(() => () => {
     const { dust } = resource
@@ -131,6 +136,8 @@ export default function World({ plan, debug, lighting }: { plan: FramePlan; debu
       variants[quality].uniforms.uSunVolumeB.value = lighting[quality].sun[key + 1]
     }
     resource.terrain.update(direction, key, uniforms.uSunBlend.value)
+    resource.ornaments.update(direction, grade, smooth, key, uniforms.uSunBlend.value)
+    if (debug) gl.domElement.dataset.reliefPanelCount = String(wallReliefPanels.length)
 
     dome.current?.position.copy(camera.position)
     sky.uniforms.uSun.value.copy(direction)
@@ -172,6 +179,10 @@ export default function World({ plan, debug, lighting }: { plan: FramePlan; debu
       {roundedBatches.map((blocks, index) => (
         <StoneBatch key={index} blocks={blocks} cube={resource.cutStone} material={stone} variants={variants} />
       ))}
+      {pillarBatches.map((blocks, index) => (
+        <StoneBatch key={index} blocks={blocks} cube={resource.pillar} material={stone} variants={variants} />
+      ))}
+      <primitive object={resource.ornaments.mesh} />
       <Niches variants={variants} plan={plan} debug={debug} />
       <StoneBatch blocks={tankBlocks} cube={resource.box} material={stone} variants={variants} />
       <StoneBatch blocks={bracketBlocks} cube={resource.box} material={stone} variants={variants} />
