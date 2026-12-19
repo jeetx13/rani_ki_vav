@@ -1,0 +1,1886 @@
+[
+  {
+    "state": "gate",
+    "viewport": "1920x1080",
+    "text": [
+      {
+        "text": "Rani ki Vav",
+        "x": 759.84375,
+        "y": 372.546875,
+        "width": 400.3125,
+        "height": 106,
+        "color": [
+          246,
+          235,
+          221
+        ],
+        "opacity": 1,
+        "size": 88,
+        "weight": 600,
+        "disabled": false,
+        "threshold": 3,
+        "ratio": 3.351,
+        "pixels": 4824,
+        "pass": true
+      },
+      {
+        "text": "A descent into the Queen's Stepwell.",
+        "x": 745.921875,
+        "y": 477.9375,
+        "width": 428.140625,
+        "height": 37,
+        "color": [
+          246,
+          235,
+          221
+        ],
+        "opacity": 1,
+        "size": 30,
+        "weight": 500,
+        "disabled": false,
+        "threshold": 3,
+        "ratio": 5.071,
+        "pixels": 1252,
+        "pass": true
+      },
+      {
+        "text": "Descend",
+        "x": 928.25,
+        "y": 558.1875,
+        "width": 63.484375,
+        "height": 19,
+        "color": [
+          246,
+          235,
+          221
+        ],
+        "opacity": 1,
+        "size": 15,
+        "weight": 500,
+        "disabled": false,
+        "threshold": 4.5,
+        "ratio": 5.709,
+        "pixels": 189,
+        "pass": true
+      },
+      {
+        "text": "Reading mode",
+        "x": 882.4375,
+        "y": 611.9375,
+        "width": 95.125,
+        "height": 17,
+        "color": [
+          246,
+          235,
+          221
+        ],
+        "opacity": 1,
+        "size": 14,
+        "weight": 400,
+        "disabled": false,
+        "threshold": 4.5,
+        "ratio": 5.421,
+        "pixels": 242,
+        "pass": true
+      },
+      {
+        "text": "Lite",
+        "x": 1011.59375,
+        "y": 611.9375,
+        "width": 23.921875,
+        "height": 17,
+        "color": [
+          217,
+          185,
+          138
+        ],
+        "opacity": 1,
+        "size": 14,
+        "weight": 400,
+        "disabled": false,
+        "threshold": 4.5,
+        "ratio": 3.282,
+        "pixels": 41,
+        "pass": false
+      },
+      {
+        "text": "Best with sound. Scroll to descend.",
+        "x": 826.640625,
+        "y": 651.4375,
+        "width": 266.703125,
+        "height": 15,
+        "color": [
+          217,
+          185,
+          138
+        ],
+        "opacity": 1,
+        "size": 12,
+        "weight": 400,
+        "disabled": false,
+        "threshold": 4.5,
+        "ratio": 2.03,
+        "pixels": 270,
+        "pass": false
+      },
+      {
+        "text": "A stylized 3D reconstruction. Depths are illustrative.",
+        "x": 754.25,
+        "y": 991,
+        "width": 411.484375,
+        "height": 15,
+        "color": [
+          27,
+          18,
+          12
+        ],
+        "opacity": 1,
+        "size": 12,
+        "weight": 400,
+        "disabled": false,
+        "threshold": 4.5,
+        "ratio": 7.355,
+        "pixels": 304,
+        "pass": true
+      }
+    ],
+    "glass": [],
+    "overflow": 0,
+    "cls": 0.0014003310968846452,
+    "targets": [
+      {
+        "label": "Descend",
+        "width": 111.484375,
+        "height": 44
+      },
+      {
+        "label": "Reading mode",
+        "width": 111.125,
+        "height": 44
+      },
+      {
+        "label": "Lite",
+        "width": 44,
+        "height": 44
+      }
+    ]
+  },
+  {
+    "state": "hud-0",
+    "viewport": "1920x1080",
+    "text": [
+      {
+        "text": "RANI KI VAV",
+        "x": 16,
+        "y": 18.880739212036133,
+        "width": 97.6875,
+        "height": 14.999998092651367,
+        "color": [
+          27,
+          18,
+          12
+        ],
+        "opacity": 0.722749330672,
+        "size": 12,
+        "weight": 400,
+        "disabled": false,
+        "threshold": 4.5,
+        "ratio": 5.198,
+        "pixels": 49,
+        "pass": true
+      },
+      {
+        "text": "Tap to enable sound",
+        "x": 897.0078125,
+        "y": 910.15625,
+        "width": 125.984375,
+        "height": 16,
+        "color": [
+          246,
+          235,
+          221
+        ],
+        "opacity": 0.944884,
+        "size": 13.12,
+        "weight": 400,
+        "disabled": false,
+        "threshold": 4.5,
+        "ratio": 2.169,
+        "pixels": 3,
+        "pass": false
+      }
+    ],
+    "glass": [],
+    "overflow": 0,
+    "cls": 0.0014003310968846452,
+    "targets": [
+      {
+        "label": "Auto",
+        "width": 44,
+        "height": 44
+      },
+      {
+        "label": "Sound",
+        "width": 44,
+        "height": 44
+      },
+      {
+        "label": "Reading mode",
+        "width": 44,
+        "height": 44
+      },
+      {
+        "label": "Tap to enable sound",
+        "width": 151.984375,
+        "height": 44
+      },
+      {
+        "label": "",
+        "width": 295.390625,
+        "height": 44
+      },
+      {
+        "label": "Cross-section",
+        "width": 44,
+        "height": 44
+      },
+      {
+        "label": "Photo mode",
+        "width": 44,
+        "height": 44
+      },
+      {
+        "label": "Film mode",
+        "width": 44,
+        "height": 44
+      }
+    ]
+  },
+  {
+    "state": "hud-0.2",
+    "viewport": "1920x1080",
+    "text": [
+      {
+        "text": "RANI KI VAV",
+        "x": 16,
+        "y": 17,
+        "width": 97.6875,
+        "height": 15,
+        "color": [
+          246,
+          235,
+          221
+        ],
+        "opacity": 1,
+        "size": 12,
+        "weight": 400,
+        "disabled": false,
+        "threshold": 4.5,
+        "ratio": 8.311,
+        "pixels": 131,
+        "pass": true
+      },
+      {
+        "text": "ILLUSTRATIVE DEPTH",
+        "x": 52,
+        "y": 84,
+        "width": 159.84375,
+        "height": 15,
+        "color": [
+          243,
+          227,
+          195
+        ],
+        "opacity": 1,
+        "size": 12,
+        "weight": 400,
+        "disabled": false,
+        "threshold": 4.5,
+        "ratio": 5.262,
+        "pixels": 275,
+        "pass": true
+      },
+      {
+        "text": "3",
+        "x": 52,
+        "y": 103,
+        "width": 14.890625,
+        "height": 32,
+        "color": [
+          245,
+          213,
+          138
+        ],
+        "opacity": 1,
+        "size": 24,
+        "weight": 400,
+        "disabled": false,
+        "threshold": 3,
+        "ratio": 4.734,
+        "pixels": 62,
+        "pass": true
+      },
+      {
+        "text": "M",
+        "x": 81.78125,
+        "y": 116,
+        "width": 7.6875,
+        "height": 15,
+        "color": [
+          245,
+          213,
+          138
+        ],
+        "opacity": 1,
+        "size": 12,
+        "weight": 400,
+        "disabled": false,
+        "threshold": 4.5,
+        "ratio": 6.234,
+        "pixels": 7,
+        "pass": true
+      },
+      {
+        "text": "SHAFT 30 M",
+        "x": 52,
+        "y": 960.5,
+        "width": 88.8125,
+        "height": 15,
+        "color": [
+          217,
+          185,
+          138
+        ],
+        "opacity": 1,
+        "size": 12,
+        "weight": 400,
+        "disabled": false,
+        "threshold": 4.5,
+        "ratio": 3.371,
+        "pixels": 79,
+        "pass": false
+      },
+      {
+        "text": "CHASE THE LIGHT (ILLUSTRATIVE)",
+        "x": 826.796875,
+        "y": 949,
+        "width": 266.40625,
+        "height": 15,
+        "color": [
+          246,
+          235,
+          221
+        ],
+        "opacity": 1,
+        "size": 12,
+        "weight": 400,
+        "disabled": false,
+        "threshold": 4.5,
+        "ratio": 3.807,
+        "pixels": 404,
+        "pass": false
+      }
+    ],
+    "glass": [],
+    "overflow": 0,
+    "cls": 0.0014003310968846452,
+    "targets": [
+      {
+        "label": "Auto",
+        "width": 44,
+        "height": 44
+      },
+      {
+        "label": "Sound",
+        "width": 44,
+        "height": 44
+      },
+      {
+        "label": "Reading mode",
+        "width": 44,
+        "height": 44
+      },
+      {
+        "label": "",
+        "width": 295.390625,
+        "height": 44
+      },
+      {
+        "label": "Cross-section",
+        "width": 44,
+        "height": 44
+      },
+      {
+        "label": "Photo mode",
+        "width": 44,
+        "height": 44
+      },
+      {
+        "label": "Film mode",
+        "width": 44,
+        "height": 44
+      }
+    ]
+  },
+  {
+    "state": "hud-0.45",
+    "viewport": "1920x1080",
+    "text": [
+      {
+        "text": "RANI KI VAV",
+        "x": 16,
+        "y": 17,
+        "width": 97.6875,
+        "height": 15,
+        "color": [
+          246,
+          235,
+          221
+        ],
+        "opacity": 1,
+        "size": 12,
+        "weight": 400,
+        "disabled": false,
+        "threshold": 4.5,
+        "ratio": 15.844,
+        "pixels": 131,
+        "pass": true
+      },
+      {
+        "text": "ILLUSTRATIVE DEPTH",
+        "x": 52,
+        "y": 84,
+        "width": 159.84375,
+        "height": 15,
+        "color": [
+          243,
+          227,
+          195
+        ],
+        "opacity": 1,
+        "size": 12,
+        "weight": 400,
+        "disabled": false,
+        "threshold": 4.5,
+        "ratio": 15.304,
+        "pixels": 277,
+        "pass": true
+      },
+      {
+        "text": "12",
+        "x": 52,
+        "y": 103,
+        "width": 29.765625,
+        "height": 32,
+        "color": [
+          245,
+          213,
+          138
+        ],
+        "opacity": 1,
+        "size": 24,
+        "weight": 400,
+        "disabled": false,
+        "threshold": 3,
+        "ratio": 13.593,
+        "pixels": 126,
+        "pass": true
+      },
+      {
+        "text": "M",
+        "x": 96.65625,
+        "y": 116,
+        "width": 7.6875,
+        "height": 15,
+        "color": [
+          245,
+          213,
+          138
+        ],
+        "opacity": 1,
+        "size": 12,
+        "weight": 400,
+        "disabled": false,
+        "threshold": 4.5,
+        "ratio": 13.87,
+        "pixels": 7,
+        "pass": true
+      },
+      {
+        "text": "SHAFT 30 M",
+        "x": 52,
+        "y": 960.5,
+        "width": 88.8125,
+        "height": 15,
+        "color": [
+          217,
+          185,
+          138
+        ],
+        "opacity": 1,
+        "size": 12,
+        "weight": 400,
+        "disabled": false,
+        "threshold": 4.5,
+        "ratio": 6.939,
+        "pixels": 79,
+        "pass": true
+      },
+      {
+        "text": "CHASE THE LIGHT (ILLUSTRATIVE)",
+        "x": 826.796875,
+        "y": 949,
+        "width": 266.40625,
+        "height": 15,
+        "color": [
+          246,
+          235,
+          221
+        ],
+        "opacity": 1,
+        "size": 12,
+        "weight": 400,
+        "disabled": false,
+        "threshold": 4.5,
+        "ratio": 14.464,
+        "pixels": 404,
+        "pass": true
+      }
+    ],
+    "glass": [],
+    "overflow": 0,
+    "cls": 0.001828133791071888,
+    "targets": [
+      {
+        "label": "Auto",
+        "width": 44,
+        "height": 44
+      },
+      {
+        "label": "Sound",
+        "width": 44,
+        "height": 44
+      },
+      {
+        "label": "Reading mode",
+        "width": 44,
+        "height": 44
+      },
+      {
+        "label": "",
+        "width": 295.390625,
+        "height": 44
+      },
+      {
+        "label": "Cross-section",
+        "width": 44,
+        "height": 44
+      },
+      {
+        "label": "Photo mode",
+        "width": 44,
+        "height": 44
+      },
+      {
+        "label": "Film mode",
+        "width": 44,
+        "height": 44
+      }
+    ]
+  },
+  {
+    "state": "hud-0.7",
+    "viewport": "1920x1080",
+    "text": [
+      {
+        "text": "RANI KI VAV",
+        "x": 16,
+        "y": 17,
+        "width": 97.6875,
+        "height": 15,
+        "color": [
+          246,
+          235,
+          221
+        ],
+        "opacity": 1,
+        "size": 12,
+        "weight": 400,
+        "disabled": false,
+        "threshold": 4.5,
+        "ratio": 14.043,
+        "pixels": 131,
+        "pass": true
+      },
+      {
+        "text": "ILLUSTRATIVE DEPTH",
+        "x": 52,
+        "y": 84,
+        "width": 159.84375,
+        "height": 15,
+        "color": [
+          243,
+          227,
+          195
+        ],
+        "opacity": 1,
+        "size": 12,
+        "weight": 400,
+        "disabled": false,
+        "threshold": 4.5,
+        "ratio": 11.051,
+        "pixels": 276,
+        "pass": true
+      },
+      {
+        "text": "19",
+        "x": 52,
+        "y": 103,
+        "width": 29.765625,
+        "height": 32,
+        "color": [
+          245,
+          213,
+          138
+        ],
+        "opacity": 1,
+        "size": 24,
+        "weight": 400,
+        "disabled": false,
+        "threshold": 3,
+        "ratio": 9.662,
+        "pixels": 122,
+        "pass": true
+      },
+      {
+        "text": "M",
+        "x": 96.65625,
+        "y": 116,
+        "width": 7.6875,
+        "height": 15,
+        "color": [
+          245,
+          213,
+          138
+        ],
+        "opacity": 1,
+        "size": 12,
+        "weight": 400,
+        "disabled": false,
+        "threshold": 4.5,
+        "ratio": 12.288,
+        "pixels": 7,
+        "pass": true
+      },
+      {
+        "text": "SHAFT 30 M",
+        "x": 52,
+        "y": 960.5,
+        "width": 88.8125,
+        "height": 15,
+        "color": [
+          217,
+          185,
+          138
+        ],
+        "opacity": 1,
+        "size": 12,
+        "weight": 400,
+        "disabled": false,
+        "threshold": 4.5,
+        "ratio": 9.543,
+        "pixels": 79,
+        "pass": true
+      },
+      {
+        "text": "The",
+        "x": 153.59375,
+        "y": 699.21875,
+        "width": 75.140625,
+        "height": 63,
+        "color": [
+          246,
+          235,
+          221
+        ],
+        "opacity": 1,
+        "size": 52,
+        "weight": 500,
+        "disabled": false,
+        "threshold": 3,
+        "ratio": 11.592,
+        "pixels": 481,
+        "pass": true
+      },
+      {
+        "text": "corridor",
+        "x": 240.90625,
+        "y": 699.21875,
+        "width": 169.625,
+        "height": 63,
+        "color": [
+          246,
+          235,
+          221
+        ],
+        "opacity": 1,
+        "size": 52,
+        "weight": 500,
+        "disabled": false,
+        "threshold": 3,
+        "ratio": 14.972,
+        "pixels": 1010,
+        "pass": true
+      },
+      {
+        "text": "ends",
+        "x": 422.703125,
+        "y": 699.21875,
+        "width": 92.625,
+        "height": 63,
+        "color": [
+          246,
+          235,
+          221
+        ],
+        "opacity": 1,
+        "size": 52,
+        "weight": 500,
+        "disabled": false,
+        "threshold": 3,
+        "ratio": 15.004,
+        "pixels": 635,
+        "pass": true
+      },
+      {
+        "text": "at",
+        "x": 527.5,
+        "y": 699.21875,
+        "width": 39.421875,
+        "height": 63,
+        "color": [
+          246,
+          235,
+          221
+        ],
+        "opacity": 1,
+        "size": 52,
+        "weight": 500,
+        "disabled": false,
+        "threshold": 3,
+        "ratio": 14.3,
+        "pixels": 221,
+        "pass": true
+      },
+      {
+        "text": "a",
+        "x": 579.09375,
+        "y": 699.21875,
+        "width": 21.84375,
+        "height": 63,
+        "color": [
+          246,
+          235,
+          221
+        ],
+        "opacity": 1,
+        "size": 52,
+        "weight": 500,
+        "disabled": false,
+        "threshold": 3,
+        "ratio": 13.646,
+        "pixels": 123,
+        "pass": true
+      },
+      {
+        "text": "tank,",
+        "x": 613.109375,
+        "y": 699.21875,
+        "width": 103.546875,
+        "height": 63,
+        "color": [
+          246,
+          235,
+          221
+        ],
+        "opacity": 1,
+        "size": 52,
+        "weight": 500,
+        "disabled": false,
+        "threshold": 3,
+        "ratio": 8.391,
+        "pixels": 600,
+        "pass": true
+      },
+      {
+        "text": "twenty-three",
+        "x": 153.59375,
+        "y": 759.015625,
+        "width": 262.609375,
+        "height": 63,
+        "color": [
+          246,
+          235,
+          221
+        ],
+        "opacity": 1,
+        "size": 52,
+        "weight": 500,
+        "disabled": false,
+        "threshold": 3,
+        "ratio": 13.848,
+        "pixels": 1539,
+        "pass": true
+      },
+      {
+        "text": "metres",
+        "x": 428.375,
+        "y": 759.015625,
+        "width": 136.40625,
+        "height": 63,
+        "color": [
+          246,
+          235,
+          221
+        ],
+        "opacity": 1,
+        "size": 52,
+        "weight": 500,
+        "disabled": false,
+        "threshold": 3,
+        "ratio": 13.93,
+        "pixels": 773,
+        "pass": true
+      },
+      {
+        "text": "down.",
+        "x": 576.953125,
+        "y": 759.015625,
+        "width": 124.234375,
+        "height": 63,
+        "color": [
+          246,
+          235,
+          221
+        ],
+        "opacity": 1,
+        "size": 52,
+        "weight": 500,
+        "disabled": false,
+        "threshold": 3,
+        "ratio": 8.756,
+        "pixels": 734,
+        "pass": true
+      },
+      {
+        "text": "CHASE THE LIGHT (ILLUSTRATIVE)",
+        "x": 826.796875,
+        "y": 949,
+        "width": 266.40625,
+        "height": 15,
+        "color": [
+          246,
+          235,
+          221
+        ],
+        "opacity": 1,
+        "size": 12,
+        "weight": 400,
+        "disabled": false,
+        "threshold": 4.5,
+        "ratio": 9.952,
+        "pixels": 404,
+        "pass": true
+      }
+    ],
+    "glass": [],
+    "overflow": 0,
+    "cls": 0.0025615729186760543,
+    "targets": [
+      {
+        "label": "Auto",
+        "width": 44,
+        "height": 44
+      },
+      {
+        "label": "Sound",
+        "width": 44,
+        "height": 44
+      },
+      {
+        "label": "Reading mode",
+        "width": 44,
+        "height": 44
+      },
+      {
+        "label": "",
+        "width": 295.390625,
+        "height": 44
+      },
+      {
+        "label": "Cross-section",
+        "width": 44,
+        "height": 44
+      },
+      {
+        "label": "Photo mode",
+        "width": 44,
+        "height": 44
+      },
+      {
+        "label": "Film mode",
+        "width": 44,
+        "height": 44
+      }
+    ]
+  },
+  {
+    "state": "hud-0.9",
+    "viewport": "1920x1080",
+    "text": [
+      {
+        "text": "RANI KI VAV",
+        "x": 16,
+        "y": 17,
+        "width": 97.6875,
+        "height": 15,
+        "color": [
+          246,
+          235,
+          221
+        ],
+        "opacity": 1,
+        "size": 12,
+        "weight": 400,
+        "disabled": false,
+        "threshold": 4.5,
+        "ratio": 14.924,
+        "pixels": 131,
+        "pass": true
+      },
+      {
+        "text": "ILLUSTRATIVE DEPTH",
+        "x": 52,
+        "y": 84,
+        "width": 159.84375,
+        "height": 15,
+        "color": [
+          243,
+          227,
+          195
+        ],
+        "opacity": 1,
+        "size": 12,
+        "weight": 400,
+        "disabled": false,
+        "threshold": 4.5,
+        "ratio": 13.306,
+        "pixels": 276,
+        "pass": true
+      },
+      {
+        "text": "24",
+        "x": 52,
+        "y": 103,
+        "width": 29.765625,
+        "height": 32,
+        "color": [
+          245,
+          213,
+          138
+        ],
+        "opacity": 1,
+        "size": 24,
+        "weight": 400,
+        "disabled": false,
+        "threshold": 3,
+        "ratio": 11.65,
+        "pixels": 134,
+        "pass": true
+      },
+      {
+        "text": "M",
+        "x": 96.65625,
+        "y": 116,
+        "width": 7.6875,
+        "height": 15,
+        "color": [
+          245,
+          213,
+          138
+        ],
+        "opacity": 1,
+        "size": 12,
+        "weight": 400,
+        "disabled": false,
+        "threshold": 4.5,
+        "ratio": 12.471,
+        "pixels": 7,
+        "pass": true
+      },
+      {
+        "text": "SHAFT 30 M",
+        "x": 52,
+        "y": 960.5,
+        "width": 88.8125,
+        "height": 15,
+        "color": [
+          217,
+          185,
+          138
+        ],
+        "opacity": 1,
+        "size": 12,
+        "weight": 400,
+        "disabled": false,
+        "threshold": 4.5,
+        "ratio": 9.658,
+        "pixels": 79,
+        "pass": true
+      },
+      {
+        "text": "CHASE THE LIGHT (ILLUSTRATIVE)",
+        "x": 826.796875,
+        "y": 949,
+        "width": 266.40625,
+        "height": 15,
+        "color": [
+          246,
+          235,
+          221
+        ],
+        "opacity": 1,
+        "size": 12,
+        "weight": 400,
+        "disabled": false,
+        "threshold": 4.5,
+        "ratio": 10.596,
+        "pixels": 404,
+        "pass": true
+      }
+    ],
+    "glass": [],
+    "overflow": 0,
+    "cls": 0.0025615729186760543,
+    "targets": [
+      {
+        "label": "Auto",
+        "width": 44,
+        "height": 44
+      },
+      {
+        "label": "Sound",
+        "width": 44,
+        "height": 44
+      },
+      {
+        "label": "Reading mode",
+        "width": 44,
+        "height": 44
+      },
+      {
+        "label": "",
+        "width": 295.390625,
+        "height": 44
+      },
+      {
+        "label": "Cross-section",
+        "width": 44,
+        "height": 44
+      },
+      {
+        "label": "Photo mode",
+        "width": 44,
+        "height": 44
+      },
+      {
+        "label": "Film mode",
+        "width": 44,
+        "height": 44
+      }
+    ]
+  },
+  {
+    "state": "niche",
+    "viewport": "1920x1080",
+    "text": [],
+    "glass": [],
+    "overflow": 0,
+    "cls": 0.003295012046280221,
+    "targets": [
+      {
+        "label": "Close",
+        "width": 44,
+        "height": 44
+      },
+      {
+        "label": "Source",
+        "width": 47.375,
+        "height": 44
+      }
+    ]
+  },
+  {
+    "state": "closing",
+    "viewport": "1920x1080",
+    "text": [
+      {
+        "text": "RANI KI VAV",
+        "x": 16,
+        "y": 17,
+        "width": 97.6875,
+        "height": 15,
+        "color": [
+          246,
+          235,
+          221
+        ],
+        "opacity": 1,
+        "size": 12,
+        "weight": 400,
+        "disabled": false,
+        "threshold": 4.5,
+        "ratio": 10.08,
+        "pixels": 131,
+        "pass": true
+      },
+      {
+        "text": "ILLUSTRATIVE DEPTH",
+        "x": 52,
+        "y": 84,
+        "width": 159.84375,
+        "height": 15,
+        "color": [
+          243,
+          227,
+          195
+        ],
+        "opacity": 1,
+        "size": 12,
+        "weight": 400,
+        "disabled": false,
+        "threshold": 4.5,
+        "ratio": 6.4,
+        "pixels": 276,
+        "pass": true
+      },
+      {
+        "text": "18",
+        "x": 52,
+        "y": 103,
+        "width": 29.765625,
+        "height": 32,
+        "color": [
+          245,
+          213,
+          138
+        ],
+        "opacity": 1,
+        "size": 24,
+        "weight": 400,
+        "disabled": false,
+        "threshold": 3,
+        "ratio": 6.453,
+        "pixels": 139,
+        "pass": true
+      },
+      {
+        "text": "M",
+        "x": 96.65625,
+        "y": 116,
+        "width": 7.6875,
+        "height": 15,
+        "color": [
+          245,
+          213,
+          138
+        ],
+        "opacity": 1,
+        "size": 12,
+        "weight": 400,
+        "disabled": false,
+        "threshold": 4.5,
+        "ratio": 8.326,
+        "pixels": 7,
+        "pass": true
+      },
+      {
+        "text": "SHAFT 30 M",
+        "x": 52,
+        "y": 960.5,
+        "width": 88.8125,
+        "height": 15,
+        "color": [
+          217,
+          185,
+          138
+        ],
+        "opacity": 1,
+        "size": 12,
+        "weight": 400,
+        "disabled": false,
+        "threshold": 4.5,
+        "ratio": 6.614,
+        "pixels": 79,
+        "pass": true
+      },
+      {
+        "text": "CHASE THE LIGHT (ILLUSTRATIVE)",
+        "x": 826.796875,
+        "y": 949,
+        "width": 266.40625,
+        "height": 15,
+        "color": [
+          246,
+          235,
+          221
+        ],
+        "opacity": 1,
+        "size": 12,
+        "weight": 400,
+        "disabled": false,
+        "threshold": 4.5,
+        "ratio": 3.581,
+        "pixels": 404,
+        "pass": false
+      }
+    ],
+    "glass": [],
+    "overflow": 0,
+    "cls": 0.003295012046280221,
+    "targets": [
+      {
+        "label": "Auto",
+        "width": 44,
+        "height": 44
+      },
+      {
+        "label": "Sound",
+        "width": 44,
+        "height": 44
+      },
+      {
+        "label": "Reading mode",
+        "width": 44,
+        "height": 44
+      },
+      {
+        "label": "Share my depth",
+        "width": 118.84375,
+        "height": 44
+      },
+      {
+        "label": "Sources",
+        "width": 50.375,
+        "height": 44
+      },
+      {
+        "label": "About",
+        "width": 36.671875,
+        "height": 44
+      },
+      {
+        "label": "Replay",
+        "width": 41.28125,
+        "height": 44
+      },
+      {
+        "label": "",
+        "width": 295.390625,
+        "height": 44
+      },
+      {
+        "label": "Cross-section",
+        "width": 44,
+        "height": 44
+      },
+      {
+        "label": "Photo mode",
+        "width": 44,
+        "height": 44
+      },
+      {
+        "label": "Film mode",
+        "width": 44,
+        "height": 44
+      }
+    ]
+  },
+  {
+    "state": "share",
+    "viewport": "1920x1080",
+    "text": [
+      {
+        "text": "Share my depth",
+        "x": 1511,
+        "y": 462.140625,
+        "width": 172.40625,
+        "height": 34,
+        "color": [
+          246,
+          235,
+          221
+        ],
+        "opacity": 1,
+        "size": 28,
+        "weight": 600,
+        "disabled": false,
+        "threshold": 3,
+        "ratio": 12.886,
+        "pixels": 610,
+        "pass": true
+      },
+      {
+        "text": "Share",
+        "x": 1523,
+        "y": 918.25,
+        "width": 46.546875,
+        "height": 20,
+        "color": [
+          27,
+          18,
+          12
+        ],
+        "opacity": 1,
+        "size": 17,
+        "weight": 400,
+        "disabled": false,
+        "threshold": 4.5,
+        "ratio": 12.971,
+        "pixels": 94,
+        "pass": true
+      },
+      {
+        "text": "Save image",
+        "x": 1604.33740234375,
+        "y": 918.89501953125,
+        "width": 87.4345703125,
+        "height": 18.79998779296875,
+        "color": [
+          245,
+          213,
+          138
+        ],
+        "opacity": 1,
+        "size": 17,
+        "weight": 400,
+        "disabled": false,
+        "threshold": 4.5,
+        "ratio": 7.361,
+        "pixels": 172,
+        "pass": true
+      },
+      {
+        "text": "Copy link",
+        "x": 1726.5625,
+        "y": 918.25,
+        "width": 74.640625,
+        "height": 20,
+        "color": [
+          246,
+          235,
+          221
+        ],
+        "opacity": 1,
+        "size": 17,
+        "weight": 400,
+        "disabled": false,
+        "threshold": 4.5,
+        "ratio": 8.896,
+        "pixels": 221,
+        "pass": true
+      }
+    ],
+    "glass": [],
+    "overflow": 0,
+    "cls": 0.003295012046280221,
+    "targets": [
+      {
+        "label": "Close",
+        "width": 44,
+        "height": 44
+      },
+      {
+        "label": "Share",
+        "width": 70.546875,
+        "height": 44
+      },
+      {
+        "label": "Save image",
+        "width": 109.99462890625,
+        "height": 41.3599853515625
+      },
+      {
+        "label": "Copy link",
+        "width": 98.640625,
+        "height": 44
+      }
+    ]
+  },
+  {
+    "state": "sources",
+    "viewport": "1920x1080",
+    "text": [],
+    "glass": [],
+    "overflow": 0,
+    "cls": 0.003295012046280221,
+    "targets": [
+      {
+        "label": "Close",
+        "width": 44,
+        "height": 44
+      },
+      {
+        "label": "Rani-ki-Vav (the Queen's Stepwell) at Patan, Gujarat",
+        "width": 370,
+        "height": 51
+      },
+      {
+        "label": "CC-BY-SA IGO 3.0",
+        "width": 114.359375,
+        "height": 16
+      },
+      {
+        "label": "Rani ki Vav",
+        "width": 370,
+        "height": 25.5
+      },
+      {
+        "label": "CC BY-SA",
+        "width": 62.25,
+        "height": 16
+      }
+    ]
+  },
+  {
+    "state": "about",
+    "viewport": "1920x1080",
+    "text": [],
+    "glass": [],
+    "overflow": 0,
+    "cls": 0.003295012046280221,
+    "targets": [
+      {
+        "label": "Close",
+        "width": 44,
+        "height": 44
+      }
+    ]
+  },
+  {
+    "state": "reading",
+    "viewport": "1920x1080",
+    "text": [
+      {
+        "text": "Reading mode",
+        "x": 424,
+        "y": 117.296875,
+        "width": 106.5625,
+        "height": 15,
+        "color": [
+          245,
+          213,
+          138
+        ],
+        "opacity": 1,
+        "size": 12,
+        "weight": 400,
+        "disabled": false,
+        "threshold": 4.5,
+        "ratio": 10.663,
+        "pixels": 170,
+        "pass": true
+      },
+      {
+        "text": "Rani ki Vav",
+        "x": 424,
+        "y": 132.296875,
+        "width": 418.515625,
+        "height": 111,
+        "color": [
+          246,
+          235,
+          221
+        ],
+        "opacity": 1,
+        "size": 92,
+        "weight": 600,
+        "disabled": false,
+        "threshold": 3,
+        "ratio": 12.886,
+        "pixels": 5185,
+        "pass": true
+      },
+      {
+        "text": "A descent into the Queen's Stepwell.",
+        "x": 424,
+        "y": 244.921875,
+        "width": 376.921875,
+        "height": 43,
+        "color": [
+          246,
+          235,
+          221
+        ],
+        "opacity": 1,
+        "size": 36,
+        "weight": 500,
+        "disabled": false,
+        "threshold": 3,
+        "ratio": 12.886,
+        "pixels": 1383,
+        "pass": true
+      },
+      {
+        "text": "A descent into the Queen's Stepwell.",
+        "x": 424,
+        "y": 285.234375,
+        "width": 128.421875,
+        "height": 43,
+        "color": [
+          246,
+          235,
+          221
+        ],
+        "opacity": 1,
+        "size": 36,
+        "weight": 500,
+        "disabled": false,
+        "threshold": 3,
+        "ratio": 12.886,
+        "pixels": 528,
+        "pass": true
+      },
+      {
+        "text": "A stylized 3D reconstruction. Depths are illustrative.",
+        "x": 424,
+        "y": 353.546875,
+        "width": 318.296875,
+        "height": 16,
+        "color": [
+          217,
+          185,
+          138
+        ],
+        "opacity": 1,
+        "size": 13,
+        "weight": 400,
+        "disabled": false,
+        "threshold": 4.5,
+        "ratio": 8.129,
+        "pixels": 547,
+        "pass": true
+      },
+      {
+        "text": "Replay",
+        "x": 424,
+        "y": 394.9375,
+        "width": 53.984375,
+        "height": 20,
+        "color": [
+          245,
+          213,
+          138
+        ],
+        "opacity": 1,
+        "size": 17,
+        "weight": 400,
+        "disabled": false,
+        "threshold": 4.5,
+        "ratio": 10.663,
+        "pixels": 160,
+        "pass": true
+      },
+      {
+        "text": "Threshold",
+        "x": 424,
+        "y": 604,
+        "width": 227.421875,
+        "height": 71,
+        "color": [
+          245,
+          213,
+          138
+        ],
+        "opacity": 1,
+        "size": 58,
+        "weight": 600,
+        "disabled": false,
+        "threshold": 3,
+        "ratio": 12.971,
+        "pixels": 1988,
+        "pass": true
+      },
+      {
+        "text": "Patan, Gujarat. The eleventh century.",
+        "x": 842.65625,
+        "y": 609,
+        "width": 548.875,
+        "height": 46,
+        "color": [
+          246,
+          235,
+          221
+        ],
+        "opacity": 1,
+        "size": 38,
+        "weight": 500,
+        "disabled": false,
+        "threshold": 3,
+        "ratio": 15.676,
+        "pixels": 2028,
+        "pass": true
+      },
+      {
+        "text": "Built as a memorial to a king, and attributed to his queen, Udayamati.",
+        "x": 842.65625,
+        "y": 664.9375,
+        "width": 499.4375,
+        "height": 46,
+        "color": [
+          246,
+          235,
+          221
+        ],
+        "opacity": 1,
+        "size": 38,
+        "weight": 500,
+        "disabled": false,
+        "threshold": 3,
+        "ratio": 15.676,
+        "pixels": 1984,
+        "pass": true
+      },
+      {
+        "text": "Built as a memorial to a king, and attributed to his queen, Udayamati.",
+        "x": 842.65625,
+        "y": 707.875,
+        "width": 526.453125,
+        "height": 46,
+        "color": [
+          246,
+          235,
+          221
+        ],
+        "opacity": 1,
+        "size": 38,
+        "weight": 500,
+        "disabled": false,
+        "threshold": 3,
+        "ratio": 15.676,
+        "pixels": 2017,
+        "pass": true
+      },
+      {
+        "text": "It doesn't rise from the ground. It drops into it.",
+        "x": 842.65625,
+        "y": 763.8125,
+        "width": 587.671875,
+        "height": 46,
+        "color": [
+          246,
+          235,
+          221
+        ],
+        "opacity": 1,
+        "size": 38,
+        "weight": 500,
+        "disabled": false,
+        "threshold": 3,
+        "ratio": 15.676,
+        "pixels": 2253,
+        "pass": true
+      },
+      {
+        "text": "It doesn't rise from the ground. It drops into it.",
+        "x": 842.65625,
+        "y": 806.75,
+        "width": 100.78125,
+        "height": 46,
+        "color": [
+          246,
+          235,
+          221
+        ],
+        "opacity": 1,
+        "size": 38,
+        "weight": 500,
+        "disabled": false,
+        "threshold": 3,
+        "ratio": 15.676,
+        "pixels": 353,
+        "pass": true
+      },
+      {
+        "text": "Rani-ki-Vav stands on the Saraswati River's banks at Patan and was first built as a memorial to a king in the 11th century. It is designed as an inverted temple honouring the sanctity of water, in the Maru-Gurjara style.",
+        "x": 842.65625,
+        "y": 877.6875,
+        "width": 541.5,
+        "height": 17,
+        "color": [
+          217,
+          185,
+          138
+        ],
+        "opacity": 1,
+        "size": 14,
+        "weight": 400,
+        "disabled": false,
+        "threshold": 4.5,
+        "ratio": 9.888,
+        "pixels": 887,
+        "pass": true
+      },
+      {
+        "text": "Rani-ki-Vav stands on the Saraswati River's banks at Patan and was first built as a memorial to a king in the 11th century. It is designed as an inverted temple honouring the sanctity of water, in the Maru-Gurjara style.",
+        "x": 842.65625,
+        "y": 900.078125,
+        "width": 558,
+        "height": 17,
+        "color": [
+          217,
+          185,
+          138
+        ],
+        "opacity": 1,
+        "size": 14,
+        "weight": 400,
+        "disabled": false,
+        "threshold": 4.5,
+        "ratio": 9.888,
+        "pixels": 897,
+        "pass": true
+      },
+      {
+        "text": "Rani-ki-Vav stands on the Saraswati River's banks at Patan and was first built as a memorial to a king in the 11th century. It is designed as an inverted temple honouring the sanctity of water, in the Maru-Gurjara style.",
+        "x": 842.65625,
+        "y": 922.46875,
+        "width": 311.71875,
+        "height": 17,
+        "color": [
+          217,
+          185,
+          138
+        ],
+        "opacity": 1,
+        "size": 14,
+        "weight": 400,
+        "disabled": false,
+        "threshold": 4.5,
+        "ratio": 9.888,
+        "pixels": 507,
+        "pass": true
+      },
+      {
+        "text": "Construction is attributed to Queen Udayamati, spouse of the 11th-century Chaulukya king Bhima I, and it is generally assumed to be in his memory.",
+        "x": 842.65625,
+        "y": 956.859375,
+        "width": 563.890625,
+        "height": 17,
+        "color": [
+          217,
+          185,
+          138
+        ],
+        "opacity": 1,
+        "size": 14,
+        "weight": 400,
+        "disabled": false,
+        "threshold": 4.5,
+        "ratio": 9.888,
+        "pixels": 913,
+        "pass": true
+      },
+      {
+        "text": "Construction is attributed to Queen Udayamati, spouse of the 11th-century Chaulukya king Bhima I, and it is generally assumed to be in his memory.",
+        "x": 842.65625,
+        "y": 979.25,
+        "width": 406.5,
+        "height": 17,
+        "color": [
+          217,
+          185,
+          138
+        ],
+        "opacity": 1,
+        "size": 14,
+        "weight": 400,
+        "disabled": false,
+        "threshold": 4.5,
+        "ratio": 9.888,
+        "pixels": 661,
+        "pass": true
+      }
+    ],
+    "glass": [],
+    "overflow": 0,
+    "cls": 0.003295012046280221,
+    "targets": [
+      {
+        "label": "Replay",
+        "width": 53.984375,
+        "height": 44
+      },
+      {
+        "label": "Source – The ten avatars.",
+        "width": 56.90625,
+        "height": 44
+      },
+      {
+        "label": "Source – On the cosmic serpent.",
+        "width": 56.90625,
+        "height": 44
+      },
+      {
+        "label": "Source – The cosmic form.",
+        "width": 56.90625,
+        "height": 44
+      },
+      {
+        "label": "Source – The goddess.",
+        "width": 56.90625,
+        "height": 44
+      },
+      {
+        "label": "Source – Celestial beings.",
+        "width": 56.90625,
+        "height": 44
+      },
+      {
+        "label": "Source – Serpent princess and dancers.",
+        "width": 56.90625,
+        "height": 44
+      },
+      {
+        "label": "Source – Everyday life.",
+        "width": 56.90625,
+        "height": 44
+      },
+      {
+        "label": "Source – Patterns and beasts.",
+        "width": 56.90625,
+        "height": 44
+      },
+      {
+        "label": "Rani-ki-Vav (the Queen's Stepwell) at Patan, Gujarat",
+        "width": 653.34375,
+        "height": 44
+      },
+      {
+        "label": "CC-BY-SA IGO 3.0",
+        "width": 114.359375,
+        "height": 44
+      },
+      {
+        "label": "Rani ki Vav",
+        "width": 653.34375,
+        "height": 44
+      },
+      {
+        "label": "CC BY-SA",
+        "width": 62.25,
+        "height": 44
+      }
+    ]
+  }
+]

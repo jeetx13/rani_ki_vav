@@ -1,0 +1,34 @@
+{
+  "viewport": "390x844",
+  "cpuThrottleRate": 4,
+  "phases": [
+    {
+      "phase": "scroll",
+      "elapsed": 20.05,
+      "metricsPerSecond": {
+        "ScriptDuration": 0.07933371571072319,
+        "TaskDuration": 0.17346354114713217,
+        "LayoutCount": 2.8428927680798,
+        "RecalcStyleCount": 5.6857855361596
+      },
+      "layers": null,
+      "peakLayers": 0,
+      "reactRendersPerSecond": 53.566084788029926,
+      "reactCommitsPerSecond": 3.591022443890274
+    },
+    {
+      "phase": "idle",
+      "elapsed": 10.006,
+      "metricsPerSecond": {
+        "ScriptDuration": 0,
+        "TaskDuration": 0.0022604437337597023,
+        "LayoutCount": 0,
+        "RecalcStyleCount": 0
+      },
+      "layers": null,
+      "peakLayers": 0,
+      "reactRendersPerSecond": 0,
+      "reactCommitsPerSecond": 0
+    }
+  ]
+}

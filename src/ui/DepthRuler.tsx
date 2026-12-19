@@ -5,14 +5,14 @@ import { useStore } from '../state/store'
 const ticks = [0, 5, 10, 15, 20, 25, 30]
 
 export default function DepthRuler() {
-  const depth = useStore((state) => state.depth)
+  const depth = useStore((state) => Math.round(state.depth))
   const label = hudCopy.illustrativeDepth
 
   return (
     <div className="depth-ruler">
       <div className="depth-ruler__readout">
         <span id="depth-label">{label}</span>
-        <output aria-labelledby="depth-label" aria-live="off">{Math.round(depth)} <span>M</span></output>
+        <output aria-labelledby="depth-label" aria-live="off">{depth} <span>M</span></output>
       </div>
       <div className="depth-ruler__line" aria-hidden="true">
         {ticks.map((tick) => (

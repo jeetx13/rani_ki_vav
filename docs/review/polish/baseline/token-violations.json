@@ -1,0 +1,1635 @@
+{
+  "count": 163,
+  "violations": [
+    {
+      "file": "src/styles/global.css",
+      "line": 17,
+      "selector": "body",
+      "property": "font",
+      "value": "400 16px/1.5 var(--font-body)",
+      "reasons": [
+        "off-scale font size"
+      ]
+    },
+    {
+      "file": "src/styles/global.css",
+      "line": 26,
+      "selector": ".perf-overlay",
+      "property": "right",
+      "value": "max(12px, env(safe-area-inset-right))",
+      "reasons": [
+        "untokened spacing"
+      ]
+    },
+    {
+      "file": "src/styles/global.css",
+      "line": 27,
+      "selector": ".perf-overlay",
+      "property": "bottom",
+      "value": "max(12px, env(safe-area-inset-bottom))",
+      "reasons": [
+        "untokened spacing"
+      ]
+    },
+    {
+      "file": "src/styles/global.css",
+      "line": 29,
+      "selector": ".perf-overlay",
+      "property": "padding",
+      "value": "8px",
+      "reasons": [
+        "untokened spacing"
+      ]
+    },
+    {
+      "file": "src/styles/global.css",
+      "line": 31,
+      "selector": ".perf-overlay",
+      "property": "background",
+      "value": "#1b120ce8",
+      "reasons": [
+        "off-token colour"
+      ]
+    },
+    {
+      "file": "src/styles/global.css",
+      "line": 32,
+      "selector": ".perf-overlay",
+      "property": "font",
+      "value": "400 11px/1.4 var(--font-mono)",
+      "reasons": [
+        "off-scale font size"
+      ]
+    },
+    {
+      "file": "src/styles/global.css",
+      "line": 36,
+      "selector": ".perf-overlay pre",
+      "property": "margin",
+      "value": "0 0 6px",
+      "reasons": [
+        "untokened spacing"
+      ]
+    },
+    {
+      "file": "src/styles/global.css",
+      "line": 63,
+      "selector": ".gate",
+      "property": "padding",
+      "value": "max(64px, env(safe-area-inset-top)) max(24px, env(safe-area-inset-right)) max(96px, env(safe-area-inset-bottom)) max(24px, env(safe-area-inset-left))",
+      "reasons": [
+        "untokened spacing"
+      ]
+    },
+    {
+      "file": "src/styles/global.css",
+      "line": 96,
+      "selector": ".gate__shaft",
+      "property": "background",
+      "value": "linear-gradient(to bottom, rgba(245, 213, 138, 0.55), rgba(245, 213, 138, 0))",
+      "reasons": [
+        "off-token colour"
+      ]
+    },
+    {
+      "file": "src/styles/global.css",
+      "line": 98,
+      "selector": ".gate__shaft",
+      "property": "animation",
+      "value": "shaft-breathe calc(6s * var(--motion-factor)) var(--ease-in-out) infinite",
+      "reasons": [
+        "untokened duration"
+      ]
+    },
+    {
+      "file": "src/styles/global.css",
+      "line": 120,
+      "selector": ".gate h1",
+      "property": "font",
+      "value": "600 44px/1.05 var(--font-display)",
+      "reasons": [
+        "off-scale font size"
+      ]
+    },
+    {
+      "file": "src/styles/global.css",
+      "line": 124,
+      "selector": ".gate__subtitle",
+      "property": "margin",
+      "value": "8px 0 32px",
+      "reasons": [
+        "untokened spacing"
+      ]
+    },
+    {
+      "file": "src/styles/global.css",
+      "line": 125,
+      "selector": ".gate__subtitle",
+      "property": "font",
+      "value": "500 clamp(22px, 4.5vw, 30px)/1.15 var(--font-display)",
+      "reasons": [
+        "off-scale font size"
+      ]
+    },
+    {
+      "file": "src/styles/global.css",
+      "line": 134,
+      "selector": ".gate__button",
+      "property": "padding",
+      "value": "0 24px",
+      "reasons": [
+        "untokened spacing"
+      ]
+    },
+    {
+      "file": "src/styles/global.css",
+      "line": 139,
+      "selector": ".gate__button",
+      "property": "font-size",
+      "value": "0.9375rem",
+      "reasons": [
+        "off-scale font size"
+      ]
+    },
+    {
+      "file": "src/styles/global.css",
+      "line": 163,
+      "selector": ".gate__spinner",
+      "property": "border",
+      "value": "1px solid rgba(246, 235, 221, 0.35)",
+      "reasons": [
+        "off-token colour"
+      ]
+    },
+    {
+      "file": "src/styles/global.css",
+      "line": 166,
+      "selector": ".gate__spinner",
+      "property": "animation",
+      "value": "spinner-turn calc(1s * var(--motion-factor)) var(--ease-in-out) infinite",
+      "reasons": [
+        "untokened duration"
+      ]
+    },
+    {
+      "file": "src/styles/global.css",
+      "line": 172,
+      "selector": ".gate__spinner[data-progress=\"true\"]",
+      "property": "background",
+      "value": "conic-gradient(var(--cream-100) var(--warmup-progress), rgba(246, 235, 221, .35) 0)",
+      "reasons": [
+        "off-token colour"
+      ]
+    },
+    {
+      "file": "src/styles/global.css",
+      "line": 173,
+      "selector": ".gate__spinner[data-progress=\"true\"]",
+      "property": "mask",
+      "value": "radial-gradient(farthest-side, transparent calc(100% - 2px), #000 0)",
+      "reasons": [
+        "off-token colour"
+      ]
+    },
+    {
+      "file": "src/styles/global.css",
+      "line": 179,
+      "selector": ".gate__hint,\n.gate__note",
+      "property": "font-size",
+      "value": "0.75rem",
+      "reasons": [
+        "off-scale font size"
+      ]
+    },
+    {
+      "file": "src/styles/global.css",
+      "line": 185,
+      "selector": ".gate__hint",
+      "property": "margin",
+      "value": "16px 0 0",
+      "reasons": [
+        "untokened spacing"
+      ]
+    },
+    {
+      "file": "src/styles/global.css",
+      "line": 190,
+      "selector": ".gate__note",
+      "property": "right",
+      "value": "24px",
+      "reasons": [
+        "untokened spacing"
+      ]
+    },
+    {
+      "file": "src/styles/global.css",
+      "line": 191,
+      "selector": ".gate__note",
+      "property": "bottom",
+      "value": "max(72px, calc(env(safe-area-inset-bottom) + 24px))",
+      "reasons": [
+        "untokened spacing"
+      ]
+    },
+    {
+      "file": "src/styles/global.css",
+      "line": 192,
+      "selector": ".gate__note",
+      "property": "left",
+      "value": "24px",
+      "reasons": [
+        "untokened spacing"
+      ]
+    },
+    {
+      "file": "src/styles/global.css",
+      "line": 197,
+      "selector": "body",
+      "property": "font-size",
+      "value": "17px",
+      "reasons": [
+        "off-scale font size"
+      ]
+    },
+    {
+      "file": "src/styles/global.css",
+      "line": 198,
+      "selector": ".gate h1",
+      "property": "font-size",
+      "value": "88px",
+      "reasons": [
+        "off-scale font size"
+      ]
+    },
+    {
+      "file": "src/styles/global.css",
+      "line": 204,
+      "selector": ".gate__actions",
+      "property": "gap",
+      "value": "8px",
+      "reasons": [
+        "untokened spacing"
+      ]
+    },
+    {
+      "file": "src/styles/global.css",
+      "line": 210,
+      "selector": ".gate__alternatives",
+      "property": "gap",
+      "value": "16px",
+      "reasons": [
+        "untokened spacing"
+      ]
+    },
+    {
+      "file": "src/styles/global.css",
+      "line": 219,
+      "selector": ".gate__alternatives a,\n.gate__alternatives button",
+      "property": "padding",
+      "value": "0 8px",
+      "reasons": [
+        "untokened spacing"
+      ]
+    },
+    {
+      "file": "src/styles/global.css",
+      "line": 224,
+      "selector": ".gate__alternatives a,\n.gate__alternatives button",
+      "property": "font-size",
+      "value": "0.875rem",
+      "reasons": [
+        "off-scale font size"
+      ]
+    },
+    {
+      "file": "src/styles/global.css",
+      "line": 226,
+      "selector": ".gate__alternatives a,\n.gate__alternatives button",
+      "property": "text-decoration-color",
+      "value": "rgba(246, 235, 221, 0.35)",
+      "reasons": [
+        "off-token colour"
+      ]
+    },
+    {
+      "file": "src/styles/global.css",
+      "line": 227,
+      "selector": ".gate__alternatives a,\n.gate__alternatives button",
+      "property": "text-underline-offset",
+      "value": "4px",
+      "reasons": [
+        "untokened spacing"
+      ]
+    },
+    {
+      "file": "src/styles/global.css",
+      "line": 243,
+      "selector": ".gate__hint",
+      "property": "margin-top",
+      "value": "8px",
+      "reasons": [
+        "untokened spacing"
+      ]
+    },
+    {
+      "file": "src/styles/global.css",
+      "line": 268,
+      "selector": ".reading--overlay",
+      "property": "animation",
+      "value": "gate-appear calc(300ms * var(--motion-factor)) var(--ease-out) both",
+      "reasons": [
+        "untokened duration"
+      ]
+    },
+    {
+      "file": "src/styles/global.css",
+      "line": 281,
+      "selector": ".reading__hero-inner,\n.reading__content",
+      "property": "padding-inline",
+      "value": "max(24px, env(safe-area-inset-left)) max(24px, env(safe-area-inset-right))",
+      "reasons": [
+        "untokened spacing"
+      ]
+    },
+    {
+      "file": "src/styles/global.css",
+      "line": 286,
+      "selector": ".reading__hero-inner",
+      "property": "padding-block",
+      "value": "max(64px, env(safe-area-inset-top)) 40px",
+      "reasons": [
+        "untokened spacing"
+      ]
+    },
+    {
+      "file": "src/styles/global.css",
+      "line": 289,
+      "selector": ".reading__hero-inner",
+      "property": "gap",
+      "value": "36px",
+      "reasons": [
+        "untokened spacing"
+      ]
+    },
+    {
+      "file": "src/styles/global.css",
+      "line": 294,
+      "selector": ".reading__label",
+      "property": "font",
+      "value": "400 12px/1.5 var(--font-mono)",
+      "reasons": [
+        "off-scale font size"
+      ]
+    },
+    {
+      "file": "src/styles/global.css",
+      "line": 295,
+      "selector": ".reading h1",
+      "property": "margin",
+      "value": "12px 0 4px",
+      "reasons": [
+        "untokened spacing"
+      ]
+    },
+    {
+      "file": "src/styles/global.css",
+      "line": 295,
+      "selector": ".reading h1",
+      "property": "font",
+      "value": "600 clamp(50px, 7.4vw, 92px)/.92 var(--font-display)",
+      "reasons": [
+        "off-scale font size"
+      ]
+    },
+    {
+      "file": "src/styles/global.css",
+      "line": 297,
+      "selector": ".reading__subtitle",
+      "property": "margin",
+      "value": "16px 0",
+      "reasons": [
+        "untokened spacing"
+      ]
+    },
+    {
+      "file": "src/styles/global.css",
+      "line": 297,
+      "selector": ".reading__subtitle",
+      "property": "font",
+      "value": "500 clamp(23px, 3vw, 36px)/1.12 var(--font-display)",
+      "reasons": [
+        "off-scale font size"
+      ]
+    },
+    {
+      "file": "src/styles/global.css",
+      "line": 298,
+      "selector": ".reading__note",
+      "property": "margin",
+      "value": "24px 0 12px",
+      "reasons": [
+        "untokened spacing"
+      ]
+    },
+    {
+      "file": "src/styles/global.css",
+      "line": 298,
+      "selector": ".reading__note",
+      "property": "font-size",
+      "value": "13px",
+      "reasons": [
+        "off-scale font size"
+      ]
+    },
+    {
+      "file": "src/styles/global.css",
+      "line": 299,
+      "selector": ".reading a",
+      "property": "text-underline-offset",
+      "value": ".24em",
+      "reasons": [
+        "untokened spacing"
+      ]
+    },
+    {
+      "file": "src/styles/global.css",
+      "line": 301,
+      "selector": ".reading__content",
+      "property": "padding-block",
+      "value": "0 max(88px, env(safe-area-inset-bottom))",
+      "reasons": [
+        "untokened spacing"
+      ]
+    },
+    {
+      "file": "src/styles/global.css",
+      "line": 306,
+      "selector": ".reading__act",
+      "property": "gap",
+      "value": "clamp(24px, 6vw, 92px)",
+      "reasons": [
+        "untokened spacing"
+      ]
+    },
+    {
+      "file": "src/styles/global.css",
+      "line": 307,
+      "selector": ".reading__act",
+      "property": "padding-block",
+      "value": "clamp(42px, 7vw, 90px)",
+      "reasons": [
+        "untokened spacing"
+      ]
+    },
+    {
+      "file": "src/styles/global.css",
+      "line": 311,
+      "selector": ".reading__act h2",
+      "property": "font",
+      "value": "600 clamp(36px, 5vw, 58px)/1 var(--font-display)",
+      "reasons": [
+        "off-scale font size"
+      ]
+    },
+    {
+      "file": "src/styles/global.css",
+      "line": 312,
+      "selector": ".reading__act h3",
+      "property": "font",
+      "value": "600 27px/1.12 var(--font-display)",
+      "reasons": [
+        "off-scale font size"
+      ]
+    },
+    {
+      "file": "src/styles/global.css",
+      "line": 313,
+      "selector": ".reading__act p",
+      "property": "margin",
+      "value": "0 0 12px",
+      "reasons": [
+        "untokened spacing"
+      ]
+    },
+    {
+      "file": "src/styles/global.css",
+      "line": 314,
+      "selector": ".reading__act .reading__caption",
+      "property": "margin-bottom",
+      "value": "13px",
+      "reasons": [
+        "untokened spacing"
+      ]
+    },
+    {
+      "file": "src/styles/global.css",
+      "line": 314,
+      "selector": ".reading__act .reading__caption",
+      "property": "font",
+      "value": "500 clamp(25px, 3vw, 38px)/1.13 var(--font-display)",
+      "reasons": [
+        "off-scale font size"
+      ]
+    },
+    {
+      "file": "src/styles/global.css",
+      "line": 315,
+      "selector": ".reading__niches",
+      "property": "margin",
+      "value": "24px 0",
+      "reasons": [
+        "untokened spacing"
+      ]
+    },
+    {
+      "file": "src/styles/global.css",
+      "line": 316,
+      "selector": ".reading__niches li",
+      "property": "padding-block",
+      "value": "20px 5px",
+      "reasons": [
+        "untokened spacing"
+      ]
+    },
+    {
+      "file": "src/styles/global.css",
+      "line": 317,
+      "selector": ".reading__niches p",
+      "property": "margin",
+      "value": "8px 0 0",
+      "reasons": [
+        "untokened spacing"
+      ]
+    },
+    {
+      "file": "src/styles/global.css",
+      "line": 318,
+      "selector": ".reading__notes",
+      "property": "margin-top",
+      "value": "24px",
+      "reasons": [
+        "untokened spacing"
+      ]
+    },
+    {
+      "file": "src/styles/global.css",
+      "line": 318,
+      "selector": ".reading__notes",
+      "property": "font-size",
+      "value": "14px",
+      "reasons": [
+        "off-scale font size"
+      ]
+    },
+    {
+      "file": "src/styles/global.css",
+      "line": 320,
+      "selector": ".reading__sources .source-credits p",
+      "property": "margin",
+      "value": "8px 0",
+      "reasons": [
+        "untokened spacing"
+      ]
+    },
+    {
+      "file": "src/styles/global.css",
+      "line": 326,
+      "selector": ".reading__hero-inner",
+      "property": "padding-block",
+      "value": "max(56px, env(safe-area-inset-top)) 28px",
+      "reasons": [
+        "untokened spacing"
+      ]
+    },
+    {
+      "file": "src/styles/global.css",
+      "line": 326,
+      "selector": ".reading__hero-inner",
+      "property": "gap",
+      "value": "16px",
+      "reasons": [
+        "untokened spacing"
+      ]
+    },
+    {
+      "file": "src/styles/global.css",
+      "line": 327,
+      "selector": ".reading__act",
+      "property": "gap",
+      "value": "24px",
+      "reasons": [
+        "untokened spacing"
+      ]
+    },
+    {
+      "file": "src/styles/global.css",
+      "line": 349,
+      "selector": ".gate",
+      "property": "padding-block",
+      "value": "24px 88px",
+      "reasons": [
+        "untokened spacing"
+      ]
+    },
+    {
+      "file": "src/styles/global.css",
+      "line": 350,
+      "selector": ".gate__note",
+      "property": "bottom",
+      "value": "max(64px, env(safe-area-inset-bottom))",
+      "reasons": [
+        "untokened spacing"
+      ]
+    },
+    {
+      "file": "src/styles/global.css",
+      "line": 351,
+      "selector": ".gate__subtitle",
+      "property": "margin-bottom",
+      "value": "16px",
+      "reasons": [
+        "untokened spacing"
+      ]
+    },
+    {
+      "file": "src/styles/global.css",
+      "line": 370,
+      "selector": ".descent__experience--leaving",
+      "property": "animation",
+      "value": "fade-out calc(300ms * var(--motion-factor)) var(--ease-out) both",
+      "reasons": [
+        "untokened duration"
+      ]
+    },
+    {
+      "file": "src/styles/global.css",
+      "line": 397,
+      "selector": ".descent__stage::before",
+      "property": "background",
+      "value": "radial-gradient(ellipse at 50% 45%, transparent 39%, rgba(27, 18, 12, .19) 100%)",
+      "reasons": [
+        "off-token colour"
+      ]
+    },
+    {
+      "file": "src/styles/global.css",
+      "line": 401,
+      "selector": ".source-credits",
+      "property": "gap",
+      "value": "16px",
+      "reasons": [
+        "untokened spacing"
+      ]
+    },
+    {
+      "file": "src/styles/global.css",
+      "line": 401,
+      "selector": ".source-credits",
+      "property": "margin",
+      "value": "16px 0 8px",
+      "reasons": [
+        "untokened spacing"
+      ]
+    },
+    {
+      "file": "src/styles/global.css",
+      "line": 402,
+      "selector": ".source-credits li",
+      "property": "gap",
+      "value": "3px",
+      "reasons": [
+        "untokened spacing"
+      ]
+    },
+    {
+      "file": "src/styles/global.css",
+      "line": 402,
+      "selector": ".source-credits li",
+      "property": "padding-top",
+      "value": "13px",
+      "reasons": [
+        "untokened spacing"
+      ]
+    },
+    {
+      "file": "src/styles/global.css",
+      "line": 404,
+      "selector": ".source-credits li > p:last-child",
+      "property": "font-size",
+      "value": "13px",
+      "reasons": [
+        "off-scale font size"
+      ]
+    },
+    {
+      "file": "src/styles/hud.css",
+      "line": 84,
+      "selector": ".hud__scrim::before",
+      "property": "background",
+      "value": "radial-gradient(ellipse 330px 204px at 1% 2%, rgba(27,18,12,.78), transparent),\n    linear-gradient(to top, rgba(27,18,12,.56), transparent 60%)",
+      "reasons": [
+        "off-token colour"
+      ]
+    },
+    {
+      "file": "src/styles/hud.css",
+      "line": 89,
+      "selector": ".hud__scrim::after",
+      "property": "background",
+      "value": "linear-gradient(to top, rgba(43,29,20,.16), transparent 59%)",
+      "reasons": [
+        "off-token colour"
+      ]
+    },
+    {
+      "file": "src/styles/hud.css",
+      "line": 108,
+      "selector": ".hud__wordmark",
+      "property": "top",
+      "value": "calc(16px + var(--safe-top))",
+      "reasons": [
+        "untokened spacing"
+      ]
+    },
+    {
+      "file": "src/styles/hud.css",
+      "line": 109,
+      "selector": ".hud__wordmark",
+      "property": "left",
+      "value": "calc(16px + var(--safe-left))",
+      "reasons": [
+        "untokened spacing"
+      ]
+    },
+    {
+      "file": "src/styles/hud.css",
+      "line": 110,
+      "selector": ".hud__wordmark",
+      "property": "font",
+      "value": "400 12px/1.5 var(--font-mono)",
+      "reasons": [
+        "off-scale font size"
+      ]
+    },
+    {
+      "file": "src/styles/hud.css",
+      "line": 117,
+      "selector": ".hud[data-grade='plateau'] .hud__wordmark,\n.hud[data-grade='plateau'] .depth-ruler__readout",
+      "property": "text-shadow",
+      "value": "0 0 12px rgba(246, 235, 221, .68)",
+      "reasons": [
+        "off-token colour"
+      ]
+    },
+    {
+      "file": "src/styles/hud.css",
+      "line": 125,
+      "selector": ".hud[data-grade='plateau'] :is(.caption, .depth-ruler__tick, .depth-ruler__landmark, .sun-slider, .hud__scroll)",
+      "property": "text-shadow",
+      "value": "0 0 16px rgba(246, 235, 221, .76)",
+      "reasons": [
+        "off-token colour"
+      ]
+    },
+    {
+      "file": "src/styles/hud.css",
+      "line": 127,
+      "selector": ".hud[data-grade='plateau'] .depth-ruler__line",
+      "property": "background",
+      "value": "rgba(43, 29, 20, .43)",
+      "reasons": [
+        "off-token colour"
+      ]
+    },
+    {
+      "file": "src/styles/hud.css",
+      "line": 129,
+      "selector": ".hud[data-grade='plateau'] .sun-slider__control input",
+      "property": "background",
+      "value": "linear-gradient(to right, var(--gold-300) 0 var(--fill), rgba(43, 29, 20, .44) var(--fill) 100%) center / 100% 2px no-repeat",
+      "reasons": [
+        "off-token colour"
+      ]
+    },
+    {
+      "file": "src/styles/hud.css",
+      "line": 135,
+      "selector": ".hud__tools",
+      "property": "top",
+      "value": "calc(12px + var(--safe-top))",
+      "reasons": [
+        "untokened spacing"
+      ]
+    },
+    {
+      "file": "src/styles/hud.css",
+      "line": 136,
+      "selector": ".hud__tools",
+      "property": "right",
+      "value": "calc(12px + var(--safe-right))",
+      "reasons": [
+        "untokened spacing"
+      ]
+    },
+    {
+      "file": "src/styles/hud.css",
+      "line": 208,
+      "selector": ".hud__icon",
+      "property": "background",
+      "value": "rgba(27, 18, 12, .65)",
+      "reasons": [
+        "off-token colour"
+      ]
+    },
+    {
+      "file": "src/styles/hud.css",
+      "line": 222,
+      "selector": ".hud__depth",
+      "property": "top",
+      "value": "calc(88px + var(--safe-top))",
+      "reasons": [
+        "untokened spacing"
+      ]
+    },
+    {
+      "file": "src/styles/hud.css",
+      "line": 223,
+      "selector": ".hud__depth",
+      "property": "bottom",
+      "value": "calc(112px + var(--safe-bottom))",
+      "reasons": [
+        "untokened spacing"
+      ]
+    },
+    {
+      "file": "src/styles/hud.css",
+      "line": 224,
+      "selector": ".hud__depth",
+      "property": "left",
+      "value": "calc(12px + var(--safe-left))",
+      "reasons": [
+        "untokened spacing"
+      ]
+    },
+    {
+      "file": "src/styles/hud.css",
+      "line": 234,
+      "selector": ".depth-ruler",
+      "property": "text-shadow",
+      "value": "0 2px 24px rgba(0, 0, 0, 0.55)",
+      "reasons": [
+        "off-token colour"
+      ]
+    },
+    {
+      "file": "src/styles/hud.css",
+      "line": 239,
+      "selector": ".depth-ruler__readout",
+      "property": "left",
+      "value": "40px",
+      "reasons": [
+        "untokened spacing"
+      ]
+    },
+    {
+      "file": "src/styles/hud.css",
+      "line": 242,
+      "selector": ".depth-ruler__readout",
+      "property": "gap",
+      "value": "8px",
+      "reasons": [
+        "untokened spacing"
+      ]
+    },
+    {
+      "file": "src/styles/hud.css",
+      "line": 248,
+      "selector": ".depth-ruler__readout output",
+      "property": "font-size",
+      "value": "24px",
+      "reasons": [
+        "off-scale font size"
+      ]
+    },
+    {
+      "file": "src/styles/hud.css",
+      "line": 258,
+      "selector": ".depth-ruler__line",
+      "property": "inset",
+      "value": "0 auto 0 7px",
+      "reasons": [
+        "untokened spacing"
+      ]
+    },
+    {
+      "file": "src/styles/hud.css",
+      "line": 260,
+      "selector": ".depth-ruler__line",
+      "property": "background",
+      "value": "rgba(246, 235, 221, 0.24)",
+      "reasons": [
+        "off-token colour"
+      ]
+    },
+    {
+      "file": "src/styles/hud.css",
+      "line": 272,
+      "selector": ".depth-ruler__tick",
+      "property": "gap",
+      "value": "4px",
+      "reasons": [
+        "untokened spacing"
+      ]
+    },
+    {
+      "file": "src/styles/hud.css",
+      "line": 308,
+      "selector": ".depth-ruler__landmark",
+      "property": "left",
+      "value": "40px",
+      "reasons": [
+        "untokened spacing"
+      ]
+    },
+    {
+      "file": "src/styles/hud.css",
+      "line": 316,
+      "selector": ".depth-ruler__landmark--tank",
+      "property": "left",
+      "value": "14px",
+      "reasons": [
+        "untokened spacing"
+      ]
+    },
+    {
+      "file": "src/styles/hud.css",
+      "line": 341,
+      "selector": ".hud__sun",
+      "property": "bottom",
+      "value": "calc(72px + var(--safe-bottom))",
+      "reasons": [
+        "untokened spacing"
+      ]
+    },
+    {
+      "file": "src/styles/hud.css",
+      "line": 355,
+      "selector": ".sun-slider__control",
+      "property": "gap",
+      "value": "8px",
+      "reasons": [
+        "untokened spacing"
+      ]
+    },
+    {
+      "file": "src/styles/hud.css",
+      "line": 365,
+      "selector": ".sun-slider__control input",
+      "property": "background",
+      "value": "linear-gradient(to right, var(--gold-300) 0 var(--fill), rgba(246, 235, 221, 0.4) var(--fill) 100%) center / 100% 2px no-repeat",
+      "reasons": [
+        "off-token colour"
+      ]
+    },
+    {
+      "file": "src/styles/hud.css",
+      "line": 403,
+      "selector": ".sun-slider__hint",
+      "property": "margin",
+      "value": "0 0 8px",
+      "reasons": [
+        "untokened spacing"
+      ]
+    },
+    {
+      "file": "src/styles/hud.css",
+      "line": 415,
+      "selector": ".hud__scroll",
+      "property": "bottom",
+      "value": "calc(20px + var(--safe-bottom))",
+      "reasons": [
+        "untokened spacing"
+      ]
+    },
+    {
+      "file": "src/styles/hud.css",
+      "line": 426,
+      "selector": ".caption",
+      "property": "left",
+      "value": "calc(60px + var(--safe-left))",
+      "reasons": [
+        "untokened spacing"
+      ]
+    },
+    {
+      "file": "src/styles/hud.css",
+      "line": 427,
+      "selector": ".caption",
+      "property": "right",
+      "value": "calc(24px + var(--safe-right))",
+      "reasons": [
+        "untokened spacing"
+      ]
+    },
+    {
+      "file": "src/styles/hud.css",
+      "line": 428,
+      "selector": ".caption",
+      "property": "bottom",
+      "value": "calc(24svh + var(--safe-bottom))",
+      "reasons": [
+        "untokened spacing"
+      ]
+    },
+    {
+      "file": "src/styles/hud.css",
+      "line": 431,
+      "selector": ".caption",
+      "property": "text-shadow",
+      "value": "0 2px 4px rgba(27,18,12,.92), 0 4px 23px rgba(27,18,12,.74)",
+      "reasons": [
+        "off-token colour"
+      ]
+    },
+    {
+      "file": "src/styles/hud.css",
+      "line": 432,
+      "selector": ".caption",
+      "property": "font",
+      "value": "500 30px/1.15 var(--font-display)",
+      "reasons": [
+        "off-scale font size"
+      ]
+    },
+    {
+      "file": "src/styles/hud.css",
+      "line": 440,
+      "selector": ".caption__line::before",
+      "property": "background",
+      "value": "radial-gradient(ellipse at 29% 50%, rgba(27,18,12,.64), rgba(27,18,12,.27) 47%, transparent 74%)",
+      "reasons": [
+        "off-token colour"
+      ]
+    },
+    {
+      "file": "src/styles/hud.css",
+      "line": 447,
+      "selector": ".hud[data-grade='plateau'] .caption__line::before",
+      "property": "background",
+      "value": "radial-gradient(ellipse at 29% 50%, rgba(246,235,221,.90), rgba(246,235,221,.41) 46%, transparent 73%)",
+      "reasons": [
+        "off-token colour"
+      ]
+    },
+    {
+      "file": "src/styles/hud.css",
+      "line": 465,
+      "selector": ".caption .caption__hint",
+      "property": "margin-top",
+      "value": "8px",
+      "reasons": [
+        "untokened spacing"
+      ]
+    },
+    {
+      "file": "src/styles/hud.css",
+      "line": 473,
+      "selector": ".caption",
+      "property": "left",
+      "value": "max(8vw, calc(56px + var(--safe-left)))",
+      "reasons": [
+        "untokened spacing"
+      ]
+    },
+    {
+      "file": "src/styles/hud.css",
+      "line": 473,
+      "selector": ".caption",
+      "property": "font-size",
+      "value": "52px",
+      "reasons": [
+        "off-scale font size"
+      ]
+    },
+    {
+      "file": "src/styles/hud.css",
+      "line": 478,
+      "selector": ".depth-ruler__landmark--tank",
+      "property": "left",
+      "value": "16px",
+      "reasons": [
+        "untokened spacing"
+      ]
+    },
+    {
+      "file": "src/styles/hud.css",
+      "line": 488,
+      "selector": ".caption",
+      "property": "bottom",
+      "value": "calc(144px + var(--safe-bottom))",
+      "reasons": [
+        "untokened spacing"
+      ]
+    },
+    {
+      "file": "src/styles/hud.css",
+      "line": 489,
+      "selector": ".caption",
+      "property": "font-size",
+      "value": "30px",
+      "reasons": [
+        "off-scale font size"
+      ]
+    },
+    {
+      "file": "src/styles/hud.css",
+      "line": 551,
+      "selector": ".hotspot span",
+      "property": "background",
+      "value": "rgba(27, 18, 12, .50)",
+      "reasons": [
+        "off-token colour"
+      ]
+    },
+    {
+      "file": "src/styles/hud.css",
+      "line": 553,
+      "selector": ".hotspot span",
+      "property": "box-shadow",
+      "value": "0 0 0 2px rgba(27, 18, 12, .38)",
+      "reasons": [
+        "off-token colour"
+      ]
+    },
+    {
+      "file": "src/styles/hud.css",
+      "line": 564,
+      "selector": ".hotspot[data-highlighted='true'] span",
+      "property": "box-shadow",
+      "value": "0 0 0 2px rgba(27, 18, 12, .45), 0 0 14px rgba(245, 213, 138, .66)",
+      "reasons": [
+        "off-token colour"
+      ]
+    },
+    {
+      "file": "src/styles/hud.css",
+      "line": 579,
+      "selector": ".info-panel",
+      "property": "inset",
+      "value": "auto var(--panel-inline) max(72px, calc(env(safe-area-inset-bottom) + 64px)) max(16px, env(safe-area-inset-left))",
+      "reasons": [
+        "untokened spacing"
+      ]
+    },
+    {
+      "file": "src/styles/hud.css",
+      "line": 597,
+      "selector": ".info-panel::backdrop",
+      "property": "background",
+      "value": "rgba(0, 0, 0, .35)",
+      "reasons": [
+        "off-token colour"
+      ]
+    },
+    {
+      "file": "src/styles/hud.css",
+      "line": 604,
+      "selector": ".info-panel__content",
+      "property": "padding",
+      "value": "20px 24px 16px",
+      "reasons": [
+        "untokened spacing"
+      ]
+    },
+    {
+      "file": "src/styles/hud.css",
+      "line": 607,
+      "selector": ".info-panel h2",
+      "property": "margin",
+      "value": "0 42px 8px 0",
+      "reasons": [
+        "untokened spacing"
+      ]
+    },
+    {
+      "file": "src/styles/hud.css",
+      "line": 608,
+      "selector": ".info-panel h2",
+      "property": "font",
+      "value": "600 28px/1.12 var(--font-display)",
+      "reasons": [
+        "off-scale font size"
+      ]
+    },
+    {
+      "file": "src/styles/hud.css",
+      "line": 611,
+      "selector": ".info-panel p",
+      "property": "font-size",
+      "value": "15px",
+      "reasons": [
+        "off-scale font size"
+      ]
+    },
+    {
+      "file": "src/styles/hud.css",
+      "line": 612,
+      "selector": ".info-panel a",
+      "property": "text-underline-offset",
+      "value": ".22em",
+      "reasons": [
+        "untokened spacing"
+      ]
+    },
+    {
+      "file": "src/styles/hud.css",
+      "line": 619,
+      "selector": ".info-panel__link",
+      "property": "margin-top",
+      "value": "5px",
+      "reasons": [
+        "untokened spacing"
+      ]
+    },
+    {
+      "file": "src/styles/hud.css",
+      "line": 620,
+      "selector": ".info-panel__link",
+      "property": "font-size",
+      "value": "14px",
+      "reasons": [
+        "off-scale font size"
+      ]
+    },
+    {
+      "file": "src/styles/hud.css",
+      "line": 626,
+      "selector": ".info-panel__close",
+      "property": "top",
+      "value": "10px",
+      "reasons": [
+        "untokened spacing"
+      ]
+    },
+    {
+      "file": "src/styles/hud.css",
+      "line": 627,
+      "selector": ".info-panel__close",
+      "property": "right",
+      "value": "12px",
+      "reasons": [
+        "untokened spacing"
+      ]
+    },
+    {
+      "file": "src/styles/hud.css",
+      "line": 652,
+      "selector": ".closing",
+      "property": "bottom",
+      "value": "calc(127px + var(--safe-bottom))",
+      "reasons": [
+        "untokened spacing"
+      ]
+    },
+    {
+      "file": "src/styles/hud.css",
+      "line": 653,
+      "selector": ".closing",
+      "property": "right",
+      "value": "max(16px, calc(12px + var(--safe-right)))",
+      "reasons": [
+        "untokened spacing"
+      ]
+    },
+    {
+      "file": "src/styles/hud.css",
+      "line": 657,
+      "selector": ".closing",
+      "property": "padding",
+      "value": "16px 20px",
+      "reasons": [
+        "untokened spacing"
+      ]
+    },
+    {
+      "file": "src/styles/hud.css",
+      "line": 659,
+      "selector": ".closing",
+      "property": "background",
+      "value": "rgba(27, 18, 12, .91)",
+      "reasons": [
+        "off-token colour"
+      ]
+    },
+    {
+      "file": "src/styles/hud.css",
+      "line": 666,
+      "selector": ".closing__intro",
+      "property": "gap",
+      "value": "10px",
+      "reasons": [
+        "untokened spacing"
+      ]
+    },
+    {
+      "file": "src/styles/hud.css",
+      "line": 667,
+      "selector": ".closing h2",
+      "property": "font",
+      "value": "600 25px/1.15 var(--font-display)",
+      "reasons": [
+        "off-scale font size"
+      ]
+    },
+    {
+      "file": "src/styles/hud.css",
+      "line": 669,
+      "selector": ".closing output",
+      "property": "font",
+      "value": "500 42px/.87 var(--font-display)",
+      "reasons": [
+        "off-scale font size"
+      ]
+    },
+    {
+      "file": "src/styles/hud.css",
+      "line": 670,
+      "selector": ".closing output span, .closing__depth p",
+      "property": "font",
+      "value": "400 10px/1.25 var(--font-mono)",
+      "reasons": [
+        "off-scale font size"
+      ]
+    },
+    {
+      "file": "src/styles/hud.css",
+      "line": 671,
+      "selector": ".closing__depth p",
+      "property": "margin",
+      "value": "4px 0 0",
+      "reasons": [
+        "untokened spacing"
+      ]
+    },
+    {
+      "file": "src/styles/hud.css",
+      "line": 672,
+      "selector": ".closing__body",
+      "property": "margin",
+      "value": "12px 0 0",
+      "reasons": [
+        "untokened spacing"
+      ]
+    },
+    {
+      "file": "src/styles/hud.css",
+      "line": 672,
+      "selector": ".closing__body",
+      "property": "font-size",
+      "value": "14px",
+      "reasons": [
+        "off-scale font size"
+      ]
+    },
+    {
+      "file": "src/styles/hud.css",
+      "line": 673,
+      "selector": ".closing__note",
+      "property": "margin",
+      "value": "9px 0 0",
+      "reasons": [
+        "untokened spacing"
+      ]
+    },
+    {
+      "file": "src/styles/hud.css",
+      "line": 673,
+      "selector": ".closing__note",
+      "property": "font-size",
+      "value": "12px",
+      "reasons": [
+        "off-scale font size"
+      ]
+    },
+    {
+      "file": "src/styles/hud.css",
+      "line": 678,
+      "selector": ".closing__actions",
+      "property": "column-gap",
+      "value": "13px",
+      "reasons": [
+        "untokened spacing"
+      ]
+    },
+    {
+      "file": "src/styles/hud.css",
+      "line": 679,
+      "selector": ".closing__actions",
+      "property": "margin-top",
+      "value": "12px",
+      "reasons": [
+        "untokened spacing"
+      ]
+    },
+    {
+      "file": "src/styles/hud.css",
+      "line": 687,
+      "selector": ".closing__actions button",
+      "property": "font-size",
+      "value": "13px",
+      "reasons": [
+        "off-scale font size"
+      ]
+    },
+    {
+      "file": "src/styles/hud.css",
+      "line": 691,
+      "selector": ".closing__actions .closing__share",
+      "property": "padding",
+      "value": "0 11px",
+      "reasons": [
+        "untokened spacing"
+      ]
+    },
+    {
+      "file": "src/styles/hud.css",
+      "line": 698,
+      "selector": ".info-panel",
+      "property": "inset",
+      "value": "auto var(--panel-inline) 112px auto",
+      "reasons": [
+        "untokened spacing"
+      ]
+    },
+    {
+      "file": "src/styles/hud.css",
+      "line": 700,
+      "selector": ".closing",
+      "property": "bottom",
+      "value": "calc(100px + var(--safe-bottom))",
+      "reasons": [
+        "untokened spacing"
+      ]
+    },
+    {
+      "file": "src/styles/hud.css",
+      "line": 700,
+      "selector": ".closing",
+      "property": "right",
+      "value": "max(4vw, calc(24px + var(--safe-right)))",
+      "reasons": [
+        "untokened spacing"
+      ]
+    },
+    {
+      "file": "src/styles/hud.css",
+      "line": 701,
+      "selector": ".closing h2",
+      "property": "font-size",
+      "value": "28px",
+      "reasons": [
+        "off-scale font size"
+      ]
+    },
+    {
+      "file": "src/styles/hud.css",
+      "line": 737,
+      "selector": ".audio-meter",
+      "property": "top",
+      "value": "calc(65px + var(--safe-top))",
+      "reasons": [
+        "untokened spacing"
+      ]
+    },
+    {
+      "file": "src/styles/hud.css",
+      "line": 738,
+      "selector": ".audio-meter",
+      "property": "right",
+      "value": "calc(15px + var(--safe-right))",
+      "reasons": [
+        "untokened spacing"
+      ]
+    },
+    {
+      "file": "src/styles/hud.css",
+      "line": 741,
+      "selector": ".audio-meter",
+      "property": "gap",
+      "value": "7px",
+      "reasons": [
+        "untokened spacing"
+      ]
+    },
+    {
+      "file": "src/styles/hud.css",
+      "line": 743,
+      "selector": ".audio-meter",
+      "property": "padding",
+      "value": "4px 7px",
+      "reasons": [
+        "untokened spacing"
+      ]
+    },
+    {
+      "file": "src/styles/hud.css",
+      "line": 746,
+      "selector": ".audio-meter",
+      "property": "background",
+      "value": "rgba(27, 18, 12, .87)",
+      "reasons": [
+        "off-token colour"
+      ]
+    },
+    {
+      "file": "src/styles/hud.css",
+      "line": 748,
+      "selector": ".audio-meter",
+      "property": "font",
+      "value": "400 10px/1.4 var(--font-mono)",
+      "reasons": [
+        "off-scale font size"
+      ]
+    },
+    {
+      "file": "src/styles/hud.css",
+      "line": 755,
+      "selector": ".audio-notice",
+      "property": "bottom",
+      "value": "calc(139px + var(--safe-bottom))",
+      "reasons": [
+        "untokened spacing"
+      ]
+    },
+    {
+      "file": "src/styles/hud.css",
+      "line": 760,
+      "selector": ".audio-notice",
+      "property": "gap",
+      "value": "4px",
+      "reasons": [
+        "untokened spacing"
+      ]
+    },
+    {
+      "file": "src/styles/hud.css",
+      "line": 765,
+      "selector": ".audio-notice",
+      "property": "font-size",
+      "value": ".82rem",
+      "reasons": [
+        "off-scale font size"
+      ]
+    },
+    {
+      "file": "src/styles/hud.css",
+      "line": 770,
+      "selector": ".audio-notice button, .audio-notice p",
+      "property": "padding",
+      "value": "6px 12px",
+      "reasons": [
+        "untokened spacing"
+      ]
+    },
+    {
+      "file": "src/styles/hud.css",
+      "line": 802,
+      "selector": ".share-card",
+      "property": "margin",
+      "value": "12px auto",
+      "reasons": [
+        "untokened spacing"
+      ]
+    },
+    {
+      "file": "src/styles/hud.css",
+      "line": 806,
+      "selector": ".share-actions",
+      "property": "gap",
+      "value": "8px",
+      "reasons": [
+        "untokened spacing"
+      ]
+    },
+    {
+      "file": "src/styles/hud.css",
+      "line": 810,
+      "selector": ".share-actions button",
+      "property": "padding-inline",
+      "value": "11px",
+      "reasons": [
+        "untokened spacing"
+      ]
+    },
+    {
+      "file": "src/styles/hud.css",
+      "line": 820,
+      "selector": ".info-panel--share [role='status']:not(:empty)",
+      "property": "margin-block",
+      "value": "8px",
+      "reasons": [
+        "untokened spacing"
+      ]
+    }
+  ]
+}

@@ -135,3 +135,13 @@
 
 - Preconditions passed: release-2.1 at 65039af, clean tree, 54 tests/lint/build pass. The nine viewport heights are 320×700, 360×740, 390×844, 430×932, 768×1024, 1024×768, 1440×900, 1920×1080, 844×390. Baseline Medium 281.196 ms (cap 295.256), Lighthouse 66 (minimum 64). Audit records actual violations before remediation, including all named states and R5b modes. Existing hotspots already translate3d; depth readout currently subscribes to unquantized depth.
 
+
+## 2026-12-19 18:59 +05:30 - AUTOPILOT2 / pol1 checkpoint blocked
+
+- Resumed from 11eaa2d with a clean worktree and all 11 queue items open. Static inventory saved 875 declarations and 163 G2 baseline violations under docs/review/polish/baseline/. Existing hotspots already use translate3d; added layout/paint/style containment and quantized the DepthRuler subscription to whole metres. All 54 tests, lint and build pass. Restored the generated Phase 8 bundle report to its original Git blob after the build.
+- Required sub-step commit failed: Git cannot create .git/index.lock (Permission denied). A second Git worktree operation failed for the same reason. The session grants read-only access to .git and approval is unavailable. Item 1 remains open, with its changes and inventory saved for resumption; screenshot/metric baseline and remaining gates are pending. No item or tag marked passed or skipped.
+
+
+## 2026-12-19 19:05 +05:30 - AUTOPILOT2 / pol1 resumed (audit evidence)
+
+- Retried staging the pending DepthRuler and hotspot containment changes; Git again returned Permission denied for .git/index.lock. The session still grants .git read-only access. Original release-2.1 archive is used for before screenshots, independent of the local candidate. Added resumable nine-viewport capture, screenshot contrast/layout/glass reports, CDP performance measurement, and contact sheet scripts. Item 1 stays open pending gates and checkpoint.

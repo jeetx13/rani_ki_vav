@@ -518,6 +518,7 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
+  contain: layout paint style;
 }
 
 .hotspot {

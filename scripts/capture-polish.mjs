@@ -1,0 +1,134 @@
+/* global document, window, getComputedStyle, NodeFilter */
+import { mkdir, readFile, writeFile } from 'node:fs/promises'
+import { join } from 'node:path'
+import { chromium } from 'playwright'
+import { measureContrast } from './contrast.mjs'
+
+const [address = 'http://127.0.0.1:4173/', directory = 'docs/review/polish/baseline', selected, repair] = process.argv.slice(2)
+const sizes = [[320, 700], [360, 740], [390, 844], [430, 932], [768, 1024], [1024, 768], [1440, 900], [1920, 1080], [844, 390]]
+await mkdir(directory, { recursive: true })
+const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] })
+
+try {
+  for (const [width, height] of sizes) {
+    const viewport = width + 'x' + height
+    if (selected && selected !== 'all' && selected !== viewport) continue
+    const reportPath = join(directory, 'audit-' + viewport + '.json')
+    let previous = []
+    try {
+      previous = JSON.parse(await readFile(reportPath, 'utf8'))
+      if (previous.length === 12 && !repair) continue
+    } catch (error) {
+      if (error.code !== 'ENOENT') throw error
+    }
+    const page = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: 1 })
+    page.setDefaultTimeout(90000)
+    const report = repair ? previous.filter(entry => entry.state !== repair) : []
+    try {
+      await page.addInitScript(() => {
+        window.__auditShifts = []
+        new PerformanceObserver(list => {
+          for (const entry of list.getEntries()) if (!entry.hadRecentInput) window.__auditShifts.push(entry.value)
+        }).observe({ type: 'layout-shift', buffered: true })
+      })
+      const url = new URL('?debug=1&p=0&quality=medium', address)
+      await page.goto(url.href)
+      await page.getByRole('button', { name: 'Descend', exact: true }).waitFor()
+      async function capture(state) {
+        await page.evaluate(() => document.fonts.ready)
+        await page.waitForTimeout(850)
+        const metrics = await page.evaluate(() => {
+          const scope = document.querySelector('dialog[open]') ?? document.body
+          const walker = document.createTreeWalker(scope, NodeFilter.SHOW_TEXT)
+          const text = []
+          for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+            if (!node.textContent.trim()) continue
+            const element = node.parentElement
+            if (element.closest('script, style, [inert]')) continue
+            const style = getComputedStyle(element)
+            if (style.visibility !== 'visible') continue
+            let opacity = 1
+            for (let parent = element; parent; parent = parent.parentElement) opacity *= Number(getComputedStyle(parent).opacity)
+            if (opacity < .01) continue
+            const color = style.color.match(/[\d.]+/g)?.map(Number)
+            if (!color || color.length < 3) continue
+            const range = document.createRange()
+            range.selectNodeContents(node)
+            for (const rect of range.getClientRects()) {
+              if (rect.bottom <= 0 || rect.top >= window.innerHeight || rect.right <= 0 || rect.left >= window.innerWidth) continue
+              text.push({ text: node.textContent.trim(), x: rect.x, y: rect.y, width: rect.width, height: rect.height,
+                color, opacity, size: parseFloat(style.fontSize), weight: Number(style.fontWeight), disabled: Boolean(element.closest(':disabled')) })
+            }
+          }
+          const glass = [...document.querySelectorAll('*')].filter(element => getComputedStyle(element).backdropFilter !== 'none')
+            .filter(element => element.getBoundingClientRect().width > 0 && element.getBoundingClientRect().height > 0)
+            .map(element => element.className)
+          return { text, glass, overflow: document.documentElement.scrollWidth - window.innerWidth,
+            cls: window.__auditShifts.reduce((sum, value) => sum + value, 0),
+            targets: [...scope.querySelectorAll('button, a[href], input')].filter(element => element.getBoundingClientRect().width > 0 &&
+              getComputedStyle(element).visibility === 'visible' && !element.closest('[inert]'))
+              .map(element => ({ label: element.getAttribute('aria-label') ?? element.textContent.trim(),
+                width: element.getBoundingClientRect().width, height: element.getBoundingClientRect().height })) }
+        })
+        const foreground = await page.screenshot({ path: join(directory, state + '-' + viewport + '.png') })
+        const hide = await page.addStyleTag({ content: '* { -webkit-text-fill-color: transparent !important; text-shadow: none !important; }' })
+        const background = await page.screenshot()
+        await hide.evaluate(node => node.remove())
+        report.push({ state, viewport, ...metrics, text: measureContrast(foreground, background, metrics.text) })
+        await writeFile(reportPath, JSON.stringify(report, null, 2) + '\n')
+        console.log(viewport, state)
+      }
+      if (!repair) await capture('gate')
+      await page.getByRole('button', { name: 'Descend', exact: true }).click()
+      await page.locator('canvas[data-warmed=true]').waitFor()
+      await page.locator('#sun').waitFor()
+      await page.locator('.gate').waitFor({ state: 'detached' })
+      await page.waitForFunction(() => [...document.querySelectorAll('.hud__enter, .hud__premium')].every(element => Number(getComputedStyle(element).opacity) === 1))
+      async function pose(progress) {
+        await page.evaluate(value => window.__rkv.setProgress(value), progress)
+        await page.locator('canvas[data-camera-progress="' + progress.toFixed(5) + '"]').waitFor()
+      }
+      if (repair === 'hud-0') {
+        await pose(0)
+        await capture(repair)
+        continue
+      }
+      for (const progress of [0, .2, .45, .7, .9]) {
+        await pose(progress)
+        await capture('hud-' + progress)
+      }
+      await pose(.461)
+      await page.locator('[data-niche="3"]').dispatchEvent('click')
+      await page.locator('dialog[open]').waitFor()
+      await capture('niche')
+      await page.keyboard.press('Escape')
+      await page.locator('dialog').waitFor({ state: 'detached' })
+      await pose(1)
+      await capture('closing')
+      for (const [name, state] of [['Share my depth', 'share'], ['Sources', 'sources'], ['About', 'about']]) {
+        await page.getByRole('button', { name, exact: true }).click()
+        await page.locator('dialog[open]').waitFor()
+        if (state === 'share') await page.getByRole('button', { name: 'Save image' }).click({ trial: true })
+        await capture(state)
+        await page.keyboard.press('Escape')
+        await page.locator('dialog').waitFor({ state: 'detached' })
+      }
+      await page.getByRole('link', { name: 'Reading mode' }).click()
+      await page.locator('.reading:not(.reading--overlay)').waitFor()
+      await capture('reading')
+    } finally {
+      await page.close()
+    }
+  }
+} finally {
+  await browser.close()
+}
+const combined = []
+for (const [width, height] of sizes) {
+  try {
+    combined.push(...JSON.parse(await readFile(join(directory, 'audit-' + width + 'x' + height + '.json'), 'utf8')))
+  } catch (error) {
+    if (error.code !== 'ENOENT') throw error
+  }
+}
+await writeFile(join(directory, 'contrast.json'), JSON.stringify(combined, null, 2) + '\n')
