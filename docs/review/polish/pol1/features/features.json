@@ -1,0 +1,181 @@
+{
+  "report": [
+    {
+      "size": "390x844",
+      "light": [
+        {
+          "sun": "0",
+          "light": "0.7584994881714212,0.6945956688664057,0.7304633724130949",
+          "sky": "0.5172502971566141,0.5294344775882961,0.41329662818731344",
+          "shaft": "0.692584860033847,0.4621751355008655,0.1856487959228598"
+        },
+        {
+          "sun": "50",
+          "light": "1.0074186691180986,1.1894243626502483,2.078146510347621",
+          "sky": "0.6869979664965723,0.9066026384792262,1.1758165816973773",
+          "shaft": "0.9198726285612959,0.7914278631668799,0.528165287908709"
+        },
+        {
+          "sun": "100",
+          "light": "0.428043826710879,0.33035361875170727,0.2938549113520689",
+          "sky": "0.29189973100182054,0.2518020244045786,0.16626329070666868",
+          "shaft": "0.3908462410773665,0.21981310185672542,0.07468384114635496"
+        }
+      ],
+      "firstMarker": "translate(68 56)",
+      "movedMarker": "translate(512 200)",
+      "dimensions": [
+        1080,
+        1350
+      ],
+      "photoColors": 527,
+      "sameCanvas": true,
+      "midpoint": 0.518562401263823,
+      "finished": 1,
+      "original": {
+        "fpsAverage": null,
+        "fps1PercentLow": null,
+        "frameMs": null,
+        "gpuMs": 352.8882,
+        "sampleCount": 0,
+        "drawCalls": 39,
+        "triangles": 87374,
+        "pixelRatio": 1,
+        "canvasSize": [
+          390,
+          844
+        ],
+        "tier": "medium",
+        "longtasks": 14,
+        "canvasMounts": 1,
+        "descendToFirstUnder40Ms": null,
+        "worstStartupFrameMs": null,
+        "programCount": 22,
+        "warmupProgramCount": 22,
+        "warmupMs": 2558,
+        "programPeakAfterWarmup": 22,
+        "worstTransitionFrameMs": null,
+        "renderedFrames": 2,
+        "transitionFrames": [],
+        "cameraProgress": 0.015
+      },
+      "after": {
+        "fpsAverage": 0.7772509743401287,
+        "fps1PercentLow": 0.026524495371475557,
+        "frameMs": 16,
+        "gpuMs": 313.7191,
+        "sampleCount": 56,
+        "drawCalls": 11,
+        "triangles": 26914,
+        "pixelRatio": 1,
+        "canvasSize": [
+          390,
+          844
+        ],
+        "tier": "medium",
+        "longtasks": 15,
+        "canvasMounts": 1,
+        "descendToFirstUnder40Ms": null,
+        "worstStartupFrameMs": null,
+        "programCount": 22,
+        "warmupProgramCount": 22,
+        "warmupMs": 2558,
+        "programPeakAfterWarmup": 22,
+        "worstTransitionFrameMs": null,
+        "renderedFrames": 58,
+        "transitionFrames": [],
+        "cameraProgress": 0.998386598986835
+      },
+      "errors": []
+    },
+    {
+      "size": "1440x900",
+      "light": [
+        {
+          "sun": "0",
+          "light": "0.7584994881714212,0.6945956688664057,0.7304633724130949",
+          "sky": "0.5172502971566141,0.5294344775882961,0.41329662818731344",
+          "shaft": "0.692584860033847,0.4621751355008655,0.1856487959228598"
+        },
+        {
+          "sun": "50",
+          "light": "1.0074186691180986,1.1894243626502483,2.078146510347621",
+          "sky": "0.6869979664965723,0.9066026384792262,1.1758165816973773",
+          "shaft": "0.9198726285612959,0.7914278631668799,0.528165287908709"
+        },
+        {
+          "sun": "100",
+          "light": "0.428043826710879,0.33035361875170727,0.2938549113520689",
+          "sky": "0.29189973100182054,0.2518020244045786,0.16626329070666868",
+          "shaft": "0.3908462410773665,0.21981310185672542,0.07468384114635496"
+        }
+      ],
+      "firstMarker": "translate(68 56)",
+      "movedMarker": "translate(512 200)",
+      "dimensions": [
+        1080,
+        1350
+      ],
+      "photoColors": 526,
+      "sameCanvas": true,
+      "midpoint": 0.5185185185185185,
+      "finished": 1,
+      "original": {
+        "fpsAverage": null,
+        "fps1PercentLow": null,
+        "frameMs": null,
+        "gpuMs": 704.2781,
+        "sampleCount": 0,
+        "drawCalls": 39,
+        "triangles": 87374,
+        "pixelRatio": 1,
+        "canvasSize": [
+          1440,
+          900
+        ],
+        "tier": "medium",
+        "longtasks": 18,
+        "canvasMounts": 1,
+        "descendToFirstUnder40Ms": null,
+        "worstStartupFrameMs": null,
+        "programCount": 22,
+        "warmupProgramCount": 22,
+        "warmupMs": 4164.100000023842,
+        "programPeakAfterWarmup": 22,
+        "worstTransitionFrameMs": null,
+        "renderedFrames": 2,
+        "transitionFrames": [],
+        "cameraProgress": 0.015
+      },
+      "after": {
+        "fpsAverage": 0.5592426735708903,
+        "fps1PercentLow": 0.01793117298558903,
+        "frameMs": 16,
+        "gpuMs": 623.9477,
+        "sampleCount": 40,
+        "drawCalls": 11,
+        "triangles": 26914,
+        "pixelRatio": 1,
+        "canvasSize": [
+          1440,
+          900
+        ],
+        "tier": "medium",
+        "longtasks": 19,
+        "canvasMounts": 1,
+        "descendToFirstUnder40Ms": null,
+        "worstStartupFrameMs": null,
+        "programCount": 22,
+        "warmupProgramCount": 22,
+        "warmupMs": 4164.100000023842,
+        "programPeakAfterWarmup": 22,
+        "worstTransitionFrameMs": null,
+        "renderedFrames": 42,
+        "transitionFrames": [],
+        "cameraProgress": 0.9970295363334358
+      },
+      "errors": []
+    }
+  ],
+  "failures": []
+}
