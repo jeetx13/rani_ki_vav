@@ -77,3 +77,7 @@
 
 - Final S5 ratios 2.156× portrait / 2.977× desktop, S6 2.033× / 5.161×, S7 1.732× / 4.277×. Five of six image objectives passed. Portrait S7 remained below 2× after three fixes. Final smoke recorded 542 wall panels, 27 warmed programs, S5 34 calls/95,030 triangles, S6 34/93,034 and S7 22/61,496. 54 tests, lint and build passed; full before/after sheets and three attempts saved and reviewed.
 - As required by the queue, revert the candidate's three code commits to match `r5a`; keep documentation and review evidence. No `r4b` tag. Leave item 4 unchecked with the skipped reason. Next: item 5, P1 reference capture, view only.
+
+## 2026-12-19 11:29 +05:30 — P1 started
+
+- Verified code equals `r5a` after R4b revert and the worktree was clean; 51 tests, lint and build passed. The Playwright capture harness records a single navigation per site/viewport, snapshots the loading and scroll sequence, collects paint/style/motion metadata and captures desktop hover/focus/CSS active states without clicking or submitting. Intermediate report files prevent repeat navigations on resume. The raw reference directory is gitignored and never included in the app build.
