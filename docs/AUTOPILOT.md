@@ -72,7 +72,7 @@ Objective (scripts/image-metrics.mjs vs R0 baseline): S1 top-third vs bottom-thi
 
 
 
-\### \[ ] 3. R5a live Gate (tag r5a)
+\### \[x] 3. R5a live Gate (tag r5a)
 
 Replace the CSS cone with the live S1 canvas behind the title (slow camera breathing, same sun shaft). Keep the static CSS Gate for first paint and no-WebGL; crossfade to live over 700 ms when warm-up finishes. The Gate colours must match S1 so Descend causes no tonal jump.
 

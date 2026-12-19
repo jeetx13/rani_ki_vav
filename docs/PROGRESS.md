@@ -17,6 +17,7 @@
   - [ ] Medium mean benchmark cost at least 50% below R0 and portrait S7 Laplacian ratio at least 1.5×
 - [x] R3 — Worker-baked sky visibility and five sun volumes, softened shafts and performance gates
 - [x] R4a — Procedural earth ring, atmospheric sky, haze silhouettes and split-tone grade
+- [x] R5a — Live S1 Gate, silent audio preparation and compositor-only Descend fade
 
 ## Decisions
 
@@ -44,3 +45,4 @@
 - R3 experiment: the worker sweeps occupancy from the ray exit to share traversal across voxels. Twenty-four cosine directions and five jittered samples per sun key are retained. Medium and Lite share the 0.75 m field. High falls back to it if the projected bake exceeds four seconds.
 - R4a experiment keeps the existing filmic curve, 3% static grain and radial vignette. The procedural terrain is a four-strip displaced ring over the existing solid cut surround, with baked earth maps, shadow volumes and a lightweight instanced vegetation silhouette.
 - R5a experiment reveals the already-warmed Canvas behind the existing static Gate. A local scrim preserves title legibility, and the Gate animation freezes at the presented S1 pose during Descend. Reading illustration code now loads only when needed or with the lazy HUD, preserving the initial Gate budget.
+- R5a prepares the single suspended Web Audio graph concurrently with the lighting worker. The zero-gain graph never resumes before the explicit gesture; this moved the native constructor off the fade and passed both ordinary and throttled transition measurement.
