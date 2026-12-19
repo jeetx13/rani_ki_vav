@@ -45,7 +45,7 @@ describe('procedural architectural ornament', () => {
     const positions = geometry.getAttribute('position')
     const normals = geometry.getAttribute('normal')
     expect(positions.count).toBe(normals.count)
-    expect(geometry.index!.count / 3).toBeLessThan(400)
+    expect(geometry.index!.count / 3).toBeLessThan(600)
     expect(Array.from(normals.array).every(Number.isFinite)).toBe(true)
     geometry.dispose()
   })

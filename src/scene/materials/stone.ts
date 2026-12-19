@@ -174,7 +174,9 @@ const fragmentShader = /* glsl */`
       vec3 panelDelta = p-uNicheTarget;
       float surround = exp(-dot(panelDelta.xy*vec2(1.05,.76), panelDelta.xy*vec2(1.05,.76))*1.88);
       float highlight = surround * (1.0-smoothstep(.30,.78,abs(panelDelta.z))) * reveal;
-      lit += highlight * uReliefGold * (.045+.065*up);
+      // The warm niche bounce rakes the surrounding stone and preserves its
+      // mineral contrast so the framed hero relief reads in the deep shade.
+      lit += highlight * (stone * uReliefGold * .55 + uReliefGold * .035) * (.85+.15*up);
     }
     if(uRelief>.5) {
       float rake = max(0.,dot(normal,normalize(vec3(-.74,.51,-uPanelSide*.48))));

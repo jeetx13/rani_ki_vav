@@ -2,7 +2,7 @@ import { Color, InstancedBufferAttribute, InstancedMesh, Object3D, PlaneGeometry
 import { bracketLevels } from './Brackets'
 import { wallRenderBlocks } from './Corridor'
 import type { gradeAt } from './grade'
-import { floorHeightAt, shaft } from './layout'
+import { floorHeightAt, niches, shaft } from './layout'
 import type { LightTextures } from './lighting'
 import { createReliefAtlas, reliefMotifs } from './materials/reliefAtlas'
 import { palette } from './palette'
@@ -74,12 +74,29 @@ function ringReliefs() {
   return panels
 }
 
+function nicheFrames() {
+  const panels: Panel[] = []
+  for (const { position: [x, y, z] } of niches) {
+    const side = Math.sign(z)
+    const rotation = side > 0 ? Math.PI : 0
+    for (const jamb of [-1, 1]) for (let index = 0; index < 3; index++) panels.push({
+      position: [x + jamb * .86, y - .59 + index * .59, side * 9.702],
+      rotation, width: .145, height: .54, motif: 7,
+    })
+    for (const level of [-1, 1]) for (let index = 0; index < 3; index++) panels.push({
+      position: [x - .65 + index * .65, y + level * 1.025, side * 9.622],
+      rotation, width: .61, height: .13, motif: (index + 1) % 4,
+    })
+  }
+  return panels
+}
+
 export const wallReliefPanels = wallReliefs()
 export const friezePanels = friezes()
 export const shaftReliefPanels = ringReliefs()
 
 export function createOrnaments(lighting: LightTextures, albedo: Texture, surface: Texture) {
-  const panels = [...wallReliefPanels, ...friezePanels, ...shaftReliefPanels]
+  const panels = [...wallReliefPanels, ...friezePanels, ...shaftReliefPanels, ...nicheFrames()]
   const atlas = createReliefAtlas()
   const geometry = new PlaneGeometry()
   geometry.setAttribute('ornamentStyle', new InstancedBufferAttribute(Float32Array.from(panels, panel => panel.motif), 1))
@@ -122,7 +139,7 @@ export function createOrnaments(lighting: LightTextures, albedo: Texture, surfac
         vec2 quarryUV = vec2(dot(vWorld,vTangent),vWorld.y)/2.7+vec2(.63,.09);
         vec3 albedo = texture2D(uAlbedo,quarryUV).rgb;
         vec4 grain = texture2D(uSurface,quarryUV);
-        vec2 detail = (relief.rg*2.-1.)*.88+(grain.rg*2.-1.)*.70;
+        vec2 detail = (relief.rg*2.-1.)*1.24+(grain.rg*2.-1.)*.57;
         vec3 bump = normalize(vNormal+vTangent*detail.x+vBitangent*detail.y);
         vec3 coord = (vWorld+vNormal*uStep*.92-vec3(-8.,-32.,-12.))*uInvSize;
         float ao = 1., visibility = 1.;
@@ -132,13 +149,13 @@ export function createOrnaments(lighting: LightTextures, albedo: Texture, surfac
         }
         float sun = max(0.,dot(bump,uSun));
         float rake = max(0.,dot(bump,normalize(vTangent*(-.62)+vBitangent*.75+vNormal*.38)));
-        vec3 stone = mix(mix(uMid,uSand,.46),albedo,.85)*(.66+.45*relief.b)*(.35+.65*grain.a)*(.66+.34*relief.a);
+        vec3 stone = mix(mix(uMid,uSand,.28+.60*relief.b),albedo,.67)*(.54+.73*relief.b)*(.47+.53*grain.a)*(.58+.42*relief.a);
         float dry = 1.-smoothstep(.52,.71,uProgress);
         float contact = .52+.48*ao;
         vec3 bounce = vec3(.18,.079,.031)*(.25+.75*visibility)*.43;
         vec3 sky = vec3(.05,.105,.125)*ao*uAmbientStrength;
         vec3 lit = stone*((uAmbient*uAmbientStrength*(.16+.58*ao)*.70+bounce+sky)*contact+sun*uSunIntensity*visibility*.51);
-        lit += stone*(.035+.34*rake)*relief.b*dry;
+        lit += stone*(.065+.52*rake)*relief.b*dry;
         float shade = smoothstep(.14,.83,(1.-visibility)*.77+(1.-ao)*.36)*(.28+.72*dry);
         lit = mix(lit*vec3(1.04,.99,.94),lit*vec3(.44,1.03,1.35),shade*.84);
         float depth = length(cameraPosition-vWorld);
