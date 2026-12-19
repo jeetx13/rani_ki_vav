@@ -94,3 +94,4 @@
 
 - Prior tag r5a, clean worktree. Before reports and contact sheet preserved. Medium budget 333.342 ms, Lighthouse minimum 62; P3 selected one HUD polish item.
 - P3 initial test passed entry order, delayed entry, reduced motion, keyboard focus, 44 px targets and transform-only markers with 22 programs and one Canvas. Press scale sampled as identity at both sizes. Fix 1 makes pointer-down feedback immediate, easing release only, and records active state and token values.
+- P3 fix 1 interaction report passed at both 390×844 and 1440×900: press transform 0.94, actual active state true, entry order five groups, stable 22 programs/one Canvas, keyboard and reduced motion/forced colors pass. Six before and six after captures inspected. 53 tests, lint and build pass. Full bench, sheet and global gates resumed.
