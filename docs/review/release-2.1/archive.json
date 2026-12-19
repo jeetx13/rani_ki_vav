@@ -1,0 +1,129 @@
+{
+  "file": "rani-ki-vav-release-2.1.zip",
+  "bytes": 622965,
+  "sha256": "B623F3EDABA9C59E5D2AED40B7D756F35385A4CBAB4478470DC9B641CE794468",
+  "fileCount": 24,
+  "entries": [
+    {
+      "path": "favicon.svg",
+      "bytes": 253,
+      "sha256": "BA29E4ADC73880145C6FBBF4065BECC28F98A81B4192823B01AA4DE467E24603"
+    },
+    {
+      "path": "index.html",
+      "bytes": 14075,
+      "sha256": "85249482DF49ABB7AAA42B9BA5BEB1D58C6EA19B2CE61908D9AE10A538507822"
+    },
+    {
+      "path": "og-image.png",
+      "bytes": 29417,
+      "sha256": "0A316F98DEBA244FF3CE7FEE5F9522DEA0913B0E3AC7B9A2F2AD9676928BDFD7"
+    },
+    {
+      "path": "robots.txt",
+      "bytes": 24,
+      "sha256": "A02FA07867BB5868C5F726F6620178DAF8E0D0BCB8F5C1E2693BA72F0AEC1FBB"
+    },
+    {
+      "path": "assets/cormorant-garamond-latin-500-normal-BsRWmXhO.woff2",
+      "bytes": 23312,
+      "sha256": "8197BF53615DDC8C423F444C7F0EEC63B7FA0BA093FCFBEC60DFDD28429B0FC8"
+    },
+    {
+      "path": "assets/cormorant-garamond-latin-500-normal-zIXX3Q-H.woff",
+      "bytes": 31372,
+      "sha256": "314EE3EDD5DDCDEF5CF2374C1126B8BE9F7F1EBD6C5C66A23C237F3B836A3EC1"
+    },
+    {
+      "path": "assets/cormorant-garamond-latin-600-normal-2CBVLo0M.woff",
+      "bytes": 31304,
+      "sha256": "6D837BA78B1D06E83248201BFC5DE93B6E1C67AED36820021CFF3DB9602542C8"
+    },
+    {
+      "path": "assets/cormorant-garamond-latin-600-normal-Co1r35X9.woff2",
+      "bytes": 23396,
+      "sha256": "AE062B6D5AE308E7EDF61B28B07B9984BBB6E961B1F34D9B2C2F4389C33F21EA"
+    },
+    {
+      "path": "assets/hotspotProjection-CDJnTjk9.js",
+      "bytes": 2179,
+      "sha256": "7AA20E3782815EE97BB749BF98E6D6692D79F244A4D609B48C74C45F1A2F0A6F"
+    },
+    {
+      "path": "assets/Hud-a1RuA-NT.js",
+      "bytes": 18360,
+      "sha256": "DA1211C50989CDABA087C756D6DEE6C8116484EE0330395149DE655003FBCDBF"
+    },
+    {
+      "path": "assets/Hud-Bd0koIS4.css",
+      "bytes": 20975,
+      "sha256": "34258C9378ED9B75D011DBD8CB77522D6BDEBF57E2CEF7D24E836067C566D63E"
+    },
+    {
+      "path": "assets/ibm-plex-mono-latin-400-normal-B6RhGwqP.woff2",
+      "bytes": 14648,
+      "sha256": "7CED53420784C93CECCCB7C27237594F0E41E5A7990581565F0AEF8EDA9E9D2F"
+    },
+    {
+      "path": "assets/ibm-plex-mono-latin-400-normal-VQZwGNOI.woff",
+      "bytes": 13116,
+      "sha256": "57650DC92F3665D38E6090EE3BD94D083ADD53A2E8F54EB7D7C89BAD63B2C578"
+    },
+    {
+      "path": "assets/index-BXhSroh8.js",
+      "bytes": 173930,
+      "sha256": "CB8CF3BE2586188F1C4E5D83D3D73305613680942750650D6BA5810FAB03137C"
+    },
+    {
+      "path": "assets/inter-latin-400-normal-C38fXH4l.woff2",
+      "bytes": 23664,
+      "sha256": "8909904AB6C872EB994093482A88A28ECA2CD95912D7B6FECD72103B0DC07EDC"
+    },
+    {
+      "path": "assets/inter-latin-400-normal-CyCys3Eg.woff",
+      "bytes": 30696,
+      "sha256": "E20FA0B4FD2DD26E4D14B3AC3CC922509C3A63FA5E910E90C614544AA042DD45"
+    },
+    {
+      "path": "assets/inter-latin-500-normal-BL9OpVg8.woff",
+      "bytes": 31284,
+      "sha256": "9B42C108DA48B5ED55A3072E815FFEE2D271562E6C0DD6998910E8F9C09E0A3D"
+    },
+    {
+      "path": "assets/inter-latin-500-normal-Cerq10X2.woff2",
+      "bytes": 24272,
+      "sha256": "F3779F1EFCCC4BDCDF9C0A02AB95BF6BD092ED09C48C08CEDC725889EDD1D19F"
+    },
+    {
+      "path": "assets/lighting.worker-BDf7a6pG.js",
+      "bytes": 3907,
+      "sha256": "7ED624F16C5B3D92B91D223578BF4960BC9E027A245BA6F895B4B6B03136C9BC"
+    },
+    {
+      "path": "assets/perf-Cozs9lBZ.js",
+      "bytes": 3661,
+      "sha256": "DD6966E73EC228D7B0C64A67756A38615E2AF133094F8060211744ACF84BF143"
+    },
+    {
+      "path": "assets/Scene-CHQMtCzg.js",
+      "bytes": 266848,
+      "sha256": "978F7E92B91600B5A7E95BF2F94B7B084C9B72604B8F3E2B4C22D123CD70C17B"
+    },
+    {
+      "path": "assets/shareCard-B-BXOs5k.js",
+      "bytes": 4196,
+      "sha256": "BD20F558F0F356781ADD07E08216B2E957CD4ED118D0DD399F437FE87FB636BC"
+    },
+    {
+      "path": "assets/stoneTextures.worker-ByPZ1Ac6.js",
+      "bytes": 2675,
+      "sha256": "8F4F3D538984B4480C1D25244590C7A2EFFFB6ED4D60552533EAC64F33704392"
+    },
+    {
+      "path": "assets/three-CsI5c6uy.js",
+      "bytes": 693065,
+      "sha256": "8DD448D6A02B6C8C1E2A80D0DDDABD72F2E3D7BDEFA0B6BCA844131A1FF64D10"
+    }
+  ],
+  "matchesDist": true
+}

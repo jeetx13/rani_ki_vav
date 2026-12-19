@@ -1,0 +1,11 @@
+{
+  "surface": {
+    "frequency": 400,
+    "length": 0.8,
+    "channels": 2
+  },
+  "deepWindHz": 150,
+  "deepImpulseSeconds": 4.5,
+  "peak": 0.13119786977767944,
+  "peakDbfs": -17.641464328370226
+}
