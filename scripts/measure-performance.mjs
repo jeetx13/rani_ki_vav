@@ -137,7 +137,7 @@ try {
     console.log(JSON.stringify({ quality, startup: startupSummary, ...summary }, null, 2))
     await page.close()
   }
-  const directory = polishPhase ? `docs/review/polish/${pass}` : reviewPhase ? `docs/review/${pass}` : 'docs/review/phase-8'
+  const directory = process.argv[5] ?? (polishPhase ? `docs/review/polish/${pass}` : reviewPhase ? `docs/review/${pass}` : 'docs/review/phase-8')
   const output = pass === 'r0' ? `${directory}/baseline.json` : reviewPhase ? `${directory}/after.json` : `${directory}/performance-${pass}.json`
   await mkdir(directory, { recursive: true })
   await writeFile(output, JSON.stringify(report, null, 2) + '\n')
