@@ -4,79 +4,79 @@
     "height": 844,
     "meanLuminanceTopThird": 0.5357749180196566,
     "meanLuminanceBottomThird": 0.3356551611890513,
-    "laplacianVarianceCentral": 0.03466277200526879,
-    "hueStdDevDegrees": 9.45004602860934
+    "laplacianVarianceCentral": 0.034141484771070145,
+    "hueStdDevDegrees": 9.886258008596146
   },
   "s1-1440x900.png": {
     "width": 1440,
     "height": 900,
-    "meanLuminanceTopThird": 0.5069206044134342,
+    "meanLuminanceTopThird": 0.5068873431248879,
     "meanLuminanceBottomThird": 0.32300302419942184,
-    "laplacianVarianceCentral": 0.04660808318216915,
-    "hueStdDevDegrees": 5.887560985373383
+    "laplacianVarianceCentral": 0.046495231743102425,
+    "hueStdDevDegrees": 6.02736220102593
   },
   "s3-390x844.png": {
     "width": 390,
     "height": 844,
-    "meanLuminanceTopThird": 0.378855009701001,
+    "meanLuminanceTopThird": 0.3684913471531228,
     "meanLuminanceBottomThird": 0.07855095371521725,
-    "laplacianVarianceCentral": 0.078686961145236,
-    "hueStdDevDegrees": 12.96076379914326
+    "laplacianVarianceCentral": 0.07876283279988716,
+    "hueStdDevDegrees": 13.06716555105855
   },
   "s3-1440x900.png": {
     "width": 1440,
     "height": 900,
-    "meanLuminanceTopThird": 0.36293217559694574,
-    "meanLuminanceBottomThird": 0.07258273635557991,
-    "laplacianVarianceCentral": 0.04157412570770587,
-    "hueStdDevDegrees": 10.572225175398948
+    "meanLuminanceTopThird": 0.3575134967646662,
+    "meanLuminanceBottomThird": 0.0726533547490106,
+    "laplacianVarianceCentral": 0.041948539586602177,
+    "hueStdDevDegrees": 10.842036886999418
   },
   "s5-390x844.png": {
     "width": 390,
     "height": 844,
-    "meanLuminanceTopThird": 0.4259886794123021,
-    "meanLuminanceBottomThird": 0.081285813175933,
-    "laplacianVarianceCentral": 0.06679870358056604,
-    "hueStdDevDegrees": 11.132248826961403
+    "meanLuminanceTopThird": 0.4231775306978865,
+    "meanLuminanceBottomThird": 0.08148332393454182,
+    "laplacianVarianceCentral": 0.06736454325313301,
+    "hueStdDevDegrees": 11.440180653331428
   },
   "s5-1440x900.png": {
     "width": 1440,
     "height": 900,
-    "meanLuminanceTopThird": 0.38415130857571966,
-    "meanLuminanceBottomThird": 0.08131624343849256,
-    "laplacianVarianceCentral": 0.03297450260625547,
-    "hueStdDevDegrees": 10.384078968319848
+    "meanLuminanceTopThird": 0.38291646617323555,
+    "meanLuminanceBottomThird": 0.08164246630783194,
+    "laplacianVarianceCentral": 0.03393063633252397,
+    "hueStdDevDegrees": 10.495285441675186
   },
   "s6-390x844.png": {
     "width": 390,
     "height": 844,
-    "meanLuminanceTopThird": 0.09227618661665947,
-    "meanLuminanceBottomThird": 0.03831462294638378,
-    "laplacianVarianceCentral": 0.06047912593909375,
-    "hueStdDevDegrees": 27.73287946124158
+    "meanLuminanceTopThird": 0.09414588974037288,
+    "meanLuminanceBottomThird": 0.04004422569753616,
+    "laplacianVarianceCentral": 0.06499969191316374,
+    "hueStdDevDegrees": 28.405415664511406
   },
   "s6-1440x900.png": {
     "width": 1440,
     "height": 900,
-    "meanLuminanceTopThird": 0.1134787341435768,
-    "meanLuminanceBottomThird": 0.03748538834237194,
-    "laplacianVarianceCentral": 0.04821634093497317,
-    "hueStdDevDegrees": 34.95070032353495
+    "meanLuminanceTopThird": 0.11471608061606513,
+    "meanLuminanceBottomThird": 0.03892116068856626,
+    "laplacianVarianceCentral": 0.0524845380322139,
+    "hueStdDevDegrees": 35.120867253974545
   },
   "s7-390x844.png": {
     "width": 390,
     "height": 844,
-    "meanLuminanceTopThird": 0.073454064085112,
-    "meanLuminanceBottomThird": 0.02425183608888119,
-    "laplacianVarianceCentral": 0.02583022674352124,
-    "hueStdDevDegrees": 17.396241950779856
+    "meanLuminanceTopThird": 0.07475556428050953,
+    "meanLuminanceBottomThird": 0.0246683327576984,
+    "laplacianVarianceCentral": 0.026670810330282117,
+    "hueStdDevDegrees": 19.174202608772486
   },
   "s7-1440x900.png": {
     "width": 1440,
     "height": 900,
-    "meanLuminanceTopThird": 0.041396632741828365,
-    "meanLuminanceBottomThird": 0.01719843101852208,
-    "laplacianVarianceCentral": 0.012553087408720284,
-    "hueStdDevDegrees": 18.4278344583901
+    "meanLuminanceTopThird": 0.04387367474485205,
+    "meanLuminanceBottomThird": 0.01856135074361671,
+    "laplacianVarianceCentral": 0.013660904534787443,
+    "hueStdDevDegrees": 20.2764761346641
   }
 }

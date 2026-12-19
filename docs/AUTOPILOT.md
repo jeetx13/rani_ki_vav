@@ -80,7 +80,7 @@ Objective: FCP not worse than before; no frame > 100 ms during the transition; P
 
 
 
-\### \[ ] 4. R4b ornament (tag r4b)
+\### \[ ] 4. R4b ornament (tag r4b) (skipped: portrait S7 Laplacian 1.732× R0, below 2× after three fixes)
 
 Pillars with stepped bases, square-to-round shafts and carved capitals with brackets; ornamented frieze bands (normal-mapped lotus, scroll, kirtimukha-like rosettes, lattice, horse/elephant/lion motifs); at least 120 relief panels along the walls sampling a procedurally generated relief atlas (abstract, respectful, no copying real panels), keeping the 8 interactive niches as hero panels; finer ornament on shaft bracket rings.
 

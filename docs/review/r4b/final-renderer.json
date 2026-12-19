@@ -1,0 +1,53 @@
+[
+  {
+    "engine": "three.js r170",
+    "lightBakeMs": "357.89999997615814",
+    "lightBakeReduced": "false",
+    "reliefPanelCount": "542",
+    "dustCount": "150",
+    "sun": "30",
+    "cameraProgress": "0.28000",
+    "cameraPosition": "21,-6.8,0",
+    "cameraOrientation": "-0.014397810854147824,-0.6529133181704402,-0.01241494559624686,0.7571940115479757",
+    "nicheHighlight": "3",
+    "drawCalls": "34",
+    "triangles": "95030",
+    "points": "53",
+    "programs": "27",
+    "warmed": "true"
+  },
+  {
+    "engine": "three.js r170",
+    "lightBakeMs": "357.89999997615814",
+    "lightBakeReduced": "false",
+    "reliefPanelCount": "542",
+    "dustCount": "150",
+    "sun": "30",
+    "cameraProgress": "0.36000",
+    "cameraPosition": "25,-10.082373526338877,0",
+    "cameraOrientation": "-0.059819135610425164,-0.5469622117576762,-0.03922669207979099,0.8340954840738858",
+    "nicheHighlight": "3",
+    "drawCalls": "34",
+    "triangles": "93034",
+    "points": "53",
+    "programs": "27",
+    "warmed": "true"
+  },
+  {
+    "engine": "three.js r170",
+    "lightBakeMs": "357.89999997615814",
+    "lightBakeReduced": "false",
+    "reliefPanelCount": "542",
+    "dustCount": "150",
+    "sun": "30",
+    "cameraProgress": "0.46100",
+    "cameraPosition": "30.492312500000008,-11.948313562634167,1.1252812499999982",
+    "cameraOrientation": "-0.05445774634186762,0.022480324922409946,0.0012263589590112375,0.9982622325313382",
+    "nicheHighlight": "3",
+    "drawCalls": "22",
+    "triangles": "61496",
+    "points": "0",
+    "programs": "27",
+    "warmed": "true"
+  }
+]
