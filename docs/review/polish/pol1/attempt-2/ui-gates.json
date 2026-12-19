@@ -1,0 +1,42 @@
+{
+  "captures": 108,
+  "measuredTextRuns": 1486,
+  "maxCLS": 0.054096050322550174,
+  "failures": [
+    {
+      "gate": "G5",
+      "viewport": "844x390",
+      "state": "closing",
+      "issue": "CLS exceeds 0.02",
+      "details": 0.054096050322550174
+    },
+    {
+      "gate": "G5",
+      "viewport": "844x390",
+      "state": "share",
+      "issue": "CLS exceeds 0.02",
+      "details": 0.054096050322550174
+    },
+    {
+      "gate": "G5",
+      "viewport": "844x390",
+      "state": "sources",
+      "issue": "CLS exceeds 0.02",
+      "details": 0.054096050322550174
+    },
+    {
+      "gate": "G5",
+      "viewport": "844x390",
+      "state": "about",
+      "issue": "CLS exceeds 0.02",
+      "details": 0.054096050322550174
+    },
+    {
+      "gate": "G5",
+      "viewport": "844x390",
+      "state": "reading",
+      "issue": "CLS exceeds 0.02",
+      "details": 0.054096050322550174
+    }
+  ]
+}
