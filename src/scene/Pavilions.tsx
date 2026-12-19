@@ -2,7 +2,6 @@ import { corridor, pavilions, pavilionScale } from './layout'
 import { span, type Block } from './StoneBatch'
 
 export const pavilionBlocks: Block[] = []
-export const pavilionShaftBlocks: Block[] = []
 const { pillar, spacing, storey } = pavilionScale
 
 for (const { start, end, y, storeys } of pavilions) {
@@ -21,9 +20,7 @@ for (const { start, end, y, storeys } of pavilions) {
         const side = sign * z
         pavilionBlocks.push([x, base+.12, side, 1.02,.24,1.02,0,0,2])
         pavilionBlocks.push([x, base+.29, side, .82,.14,.82,0,0,2])
-        const column: Block = [x, base+1.5, side, pillar,2.38,pillar,0,0,1]
-        pavilionBlocks.push(column)
-        pavilionShaftBlocks.push(column)
+        pavilionBlocks.push([x, base+1.5, side, pillar,2.38,pillar,0,0,1])
         pavilionBlocks.push([x, ceiling-.49, side, .73,.24,.74])
         pavilionBlocks.push([x, ceiling-.31, side, .89,.14,.91])
         pavilionBlocks.push([x, ceiling-.37, side-sign*.40, .49,.70,.37, sign*.74])
@@ -51,5 +48,3 @@ for (const { start, end, y, storeys } of pavilions) {
     }
   }
 }
-
-export const pavilionMasonry = pavilionBlocks.filter(block => !pavilionShaftBlocks.includes(block))

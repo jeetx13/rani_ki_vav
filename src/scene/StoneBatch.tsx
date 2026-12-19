@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useMemo, useRef } from 'react'
-import { InstancedBufferAttribute, Object3D, type BufferGeometry, type InstancedMesh, type Material } from 'three'
+import { InstancedBufferAttribute, Object3D, type BoxGeometry, type InstancedMesh, type Material } from 'three'
 import type { TierMaterials } from './frame'
 
 export type StoneClass = 0 | 1 | 2
@@ -26,7 +26,7 @@ export function partitionMasonry(blocks: readonly Block[], cellLength = 10) {
 }
 
 export default function StoneBatch({ blocks, cube, material, variants }: {
-  blocks: readonly Block[]; cube: BufferGeometry; material: Material; variants: TierMaterials
+  blocks: readonly Block[]; cube: BoxGeometry; material: Material; variants: TierMaterials
 }) {
   const mesh = useRef<InstancedMesh>(null)
   const geometry = useMemo(() => {
