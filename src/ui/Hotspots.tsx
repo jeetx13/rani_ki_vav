@@ -12,7 +12,7 @@ export default function Hotspots({ onOpen }: { onOpen: (index: number) => void }
     <div className="hotspots">
       {visible.map(({ index, x, y }) => (
         <button key={index} type="button" data-niche={index + 1} data-highlighted={index + 1 === selected}
-          className="hotspot" style={{ left: x, top: y }} aria-label={nicheCards[index].title}
+          className="hotspot" style={{ transform: `translate3d(${x}px, ${y}px, 0)` }} aria-label={nicheCards[index].title}
           onClick={() => onOpen(index + 1)}>
           <span aria-hidden="true" />
         </button>

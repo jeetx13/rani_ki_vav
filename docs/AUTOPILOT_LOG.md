@@ -89,3 +89,8 @@
 ## 2026-12-19 11:35 +05:30 — P2 passed
 
 - Parity matrix covers all specified craft signals and both reference outcomes. One measurable HUD interaction/choreography improvement selected with <=5 KB gzip budget and no new network requests. P2 ticked; next P3 implementation.
+
+## 2026-12-19 11:36 +05:30 — P3 started
+
+- Prior tag r5a, clean worktree. Before reports and contact sheet preserved. Medium budget 333.342 ms, Lighthouse minimum 62; P3 selected one HUD polish item.
+- P3 initial test passed entry order, delayed entry, reduced motion, keyboard focus, 44 px targets and transform-only markers with 22 programs and one Canvas. Press scale sampled as identity at both sizes. Fix 1 makes pointer-down feedback immediate, easing release only, and records active state and token values.

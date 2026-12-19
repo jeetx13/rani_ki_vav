@@ -1,0 +1,633 @@
+{
+  "report": [
+    {
+      "width": 390,
+      "height": 844,
+      "waiting": [
+        {
+          "name": "hud-in",
+          "delay": "0s",
+          "opacity": "1",
+          "translate": "0px"
+        },
+        {
+          "name": "hud-in",
+          "delay": "0.12s",
+          "opacity": "1",
+          "translate": "0px"
+        },
+        {
+          "name": "hud-in",
+          "delay": "0.24s",
+          "opacity": "1",
+          "translate": "0px"
+        },
+        {
+          "name": "hud-in",
+          "delay": "0.36s",
+          "opacity": "1",
+          "translate": "0px"
+        },
+        {
+          "name": "hud-in",
+          "delay": "0.48s",
+          "opacity": "1",
+          "translate": "0px"
+        }
+      ],
+      "entry": [
+        {
+          "name": "hud-in",
+          "delay": "0s",
+          "opacity": "1",
+          "translate": "0px"
+        },
+        {
+          "name": "hud-in",
+          "delay": "0.12s",
+          "opacity": "1",
+          "translate": "0px"
+        },
+        {
+          "name": "hud-in",
+          "delay": "0.24s",
+          "opacity": "1",
+          "translate": "0px"
+        },
+        {
+          "name": "hud-in",
+          "delay": "0.36s",
+          "opacity": "1",
+          "translate": "0px"
+        },
+        {
+          "name": "hud-in",
+          "delay": "0.48s",
+          "opacity": "1",
+          "translate": "0px"
+        }
+      ],
+      "starts": [],
+      "focus": {
+        "visible": true,
+        "outline": "solid"
+      },
+      "press": "none",
+      "marker": {
+        "top": "412.938px",
+        "left": "194.495px",
+        "transform": "none",
+        "size": 44
+      },
+      "rail": {
+        "top": "256.484px",
+        "transform": "none"
+      },
+      "reduced": [
+        {
+          "name": "hud-in",
+          "delay": "0s",
+          "opacity": "1",
+          "translate": "0px"
+        },
+        {
+          "name": "hud-in",
+          "delay": "0s",
+          "opacity": "1",
+          "translate": "0px"
+        },
+        {
+          "name": "hud-in",
+          "delay": "0s",
+          "opacity": "1",
+          "translate": "0px"
+        },
+        {
+          "name": "hud-in",
+          "delay": "0s",
+          "opacity": "1",
+          "translate": "0px"
+        },
+        {
+          "name": "hud-in",
+          "delay": "0s",
+          "opacity": "1",
+          "translate": "0px"
+        }
+      ],
+      "forced": "solid",
+      "perf": {
+        "fpsAverage": 5.174892189746047,
+        "fps1PercentLow": 1.4070634584675756,
+        "frameMs": 111.20000004768372,
+        "gpuMs": 117.9506,
+        "sampleCount": 27,
+        "drawCalls": 19,
+        "triangles": 48056,
+        "pixelRatio": 1,
+        "canvasSize": [
+          390,
+          844
+        ],
+        "tier": "medium",
+        "longtasks": 16,
+        "canvasMounts": 1,
+        "descendToFirstUnder40Ms": 725.7000000476837,
+        "worstStartupFrameMs": 710.7000000476837,
+        "programCount": 22,
+        "warmupProgramCount": 22,
+        "warmupMs": 2278.7000000476837,
+        "programPeakAfterWarmup": 22,
+        "worstTransitionFrameMs": 33.400000000000546,
+        "renderedFrames": 28,
+        "transitionFrames": [
+          {
+            "atMs": 5.700000023842222,
+            "frameMs": 5.700000023842222
+          },
+          {
+            "atMs": 22.40000002384204,
+            "frameMs": 16.699999999999818
+          },
+          {
+            "atMs": 39.10000002384186,
+            "frameMs": 16.699999999999818
+          },
+          {
+            "atMs": 55.70000002384222,
+            "frameMs": 16.600000000000364
+          },
+          {
+            "atMs": 72.40000002384204,
+            "frameMs": 16.699999999999818
+          },
+          {
+            "atMs": 89.10000002384186,
+            "frameMs": 16.699999999999818
+          },
+          {
+            "atMs": 105.70000002384222,
+            "frameMs": 16.600000000000364
+          },
+          {
+            "atMs": 122.40000002384204,
+            "frameMs": 16.699999999999818
+          },
+          {
+            "atMs": 139.10000002384186,
+            "frameMs": 16.699999999999818
+          },
+          {
+            "atMs": 155.80000002384168,
+            "frameMs": 16.699999999999818
+          },
+          {
+            "atMs": 172.40000002384204,
+            "frameMs": 16.600000000000364
+          },
+          {
+            "atMs": 189.10000002384186,
+            "frameMs": 16.699999999999818
+          },
+          {
+            "atMs": 205.70000002384222,
+            "frameMs": 16.600000000000364
+          },
+          {
+            "atMs": 222.40000002384204,
+            "frameMs": 16.699999999999818
+          },
+          {
+            "atMs": 239.10000002384186,
+            "frameMs": 16.699999999999818
+          },
+          {
+            "atMs": 255.70000002384222,
+            "frameMs": 16.600000000000364
+          },
+          {
+            "atMs": 272.40000002384204,
+            "frameMs": 16.699999999999818
+          },
+          {
+            "atMs": 289.10000002384186,
+            "frameMs": 16.699999999999818
+          },
+          {
+            "atMs": 305.8000000238417,
+            "frameMs": 16.699999999999818
+          },
+          {
+            "atMs": 322.40000002384204,
+            "frameMs": 16.600000000000364
+          },
+          {
+            "atMs": 339.10000002384186,
+            "frameMs": 16.699999999999818
+          },
+          {
+            "atMs": 355.8000000238417,
+            "frameMs": 16.699999999999818
+          },
+          {
+            "atMs": 372.40000002384204,
+            "frameMs": 16.600000000000364
+          },
+          {
+            "atMs": 389.0000000238415,
+            "frameMs": 16.599999999999454
+          },
+          {
+            "atMs": 405.7000000238422,
+            "frameMs": 16.700000000000728
+          },
+          {
+            "atMs": 422.40000002384204,
+            "frameMs": 16.699999999999818
+          },
+          {
+            "atMs": 439.10000002384186,
+            "frameMs": 16.699999999999818
+          },
+          {
+            "atMs": 455.7000000238422,
+            "frameMs": 16.600000000000364
+          },
+          {
+            "atMs": 472.40000002384204,
+            "frameMs": 16.699999999999818
+          },
+          {
+            "atMs": 489.10000002384186,
+            "frameMs": 16.699999999999818
+          },
+          {
+            "atMs": 505.7000000238422,
+            "frameMs": 16.600000000000364
+          },
+          {
+            "atMs": 522.400000023842,
+            "frameMs": 16.699999999999818
+          },
+          {
+            "atMs": 539.0000000238415,
+            "frameMs": 16.599999999999454
+          },
+          {
+            "atMs": 555.7000000238422,
+            "frameMs": 16.700000000000728
+          },
+          {
+            "atMs": 572.400000023842,
+            "frameMs": 16.699999999999818
+          },
+          {
+            "atMs": 589.1000000238419,
+            "frameMs": 16.699999999999818
+          },
+          {
+            "atMs": 605.7000000238422,
+            "frameMs": 16.600000000000364
+          },
+          {
+            "atMs": 622.400000023842,
+            "frameMs": 16.699999999999818
+          },
+          {
+            "atMs": 639.0000000238415,
+            "frameMs": 16.599999999999454
+          },
+          {
+            "atMs": 672.400000023842,
+            "frameMs": 33.400000000000546
+          },
+          {
+            "atMs": 689.0000000238415,
+            "frameMs": 16.599999999999454
+          },
+          {
+            "atMs": 705.7000000238422,
+            "frameMs": 16.700000000000728
+          }
+        ],
+        "cameraProgress": 0.461
+      },
+      "errors": []
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "waiting": [
+        {
+          "name": "hud-in",
+          "delay": "0s",
+          "opacity": "1",
+          "translate": "0px"
+        },
+        {
+          "name": "hud-in",
+          "delay": "0.12s",
+          "opacity": "1",
+          "translate": "0px"
+        },
+        {
+          "name": "hud-in",
+          "delay": "0.24s",
+          "opacity": "1",
+          "translate": "0px"
+        },
+        {
+          "name": "hud-in",
+          "delay": "0.36s",
+          "opacity": "1",
+          "translate": "0px"
+        },
+        {
+          "name": "hud-in",
+          "delay": "0.48s",
+          "opacity": "1",
+          "translate": "0px"
+        }
+      ],
+      "entry": [
+        {
+          "name": "hud-in",
+          "delay": "0s",
+          "opacity": "1",
+          "translate": "0px"
+        },
+        {
+          "name": "hud-in",
+          "delay": "0.12s",
+          "opacity": "1",
+          "translate": "0px"
+        },
+        {
+          "name": "hud-in",
+          "delay": "0.24s",
+          "opacity": "1",
+          "translate": "0px"
+        },
+        {
+          "name": "hud-in",
+          "delay": "0.36s",
+          "opacity": "1",
+          "translate": "0px"
+        },
+        {
+          "name": "hud-in",
+          "delay": "0.48s",
+          "opacity": "1",
+          "translate": "0px"
+        }
+      ],
+      "starts": [],
+      "focus": {
+        "visible": true,
+        "outline": "solid"
+      },
+      "press": "none",
+      "marker": {
+        "top": "438.221px",
+        "left": "719.343px",
+        "transform": "none",
+        "size": 44
+      },
+      "rail": {
+        "top": "278.781px",
+        "transform": "none"
+      },
+      "reduced": [
+        {
+          "name": "hud-in",
+          "delay": "0s",
+          "opacity": "1",
+          "translate": "0px"
+        },
+        {
+          "name": "hud-in",
+          "delay": "0s",
+          "opacity": "1",
+          "translate": "0px"
+        },
+        {
+          "name": "hud-in",
+          "delay": "0s",
+          "opacity": "1",
+          "translate": "0px"
+        },
+        {
+          "name": "hud-in",
+          "delay": "0s",
+          "opacity": "1",
+          "translate": "0px"
+        },
+        {
+          "name": "hud-in",
+          "delay": "0s",
+          "opacity": "1",
+          "translate": "0px"
+        }
+      ],
+      "forced": "solid",
+      "perf": {
+        "fpsAverage": 1.7302035872828232,
+        "fps1PercentLow": 0.6065384848931783,
+        "frameMs": 528.5,
+        "gpuMs": 517.4829,
+        "sampleCount": 24,
+        "drawCalls": 25,
+        "triangles": 64476,
+        "pixelRatio": 1,
+        "canvasSize": [
+          1440,
+          900
+        ],
+        "tier": "medium",
+        "longtasks": 18,
+        "canvasMounts": 1,
+        "descendToFirstUnder40Ms": 725.1000000238419,
+        "worstStartupFrameMs": 832.5,
+        "programCount": 22,
+        "warmupProgramCount": 22,
+        "warmupMs": 4382.100000023842,
+        "programPeakAfterWarmup": 22,
+        "worstTransitionFrameMs": 33.30000000000018,
+        "renderedFrames": 25,
+        "transitionFrames": [
+          {
+            "atMs": 6.5,
+            "frameMs": 6.5
+          },
+          {
+            "atMs": 23.199999999999818,
+            "frameMs": 16.699999999999818
+          },
+          {
+            "atMs": 39.80000000000018,
+            "frameMs": 16.600000000000364
+          },
+          {
+            "atMs": 56.5,
+            "frameMs": 16.699999999999818
+          },
+          {
+            "atMs": 73.10000000000036,
+            "frameMs": 16.600000000000364
+          },
+          {
+            "atMs": 89.80000000000018,
+            "frameMs": 16.699999999999818
+          },
+          {
+            "atMs": 106.5,
+            "frameMs": 16.699999999999818
+          },
+          {
+            "atMs": 123.10000000000036,
+            "frameMs": 16.600000000000364
+          },
+          {
+            "atMs": 139.80000000000018,
+            "frameMs": 16.699999999999818
+          },
+          {
+            "atMs": 156.5,
+            "frameMs": 16.699999999999818
+          },
+          {
+            "atMs": 173.10000000000036,
+            "frameMs": 16.600000000000364
+          },
+          {
+            "atMs": 189.80000000000018,
+            "frameMs": 16.699999999999818
+          },
+          {
+            "atMs": 206.39999999999964,
+            "frameMs": 16.599999999999454
+          },
+          {
+            "atMs": 223.10000000000036,
+            "frameMs": 16.700000000000728
+          },
+          {
+            "atMs": 239.80000000000018,
+            "frameMs": 16.699999999999818
+          },
+          {
+            "atMs": 256.39999999999964,
+            "frameMs": 16.599999999999454
+          },
+          {
+            "atMs": 289.6999999999998,
+            "frameMs": 33.30000000000018
+          },
+          {
+            "atMs": 306.5,
+            "frameMs": 16.800000000000182
+          },
+          {
+            "atMs": 323.1999999999998,
+            "frameMs": 16.699999999999818
+          },
+          {
+            "atMs": 339.8000000000002,
+            "frameMs": 16.600000000000364
+          },
+          {
+            "atMs": 356.5,
+            "frameMs": 16.699999999999818
+          },
+          {
+            "atMs": 373.10000000000036,
+            "frameMs": 16.600000000000364
+          },
+          {
+            "atMs": 389.8000000000002,
+            "frameMs": 16.699999999999818
+          },
+          {
+            "atMs": 406.39999999999964,
+            "frameMs": 16.599999999999454
+          },
+          {
+            "atMs": 423.10000000000036,
+            "frameMs": 16.700000000000728
+          },
+          {
+            "atMs": 439.8000000000002,
+            "frameMs": 16.699999999999818
+          },
+          {
+            "atMs": 456.39999999999964,
+            "frameMs": 16.599999999999454
+          },
+          {
+            "atMs": 473.10000000000036,
+            "frameMs": 16.700000000000728
+          },
+          {
+            "atMs": 489.8000000000002,
+            "frameMs": 16.699999999999818
+          },
+          {
+            "atMs": 506.39999999999964,
+            "frameMs": 16.599999999999454
+          },
+          {
+            "atMs": 523.1000000000004,
+            "frameMs": 16.700000000000728
+          },
+          {
+            "atMs": 539.8000000000002,
+            "frameMs": 16.699999999999818
+          },
+          {
+            "atMs": 556.3999999999996,
+            "frameMs": 16.599999999999454
+          },
+          {
+            "atMs": 573.1000000000004,
+            "frameMs": 16.700000000000728
+          },
+          {
+            "atMs": 589.8000000000002,
+            "frameMs": 16.699999999999818
+          },
+          {
+            "atMs": 606.3999999999996,
+            "frameMs": 16.599999999999454
+          },
+          {
+            "atMs": 623.1000000000004,
+            "frameMs": 16.700000000000728
+          },
+          {
+            "atMs": 639.6999999999998,
+            "frameMs": 16.599999999999454
+          },
+          {
+            "atMs": 656.3999999999996,
+            "frameMs": 16.699999999999818
+          },
+          {
+            "atMs": 673.1000000000004,
+            "frameMs": 16.700000000000728
+          },
+          {
+            "atMs": 689.8000000000002,
+            "frameMs": 16.699999999999818
+          },
+          {
+            "atMs": 706.3999999999996,
+            "frameMs": 16.599999999999454
+          }
+        ],
+        "cameraProgress": 0.461
+      },
+      "errors": []
+    }
+  ],
+  "failures": []
+}
