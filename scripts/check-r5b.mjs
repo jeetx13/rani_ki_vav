@@ -5,7 +5,7 @@ import { chromium } from 'playwright'
 import { PNG } from 'pngjs'
 
 const address = process.argv[2] ?? 'http://127.0.0.1:4173/'
-const directory = 'docs/review/r5b'
+const directory = process.argv[3] ?? 'docs/review/r5b'
 await mkdir(directory, { recursive: true })
 const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] })
 const report = []

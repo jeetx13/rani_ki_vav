@@ -6,7 +6,8 @@ import { chromium } from 'playwright'
 const address = process.argv[2] ?? 'http://127.0.0.1:4173/'
 const pass = process.argv[3] ?? (process.env.npm_lifecycle_event === 'bench' ? 'r2' : 'after')
 const steps = Number(process.argv[4] ?? 120)
-const reviewPhase = /^(r[0123]|r[45][ab]|p3|release-2\.1)$/.test(pass)
+const polishPhase = /^(pol(?:[1-9]|10)|release-3\.0)$/.test(pass)
+const reviewPhase = polishPhase || /^(r[0123]|r[45][ab]|p3|release-2\.1)$/.test(pass)
 const warmed = reviewPhase && pass !== 'r0'
 if ((!['before', 'after'].includes(pass) && !reviewPhase) || !Number.isInteger(steps) || steps < 40) throw new Error('Expected before/after or a review phase and at least 40 steps')
 const browser = await chromium.launch({
@@ -136,8 +137,9 @@ try {
     console.log(JSON.stringify({ quality, startup: startupSummary, ...summary }, null, 2))
     await page.close()
   }
-  const output = pass === 'r0' ? 'docs/review/r0/baseline.json' : reviewPhase ? `docs/review/${pass}/after.json` : `docs/review/phase-8/performance-${pass}.json`
-  await mkdir(reviewPhase ? `docs/review/${pass}` : 'docs/review/phase-8', { recursive: true })
+  const directory = polishPhase ? `docs/review/polish/${pass}` : reviewPhase ? `docs/review/${pass}` : 'docs/review/phase-8'
+  const output = pass === 'r0' ? `${directory}/baseline.json` : reviewPhase ? `${directory}/after.json` : `${directory}/performance-${pass}.json`
+  await mkdir(directory, { recursive: true })
   await writeFile(output, JSON.stringify(report, null, 2) + '\n')
 } finally {
   await browser.close()
