@@ -1,11 +1,13 @@
-/* global document, window, getComputedStyle, NodeFilter */
+/* global document, window, getComputedStyle, NodeFilter, requestAnimationFrame */
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
+import { createRequire } from 'node:module'
 import { chromium } from 'playwright'
 import { measureContrast } from './contrast.mjs'
 
 const [address = 'http://127.0.0.1:4173/', directory = 'docs/review/polish/baseline', selected, repair] = process.argv.slice(2)
 const sizes = [[320, 700], [360, 740], [390, 844], [430, 932], [768, 1024], [1024, 768], [1440, 900], [1920, 1080], [844, 390]]
+const axePath = createRequire(import.meta.url).resolve('axe-core')
 await mkdir(directory, { recursive: true })
 const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] })
 
@@ -28,15 +30,27 @@ try {
       await page.addInitScript(() => {
         window.__auditShifts = []
         new PerformanceObserver(list => {
-          for (const entry of list.getEntries()) if (!entry.hadRecentInput) window.__auditShifts.push(entry.value)
+          for (const entry of list.getEntries()) if (!entry.hadRecentInput) {
+            window.__auditShifts.push({ value: entry.value, time: entry.startTime })
+          }
         }).observe({ type: 'layout-shift', buffered: true })
       })
       const url = new URL('?debug=1&p=0&quality=medium', address)
       await page.goto(url.href)
       await page.getByRole('button', { name: 'Descend', exact: true }).waitFor()
+      const measureAxe = [390, 1440].includes(width)
+      if (measureAxe) await page.addScriptTag({ path: axePath })
       async function capture(state) {
         await page.evaluate(() => document.fonts.ready)
         await page.waitForTimeout(850)
+        // Inspect the steady state of finite entrances, excluding the intentional
+        // animation of the scene and the infinite hotspot pulse.
+        await page.evaluate(async () => {
+          for (const animation of document.getAnimations()) {
+            if (animation.effect?.getTiming().iterations !== Infinity && animation.playState === 'running') animation.finish()
+          }
+          await new Promise(resolve => requestAnimationFrame(resolve))
+        })
         const metrics = await page.evaluate(() => {
           const scope = document.querySelector('dialog[open]') ?? document.body
           const walker = document.createTreeWalker(scope, NodeFilter.SHOW_TEXT)
@@ -50,31 +64,58 @@ try {
             let opacity = 1
             for (let parent = element; parent; parent = parent.parentElement) opacity *= Number(getComputedStyle(parent).opacity)
             if (opacity < .01) continue
-            const color = style.color.match(/[\d.]+/g)?.map(Number)
+            const color = (element.namespaceURI === 'http://www.w3.org/2000/svg' ? style.fill : style.color)
+              .match(/[\d.]+/g)?.map(Number)
             if (!color || color.length < 3) continue
             const range = document.createRange()
             range.selectNodeContents(node)
             for (const rect of range.getClientRects()) {
-              if (rect.bottom <= 0 || rect.top >= window.innerHeight || rect.right <= 0 || rect.left >= window.innerWidth) continue
-              text.push({ text: node.textContent.trim(), x: rect.x, y: rect.y, width: rect.width, height: rect.height,
+              let left = Math.max(0, rect.left), right = Math.min(window.innerWidth, rect.right)
+              let top = Math.max(0, rect.top), bottom = Math.min(window.innerHeight, rect.bottom)
+              for (let parent = element; parent && parent !== document.body; parent = parent.parentElement) {
+                const parentStyle = getComputedStyle(parent)
+                const bounds = parent.getBoundingClientRect()
+                if (['scroll', 'auto', 'hidden', 'clip'].includes(parentStyle.overflowX)) {
+                  left = Math.max(left, bounds.left); right = Math.min(right, bounds.right)
+                }
+                if (['scroll', 'auto', 'hidden', 'clip'].includes(parentStyle.overflowY)) {
+                  top = Math.max(top, bounds.top); bottom = Math.min(bottom, bounds.bottom)
+                }
+              }
+              if (right <= left || bottom <= top) continue
+              text.push({ text: node.textContent.trim(), x: left, y: top, width: right - left, height: bottom - top,
                 color, opacity, size: parseFloat(style.fontSize), weight: Number(style.fontWeight), disabled: Boolean(element.closest(':disabled')) })
             }
           }
           const glass = [...document.querySelectorAll('*')].filter(element => getComputedStyle(element).backdropFilter !== 'none')
             .filter(element => element.getBoundingClientRect().width > 0 && element.getBoundingClientRect().height > 0)
             .map(element => element.className)
-          return { text, glass, overflow: document.documentElement.scrollWidth - window.innerWidth,
-            cls: window.__auditShifts.reduce((sum, value) => sum + value, 0),
+          let cls = 0, session = 0, first = -Infinity, last = -Infinity
+          for (const shift of window.__auditShifts) {
+            if (shift.time - last >= 1000 || shift.time - first >= 5000) {
+              first = shift.time
+              session = 0
+            }
+            session += shift.value
+            last = shift.time
+            cls = Math.max(cls, session)
+          }
+          return { text, glass, overflow: document.documentElement.scrollWidth - window.innerWidth, cls,
             targets: [...scope.querySelectorAll('button, a[href], input')].filter(element => element.getBoundingClientRect().width > 0 &&
               getComputedStyle(element).visibility === 'visible' && !element.closest('[inert]'))
               .map(element => ({ label: element.getAttribute('aria-label') ?? element.textContent.trim(),
                 width: element.getBoundingClientRect().width, height: element.getBoundingClientRect().height })) }
         })
-        const foreground = await page.screenshot({ path: join(directory, state + '-' + viewport + '.png') })
-        const hide = await page.addStyleTag({ content: '* { -webkit-text-fill-color: transparent !important; text-shadow: none !important; }' })
-        const background = await page.screenshot()
+        const foreground = await page.screenshot({ path: join(directory, state + '-' + viewport + '.png'), animations: 'disabled' })
+        const hide = await page.addStyleTag({ content: '* { -webkit-text-fill-color: transparent !important; } svg text { fill: transparent !important; }' })
+        const background = await page.screenshot({ animations: 'disabled' })
         await hide.evaluate(node => node.remove())
-        report.push({ state, viewport, ...metrics, text: measureContrast(foreground, background, metrics.text) })
+        const axe = measureAxe ? await page.evaluate(async () => {
+          const result = await window.axe.run({ runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] } })
+          return { violations: result.violations.map(({ id, impact, nodes }) => ({ id, impact, nodes: nodes.map(node => node.target) })),
+            incomplete: result.incomplete.map(({ id, nodes }) => ({ id, nodes: nodes.map(node => node.target) })) }
+        }) : null
+        report.push({ state, viewport, ...metrics, axe, text: measureContrast(foreground, background, metrics.text) })
         await writeFile(reportPath, JSON.stringify(report, null, 2) + '\n')
         console.log(viewport, state)
       }

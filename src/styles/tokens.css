@@ -28,9 +28,48 @@
   --button-height: 44px;
   --radius-pill: 22px;
   --radius-card: 12px;
-  --border-subtle: 1px solid rgba(246, 235, 221, 0.18);
+  --border-subtle: 1px solid color-mix(in srgb,var(--cream-100) 18%,transparent);
 
   --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
   --font-body: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-mono: 'IBM Plex Mono', 'Courier New', monospace;
+
+  /* Baseline type and spacing tokens shared by the entry path. */
+  --type-16: 16px;
+  --space-3: 12px;
+  --type-11: 11px;
+  --space-16: 64px;
+  --space-6: 24px;
+  --space-24: 96px;
+  --duration-6000: 6s;
+  --type-44: 44px;
+  --space-8: 32px;
+  --type-fluid-22-4-5-30: clamp(22px, 4.5vw, 30px);
+  --type-15: 0.9375rem;
+  --duration-1000: 1s;
+  --type-12: 0.75rem;
+  --space-4: 16px;
+  --space-18: 72px;
+  --type-17: 17px;
+  --type-88: 88px;
+  --type-14: 0.875rem;
+  --space-1: 4px;
+  --duration-300: 300ms;
+  --space-10: 40px;
+  --space-9: 36px;
+  --type-fluid-50-7-4-92: clamp(50px, 7.4vw, 92px);
+  --type-fluid-23-3-36: clamp(23px, 3vw, 36px);
+  --type-13: 13px;
+  --fluid-0-24em: 0.24em;
+  --space-22: 88px;
+  --fluid-6vw: 6vw;
+  --space-23: 92px;
+  --space-11: 44px;
+  --fluid-7vw: 7vw;
+  --type-fluid-36-5-58: clamp(36px, 5vw, 58px);
+  --type-27: 27px;
+  --type-fluid-25-3-38: clamp(25px, 3vw, 38px);
+  --space-5: 20px;
+  --space-14: 56px;
+  --space-7: 28px;
 }
