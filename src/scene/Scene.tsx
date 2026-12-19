@@ -174,7 +174,9 @@ function FrameSupport({ plan, debug, onContextLost, onReady, onProgress, onFailu
       const started = performance.now()
       await nextFrame()
       if (!alive) return
-      changeRatio(.6)
+      // Invisible pose passes only need enough pixels to exercise every warmed program.
+      // The presented frame still uses the selected tier's full initial DPR.
+      changeRatio(.4)
       const tiers = [...qualityTiers.filter((tier) => tier !== initialTier), initialTier]
       let completed = 0
       for (const quality of tiers) {
