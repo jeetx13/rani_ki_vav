@@ -85,3 +85,7 @@
 ## 2026-12-19 11:34 +05:30 — P1 passed
 
 - CampusCrave captured at both viewports (HTTP 200); 19 complete desktop interaction-state sets, reduced-motion and performance data recorded. DejaQ returned 404 once at each viewport; no retries. Notes in docs/review/premium/refs.md, ignored raw evidence in refs/. No production changes. P1 ticked; next P2 parity and plan.
+
+## 2026-12-19 11:35 +05:30 — P2 passed
+
+- Parity matrix covers all specified craft signals and both reference outcomes. One measurable HUD interaction/choreography improvement selected with <=5 KB gzip budget and no new network requests. P2 ticked; next P3 implementation.

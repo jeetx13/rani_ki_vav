@@ -110,7 +110,7 @@ Write neutral factual notes to docs/review/premium/refs.md. If a site is unreach
 
 
 
-\### \[ ] 6. P2 parity matrix and plan
+\### \[x] 6. P2 parity matrix and plan
 
 Build docs/review/premium/parity.md: a table of concrete craft signals observed in the references plus these baseline signals: motion in the first 3 s; load choreography; hover, focus and press feedback on every interactive element; one easing and duration system; cursor treatment (desktop fine pointer only); text reveals; transitions between modes; loading, empty and error states; sound or haptic feedback; microcopy consistency; icon consistency; focus ring; safe areas; reduced-motion parity; theme-color, apple-touch-icon, manifest; social preview; 404 page.
 
