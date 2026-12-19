@@ -46,6 +46,10 @@ export function markDescend() {
 
 export function markTransitionFrame(now: number) {
   if (!perfEnabled || clickedAt === null || transitionPrevious === null) return
+  // An input can be delivered within an already-started animation frame. Keep
+  // the click timestamp until the first actual subsequent frame, avoiding a
+  // negative interval and counting only elapsed post-click time.
+  if (now <= transitionPrevious) return
   if (transitionPrevious < clickedAt + 700) {
     const frameMs = now - transitionPrevious
     transitionFrames.push({ atMs: now - clickedAt, frameMs })

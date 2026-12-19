@@ -12,10 +12,14 @@ function sine(context: AudioContext, frequency: number, amplitude: number, targe
   oscillator.start()
 }
 
-export function createLayers(context: AudioContext, dry: AudioNode, wet: AudioNode) {
-  const noise = context.createBuffer(1, context.sampleRate * 5, context.sampleRate)
-  const samples = noise.getChannelData(0)
+export function fillNoise(buffer: AudioBuffer) {
+  const samples = buffer.getChannelData(0)
   for (let i = 0; i < samples.length; i++) samples[i] = Math.random() * 2 - 1
+  return buffer
+}
+
+export function createLayers(context: AudioContext, dry: AudioNode, wet: AudioNode, preparedNoise?: AudioBuffer) {
+  const noise = preparedNoise ?? fillNoise(context.createBuffer(1, context.sampleRate * 5, context.sampleRate))
 
   function noiseBed(type: BiquadFilterType, frequency: number, offset: number) {
     const source = context.createBufferSource()

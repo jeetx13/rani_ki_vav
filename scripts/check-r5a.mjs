@@ -45,9 +45,11 @@ try {
     await page.locator('#sun').waitFor()
     await page.waitForTimeout(300)
     const after = await page.evaluate(() => window.__rkvPerf())
+    const audioTimings = await page.evaluate(() => Object.fromEntries(performance.getEntriesByType('measure')
+      .filter(entry => entry.name.startsWith('rkv-audio-')).map(entry => [entry.name, entry.duration])))
     const sameCanvas = await canvas.evaluate(node => node === document.querySelector('.descent__stage canvas'))
     await page.screenshot({ path: `${directory}/descended-${pass}-${width}x${height}.png` })
-    report.viewports.push({ width, height, before, after, breathingFrames, sameCanvas, errors })
+    report.viewports.push({ width, height, before, after, breathingFrames, sameCanvas, audioTimings, errors })
     if (pass === 'after') {
       if (!before.live || before.stageOpacity !== '1' || breathingFrames < 1) failures.push(`${width}: S1 is not visibly animating behind Gate`)
       if (!sameCanvas || after.canvasMounts !== 1 || after.programCount !== before.metrics.warmupProgramCount) failures.push(`${width}: Canvas or program count changed`)
@@ -80,9 +82,9 @@ try {
   }
   report.failures = failures
   await writeFile(`${directory}/gate-${pass}.json`, JSON.stringify(report, null, 2) + '\n')
-  console.log(JSON.stringify(report.viewports.map(({ width, height, before, after, breathingFrames, sameCanvas }) => ({
+  console.log(JSON.stringify(report.viewports.map(({ width, height, before, after, breathingFrames, sameCanvas, audioTimings }) => ({
     width, height, fcp: before.fcp, live: before.live, stageOpacity: before.stageOpacity,
-    breathingFrames, transitionMs: after.worstTransitionFrameMs, programs: after.programCount, sameCanvas,
+    breathingFrames, transitionMs: after.worstTransitionFrameMs, programs: after.programCount, sameCanvas, audioTimings,
   })), null, 2))
   assert.deepEqual(failures, [])
 } finally {

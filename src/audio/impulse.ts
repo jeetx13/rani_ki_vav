@@ -2,6 +2,10 @@ import { reverbLengths } from './mix'
 
 export function createImpulse(context: AudioContext, seconds: number) {
   const buffer = context.createBuffer(2, Math.ceil(context.sampleRate * seconds), context.sampleRate)
+  return fillImpulse(buffer)
+}
+
+export function fillImpulse(buffer: AudioBuffer) {
   for (let channel = 0; channel < buffer.numberOfChannels; channel++) {
     const samples = buffer.getChannelData(channel)
     for (let index = 0; index < samples.length; index++) {
@@ -11,7 +15,7 @@ export function createImpulse(context: AudioContext, seconds: number) {
   return buffer
 }
 
-export function createReverb(context: AudioContext, input: AudioNode, output: AudioNode) {
+export function createReverb(context: AudioContext, input: AudioNode, output: AudioNode, preparedImpulse?: AudioBuffer) {
   const send = context.createGain()
   input.connect(send)
   const pair = [0, 1].map((index) => {
@@ -22,6 +26,7 @@ export function createReverb(context: AudioContext, input: AudioNode, output: Au
     return { convolver, level: level.gain }
   })
   const impulses = new Map<number, AudioBuffer>()
+  if (preparedImpulse) impulses.set(0, preparedImpulse)
 
   function impulse(bucket: number) {
     let buffer = impulses.get(bucket)

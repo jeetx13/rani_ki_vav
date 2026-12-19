@@ -1,9 +1,9 @@
 import { useStore } from '../state/store'
 import { dripTime } from './dripClock'
 import { dripsBetween } from './dripScheduler'
-import { createReverb } from './impulse'
-import { createLayers } from './layers'
-import { audioMix } from './mix'
+import { createReverb, fillImpulse } from './impulse'
+import { createLayers, fillNoise } from './layers'
+import { audioMix, reverbLengths } from './mix'
 
 type AudioWindow = Window & { webkitAudioContext?: typeof AudioContext }
 const masterLevel = .6
@@ -13,6 +13,11 @@ let unlocked = false
 let resuming = false
 let activation = 0
 let silentHintShown = false
+let preparedAudio: { noise: AudioBuffer; impulse: AudioBuffer } | undefined
+
+function measureAudio(name: string, start: number) {
+  try { performance.measure(name, { start, end: performance.now() }) } catch { /* Optional timing API. */ }
+}
 
 function createSession(context: AudioContext) {
   const dry = context.createGain()
@@ -42,8 +47,8 @@ function createSession(context: AudioContext) {
     split.connect(meter, index)
   })
 
-  const reverb = createReverb(context, wet, master)
-  const layers = createLayers(context, dry, wet)
+  const reverb = createReverb(context, wet, master, preparedAudio?.impulse)
+  const layers = createLayers(context, dry, wet, preparedAudio?.noise)
   let scheduledThrough = 0
 
   function update() {
@@ -154,6 +159,18 @@ async function resumeAudio(seconds: number) {
   }
 }
 
+export function prepareDescentAudio() {
+  if (session || preparedAudio || typeof AudioBuffer === 'undefined') return
+  const sampleRate = 48_000
+  try {
+    // AudioBuffer holds silent sampled data and creates no audio context.
+    // The output graph and its context still start directly from the gesture.
+    const noise = fillNoise(new AudioBuffer({ numberOfChannels: 1, length: sampleRate * 5, sampleRate }))
+    const impulse = fillImpulse(new AudioBuffer({ numberOfChannels: 2, length: Math.ceil(sampleRate * reverbLengths[0]), sampleRate }))
+    preparedAudio = { noise, impulse }
+  } catch { /* Older browsers bake into the actual session's buffers. */ }
+}
+
 export function startDescentAudio() {
   offerSilentModeHint()
   if (!session) {
@@ -161,17 +178,21 @@ export function startDescentAudio() {
     let context: AudioContext | undefined
     try {
       if (Context) {
-        // The only constructor call site. Descend and Lite invoke this directly from the Gate gesture.
+        const started = performance.now()
         context = new Context()
+        measureAudio('rkv-audio-context', started)
+        const building = performance.now()
         session = createSession(context)
+        measureAudio('rkv-audio-graph', building)
+        preparedAudio = undefined
       }
     } catch {
       void context?.close().catch(() => {})
     }
-    if (!session) {
-      useStore.setState({ audioStatus: 'blocked' })
-      return
-    }
+  }
+  if (!session) {
+    useStore.setState({ audioStatus: 'blocked' })
+    return
   }
   void resumeAudio(1.2)
 }

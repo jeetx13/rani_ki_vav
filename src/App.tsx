@@ -1,7 +1,7 @@
 import {
   Component, lazy, Suspense, useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode,
 } from 'react'
-import { startDescentAudio, setDescentMuted } from './audio/engine'
+import { prepareDescentAudio, startDescentAudio, setDescentMuted } from './audio/engine'
 import { gateCopy, statusCopy } from './content/copy'
 import { initialQuality } from './lib/quality'
 import { debug, initDebug, skipGate, syncDebugScroll } from './state/debug'
@@ -79,7 +79,10 @@ export default function App() {
   const onSceneFailure = useCallback((error?: Error) => onUnavailable(
     error?.message.includes('Error creating WebGL context') ? 'noWebgl' : 'readingFallback',
   ), [onUnavailable])
-  const onReady = useCallback(() => setReady(true), [])
+  const onReady = useCallback(() => {
+    if (useStore.getState().mode === 'gate') prepareDescentAudio()
+    setReady(true)
+  }, [])
 
   useEffect(() => {
     if (mode !== 'gate' || !ready || !restoreGateFocus.current) return
