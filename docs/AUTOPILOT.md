@@ -88,7 +88,7 @@ Objective: Laplacian variance at S5-S7 >= 2x R0 baseline; draw calls <= 150; G3 
 
 
 
-\### \[ ] 5. P1 capture reference sites (view only)
+\### \[x] 5. P1 capture reference sites (view only)
 
 Visit https://campuscravefood1829.embarko.app/ and https://dejaq.embarko.app/ once per viewport (390x844 and 1440x900) with Playwright. No logins, forms, checkout or repeated hammering. Save everything to docs/review/premium/refs/ (gitignored; never shipped). Capture:
 

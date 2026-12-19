@@ -81,3 +81,7 @@
 ## 2026-12-19 11:29 +05:30 — P1 started
 
 - Verified code equals `r5a` after R4b revert and the worktree was clean; 51 tests, lint and build passed. The Playwright capture harness records a single navigation per site/viewport, snapshots the loading and scroll sequence, collects paint/style/motion metadata and captures desktop hover/focus/CSS active states without clicking or submitting. Intermediate report files prevent repeat navigations on resume. The raw reference directory is gitignored and never included in the app build.
+
+## 2026-12-19 11:34 +05:30 — P1 passed
+
+- CampusCrave captured at both viewports (HTTP 200); 19 complete desktop interaction-state sets, reduced-motion and performance data recorded. DejaQ returned 404 once at each viewport; no retries. Notes in docs/review/premium/refs.md, ignored raw evidence in refs/. No production changes. P1 ticked; next P2 parity and plan.
