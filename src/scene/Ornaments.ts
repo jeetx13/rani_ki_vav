@@ -4,7 +4,7 @@ import { wallRenderBlocks } from './Corridor'
 import type { gradeAt } from './grade'
 import { floorHeightAt, niches, shaft } from './layout'
 import type { LightTextures } from './lighting'
-import { createReliefAtlas, reliefMotifs } from './materials/reliefAtlas'
+import { reliefMotifs } from './materials/reliefAtlas'
 import { palette } from './palette'
 import { pavilionMasonry } from './Pavilions'
 
@@ -95,9 +95,8 @@ export const wallReliefPanels = wallReliefs()
 export const friezePanels = friezes()
 export const shaftReliefPanels = ringReliefs()
 
-export function createOrnaments(lighting: LightTextures, albedo: Texture, surface: Texture) {
+export function createOrnaments(lighting: LightTextures, albedo: Texture, surface: Texture, atlas: Texture) {
   const panels = [...wallReliefPanels, ...friezePanels, ...shaftReliefPanels, ...nicheFrames()]
-  const atlas = createReliefAtlas()
   const geometry = new PlaneGeometry()
   geometry.setAttribute('ornamentStyle', new InstancedBufferAttribute(Float32Array.from(panels, panel => panel.motif), 1))
   const material = new ShaderMaterial({
@@ -186,6 +185,6 @@ export function createOrnaments(lighting: LightTextures, albedo: Texture, surfac
       u.uNear.value = grade.near; u.uFar.value = grade.far; u.uProgress.value = progress
       u.uSunA.value = lighting.sun[key]; u.uSunB.value = lighting.sun[key + 1]; u.uBlend.value = blend
     },
-    dispose() { mesh.dispose(); geometry.dispose(); material.dispose(); atlas.dispose() },
+    dispose() { mesh.dispose(); geometry.dispose(); material.dispose() },
   }
 }
