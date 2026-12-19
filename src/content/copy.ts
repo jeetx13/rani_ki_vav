@@ -16,8 +16,21 @@ export const hudCopy = {
   "illustrativeDepth": "ILLUSTRATIVE DEPTH",
   "tank": "TANK 23 M",
   "shaft": "SHAFT 30 M",
-  "slider": "CHASE THE LIGHT",
+  "slider": "CHASE THE LIGHT (ILLUSTRATIVE)",
   "sunHint": "Move the sun. Watch the light travel the stairs."
+} as const
+
+export const premiumCopy = {
+  section: 'Cross-section',
+  sectionSummary: 'Seven flights · four pavilions',
+  east: 'EAST',
+  west: 'WEST',
+  tank: 'TANK · ABOUT 23 M',
+  shaft: 'SHAFT · ABOUT 30 M',
+  photo: 'Photo mode',
+  film: 'Film mode',
+  photoTitle: 'Rani ki Vav, {depth} m',
+  hashtag: '#DeployWithEmbarko',
 } as const
 
 export const statusCopy = {

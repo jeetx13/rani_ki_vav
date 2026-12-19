@@ -7,6 +7,7 @@ export type Store = {
   progress: number
   smooth: number
   depth: number
+  cameraX: number
   maxDepth: number
   sun: number
   audioOn: boolean
@@ -23,6 +24,7 @@ export const useStore = create<Store>(() => ({
   progress: 0,
   smooth: 0,
   depth: 0,
+  cameraX: -16,
   maxDepth: 0,
   sun: 30,
   audioOn: false,

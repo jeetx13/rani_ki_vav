@@ -160,6 +160,7 @@ export function createTerrain(lighting: LightTextures) {
   const material = new ShaderMaterial({
     uniforms: {
       uEarth: { value: textures.albedo }, uNormal: { value: textures.normal }, uSun: { value: new Vector3() },
+      uSunTint: { value: new Color(1, 1, 1) },
       uHaze: { value: haze }, uAo: { value: lighting.ao }, uSunA: { value: lighting.sun[1] },
       uSunB: { value: lighting.sun[2] }, uInvSize: { value: lighting.invSize }, uBlend: { value: .2 },
       uStep: { value: lighting.step },
@@ -175,7 +176,7 @@ export function createTerrain(lighting: LightTextures) {
       varying vec3 vPoint,vNormal;
       uniform sampler2D uEarth,uNormal;
       uniform highp sampler3D uAo,uSunA,uSunB;
-      uniform vec3 uSun,uHaze,uInvSize;
+      uniform vec3 uSun,uHaze,uInvSize,uSunTint;
       uniform float uStep,uBlend;
       void main() {
         vec2 uv = vPoint.xz/7.2;
@@ -190,7 +191,7 @@ export function createTerrain(lighting: LightTextures) {
           direct = mix(texture(uSunA,coord).r,texture(uSunB,coord).r,uBlend);
         }
         float light = max(0.,dot(n,uSun));
-        vec3 color = earth*macro*(vec3(.68,.79,.83)*(.55+.45*ao)+vec3(1.19,1.04,.84)*light*direct*.66);
+        vec3 color = earth*macro*(vec3(.68,.79,.83)*(.55+.45*ao)+vec3(1.19,1.04,.84)*uSunTint*light*direct*.66);
         float far = smoothstep(36.,155.,length(cameraPosition-vPoint));
         color = mix(color,uHaze*.68,far);
         gl_FragColor = vec4(color,1.);
@@ -203,8 +204,9 @@ export function createTerrain(lighting: LightTextures) {
   const cards = distantCards(haze)
   return {
     ground, cards,
-    update(sun: Vector3, key: number, blend: number) {
+    update(sun: Vector3, key: number, blend: number, tint: Color) {
       material.uniforms.uSun.value.copy(sun)
+      material.uniforms.uSunTint.value.copy(tint)
       material.uniforms.uSunA.value = lighting.sun[key]
       material.uniforms.uSunB.value = lighting.sun[key + 1]
       material.uniforms.uBlend.value = blend

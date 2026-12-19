@@ -11,7 +11,7 @@ export default function CameraRig({ debug, plan }: { debug: boolean; plan: Frame
   const driftTime = useRef(0)
   useFrame(({ camera, size, gl }, dt) => {
     if (!(camera instanceof PerspectiveCamera)) return
-    const { smooth: current, depth, maxDepth, interactionPaused } = useStore.getState()
+    const { smooth: current, depth, maxDepth, cameraX, interactionPaused } = useStore.getState()
     const smooth = plan.pose ?? current
     if (interactionPaused && !plan.warming) return
     if (!plan.warming) driftTime.current += Math.min(dt, .05)
@@ -29,7 +29,8 @@ export default function CameraRig({ debug, plan }: { debug: boolean; plan: Frame
 
     if (plan.warming) return
     const next = trackDepth(pose.position[1], maxDepth)
-    if (depth !== next.depth || maxDepth !== next.maxDepth) useStore.setState(next)
+    const x = Math.round(pose.position[0] * 4) / 4
+    if (depth !== next.depth || maxDepth !== next.maxDepth || cameraX !== x) useStore.setState({ ...next, cameraX: x })
     if (debug) Object.assign(gl.domElement.dataset, {
       cameraProgress: smooth.toFixed(5),
       cameraPosition: camera.position.toArray().join(','),

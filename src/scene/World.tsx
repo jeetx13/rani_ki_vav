@@ -1,6 +1,6 @@
 import { useFrame } from '@react-three/fiber'
 import { useEffect, useMemo, useRef } from 'react'
-import { BoxGeometry, CylinderGeometry, Group, Mesh, Points, Vector3 } from 'three'
+import { BoxGeometry, Color, CylinderGeometry, Group, Mesh, Points, Vector3 } from 'three'
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js'
 import { damp } from '../lib/damp'
 import type { FramePlan } from './frame'
@@ -26,6 +26,7 @@ import StoneBatch, { partitionMasonry } from './StoneBatch'
 import { aimSun } from './Sun'
 import { tankBlocks } from './Tank'
 import { createTerrain } from './Terrain'
+import { timeLightTint } from './timeLight'
 import Water from './Water'
 
 const up = new Vector3(0, 1, 0)
@@ -68,8 +69,11 @@ export default function World({ plan, debug, lighting, stoneBake }: {
   const resource = useMemo(() => {
     const zenith = getComputedStyle(document.documentElement).getPropertyValue('--sky-zenith').trim()
     const noise = createNoiseTexture()
+    const sky = createSkyMaterial(zenith || palette.skyZenith, noise)
     return {
-      noise, sky: createSkyMaterial(zenith || palette.skyZenith, noise),
+      noise, sky,
+      skyBase: [sky.uniforms.uZenith.value.clone(), sky.uniforms.uHorizon.value.clone(), sky.uniforms.uAir.value.clone()],
+      lightBase: new Color(palette.gold300), tint: new Color(),
       terrain: createTerrain(lighting.medium),
       box: new BoxGeometry(), cutStone: new RoundedBoxGeometry(1, 1, 1, 1, .042), sun: new Vector3(),
       cone: new CylinderGeometry(beamShape.topRadius, beamShape.baseRadius, beamShape.length, 32),
@@ -128,20 +132,27 @@ export default function World({ plan, debug, lighting, stoneBake }: {
     uniforms.uProgress.value = smooth
     const key = Math.min(3, Math.floor(sunValue.current / 25))
     uniforms.uSunBlend.value = sunValue.current / 25 - key
+    const tint = timeLightTint(sunValue.current, resource.tint)
+    uniforms.uSunTint.value.copy(tint)
     for (const quality of qualityTiers) {
       variants[quality].uniforms.uSunVolumeA.value = lighting[quality].sun[key]
       variants[quality].uniforms.uSunVolumeB.value = lighting[quality].sun[key + 1]
     }
-    resource.terrain.update(direction, key, uniforms.uSunBlend.value)
+    resource.terrain.update(direction, key, uniforms.uSunBlend.value, tint)
 
     dome.current?.position.copy(camera.position)
     sky.uniforms.uSun.value.copy(direction)
+    for (const [index, name] of ['uZenith', 'uHorizon', 'uAir'].entries()) {
+      sky.uniforms[name].value.copy(resource.skyBase[index]).multiply(tint)
+    }
+    sky.uniforms.uGlare.value.copy(resource.lightBase).multiply(tint)
     sky.uniforms.uTime.value = time
     sky.uniforms.uAscent.value = Math.min(1, Math.max(0, (smooth - .78) / .13))
     entrance.current?.quaternion.setFromUnitVectors(up, direction)
     pavilion.current?.quaternion.setFromUnitVectors(up, direction)
     for (const shaft of [entryLight, bayLight]) {
       shaft.uniforms.uAxis.value.copy(direction)
+      shaft.uniforms.uGold.value.copy(resource.lightBase).multiply(tint)
       shaft.uniforms.uTime.value = time
       shaft.uniforms.uProgress.value = smooth
       shaft.uniforms.uOpacity.value = grade.shaftOpacity
@@ -150,6 +161,7 @@ export default function World({ plan, debug, lighting, stoneBake }: {
     if (tankColumn.current) tankColumn.current.visible = deepLight > 0
     if (wellColumn.current) wellColumn.current.visible = deepLight > 0
     for (const column of [resource.tankShaft, resource.wellShaft]) {
+      column.uniforms.uGold.value.copy(resource.lightBase).multiply(tint)
       column.uniforms.uTime.value = time
       column.uniforms.uProgress.value = smooth
       column.uniforms.uOpacity.value = grade.shaftOpacity * deepLight
@@ -157,7 +169,9 @@ export default function World({ plan, debug, lighting, stoneBake }: {
     dust.uniforms.uTime.value = time
     dust.uniforms.uPixels.value = size.height * gl.getPixelRatio()
     dust.uniforms.uOpacity.value = grade.shaftOpacity * 1.55
-    if (debug) Object.assign(gl.domElement.dataset, { dustCount: count, sun: sunValue.current })
+    if (debug) Object.assign(gl.domElement.dataset, { dustCount: count, sun: sunValue.current,
+      lightTint: tint.toArray().join(','), skyTint: sky.uniforms.uAir.value.toArray().join(','),
+      shaftTint: entryLight.uniforms.uGold.value.toArray().join(',') })
   }, -1.5)
 
   return (

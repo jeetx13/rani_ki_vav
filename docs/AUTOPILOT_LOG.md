@@ -107,3 +107,7 @@
 ## 2026-12-19 16:11 +05:30 — P3 passed
 
 - All six gates pass. 53 tests, lint, build; Medium 289.211 ms (R5a 303.038), Lite 130.640; 22 stable programs and one Canvas/WebGL context, hidden pause and idle; Gate 297037 raw bytes, lazy Scene/Three 262065 gzip, Lighthouse 64 (minimum 62). Actual fast-4G FCP 644 ms. Phase 6 and dedicated interaction tests pass, art-direction check 18 poses each at 360 and 390 with zero issues. Final 24-shot contact sheet inspected, before/after and all failed Lighthouse audits retained. P3 ticked/tagged; next R5b premium features.
+
+## 2026-12-19 16:11 +05:30 — R5b started
+
+- Prior tag p3 at 6d4555b, clean tree. Medium budget 318.132 ms, Lighthouse minimum 61. Baseline sheet, measurements and Lighthouse preserved. Implement four features using existing slider, scene, authored layout and auto-descent seam.

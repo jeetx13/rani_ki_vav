@@ -138,6 +138,64 @@
   gap: var(--space-unit);
 }
 
+.hud__premium {
+  top: calc(7.5 * var(--space-unit) + var(--safe-top));
+  animation: hud-in calc(var(--duration-hud-entry) * var(--motion-factor)) var(--ease-out) both;
+}
+
+.descent__hud--waiting .hud__premium { animation: none; }
+
+.cross-section {
+  --section-width: calc(47 * var(--space-unit));
+  --section-type: calc(3 * var(--space-unit));
+  position: absolute;
+  top: calc(15 * var(--space-unit) + var(--safe-top));
+  right: calc(1.5 * var(--space-unit) + var(--safe-right));
+  width: min(var(--section-width), calc(100% - 4 * var(--space-unit) - var(--safe-left) - var(--safe-right)));
+  padding: var(--space-unit);
+  border: var(--border-subtle);
+  border-radius: var(--radius-card);
+  background: color-mix(in srgb, var(--umber-950) 91%, transparent);
+  color: var(--cream-100);
+  animation: hud-in calc(var(--duration-hud-entry) * var(--motion-factor)) var(--ease-out) both;
+}
+
+.cross-section__label { margin: 0 0 calc(var(--space-unit) / 2); font: 400 var(--hud-type)/1.4 var(--font-mono); }
+.cross-section svg { display: block; width: 100%; height: auto; font: 400 var(--section-type) var(--font-mono); }
+.cross-section svg text { fill: currentColor; }
+.cross-section__stone, .cross-section__ground { fill: none; stroke: var(--sand-300); stroke-width: 3; stroke-linejoin: round; }
+.cross-section__water { fill: none; stroke: var(--aqua-300); stroke-width: 4; }
+.cross-section__marker { fill: var(--gold-300); stroke: var(--umber-950); stroke-width: 2; }
+.cross-section__marker circle:first-child { fill: var(--umber-950); stroke: var(--gold-300); }
+.hud__premium button[aria-expanded='true'] { color: var(--gold-300); }
+
+.film-bars {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.film-bars::before, .film-bars::after {
+  position: absolute;
+  inset-inline: 0;
+  height: min(10svh, calc(10 * var(--space-unit)));
+  background: var(--umber-950);
+  content: '';
+}
+.film-bars::before { top: 0; }
+.film-bars::after { bottom: 0; }
+.hud[data-film='true'] > :not(.film-bars) { visibility: hidden; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hud__premium, .cross-section { animation: none; }
+}
+
+@media (forced-colors: active) {
+  .cross-section { border: 1px solid CanvasText; color: CanvasText; background: Canvas; }
+  .cross-section :is(.cross-section__stone, .cross-section__ground, .cross-section__water) { stroke: CanvasText; }
+  .cross-section__marker { fill: Highlight; }
+  .cross-section__marker circle:first-child { fill: Canvas; stroke: Highlight; }
+}
+
 .hud__icon {
   display: grid;
   place-items: center;
@@ -663,7 +721,7 @@
   .hud__icon:hover, .closing__share:hover, .share-actions button:hover { color: var(--gold-300); }
   .hotspot:hover span { background: var(--gold-300); }
   .info-panel__close:hover { background: var(--sand-100); }
-  .info-panel--share .info-panel__close:hover { background: var(--teal-700); color: var(--gold-300); }
+  :is(.info-panel--share, .info-panel--photo) .info-panel__close:hover { background: var(--teal-700); color: var(--gold-300); }
   .closing__actions button:not(.closing__share):hover { text-decoration: underline; text-underline-offset: calc(var(--space-unit) / 2); }
 }
 
@@ -717,24 +775,24 @@
 
 .audio-notice button { min-height: 44px; cursor: pointer; pointer-events: auto; }
 
-.info-panel--share {
+.info-panel--share, .info-panel--photo {
   color: var(--cream-100);
   background: var(--teal-900);
   border-color: var(--sand-700);
   max-height: min(80svh, 740px);
 }
 
-.info-panel--share .info-panel__close {
+.info-panel--share .info-panel__close, .info-panel--photo .info-panel__close {
   color: var(--cream-100);
   background: var(--teal-700);
 }
 
-.info-panel:not(.info-panel--share) :is(a, button):focus-visible {
+.info-panel:not(.info-panel--share, .info-panel--photo) :is(a, button):focus-visible {
   outline-color: var(--gold-300);
   box-shadow: 0 0 0 5px var(--umber-900);
 }
 
-.info-panel--share button:focus-visible { outline-color: var(--gold-300); }
+.info-panel--share button:focus-visible, .info-panel--photo button:focus-visible { outline-color: var(--gold-300); }
 
 .share-card {
   display: block;

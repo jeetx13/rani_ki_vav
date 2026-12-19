@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { setDescentMuted } from '../audio/engine'
-import { gateCopy, hudCopy } from '../content/copy'
+import { gateCopy, hudCopy, premiumCopy } from '../content/copy'
 import { autoplay, skipGate } from '../state/debug'
 import { useStore } from '../state/store'
 import { useAutoDescent } from '../state/useAutoDescent'
@@ -9,11 +9,13 @@ import About from './About'
 import AudioHud from './AudioHud'
 import Caption from './Caption'
 import Closing from './Closing'
+import CrossSection from './CrossSection'
 import DepthRuler from './DepthRuler'
 import Icon from './Icon'
 import Hotspots from './Hotspots'
 import InfoPanel from './InfoPanel'
 import NicheCard from './NicheCard'
+import PhotoModal from './PhotoModal'
 import ShareModal from './ShareModal'
 import Sources from './Sources'
 import SunSlider from './SunSlider'
@@ -23,11 +25,29 @@ import '../styles/hud.css'
 export default function Hud({ active, focusOnMount }: { active: boolean; focusOnMount: boolean }) {
   const audioOn = useStore((state) => state.audioOn)
   const grade = useStore(({ smooth }) => smooth < .087 ? 'plateau' : 'inside')
-  const auto = useAutoDescent(autoplay, active)
+  const [film, setFilm] = useState(false)
+  const [sectionOpen, setSectionOpen] = useState(false)
+  const auto = useAutoDescent(autoplay, active, film)
+  const filmButton = useRef<HTMLButtonElement>(null)
+  const hud = useRef<HTMLDivElement>(null)
   const { replaying, replay } = useReplay()
   const detail = useDetailPanel()
   const heading = useRef<HTMLDivElement>(null)
   const [scrollHint, setScrollHint] = useState(true)
+
+  useEffect(() => {
+    if (film && !auto.active) {
+      setFilm(false)
+      requestAnimationFrame(() => filmButton.current?.focus({ preventScroll: true }))
+    }
+  }, [film, auto.active])
+
+  function startFilm() {
+    setSectionOpen(false)
+    setFilm(true)
+    auto.start()
+    hud.current?.focus({ preventScroll: true })
+  }
 
   useEffect(() => {
     if (!active) return
@@ -51,7 +71,8 @@ export default function Hud({ active, focusOnMount }: { active: boolean; focusOn
   }
 
   return (
-    <div className="hud" data-grade={grade}>
+    <div className="hud" data-grade={grade} data-film={film} ref={hud} tabIndex={-1}>
+      {film && <div className="film-bars" aria-hidden="true" />}
       <div className="hud__scrim" aria-hidden="true" />
       <div className="hud__wordmark hud__enter" tabIndex={-1} ref={heading}>{hudCopy.wordmark}</div>
       <div className="hud__tools hud__enter">
@@ -78,6 +99,22 @@ export default function Hud({ active, focusOnMount }: { active: boolean; focusOn
       <div className="hud__scroll hud__enter" aria-hidden="true">
         <div data-visible={scrollHint}><Icon><path d="M12 4v15m-5-5 5 5 5-5" /></Icon></div>
       </div>
+      <div className="hud__tools hud__premium">
+        <button className="hud__icon" type="button" aria-label={premiumCopy.section}
+          aria-expanded={sectionOpen} aria-controls={sectionOpen ? 'section-panel' : undefined}
+          onClick={() => setSectionOpen(current => !current)}>
+          <Icon><path d="M3 4h5v5h5v5h5v5h3M3 20h18M18 4h3v15" /></Icon>
+        </button>
+        <button className="hud__icon" type="button" aria-label={premiumCopy.photo}
+          onClick={() => { auto.stop(); detail.open('photo') }}>
+          <Icon><path d="M4 7h4l2-3h4l2 3h4v13H4Z" /><circle cx="12" cy="13" r="4" /></Icon>
+        </button>
+        <button ref={filmButton} className="hud__icon" type="button" aria-label={premiumCopy.film}
+          disabled={auto.reduced} aria-pressed={film} onClick={startFilm}>
+          <Icon><rect x="3" y="5" width="18" height="14" rx="1" /><path d="m10 9 5 3-5 3Z" /></Icon>
+        </button>
+      </div>
+      {sectionOpen && <CrossSection />}
       {detail.panel && (
         <InfoPanel kind={detail.panel} onClose={detail.close}
           onBack={detail.panel === 'sources' && detail.activeNiche !== null ? () => detail.open('niche') : undefined}>
@@ -87,6 +124,7 @@ export default function Hud({ active, focusOnMount }: { active: boolean; focusOn
           {detail.panel === 'sources' && <Sources />}
           {detail.panel === 'about' && <About />}
           {detail.panel === 'share' && <ShareModal />}
+          {detail.panel === 'photo' && <PhotoModal />}
         </InfoPanel>
       )}
     </div>

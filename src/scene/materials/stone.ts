@@ -36,7 +36,7 @@ const fragmentShader = /* glsl */`
   varying float vBlockClass;
   uniform sampler2D uAlbedo, uReliefMap, uMacro;
   uniform highp sampler3D uAoVolume, uSunVolumeA, uSunVolumeB;
-  uniform vec3 uSand, uMid, uUmber, uPlateau, uAmbient, uFog, uSun, uLightInvSize;
+  uniform vec3 uSand, uMid, uUmber, uPlateau, uAmbient, uFog, uSun, uLightInvSize, uSunTint;
   uniform float uLightStep, uSunBlend;
   uniform vec2 uWell;
   uniform vec3 uNicheTarget, uReliefGold;
@@ -139,12 +139,12 @@ const fragmentShader = /* glsl */`
     stone = mix(stone,uPlateau*(.88+.12*macro),ground);
     float inside = (1.0-smoothstep(10.01,10.25,abs(p.z))) * smoothstep(-.06,.08,p.x) * (1.0-smoothstep(65.58,66.5,p.x));
     float hemisphere = .40 + .60*(normal.y*.5+.5);
-    vec3 warmBounce = vec3(.18,.079,.031) * (.25+.75*visibility) * (.32+.68*up) * (1.0-.50*depth);
+    vec3 warmBounce = vec3(.18,.079,.031) * uSunTint * (.25+.75*visibility) * (.32+.68*up) * (1.0-.50*depth);
     vec3 coolSky = vec3(.05,.105,.125)*ao*uAmbientStrength;
     float contact = .52+.48*ao;
     float occlusion = .16+.58*ao;
     vec3 lit = stone * ((uAmbient * hemisphere*uAmbientStrength*occlusion + warmBounce + coolSky)*contact
-      + sun*uSunIntensity*visibility*.51);
+      + uSunTint*sun*uSunIntensity*visibility*.51);
     float deepWall = smoothstep(51.,62.,p.x) * inside * (1.0-up);
     float doorway = smoothstep(5.7,6.05,p.x) * (1.0-smoothstep(7.,7.2,p.x));
     lit *= (1.0-deepWall*.82*(1.0-bore)) * (1.0-doorway*(1.0-up)*.44);
@@ -207,7 +207,7 @@ export function createStoneMaterial(quality: Quality, textures: StoneTextureSet,
       uAoVolume: { value: lighting.ao }, uSunVolumeA: { value: lighting.sun[1] }, uSunVolumeB: { value: lighting.sun[2] },
       uLightInvSize: { value: lighting.invSize }, uLightStep: { value: lighting.step }, uSunBlend: { value: .2 },
       uPlateau: { value: new Color(palette.sand100) }, uAmbient: { value: new Color() },
-      uFog: { value: new Color() }, uSun: { value: new Vector3() },
+      uFog: { value: new Color() }, uSun: { value: new Vector3() }, uSunTint: { value: new Color(1, 1, 1) },
       uWell: { value: [shaft.x, shaft.radius] },
       uNicheTarget: { value: new Vector3() }, uReliefGold: { value: new Color(palette.gold300) },
       uRelief: { value: 0 }, uPanelSide: { value: 0 }, uNicheLight: { value: 0 },

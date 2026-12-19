@@ -3,6 +3,7 @@ import { memo, useEffect, useMemo, useState } from 'react'
 import { NoToneMapping } from 'three'
 import { prepareDescentAudio } from '../audio/engine'
 import { connectPerf, markTransitionFrame, markWarmup, perfEnabled } from '../lib/perf'
+import { capturePhotoFrame, photoFrameEvent } from '../lib/photoFrame'
 import { createQualityGovernor, qualityPixelCap, qualityTiers } from '../lib/quality'
 import { useStore } from '../state/store'
 import { motionPreference } from '../state/useScrollProgress'
@@ -70,6 +71,7 @@ function FrameSupport({ plan, debug, onContextLost, onReady, onProgress, onFailu
     function render(time: number, report = true) {
       if (report) tracker?.begin(plan.quality)
       advance(time)
+      if (report) capturePhotoFrame(gl.domElement, useStore.getState().depth)
       if (report) tracker?.end()
       if (debug && report) {
         const { calls, triangles, points } = gl.info.render
@@ -237,6 +239,7 @@ function FrameSupport({ plan, debug, onContextLost, onReady, onProgress, onFailu
     })
     inputEvents.forEach((event) => window.addEventListener(event, activity, { passive: true }))
     window.addEventListener('resize', activity)
+    window.addEventListener(photoFrameEvent, activity)
     motionPreference.addEventListener('change', activity)
     document.addEventListener('visibilitychange', visibility)
     canvas.addEventListener('webglcontextlost', onContextLost)
@@ -249,6 +252,7 @@ function FrameSupport({ plan, debug, onContextLost, onReady, onProgress, onFailu
       unsubscribe()
       inputEvents.forEach((event) => window.removeEventListener(event, activity))
       window.removeEventListener('resize', activity)
+      window.removeEventListener(photoFrameEvent, activity)
       motionPreference.removeEventListener('change', activity)
       document.removeEventListener('visibilitychange', visibility)
       canvas.removeEventListener('webglcontextlost', onContextLost)
