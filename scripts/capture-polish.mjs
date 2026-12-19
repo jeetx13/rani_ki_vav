@@ -25,7 +25,11 @@ try {
       if (error.code !== 'ENOENT') throw error
     }
     const page = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: 1 })
-    page.setDefaultTimeout(90000)
+    page.setDefaultTimeout(180000)
+    page.setDefaultNavigationTimeout(180000)
+    const pageErrors = []
+    page.on('pageerror', error => pageErrors.push(error.message))
+    page.on('console', message => { if (message.type() === 'error') pageErrors.push(message.text()) })
     const report = repairs ? previous.filter(entry => !repairs.has(entry.state)) : previous
     try {
       await page.addInitScript(() => {
@@ -161,6 +165,11 @@ try {
       await page.getByRole('link', { name: 'Reading mode' }).click()
       await page.locator('.reading:not(.reading--overlay)').waitFor()
       await capture('reading')
+    } catch (error) {
+      await writeFile(join(directory, 'error-' + viewport + '.json'), JSON.stringify({
+        viewport, captured: report.map(entry => entry.state), message: error.message, pageErrors,
+      }, null, 2) + '\n')
+      throw error
     } finally {
       await page.close()
     }
