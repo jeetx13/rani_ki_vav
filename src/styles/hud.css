@@ -45,6 +45,20 @@
 }
 
 .hud {
+  --duration-hud-entry: 400ms;
+  --duration-hud-stagger: 120ms;
+  --duration-icon: 150ms;
+  --duration-scrim: 250ms;
+  --duration-caption: 600ms;
+  --duration-caption-fade: 440ms;
+  --duration-panel: 320ms;
+  --duration-panel-exit: 240ms;
+  --duration-pulse: 1800ms;
+  --duration-reduced: 180ms;
+  --duration-caption-hint: 360ms;
+  --duration-word-stagger: 40ms;
+  --press-scale: .06;
+  --depth-marker-size: 9px;
   --hud-type: 11px;
   --safe-top: env(safe-area-inset-top, 0px);
   --safe-right: env(safe-area-inset-right, 0px);
