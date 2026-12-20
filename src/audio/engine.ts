@@ -196,7 +196,7 @@ function createAudioSession(preparing: boolean) {
 }
 
 export function startDescentAudio() {
-  offerSilentModeHint()
+  if (useStore.getState().audioOn) offerSilentModeHint()
   // A browser that denied context creation before activation can retry here,
   // and every successful session is resumed directly from the user's gesture.
   createAudioSession(false)
@@ -212,6 +212,7 @@ export function recoverAudio() {
 }
 
 export function setDescentMuted(muted: boolean) {
+  if (!muted && useStore.getState().mode === 'experience') offerSilentModeHint()
   session?.ramp(!muted, .4)
 }
 

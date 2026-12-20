@@ -71,3 +71,5 @@
 - Pol3 specimens at 33.48px show that all three faces pass caption contrast. Fraunces wraps S3 and S11 to three lines instead of two, and Instrument Serif provides only its 400 upright weight. Both are within 40 KB per subset but show no clear overall legibility gain; keep the PRD display face Cormorant Garamond.
 
 - Pol3 kept the verified typography candidate with original invisible warm-up DPR. Current-host Lighthouse on the archived release-2.1 scored 59 vs candidate 62, after historical release score 66 and significant host variation. Use contemporaneous tagged-release comparisons when the environment demonstrably changes, preserving historical and actual reports. The final candidate passed the remaining gates.
+
+- Pol4 uses the 4px spacing scale and clamp-based section rhythm. The Gate's footer retains the existing Lite alternate entry, adds a pre-Descend sound preference, and keeps Reading mode and the note in two columns on desktop. Reading anchors remain inside Reading mode (including direct links), and the progress value updates without per-frame React rendering. Closing actions use an aligned primary and secondary row.

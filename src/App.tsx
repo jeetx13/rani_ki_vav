@@ -35,7 +35,7 @@ class SceneBoundary extends Component<{ children: ReactNode; onUnavailable: (err
   }
 }
 
-const readingHash = () => ['#reading', '#reading-sources'].includes(window.location.hash)
+const readingHash = () => /^#reading(?:-sources|-act-[0-4])?$/.test(window.location.hash)
 const initialMode = readingHash() ? 'reading' : skipGate ? 'experience' : 'gate'
 const deviceMemory = (navigator as Navigator & { deviceMemory?: number }).deviceMemory
 const desktop = window.matchMedia('(min-width: 768px) and (pointer: fine)').matches
@@ -50,6 +50,7 @@ export default function App() {
   const [showGate, setShowGate] = useState(!skipGate)
   const [canScroll, setCanScroll] = useState(skipGate)
   const [readingFade, setReadingFade] = useState(false)
+  const [gateSound, setGateSound] = useState(true)
   const [fallback, setFallback] = useState<keyof typeof statusCopy>()
   const restoreGateFocus = useRef(false)
   const inExperience = mode === 'experience'
@@ -193,14 +194,14 @@ export default function App() {
   }, [mode])
 
   useLayoutEffect(() => {
-    if (mode === 'reading' && window.location.hash !== '#reading-sources') window.scrollTo(0, 0)
+    if (mode === 'reading' && window.location.hash === '#reading') window.scrollTo(0, 0)
   }, [mode])
 
   function descend(lite = false) {
     if (!ready || inExperience) return
     perfRuntime?.markDescend()
     if (lite) useStore.setState({ quality: 'lite' })
-    useStore.setState({ mode: 'experience', audioOn: true })
+    useStore.setState({ mode: 'experience', audioOn: gateSound })
     startDescentAudio()
   }
 
@@ -230,7 +231,8 @@ export default function App() {
                 )}
               </div>
             )}
-            {mode !== 'reading' && showGate && <Gate onDescend={descend} ready={ready} leaving={inExperience} progress={warmProgress} />}
+            {mode !== 'reading' && showGate && <Gate onDescend={descend} ready={ready} leaving={inExperience} progress={warmProgress}
+              soundOn={gateSound} onToggleSound={() => setGateSound(current => !current)} />}
           </main>
         </SceneBoundary>
       )}

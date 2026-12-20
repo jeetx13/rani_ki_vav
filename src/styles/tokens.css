@@ -23,8 +23,7 @@
   --duration-hud-fade: 220ms;
   --gate-scrim-block: 84px;
   --gate-scrim-inline: 100px;
-  --gate-note-glow: 14px;
-  --space-unit: 8px;
+  --space-unit: var(--space-2);
   --button-height: 44px;
   --radius-pill: 22px;
   --radius-card: 12px;
@@ -69,28 +68,28 @@
   --grid-caption: calc(var(--grid-left) + var(--space-11));
 
   /* Spacing and motion tokens shared by the entry path. */
-  --space-3: 12px;
-  --space-16: 64px;
-  --space-6: 24px;
-  --space-24: 96px;
-  --duration-6000: 6s;
-  --space-8: 32px;
-  --duration-1000: 1s;
-  --space-4: 16px;
-  --space-18: 72px;
   --space-1: 4px;
-  --duration-300: 300ms;
-  --space-10: 40px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 28px;
+  --space-8: 32px;
   --space-9: 36px;
+  --space-10: 40px;
+  --space-11: 44px;
+  --space-12: 48px;
+  --section-gap: clamp(var(--space-6), 5vw, var(--space-12));
+  --content-max: 1100px;
+  --space-16: 64px;
+  --duration-6000: 6s;
+  --duration-1000: 1s;
+  --space-18: 72px;
+  --duration-300: 300ms;
   --fluid-0-24em: 0.24em;
   --space-22: 88px;
-  --fluid-6vw: 6vw;
-  --space-23: 92px;
-  --space-11: 44px;
-  --fluid-7vw: 7vw;
-  --space-5: 20px;
   --space-14: 56px;
-  --space-7: 28px;
 }
 
 @media (min-width: 768px) { :root { --grid-margin: var(--space-6); } }

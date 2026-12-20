@@ -19,18 +19,19 @@
 }
 
 .reading__hero-inner,
-.reading__content {
-  width: min(1120px, 100%);
+.reading__content,
+.reading__jump-links {
+  width: min(var(--content-max), 100%);
   margin-inline: auto;
   padding-inline: var(--grid-left) var(--grid-right);
 }
 
 .reading__hero-inner {
-  min-height: 520px;
-  padding-block: max(var(--space-16), env(safe-area-inset-top)) var(--space-10);
+  min-height: auto;
+  padding-block: max(var(--section-gap), env(safe-area-inset-top)) var(--section-gap);
   display: grid;
-  grid-template-columns: 5fr 6fr;
-  gap: var(--space-9);
+  grid-template-columns: 1fr;
+  gap: var(--section-gap);
   align-items: center;
 }
 
@@ -44,17 +45,65 @@
 .reading__replay, .reading__niches a { display: inline-flex; align-items: center; min-height: 44px; }
 .reading__content { padding-block: 0 max(var(--space-22), env(safe-area-inset-bottom)); }
 
-.reading__act {
-  display: grid;
-  grid-template-columns: minmax(180px, 1fr) 2fr;
-  gap: clamp(var(--space-6), var(--fluid-6vw), var(--space-23));
-  padding-block: clamp(var(--space-11), var(--fluid-7vw), var(--space-23));
+.reading__navigation {
+  position: sticky;
+  z-index: 2;
+  top: 0;
+  background: var(--umber-950);
   border-bottom: var(--border-subtle);
 }
 
+.reading__jump-links {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.reading__jump-links a {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  min-height: var(--button-height);
+  min-width: var(--button-height);
+  padding-inline: var(--space-1);
+  color: var(--sand-300);
+  font-size: var(--step--1);
+  line-height: var(--leading--1);
+  white-space: nowrap;
+  text-decoration: none;
+}
+.reading__jump-links a[aria-current='location'] { color: var(--gold-300); text-decoration: underline; }
+.reading__progress {
+  display: block;
+  width: 100%;
+  height: 2px;
+  appearance: none;
+  border: 0;
+  background: var(--umber-800);
+  color: var(--gold-300);
+}
+.reading__progress::-webkit-progress-bar { background: var(--umber-800); }
+.reading__progress::-webkit-progress-value { background: var(--gold-300); }
+.reading__progress::-moz-progress-bar { background: var(--gold-300); }
+
+.reading :is(h2[id], #reading-sources) { scroll-margin-top: var(--space-16); }
+
+.reading__act {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-6);
+  padding-block: var(--section-gap);
+  border-bottom: var(--border-subtle);
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto 480px;
+}
+.reading__act[data-act='2'] { contain-intrinsic-block-size: auto 1800px; }
+
 .reading__act h2 { margin: 0; font: 600 var(--step-5)/var(--leading-5) var(--font-display); letter-spacing: var(--tracking-5); color: var(--gold-300); }
 .reading__act h3 { margin: 0; font: 600 var(--step-2)/var(--leading-2) var(--font-display); letter-spacing: var(--tracking-2); }
-.reading__act p { max-width: 65ch; margin: 0 0 var(--space-3); line-height: var(--leading-0); }
+.reading__act p { max-width: 65ch; margin: 0 0 var(--space-4); line-height: var(--leading-0); }
 .reading__act .reading__caption { max-width: 22ch; margin-bottom: var(--space-3); font: 500 var(--step-3)/var(--leading-3) var(--font-display); letter-spacing: var(--tracking-3); text-wrap: balance; }
 .reading__niches { margin: var(--space-6) 0; padding: 0; list-style: none; }
 .reading__niches li { padding-block: var(--space-5) var(--space-1); border-top: var(--border-subtle); }
@@ -65,9 +114,9 @@
 .reading__sources .source-credits li > p:first-child { color: var(--sand-300); }
 .reading__sources a { display: inline-flex; min-height: 44px; align-items: center; }
 
-@media (max-width: 680px) {
-  .reading__hero-inner, .reading__act { grid-template-columns: 1fr; }
-  .reading__hero-inner { min-height: auto; padding-block: max(var(--space-14), env(safe-area-inset-top)) var(--space-7); gap: var(--space-4); }
-  .reading__act { gap: var(--space-6); }
+@media (min-width: 900px) {
+  .reading__hero-inner { min-height: min(52svh, 480px); grid-template-columns: 5fr 6fr; }
+  .reading__act { grid-template-columns: minmax(0, 1fr) 2fr; gap: var(--section-gap); }
+  .reading__act[data-act='2'] { contain-intrinsic-block-size: auto 1400px; }
 }
 

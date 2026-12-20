@@ -1,4 +1,4 @@
-import { gateCopy } from '../content/copy'
+import { gateCopy, hudCopy } from '../content/copy'
 import type { CSSProperties } from 'react'
 
 type GateProps = {
@@ -6,9 +6,11 @@ type GateProps = {
   ready: boolean
   leaving: boolean
   progress?: number
+  soundOn?: boolean
+  onToggleSound?: () => void
 }
 
-export default function Gate({ onDescend, ready, leaving, progress = 0 }: GateProps) {
+export default function Gate({ onDescend, ready, leaving, progress = 0, soundOn = true, onToggleSound }: GateProps) {
   return (
     <section className={`gate${ready ? ' gate--live' : ''}${leaving ? ' gate--leaving' : ''}`} aria-labelledby="gate-title">
       <div className="gate__shaft" aria-hidden="true" />
@@ -27,16 +29,20 @@ export default function Gate({ onDescend, ready, leaving, progress = 0 }: GatePr
               data-progress={progress > 0} style={{ '--warmup-progress': `${progress * 100}%` } as CSSProperties} />}
             {ready ? gateCopy.descend : gateCopy.preparing}
           </button>
-          <div className="gate__alternatives">
-            <a href="#reading" tabIndex={leaving ? -1 : undefined}>{gateCopy.reading}</a>
-            <button type="button" onClick={() => onDescend(true)} disabled={!ready || leaving}>
-              {gateCopy.lite}
-            </button>
-          </div>
         </div>
         <p className="gate__hint">{gateCopy.hint}</p>
       </div>
-      <p className="gate__note">{gateCopy.note}</p>
+      <footer className="gate__footer">
+        <div className="gate__alternatives">
+          <button type="button" aria-pressed={soundOn} disabled={leaving} onClick={onToggleSound}>{hudCopy.sound}</button>
+          <div className="gate__quality">
+            <span>{gateCopy.quality}</span>
+            <button type="button" onClick={() => onDescend(true)} disabled={!ready || leaving}>{gateCopy.lite}</button>
+          </div>
+          <a href="#reading" tabIndex={leaving ? -1 : undefined}>{gateCopy.reading}</a>
+        </div>
+        <p className="gate__note">{gateCopy.note}</p>
+      </footer>
     </section>
   )
 }

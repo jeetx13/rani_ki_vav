@@ -6,6 +6,8 @@ export const gateCopy = {
   "descend": "Descend",
   "preparing": "Preparing the descent…",
   "reading": "Reading mode",
+  "quality": "Quality",
+  "readingProgress": "Reading progress",
   "lite": "Lite"
 } as const
 
