@@ -69,7 +69,7 @@ Semantic tokens on top of the palette: surface, surface-raised, text-1, text-2, 
 
 
 
-### [ ] 4. Spacing, density and empty space (tag pol4)
+### [x] 4. Spacing, density and empty space (tag pol4)
 
 4 px base scale (--space-1 to --space-12), fluid for section gaps; one vertical rhythm. Non-scene screens must use purposeful composition: two columns at >= 900 px, max container 1100 px, optical centering for hero blocks. Resolve every empty-space.mjs flag by composition, or log it as intentional. Reading mode: sticky act navigation with jump links and progress, clearer hierarchy, content-visibility: auto on sections. Closing card and Gate: fill dead zones with aligned, useful content (quiet footer row for Sound, Quality, Reading mode), not decoration. Do not add content outside PRD copy rules.
 
