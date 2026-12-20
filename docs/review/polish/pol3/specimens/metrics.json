@@ -1,0 +1,1490 @@
+[
+  {
+    "shot": "s3",
+    "face": "cormorant-garamond",
+    "text": "It doesn't rise from the ground. It drops into it.",
+    "fontSize": 33.4771,
+    "fontFamily": "\"Cormorant Garamond\", \"Display Fallback\", Georgia, serif",
+    "xHeight": 13,
+    "lines": 2,
+    "bytes": null,
+    "contrast": [
+      {
+        "text": "It ",
+        "x": 60,
+        "y": 566.453125,
+        "width": 28.359375,
+        "height": 37.5,
+        "color": [
+          246,
+          235,
+          221
+        ],
+        "opacity": 1,
+        "size": 33.4771,
+        "weight": 500,
+        "disabled": false,
+        "threshold": 3,
+        "ratio": 9.428,
+        "pixels": 102,
+        "pass": true
+      },
+      {
+        "text": "doesn't ",
+        "x": 88.359375,
+        "y": 566.453125,
+        "width": 93.359375,
+        "height": 37.5,
+        "color": [
+          246,
+          235,
+          221
+        ],
+        "opacity": 1,
+        "size": 33.4771,
+        "weight": 500,
+        "disabled": false,
+        "threshold": 3,
+        "ratio": 8.667,
+        "pixels": 335,
+        "pass": true
+      },
+      {
+        "text": "rise ",
+        "x": 181.71875,
+        "y": 566.453125,
+        "width": 50.953125,
+        "height": 37.5,
+        "color": [
+          246,
+          235,
+          221
+        ],
+        "opacity": 1,
+        "size": 33.4771,
+        "weight": 500,
+        "disabled": false,
+        "threshold": 3,
+        "ratio": 9.428,
+        "pixels": 144,
+        "pass": true
+      },
+      {
+        "text": "from ",
+        "x": 232.671875,
+        "y": 566.453125,
+        "width": 68.5,
+        "height": 37.5,
+        "color": [
+          246,
+          235,
+          221
+        ],
+        "opacity": 1,
+        "size": 33.4771,
+        "weight": 500,
+        "disabled": false,
+        "threshold": 3,
+        "ratio": 9.476,
+        "pixels": 253,
+        "pass": true
+      },
+      {
+        "text": "the ",
+        "x": 301.171875,
+        "y": 566.453125,
+        "width": 47.046875,
+        "height": 37.5,
+        "color": [
+          246,
+          235,
+          221
+        ],
+        "opacity": 1,
+        "size": 33.4771,
+        "weight": 500,
+        "disabled": false,
+        "threshold": 3,
+        "ratio": 8.696,
+        "pixels": 173,
+        "pass": true
+      },
+      {
+        "text": "ground. ",
+        "x": 60,
+        "y": 603.953125,
+        "width": 103.40625,
+        "height": 37.5,
+        "color": [
+          246,
+          235,
+          221
+        ],
+        "opacity": 1,
+        "size": 33.4771,
+        "weight": 500,
+        "disabled": false,
+        "threshold": 3,
+        "ratio": 11.096,
+        "pixels": 414,
+        "pass": true
+      },
+      {
+        "text": "It ",
+        "x": 163.40625,
+        "y": 603.953125,
+        "width": 28.359375,
+        "height": 37.5,
+        "color": [
+          246,
+          235,
+          221
+        ],
+        "opacity": 1,
+        "size": 33.4771,
+        "weight": 500,
+        "disabled": false,
+        "threshold": 3,
+        "ratio": 11.248,
+        "pixels": 82,
+        "pass": true
+      },
+      {
+        "text": "drops ",
+        "x": 191.765625,
+        "y": 603.953125,
+        "width": 77.46875,
+        "height": 37.5,
+        "color": [
+          246,
+          235,
+          221
+        ],
+        "opacity": 1,
+        "size": 33.4771,
+        "weight": 500,
+        "disabled": false,
+        "threshold": 3,
+        "ratio": 10.947,
+        "pixels": 287,
+        "pass": true
+      },
+      {
+        "text": "into ",
+        "x": 269.234375,
+        "y": 603.953125,
+        "width": 58.390625,
+        "height": 37.5,
+        "color": [
+          246,
+          235,
+          221
+        ],
+        "opacity": 1,
+        "size": 33.4771,
+        "weight": 500,
+        "disabled": false,
+        "threshold": 3,
+        "ratio": 10.951,
+        "pixels": 201,
+        "pass": true
+      },
+      {
+        "text": "it.",
+        "x": 327.625,
+        "y": 603.953125,
+        "width": 25.046875,
+        "height": 37.5,
+        "color": [
+          246,
+          235,
+          221
+        ],
+        "opacity": 1,
+        "size": 33.4771,
+        "weight": 500,
+        "disabled": false,
+        "threshold": 3,
+        "ratio": 11.395,
+        "pixels": 84,
+        "pass": true
+      }
+    ]
+  },
+  {
+    "shot": "s3",
+    "face": "fraunces",
+    "text": "It doesn't rise from the ground. It drops into it.",
+    "fontSize": 33.4771,
+    "fontFamily": "\"Fraunces Specimen\"",
+    "xHeight": 16,
+    "lines": 3,
+    "bytes": 18000,
+    "contrast": [
+      {
+        "text": "It ",
+        "x": 60,
+        "y": 528.953125,
+        "width": 31.171875,
+        "height": 37.5,
+        "color": [
+          246,
+          235,
+          221
+        ],
+        "opacity": 1,
+        "size": 33.4771,
+        "weight": 500,
+        "disabled": false,
+        "threshold": 3,
+        "ratio": 6.224,
+        "pixels": 200,
+        "pass": true
+      },
+      {
+        "text": "doesn't ",
+        "x": 91.171875,
+        "y": 528.953125,
+        "width": 115.265625,
+        "height": 37.5,
+        "color": [
+          246,
+          235,
+          221
+        ],
+        "opacity": 1,
+        "size": 33.4771,
+        "weight": 500,
+        "disabled": false,
+        "threshold": 3,
+        "ratio": 5.73,
+        "pixels": 766,
+        "pass": true
+      },
+      {
+        "text": "rise ",
+        "x": 206.4375,
+        "y": 528.953125,
+        "width": 63.609375,
+        "height": 37.5,
+        "color": [
+          246,
+          235,
+          221
+        ],
+        "opacity": 1,
+        "size": 33.4771,
+        "weight": 500,
+        "disabled": false,
+        "threshold": 3,
+        "ratio": 7.614,
+        "pixels": 390,
+        "pass": true
+      },
+      {
+        "text": "from ",
+        "x": 60,
+        "y": 566.453125,
+        "width": 83.828125,
+        "height": 37.5,
+        "color": [
+          246,
+          235,
+          221
+        ],
+        "opacity": 1,
+        "size": 33.4771,
+        "weight": 500,
+        "disabled": false,
+        "threshold": 3,
+        "ratio": 11.115,
+        "pixels": 546,
+        "pass": true
+      },
+      {
+        "text": "the ",
+        "x": 143.828125,
+        "y": 566.453125,
+        "width": 56.09375,
+        "height": 37.5,
+        "color": [
+          246,
+          235,
+          221
+        ],
+        "opacity": 1,
+        "size": 33.4771,
+        "weight": 500,
+        "disabled": false,
+        "threshold": 3,
+        "ratio": 11.115,
+        "pixels": 374,
+        "pass": true
+      },
+      {
+        "text": "ground. ",
+        "x": 199.921875,
+        "y": 566.453125,
+        "width": 127.265625,
+        "height": 37.5,
+        "color": [
+          246,
+          235,
+          221
+        ],
+        "opacity": 1,
+        "size": 33.4771,
+        "weight": 500,
+        "disabled": false,
+        "threshold": 3,
+        "ratio": 10.388,
+        "pixels": 878,
+        "pass": true
+      },
+      {
+        "text": "It ",
+        "x": 60,
+        "y": 603.953125,
+        "width": 31.171875,
+        "height": 37.5,
+        "color": [
+          246,
+          235,
+          221
+        ],
+        "opacity": 1,
+        "size": 33.4771,
+        "weight": 500,
+        "disabled": false,
+        "threshold": 3,
+        "ratio": 10.832,
+        "pixels": 200,
+        "pass": true
+      },
+      {
+        "text": "drops ",
+        "x": 91.171875,
+        "y": 603.953125,
+        "width": 95.84375,
+        "height": 37.5,
+        "color": [
+          246,
+          235,
+          221
+        ],
+        "opacity": 1,
+        "size": 33.4771,
+        "weight": 500,
+        "disabled": false,
+        "threshold": 3,
+        "ratio": 10.735,
+        "pixels": 667,
+        "pass": true
+      },
+      {
+        "text": "into ",
+        "x": 187.015625,
+        "y": 603.953125,
+        "width": 67.859375,
+        "height": 37.5,
+        "color": [
+          246,
+          235,
+          221
+        ],
+        "opacity": 1,
+        "size": 33.4771,
+        "weight": 500,
+        "disabled": false,
+        "threshold": 3,
+        "ratio": 9.672,
+        "pixels": 446,
+        "pass": true
+      },
+      {
+        "text": "it.",
+        "x": 254.875,
+        "y": 603.953125,
+        "width": 29.515625,
+        "height": 37.5,
+        "color": [
+          246,
+          235,
+          221
+        ],
+        "opacity": 1,
+        "size": 33.4771,
+        "weight": 500,
+        "disabled": false,
+        "threshold": 3,
+        "ratio": 10.5,
+        "pixels": 196,
+        "pass": true
+      }
+    ]
+  },
+  {
+    "shot": "s3",
+    "face": "instrument-serif",
+    "text": "It doesn't rise from the ground. It drops into it.",
+    "fontSize": 33.4771,
+    "fontFamily": "\"Instrument Serif Specimen\"",
+    "xHeight": 17,
+    "lines": 2,
+    "bytes": 21032,
+    "contrast": [
+      {
+        "text": "It ",
+        "x": 60,
+        "y": 566.453125,
+        "width": 20.703125,
+        "height": 37.5,
+        "color": [
+          246,
+          235,
+          221
+        ],
+        "opacity": 1,
+        "size": 33.4771,
+        "weight": 400,
+        "disabled": false,
+        "threshold": 3,
+        "ratio": 9.403,
+        "pixels": 104,
+        "pass": true
+      },
+      {
+        "text": "doesn't ",
+        "x": 80.703125,
+        "y": 566.453125,
+        "width": 82.015625,
+        "height": 37.5,
+        "color": [
+          246,
+          235,
+          221
+        ],
+        "opacity": 1,
+        "size": 33.4771,
+        "weight": 400,
+        "disabled": false,
+        "threshold": 3,
+        "ratio": 9.193,
+        "pixels": 406,
+        "pass": true
+      },
+      {
+        "text": "rise ",
+        "x": 162.71875,
+        "y": 566.453125,
+        "width": 42.65625,
+        "height": 37.5,
+        "color": [
+          246,
+          235,
+          221
+        ],
+        "opacity": 1,
+        "size": 33.4771,
+        "weight": 400,
+        "disabled": false,
+        "threshold": 3,
+        "ratio": 8.831,
+        "pixels": 194,
+        "pass": true
+      },
+      {
+        "text": "from ",
+        "x": 205.375,
+        "y": 566.453125,
+        "width": 59.0625,
+        "height": 37.5,
+        "color": [
+          246,
+          235,
+          221
+        ],
+        "opacity": 1,
+        "size": 33.4771,
+        "weight": 400,
+        "disabled": false,
+        "threshold": 3,
+        "ratio": 8.79,
+        "pixels": 292,
+        "pass": true
+      },
+      {
+        "text": "the ",
+        "x": 264.4375,
+        "y": 566.453125,
+        "width": 39.3125,
+        "height": 37.5,
+        "color": [
+          246,
+          235,
+          221
+        ],
+        "opacity": 1,
+        "size": 33.4771,
+        "weight": 400,
+        "disabled": false,
+        "threshold": 3,
+        "ratio": 9.618,
+        "pixels": 215,
+        "pass": true
+      },
+      {
+        "text": "ground. ",
+        "x": 60,
+        "y": 603.953125,
+        "width": 91.453125,
+        "height": 37.5,
+        "color": [
+          246,
+          235,
+          221
+        ],
+        "opacity": 1,
+        "size": 33.4771,
+        "weight": 400,
+        "disabled": false,
+        "threshold": 3,
+        "ratio": 11.132,
+        "pixels": 448,
+        "pass": true
+      },
+      {
+        "text": "It ",
+        "x": 151.453125,
+        "y": 603.953125,
+        "width": 20.703125,
+        "height": 37.5,
+        "color": [
+          246,
+          235,
+          221
+        ],
+        "opacity": 1,
+        "size": 33.4771,
+        "weight": 400,
+        "disabled": false,
+        "threshold": 3,
+        "ratio": 11.964,
+        "pixels": 103,
+        "pass": true
+      },
+      {
+        "text": "drops ",
+        "x": 172.15625,
+        "y": 603.953125,
+        "width": 66.453125,
+        "height": 37.5,
+        "color": [
+          246,
+          235,
+          221
+        ],
+        "opacity": 1,
+        "size": 33.4771,
+        "weight": 400,
+        "disabled": false,
+        "threshold": 3,
+        "ratio": 10.051,
+        "pixels": 371,
+        "pass": true
+      },
+      {
+        "text": "into ",
+        "x": 238.609375,
+        "y": 603.953125,
+        "width": 47.875,
+        "height": 37.5,
+        "color": [
+          246,
+          235,
+          221
+        ],
+        "opacity": 1,
+        "size": 33.4771,
+        "weight": 400,
+        "disabled": false,
+        "threshold": 3,
+        "ratio": 10.073,
+        "pixels": 231,
+        "pass": true
+      },
+      {
+        "text": "it.",
+        "x": 286.484375,
+        "y": 603.953125,
+        "width": 21.265625,
+        "height": 37.5,
+        "color": [
+          246,
+          235,
+          221
+        ],
+        "opacity": 1,
+        "size": 33.4771,
+        "weight": 400,
+        "disabled": false,
+        "threshold": 3,
+        "ratio": 11.023,
+        "pixels": 101,
+        "pass": true
+      }
+    ]
+  },
+  {
+    "shot": "s7",
+    "face": "cormorant-garamond",
+    "text": "Every wall is a story.",
+    "fontSize": 33.4771,
+    "fontFamily": "\"Cormorant Garamond\", \"Display Fallback\", Georgia, serif",
+    "xHeight": 13,
+    "lines": 1,
+    "bytes": null,
+    "contrast": [
+      {
+        "text": "Every ",
+        "x": 60,
+        "y": 580.390625,
+        "width": 77.125,
+        "height": 37.5,
+        "color": [
+          246,
+          235,
+          221
+        ],
+        "opacity": 1,
+        "size": 33.4771,
+        "weight": 500,
+        "disabled": false,
+        "threshold": 3,
+        "ratio": 15.755,
+        "pixels": 244,
+        "pass": true
+      },
+      {
+        "text": "wall ",
+        "x": 137.125,
+        "y": 580.390625,
+        "width": 58.21875,
+        "height": 37.5,
+        "color": [
+          246,
+          235,
+          221
+        ],
+        "opacity": 1,
+        "size": 33.4771,
+        "weight": 500,
+        "disabled": false,
+        "threshold": 3,
+        "ratio": 11.619,
+        "pixels": 195,
+        "pass": true
+      },
+      {
+        "text": "is ",
+        "x": 195.34375,
+        "y": 580.390625,
+        "width": 26.1875,
+        "height": 37.5,
+        "color": [
+          246,
+          235,
+          221
+        ],
+        "opacity": 1,
+        "size": 33.4771,
+        "weight": 500,
+        "disabled": false,
+        "threshold": 3,
+        "ratio": 13.444,
+        "pixels": 66,
+        "pass": true
+      },
+      {
+        "text": "a ",
+        "x": 221.53125,
+        "y": 580.390625,
+        "width": 20.5625,
+        "height": 37.5,
+        "color": [
+          246,
+          235,
+          221
+        ],
+        "opacity": 1,
+        "size": 33.4771,
+        "weight": 500,
+        "disabled": false,
+        "threshold": 3,
+        "ratio": 14.46,
+        "pixels": 40,
+        "pass": true
+      },
+      {
+        "text": "story.",
+        "x": 242.09375,
+        "y": 580.390625,
+        "width": 66.671875,
+        "height": 37.5,
+        "color": [
+          246,
+          235,
+          221
+        ],
+        "opacity": 1,
+        "size": 33.4771,
+        "weight": 500,
+        "disabled": false,
+        "threshold": 3,
+        "ratio": 14.924,
+        "pixels": 206,
+        "pass": true
+      }
+    ]
+  },
+  {
+    "shot": "s7",
+    "face": "fraunces",
+    "text": "Every wall is a story.",
+    "fontSize": 33.4771,
+    "fontFamily": "\"Fraunces Specimen\"",
+    "xHeight": 16,
+    "lines": 1,
+    "bytes": 18000,
+    "contrast": [
+      {
+        "text": "Every ",
+        "x": 60,
+        "y": 580.390625,
+        "width": 95.421875,
+        "height": 37.5,
+        "color": [
+          246,
+          235,
+          221
+        ],
+        "opacity": 1,
+        "size": 33.4771,
+        "weight": 500,
+        "disabled": false,
+        "threshold": 3,
+        "ratio": 13.288,
+        "pixels": 608,
+        "pass": true
+      },
+      {
+        "text": "wall ",
+        "x": 155.421875,
+        "y": 580.390625,
+        "width": 70.90625,
+        "height": 37.5,
+        "color": [
+          246,
+          235,
+          221
+        ],
+        "opacity": 1,
+        "size": 33.4771,
+        "weight": 500,
+        "disabled": false,
+        "threshold": 3,
+        "ratio": 11.755,
+        "pixels": 511,
+        "pass": true
+      },
+      {
+        "text": "is ",
+        "x": 226.328125,
+        "y": 580.390625,
+        "width": 31.75,
+        "height": 37.5,
+        "color": [
+          246,
+          235,
+          221
+        ],
+        "opacity": 1,
+        "size": 33.4771,
+        "weight": 500,
+        "disabled": false,
+        "threshold": 3,
+        "ratio": 13.93,
+        "pixels": 181,
+        "pass": true
+      },
+      {
+        "text": "a ",
+        "x": 258.078125,
+        "y": 580.390625,
+        "width": 24.515625,
+        "height": 37.5,
+        "color": [
+          246,
+          235,
+          221
+        ],
+        "opacity": 1,
+        "size": 33.4771,
+        "weight": 500,
+        "disabled": false,
+        "threshold": 3,
+        "ratio": 14.757,
+        "pixels": 116,
+        "pass": true
+      },
+      {
+        "text": "story.",
+        "x": 282.59375,
+        "y": 580.390625,
+        "width": 85.84375,
+        "height": 37.5,
+        "color": [
+          246,
+          235,
+          221
+        ],
+        "opacity": 1,
+        "size": 33.4771,
+        "weight": 500,
+        "disabled": false,
+        "threshold": 3,
+        "ratio": 15.078,
+        "pixels": 550,
+        "pass": true
+      }
+    ]
+  },
+  {
+    "shot": "s7",
+    "face": "instrument-serif",
+    "text": "Every wall is a story.",
+    "fontSize": 33.4771,
+    "fontFamily": "\"Instrument Serif Specimen\"",
+    "xHeight": 17,
+    "lines": 1,
+    "bytes": 21032,
+    "contrast": [
+      {
+        "text": "Every ",
+        "x": 60,
+        "y": 580.390625,
+        "width": 64.75,
+        "height": 37.5,
+        "color": [
+          246,
+          235,
+          221
+        ],
+        "opacity": 1,
+        "size": 33.4771,
+        "weight": 400,
+        "disabled": false,
+        "threshold": 3,
+        "ratio": 15.719,
+        "pixels": 314,
+        "pass": true
+      },
+      {
+        "text": "wall ",
+        "x": 124.75,
+        "y": 580.390625,
+        "width": 50.015625,
+        "height": 37.5,
+        "color": [
+          246,
+          235,
+          221
+        ],
+        "opacity": 1,
+        "size": 33.4771,
+        "weight": 400,
+        "disabled": false,
+        "threshold": 3,
+        "ratio": 12.062,
+        "pixels": 249,
+        "pass": true
+      },
+      {
+        "text": "is ",
+        "x": 174.765625,
+        "y": 580.390625,
+        "width": 21.46875,
+        "height": 37.5,
+        "color": [
+          246,
+          235,
+          221
+        ],
+        "opacity": 1,
+        "size": 33.4771,
+        "weight": 400,
+        "disabled": false,
+        "threshold": 3,
+        "ratio": 11.726,
+        "pixels": 87,
+        "pass": true
+      },
+      {
+        "text": "a ",
+        "x": 196.234375,
+        "y": 580.390625,
+        "width": 17.71875,
+        "height": 37.5,
+        "color": [
+          246,
+          235,
+          221
+        ],
+        "opacity": 1,
+        "size": 33.4771,
+        "weight": 400,
+        "disabled": false,
+        "threshold": 3,
+        "ratio": 13.006,
+        "pixels": 58,
+        "pass": true
+      },
+      {
+        "text": "story.",
+        "x": 213.953125,
+        "y": 580.390625,
+        "width": 58.078125,
+        "height": 37.5,
+        "color": [
+          246,
+          235,
+          221
+        ],
+        "opacity": 1,
+        "size": 33.4771,
+        "weight": 400,
+        "disabled": false,
+        "threshold": 3,
+        "ratio": 13.729,
+        "pixels": 288,
+        "pass": true
+      }
+    ]
+  },
+  {
+    "shot": "s11",
+    "face": "cormorant-garamond",
+    "text": "Excavated in the 1940s. Restored in the 1980s.",
+    "fontSize": 33.4771,
+    "fontFamily": "\"Cormorant Garamond\", \"Display Fallback\", Georgia, serif",
+    "xHeight": 13,
+    "lines": 2,
+    "bytes": null,
+    "contrast": [
+      {
+        "text": "Excavated ",
+        "x": 60,
+        "y": 566.453125,
+        "width": 131.65625,
+        "height": 37.5,
+        "color": [
+          246,
+          235,
+          221
+        ],
+        "opacity": 1,
+        "size": 33.4771,
+        "weight": 500,
+        "disabled": false,
+        "threshold": 3,
+        "ratio": 15.692,
+        "pixels": 470,
+        "pass": true
+      },
+      {
+        "text": "in ",
+        "x": 191.65625,
+        "y": 566.453125,
+        "width": 32.28125,
+        "height": 37.5,
+        "color": [
+          246,
+          235,
+          221
+        ],
+        "opacity": 1,
+        "size": 33.4771,
+        "weight": 500,
+        "disabled": false,
+        "threshold": 3,
+        "ratio": 15.541,
+        "pixels": 90,
+        "pass": true
+      },
+      {
+        "text": "the ",
+        "x": 223.9375,
+        "y": 566.453125,
+        "width": 47.046875,
+        "height": 37.5,
+        "color": [
+          246,
+          235,
+          221
+        ],
+        "opacity": 1,
+        "size": 33.4771,
+        "weight": 500,
+        "disabled": false,
+        "threshold": 3,
+        "ratio": 13.732,
+        "pixels": 189,
+        "pass": true
+      },
+      {
+        "text": "1940s. ",
+        "x": 270.984375,
+        "y": 566.453125,
+        "width": 78.96875,
+        "height": 37.5,
+        "color": [
+          246,
+          235,
+          221
+        ],
+        "opacity": 1,
+        "size": 33.4771,
+        "weight": 500,
+        "disabled": false,
+        "threshold": 3,
+        "ratio": 9.549,
+        "pixels": 259,
+        "pass": true
+      },
+      {
+        "text": "Restored ",
+        "x": 60,
+        "y": 603.953125,
+        "width": 119.171875,
+        "height": 37.5,
+        "color": [
+          246,
+          235,
+          221
+        ],
+        "opacity": 1,
+        "size": 33.4771,
+        "weight": 500,
+        "disabled": false,
+        "threshold": 3,
+        "ratio": 15.514,
+        "pixels": 449,
+        "pass": true
+      },
+      {
+        "text": "in ",
+        "x": 179.171875,
+        "y": 603.953125,
+        "width": 32.28125,
+        "height": 37.5,
+        "color": [
+          246,
+          235,
+          221
+        ],
+        "opacity": 1,
+        "size": 33.4771,
+        "weight": 500,
+        "disabled": false,
+        "threshold": 3,
+        "ratio": 14.984,
+        "pixels": 99,
+        "pass": true
+      },
+      {
+        "text": "the ",
+        "x": 211.453125,
+        "y": 603.953125,
+        "width": 47.046875,
+        "height": 37.5,
+        "color": [
+          246,
+          235,
+          221
+        ],
+        "opacity": 1,
+        "size": 33.4771,
+        "weight": 500,
+        "disabled": false,
+        "threshold": 3,
+        "ratio": 12.942,
+        "pixels": 161,
+        "pass": true
+      },
+      {
+        "text": "1980s.",
+        "x": 258.5,
+        "y": 603.953125,
+        "width": 73,
+        "height": 37.5,
+        "color": [
+          246,
+          235,
+          221
+        ],
+        "opacity": 1,
+        "size": 33.4771,
+        "weight": 500,
+        "disabled": false,
+        "threshold": 3,
+        "ratio": 9.254,
+        "pixels": 269,
+        "pass": true
+      }
+    ]
+  },
+  {
+    "shot": "s11",
+    "face": "fraunces",
+    "text": "Excavated in the 1940s. Restored in the 1980s.",
+    "fontSize": 33.4771,
+    "fontFamily": "\"Fraunces Specimen\"",
+    "xHeight": 16,
+    "lines": 3,
+    "bytes": 18000,
+    "contrast": [
+      {
+        "text": "Excavated ",
+        "x": 60,
+        "y": 528.953125,
+        "width": 163.296875,
+        "height": 37.5,
+        "color": [
+          246,
+          235,
+          221
+        ],
+        "opacity": 1,
+        "size": 33.4771,
+        "weight": 500,
+        "disabled": false,
+        "threshold": 3,
+        "ratio": 15.784,
+        "pixels": 1114,
+        "pass": true
+      },
+      {
+        "text": "in ",
+        "x": 223.296875,
+        "y": 528.953125,
+        "width": 36.875,
+        "height": 37.5,
+        "color": [
+          246,
+          235,
+          221
+        ],
+        "opacity": 1,
+        "size": 33.4771,
+        "weight": 500,
+        "disabled": false,
+        "threshold": 3,
+        "ratio": 15.774,
+        "pixels": 234,
+        "pass": true
+      },
+      {
+        "text": "the ",
+        "x": 260.171875,
+        "y": 528.953125,
+        "width": 56.09375,
+        "height": 37.5,
+        "color": [
+          246,
+          235,
+          221
+        ],
+        "opacity": 1,
+        "size": 33.4771,
+        "weight": 500,
+        "disabled": false,
+        "threshold": 3,
+        "ratio": 11.754,
+        "pixels": 384,
+        "pass": true
+      },
+      {
+        "text": "1940s. ",
+        "x": 60,
+        "y": 566.453125,
+        "width": 105.640625,
+        "height": 37.5,
+        "color": [
+          246,
+          235,
+          221
+        ],
+        "opacity": 1,
+        "size": 33.4771,
+        "weight": 500,
+        "disabled": false,
+        "threshold": 3,
+        "ratio": 15.742,
+        "pixels": 723,
+        "pass": true
+      },
+      {
+        "text": "Restored ",
+        "x": 165.640625,
+        "y": 566.453125,
+        "width": 145.5,
+        "height": 37.5,
+        "color": [
+          246,
+          235,
+          221
+        ],
+        "opacity": 1,
+        "size": 33.4771,
+        "weight": 500,
+        "disabled": false,
+        "threshold": 3,
+        "ratio": 11.508,
+        "pixels": 1045,
+        "pass": true
+      },
+      {
+        "text": "in ",
+        "x": 60,
+        "y": 603.953125,
+        "width": 36.875,
+        "height": 37.5,
+        "color": [
+          246,
+          235,
+          221
+        ],
+        "opacity": 1,
+        "size": 33.4771,
+        "weight": 500,
+        "disabled": false,
+        "threshold": 3,
+        "ratio": 15.81,
+        "pixels": 231,
+        "pass": true
+      },
+      {
+        "text": "the ",
+        "x": 96.875,
+        "y": 603.953125,
+        "width": 56.09375,
+        "height": 37.5,
+        "color": [
+          246,
+          235,
+          221
+        ],
+        "opacity": 1,
+        "size": 33.4771,
+        "weight": 500,
+        "disabled": false,
+        "threshold": 3,
+        "ratio": 15.556,
+        "pixels": 376,
+        "pass": true
+      },
+      {
+        "text": "1980s.",
+        "x": 152.96875,
+        "y": 603.953125,
+        "width": 98.5,
+        "height": 37.5,
+        "color": [
+          246,
+          235,
+          221
+        ],
+        "opacity": 1,
+        "size": 33.4771,
+        "weight": 500,
+        "disabled": false,
+        "threshold": 3,
+        "ratio": 12.524,
+        "pixels": 804,
+        "pass": true
+      }
+    ]
+  },
+  {
+    "shot": "s11",
+    "face": "instrument-serif",
+    "text": "Excavated in the 1940s. Restored in the 1980s.",
+    "fontSize": 33.4771,
+    "fontFamily": "\"Instrument Serif Specimen\"",
+    "xHeight": 17,
+    "lines": 2,
+    "bytes": 21032,
+    "contrast": [
+      {
+        "text": "Excavated ",
+        "x": 60,
+        "y": 566.453125,
+        "width": 112.375,
+        "height": 37.5,
+        "color": [
+          246,
+          235,
+          221
+        ],
+        "opacity": 1,
+        "size": 33.4771,
+        "weight": 400,
+        "disabled": false,
+        "threshold": 3,
+        "ratio": 15.718,
+        "pixels": 611,
+        "pass": true
+      },
+      {
+        "text": "in ",
+        "x": 172.375,
+        "y": 566.453125,
+        "width": 26.890625,
+        "height": 37.5,
+        "color": [
+          246,
+          235,
+          221
+        ],
+        "opacity": 1,
+        "size": 33.4771,
+        "weight": 400,
+        "disabled": false,
+        "threshold": 3,
+        "ratio": 15.59,
+        "pixels": 121,
+        "pass": true
+      },
+      {
+        "text": "the ",
+        "x": 199.265625,
+        "y": 566.453125,
+        "width": 39.3125,
+        "height": 37.5,
+        "color": [
+          246,
+          235,
+          221
+        ],
+        "opacity": 1,
+        "size": 33.4771,
+        "weight": 400,
+        "disabled": false,
+        "threshold": 3,
+        "ratio": 15.41,
+        "pixels": 206,
+        "pass": true
+      },
+      {
+        "text": "1940s. ",
+        "x": 238.578125,
+        "y": 566.453125,
+        "width": 68.390625,
+        "height": 37.5,
+        "color": [
+          246,
+          235,
+          221
+        ],
+        "opacity": 1,
+        "size": 33.4771,
+        "weight": 400,
+        "disabled": false,
+        "threshold": 3,
+        "ratio": 10.687,
+        "pixels": 333,
+        "pass": true
+      },
+      {
+        "text": "Restored ",
+        "x": 60,
+        "y": 603.953125,
+        "width": 98.390625,
+        "height": 37.5,
+        "color": [
+          246,
+          235,
+          221
+        ],
+        "opacity": 1,
+        "size": 33.4771,
+        "weight": 400,
+        "disabled": false,
+        "threshold": 3,
+        "ratio": 15.556,
+        "pixels": 546,
+        "pass": true
+      },
+      {
+        "text": "in ",
+        "x": 158.390625,
+        "y": 603.953125,
+        "width": 26.890625,
+        "height": 37.5,
+        "color": [
+          246,
+          235,
+          221
+        ],
+        "opacity": 1,
+        "size": 33.4771,
+        "weight": 400,
+        "disabled": false,
+        "threshold": 3,
+        "ratio": 15.276,
+        "pixels": 121,
+        "pass": true
+      },
+      {
+        "text": "the ",
+        "x": 185.28125,
+        "y": 603.953125,
+        "width": 39.3125,
+        "height": 37.5,
+        "color": [
+          246,
+          235,
+          221
+        ],
+        "opacity": 1,
+        "size": 33.4771,
+        "weight": 400,
+        "disabled": false,
+        "threshold": 3,
+        "ratio": 14.435,
+        "pixels": 206,
+        "pass": true
+      },
+      {
+        "text": "1980s.",
+        "x": 224.59375,
+        "y": 603.953125,
+        "width": 65.109375,
+        "height": 37.5,
+        "color": [
+          246,
+          235,
+          221
+        ],
+        "opacity": 1,
+        "size": 33.4771,
+        "weight": 400,
+        "disabled": false,
+        "threshold": 3,
+        "ratio": 9.865,
+        "pixels": 347,
+        "pass": true
+      }
+    ]
+  }
+]
