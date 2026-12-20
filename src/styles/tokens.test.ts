@@ -6,4 +6,4 @@ it('uses the shared UI colour, type, space and motion tokens', () => {
     encoding: 'utf8',
     stdio: 'pipe',
   })).not.toThrow()
-}, 20_000)
+})

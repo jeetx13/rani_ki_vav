@@ -41,7 +41,6 @@ function FrameSupport({ plan, debug, onContextLost, onReady, onProgress, onFailu
 
   useEffect(() => {
     let alive = true
-    let prepared = false
     let frame = 0
     let wake: (() => void) | undefined
     let dirty = true
@@ -52,7 +51,6 @@ function FrameSupport({ plan, debug, onContextLost, onReady, onProgress, onFailu
     let transitionUntil = 0
     let gateNeedsFrame = false
     let gateFreezeUntil = 0
-    let gateResumeAt = 0
     let ratio = gl.getPixelRatio()
     let governor: ReturnType<typeof createQualityGovernor> | undefined
     const directToneMapping = gl.toneMapping
@@ -82,7 +80,7 @@ function FrameSupport({ plan, debug, onContextLost, onReady, onProgress, onFailu
     }
 
     function schedule() {
-      if (alive && prepared && !document.hidden && !frame) frame = requestAnimationFrame(tick)
+      if (alive && !document.hidden && !frame) frame = requestAnimationFrame(tick)
     }
 
     function tick(now: number) {
@@ -106,7 +104,7 @@ function FrameSupport({ plan, debug, onContextLost, onReady, onProgress, onFailu
       if (!demand && active !== previousActive) governor?.reset(now)
       previousActive = active
       const elapsed = lastRendered ? now - lastRendered : 0
-      if ((gate && !gateNeedsFrame && (now < gateFreezeUntil || (!demand && (elapsed < gateInterval || now < gateResumeAt)))) ||
+      if ((gate && !gateNeedsFrame && (now < gateFreezeUntil || (!demand && elapsed < gateInterval))) ||
           (demand && !dirty) || (!demand && !active && !dirty && elapsed < (gate ? gateInterval : idleInterval))) {
         if (!demand) schedule()
         return
@@ -133,9 +131,6 @@ function FrameSupport({ plan, debug, onContextLost, onReady, onProgress, onFailu
       if (gate) {
         // The live Gate breathes without accumulating GPU work during a gesture.
         drainGPU()
-        const finished = performance.now()
-        // Leave the main thread available between slow software-rendered frames.
-        gateResumeAt = finished + 2 * (finished - now)
         if (gateNeedsFrame) {
           gateNeedsFrame = false
           onReady()
@@ -153,7 +148,7 @@ function FrameSupport({ plan, debug, onContextLost, onReady, onProgress, onFailu
     }
 
     function visibility() {
-      if (!prepared) return
+      if (plan.warming) return
       cancelAnimationFrame(frame)
       frame = 0
       lastRendered = 0
@@ -179,33 +174,6 @@ function FrameSupport({ plan, debug, onContextLost, onReady, onProgress, onFailu
       context.readPixels(0, 0, 1, 1, context.RGBA, context.UNSIGNED_BYTE, new Uint8Array(4))
     }
 
-    async function drainWarmupGPU() {
-      const context = gl.getContext()
-      if (!('fenceSync' in context)) {
-        drainGPU()
-        return
-      }
-      const fence = context.fenceSync(context.SYNC_GPU_COMMANDS_COMPLETE, 0)
-      if (!fence) {
-        drainGPU()
-        return
-      }
-      context.flush()
-      try {
-        while (alive) {
-          const status = context.clientWaitSync(fence, 0, 0)
-          if (status === context.ALREADY_SIGNALED || status === context.CONDITION_SATISFIED) return
-          if (status === context.WAIT_FAILED) {
-            drainGPU()
-            return
-          }
-          await nextFrame()
-        }
-      } finally {
-        context.deleteSync(fence)
-      }
-    }
-
     async function warm() {
       const started = performance.now()
       await nextFrame()
@@ -228,8 +196,7 @@ function FrameSupport({ plan, debug, onContextLost, onReady, onProgress, onFailu
           if (!alive) return
           plan.pose = pose
           render(0, false)
-          await drainWarmupGPU()
-          if (!alive) return
+          drainGPU()
           onProgress(++completed / (tiers.length * warmPoses.length + 1))
         }
       }
@@ -240,9 +207,7 @@ function FrameSupport({ plan, debug, onContextLost, onReady, onProgress, onFailu
       plan.warming = false
       // Present the real initial pose and drain warm-up work before enabling the Gate.
       render(0)
-      await drainWarmupGPU()
-      if (!alive) return
-      prepared = true
+      drainGPU()
       markWarmup(gl, performance.now() - started)
       gl.domElement.dataset.warmed = 'true'
       governor = createQualityGovernor(performance.now())

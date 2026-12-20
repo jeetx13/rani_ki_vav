@@ -15,31 +15,6 @@
   --indigo-700: #1F2A5C;
   --sky-zenith: #E8CF9F;
 
-  color-scheme: dark;
-  --surface: var(--umber-950);
-  --surface-raised: var(--umber-900);
-  --surface-warm: var(--umber-800);
-  --surface-light: var(--cream-100);
-  --surface-cool: var(--teal-900);
-  --surface-cool-raised: var(--teal-700);
-  --text-1: var(--cream-100);
-  --text-2: var(--sand-100);
-  --text-3: var(--sand-300);
-  --text-inverse: var(--umber-950);
-  --text-inverse-muted: var(--umber-800);
-  --accent: var(--gold-300);
-  --action: var(--madder-600);
-  --focus: var(--accent);
-  --border-1: var(--sand-300);
-  --border-2: var(--sand-700);
-  --water: var(--aqua-300);
-  --alpha-8: 8%;
-  --alpha-16: 16%;
-  --alpha-24: 24%;
-  --alpha-40: 40%;
-  --alpha-64: 64%;
-  --alpha-80: 80%;
-
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
   --motion-factor: 1;
@@ -53,7 +28,7 @@
   --button-height: 44px;
   --radius-pill: 22px;
   --radius-card: 12px;
-  --border-subtle: 1px solid color-mix(in srgb,var(--text-1) var(--alpha-16),transparent);
+  --border-subtle: 1px solid color-mix(in srgb,var(--cream-100) 18%,transparent);
 
   --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
   --font-body: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;

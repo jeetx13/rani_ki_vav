@@ -49,7 +49,7 @@ Capture every UI state (Gate, HUD at p 0, 0.2, 0.45, 0.7, 0.9, niche card, Closi
 
 
 
-### [ ] 2. Colour system (tag pol2)
+### [~] 2. Colour system (tag pol2)
 
 Semantic tokens on top of the palette: surface, surface-raised, text-1, text-2, text-3, accent, focus, border-1, border-2; an alpha scale (8, 16, 24, 40, 64, 80). Convert every UI colour to tokens. Fix every contrast failure with scrims or gradients, not by recolouring the scene. Keep palette.ts as the 3D source. Add color-scheme: dark and matching theme-color.
 

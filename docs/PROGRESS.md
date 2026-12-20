@@ -63,3 +63,5 @@
 - Pol1 uses whole-metre depth subscriptions and containment for projected HUD markers. To satisfy the queue-wide gates, baseline type/spacing uses were tokenized, text received palette-backed scrims, and narrow controls were reflowed. The landscape slider keeps a stable anchor. The archived release and candidate were rebenchmarked side-by-side after SwiftShader host slowdown; the original release report is preserved. The corrected CDP layer observer attaches after warm-up with GPU compositing enabled.
 
 - Pol2 keeps the original warm, cream, gold and teal palette, introduces semantic aliases and one six-step alpha scale, and uses local scrims for readability over the unchanged scene. The Gate theme is the dark surface colour.
+
+- Pol2 was reverted to pol1 after Lighthouse scored 61, 62 and 61 against the required 64. All colour audit evidence, paired screenshots and benchmark attempts are retained in docs/review/polish/pol2/. The semantic token proposal and experimental asynchronous warm-up scheduling were both reverted under the queue's failure policy.
