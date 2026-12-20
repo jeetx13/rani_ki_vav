@@ -1,0 +1,34 @@
+{
+  "captures": 108,
+  "measuredTextRuns": 1477,
+  "maxCLS": 0.00924283163265306,
+  "failures": [
+    {
+      "gate": "G3",
+      "viewport": "320x700",
+      "state": "gate",
+      "issue": "Insufficient contrast",
+      "details": {
+        "text": "Best with sound. Scroll to descend.",
+        "x": 26.640625,
+        "y": 446.390625,
+        "width": 266.703125,
+        "height": 15,
+        "clipped": false,
+        "color": [
+          217,
+          185,
+          138
+        ],
+        "opacity": 1,
+        "size": 12,
+        "weight": 400,
+        "disabled": false,
+        "threshold": 4.5,
+        "ratio": 3.832,
+        "pixels": 270,
+        "pass": false
+      }
+    }
+  ]
+}

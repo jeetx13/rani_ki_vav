@@ -890,6 +890,11 @@
 }
 
 @media (max-width: 340px) {
+  .gate--live .gate__hint {
+    background: color-mix(in srgb,var(--surface) var(--alpha-80),transparent);
+    box-shadow: 0 0 var(--space-unit) color-mix(in srgb,var(--surface) var(--alpha-64),transparent);
+    border-radius: var(--space-1);
+  }
   .hud__depth { top: calc(var(--space-28) + var(--safe-top)); }
   .cross-section { top: calc(20 * var(--space-unit) + var(--safe-top)); }
 }
