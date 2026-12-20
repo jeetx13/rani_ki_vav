@@ -1,0 +1,172 @@
+{
+  "captures": 108,
+  "measuredTextRuns": 1519,
+  "maxCLS": 0.027142782206632656,
+  "failures": [
+    {
+      "gate": "G5",
+      "viewport": "320x700",
+      "state": "closing",
+      "issue": "CLS exceeds 0.02",
+      "details": 0.027142782206632656
+    },
+    {
+      "gate": "G5",
+      "viewport": "320x700",
+      "state": "share",
+      "issue": "CLS exceeds 0.02",
+      "details": 0.027142782206632656
+    },
+    {
+      "gate": "G5",
+      "viewport": "320x700",
+      "state": "sources",
+      "issue": "CLS exceeds 0.02",
+      "details": 0.027142782206632656
+    },
+    {
+      "gate": "G5",
+      "viewport": "320x700",
+      "state": "about",
+      "issue": "CLS exceeds 0.02",
+      "details": 0.027142782206632656
+    },
+    {
+      "gate": "G5",
+      "viewport": "320x700",
+      "state": "reading",
+      "issue": "CLS exceeds 0.02",
+      "details": 0.027142782206632656
+    },
+    {
+      "gate": "G3",
+      "viewport": "430x932",
+      "state": "reading",
+      "issue": "Unmeasured visible text",
+      "details": {
+        "text": "Sources",
+        "x": 429.75,
+        "y": 499.90625,
+        "width": 0.25,
+        "height": 16,
+        "clipped": true,
+        "color": [
+          217,
+          185,
+          138
+        ],
+        "opacity": 1,
+        "size": 13.4024,
+        "weight": 400,
+        "disabled": false,
+        "threshold": 4.5,
+        "unmeasured": true,
+        "pixels": 0
+      }
+    },
+    {
+      "gate": "G3",
+      "viewport": "844x390",
+      "state": "gate",
+      "issue": "Unmeasured visible text",
+      "details": {
+        "text": "Sound",
+        "x": 291.25,
+        "y": 246.265625,
+        "width": 41.9375,
+        "height": 16,
+        "clipped": false,
+        "color": [
+          245,
+          213,
+          138
+        ],
+        "opacity": 1,
+        "size": 13.8115,
+        "weight": 400,
+        "disabled": false,
+        "threshold": 4.5,
+        "unmeasured": true,
+        "pixels": 0
+      }
+    },
+    {
+      "gate": "G3",
+      "viewport": "844x390",
+      "state": "gate",
+      "issue": "Unmeasured visible text",
+      "details": {
+        "text": "Quality",
+        "x": 349.1875,
+        "y": 246.265625,
+        "width": 45.71875,
+        "height": 16,
+        "clipped": false,
+        "color": [
+          217,
+          185,
+          138
+        ],
+        "opacity": 1,
+        "size": 13.8115,
+        "weight": 400,
+        "disabled": false,
+        "threshold": 4.5,
+        "unmeasured": true,
+        "pixels": 0
+      }
+    },
+    {
+      "gate": "G3",
+      "viewport": "844x390",
+      "state": "gate",
+      "issue": "Unmeasured visible text",
+      "details": {
+        "text": "Lite",
+        "x": 409.109375,
+        "y": 246.265625,
+        "width": 23.59375,
+        "height": 16,
+        "clipped": false,
+        "color": [
+          217,
+          185,
+          138
+        ],
+        "opacity": 1,
+        "size": 13.8115,
+        "weight": 400,
+        "disabled": false,
+        "threshold": 4.5,
+        "unmeasured": true,
+        "pixels": 0
+      }
+    },
+    {
+      "gate": "G3",
+      "viewport": "844x390",
+      "state": "gate",
+      "issue": "Unmeasured visible text",
+      "details": {
+        "text": "Reading mode",
+        "x": 458.90625,
+        "y": 246.265625,
+        "width": 93.828125,
+        "height": 16,
+        "clipped": false,
+        "color": [
+          246,
+          235,
+          221
+        ],
+        "opacity": 1,
+        "size": 13.8115,
+        "weight": 400,
+        "disabled": false,
+        "threshold": 4.5,
+        "unmeasured": true,
+        "pixels": 0
+      }
+    }
+  ]
+}

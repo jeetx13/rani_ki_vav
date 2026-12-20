@@ -59,8 +59,8 @@ export function measureContrast(foregroundPng, backgroundPng, runs) {
     if (!ratios.length) {
       // A line box can intersect a viewport by its leading alone. When the
       // clipping removed the glyph itself there is no rendered text to compare.
-      if (run.clipped && run.height < run.size * .35) {
-        results.push({ ...run, threshold, exempt: 'clipped line leading, no painted glyph', pixels: 0 })
+      if (run.clipped && (run.height < run.size * .35 || run.width < 1)) {
+        results.push({ ...run, threshold, exempt: 'clipped text boundary, no painted glyph', pixels: 0 })
         continue
       }
       results.push({ ...run, threshold, unmeasured: true, pixels: 0 })

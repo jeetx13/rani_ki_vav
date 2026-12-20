@@ -36,7 +36,10 @@ try {
         window.__auditShifts = []
         new PerformanceObserver(list => {
           for (const entry of list.getEntries()) if (!entry.hadRecentInput) {
-            window.__auditShifts.push({ value: entry.value, time: entry.startTime })
+            window.__auditShifts.push({ value: entry.value, time: entry.startTime, sources: entry.sources?.map(source => ({
+              element: source.node?.nodeName, className: typeof source.node?.className === 'string' ? source.node.className : undefined,
+              previous: source.previousRect.toJSON(), current: source.currentRect.toJSON(),
+            })) })
           }
         }).observe({ type: 'layout-shift', buffered: true })
       })
@@ -103,7 +106,7 @@ try {
             last = shift.time
             cls = Math.max(cls, session)
           }
-          return { text, glass, overflow: document.documentElement.scrollWidth - window.innerWidth, cls,
+          return { text, glass, overflow: document.documentElement.scrollWidth - window.innerWidth, cls, layoutShifts: window.__auditShifts,
             targets: [...scope.querySelectorAll('button, a[href], input')].filter(element => element.getBoundingClientRect().width > 0 &&
               getComputedStyle(element).visibility === 'visible' && !element.closest('[inert]'))
               .map(element => ({ label: element.getAttribute('aria-label') ?? element.textContent.trim(),

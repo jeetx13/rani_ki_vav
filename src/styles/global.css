@@ -232,6 +232,8 @@ html[data-grid]::after {
 }
 
 .gate__footer {
+  position: relative;
+  z-index: 1;
   display: grid;
   width: min(100%, var(--content-max));
   justify-items: center;
