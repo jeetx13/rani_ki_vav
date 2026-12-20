@@ -65,3 +65,5 @@
 - Pol2 keeps the original warm, cream, gold and teal palette, introduces semantic aliases and one six-step alpha scale, and uses local scrims for readability over the unchanged scene. The Gate theme is the dark surface colour.
 
 - Pol2 was reverted to pol1 after Lighthouse scored 61, 62 and 61 against the required 64. All colour audit evidence, paired screenshots and benchmark attempts are retained in docs/review/polish/pol2/. The semantic token proposal and experimental asynchronous warm-up scheduling were both reverted under the queue's failure policy.
+
+- Pol3 base sizes interpolate 16px to 18px with modular ratios 1.2 and 1.25 across 360–1440px. Grid margins are 16, 24 and 56px. Fallback metrics were measured in Chromium against the bundled faces, and Reading styles/code were moved into a lazy chunk to keep the Gate under budget. Specimen alternatives are review-only OFL font subsets.

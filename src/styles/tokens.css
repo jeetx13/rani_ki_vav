@@ -30,46 +30,75 @@
   --radius-card: 12px;
   --border-subtle: 1px solid color-mix(in srgb,var(--cream-100) 18%,transparent);
 
-  --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
-  --font-body: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-mono: 'IBM Plex Mono', 'Courier New', monospace;
+  --font-display: 'Cormorant Garamond', 'Display Fallback', Georgia, serif;
+  --font-body: Inter, 'Body Fallback', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', 'Mono Fallback', 'Courier New', monospace;
 
-  /* Baseline type and spacing tokens shared by the entry path. */
-  --type-16: 16px;
+  /* 360–1440px, 16–18px base, with 1.2–1.25 modular ratios. */
+  --step--2: clamp(.6944rem, .6859rem + .0379vw, .72rem);
+  --step--1: clamp(.8333rem, .8111rem + .0988vw, .9rem);
+  --step-0: clamp(1rem, .9583rem + .1852vw, 1.125rem);
+  --step-1: clamp(1.2rem, 1.1312rem + .3056vw, 1.4063rem);
+  --step-2: clamp(1.44rem, 1.3341rem + .4708vw, 1.7578rem);
+  --step-3: clamp(1.728rem, 1.5716rem + .6952vw, 2.1973rem);
+  --step-4: clamp(2.0736rem, 1.8493rem + .997vw, 2.7466rem);
+  --step-5: clamp(2.4883rem, 2.1734rem + 1.3999vw, 3.4332rem);
+  --step-6: clamp(2.986rem, 2.5508rem + 1.9341vw, 4.2915rem);
+  --leading--2: 1.4;
+  --leading--1: 1.45;
+  --leading-0: 1.55;
+  --leading-1: 1.35;
+  --leading-2: 1.18;
+  --leading-3: 1.15;
+  --leading-4: 1.12;
+  --leading-5: 1.07;
+  --leading-6: 1.05;
+  --tracking--2: .085em;
+  --tracking--1: .01em;
+  --tracking-0: 0;
+  --tracking-1: -.005em;
+  --tracking-2: -.01em;
+  --tracking-3: -.015em;
+  --tracking-4: -.02em;
+  --tracking-5: -.025em;
+  --tracking-6: -.03em;
+  --tracking-caps: .14em;
+  --grid-margin: var(--space-4);
+  --grid-left: max(var(--grid-margin), env(safe-area-inset-left));
+  --grid-right: max(var(--grid-margin), env(safe-area-inset-right));
+  --grid-caption: calc(var(--grid-left) + var(--space-11));
+
+  /* Spacing and motion tokens shared by the entry path. */
   --space-3: 12px;
-  --type-11: 11px;
   --space-16: 64px;
   --space-6: 24px;
   --space-24: 96px;
   --duration-6000: 6s;
-  --type-44: 44px;
   --space-8: 32px;
-  --type-fluid-22-4-5-30: clamp(22px, 4.5vw, 30px);
-  --type-15: 0.9375rem;
   --duration-1000: 1s;
-  --type-12: 0.75rem;
   --space-4: 16px;
   --space-18: 72px;
-  --type-17: 17px;
-  --type-88: 88px;
-  --type-14: 0.875rem;
   --space-1: 4px;
   --duration-300: 300ms;
   --space-10: 40px;
   --space-9: 36px;
-  --type-fluid-50-7-4-92: clamp(50px, 7.4vw, 92px);
-  --type-fluid-23-3-36: clamp(23px, 3vw, 36px);
-  --type-13: 13px;
   --fluid-0-24em: 0.24em;
   --space-22: 88px;
   --fluid-6vw: 6vw;
   --space-23: 92px;
   --space-11: 44px;
   --fluid-7vw: 7vw;
-  --type-fluid-36-5-58: clamp(36px, 5vw, 58px);
-  --type-27: 27px;
-  --type-fluid-25-3-38: clamp(25px, 3vw, 38px);
   --space-5: 20px;
   --space-14: 56px;
   --space-7: 28px;
 }
+
+@media (min-width: 768px) { :root { --grid-margin: var(--space-6); } }
+@media (min-width: 1200px) { :root { --grid-margin: var(--space-14); } }
+
+/* Metrics measured against the bundled Latin faces at the same text advances. */
+@font-face { font-family: 'Display Fallback'; src: local('Georgia'); font-weight: 500; size-adjust: 87.9%; ascent-override: 105.11%; descent-override: 32.65%; line-gap-override: 0%; }
+@font-face { font-family: 'Display Fallback'; src: local('Georgia Bold'); font-weight: 600; size-adjust: 76.25%; ascent-override: 121.18%; descent-override: 37.64%; line-gap-override: 0%; }
+@font-face { font-family: 'Body Fallback'; src: local('Arial'); font-weight: 400; size-adjust: 105.74%; ascent-override: 91.64%; descent-override: 22.79%; line-gap-override: 0%; }
+@font-face { font-family: 'Body Fallback'; src: local('Arial'); font-weight: 500; size-adjust: 106.83%; ascent-override: 90.7%; descent-override: 22.56%; line-gap-override: 0%; }
+@font-face { font-family: 'Mono Fallback'; src: local('Courier New'); font-weight: 400; size-adjust: 99.98%; ascent-override: 102.52%; descent-override: 27.5%; line-gap-override: 0%; }

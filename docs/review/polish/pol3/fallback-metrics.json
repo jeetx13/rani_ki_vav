@@ -1,0 +1,107 @@
+[
+  {
+    "name": "Display",
+    "weight": 500,
+    "package": "cormorant-garamond",
+    "local": "Georgia",
+    "target": {
+      "width": 34673,
+      "ascent": 924,
+      "descent": 287,
+      "xHeight": 390.625
+    },
+    "fallback": {
+      "width": 39443.84765625,
+      "ascent": 917,
+      "descent": 219,
+      "xHeight": 484.375
+    },
+    "sizeAdjust": 87.9,
+    "ascentOverride": 105.11,
+    "descentOverride": 32.65
+  },
+  {
+    "name": "Display",
+    "weight": 600,
+    "package": "cormorant-garamond",
+    "local": "Georgia Bold",
+    "target": {
+      "width": 34784,
+      "ascent": 924,
+      "descent": 287,
+      "xHeight": 390.625
+    },
+    "fallback": {
+      "width": 45617.1875,
+      "ascent": 917,
+      "descent": 219,
+      "xHeight": 484.375
+    },
+    "sizeAdjust": 76.25,
+    "ascentOverride": 121.18,
+    "descentOverride": 37.64
+  },
+  {
+    "name": "Body",
+    "weight": 400,
+    "package": "inter",
+    "local": "Arial",
+    "target": {
+      "width": 42225.09765625,
+      "ascent": 969,
+      "descent": 241,
+      "xHeight": 546.875
+    },
+    "fallback": {
+      "width": 39932.12890625,
+      "ascent": 905,
+      "descent": 212,
+      "xHeight": 531.25
+    },
+    "sizeAdjust": 105.74,
+    "ascentOverride": 91.64,
+    "descentOverride": 22.79
+  },
+  {
+    "name": "Body",
+    "weight": 500,
+    "package": "inter",
+    "local": "Arial",
+    "target": {
+      "width": 42659.66796875,
+      "ascent": 969,
+      "descent": 241,
+      "xHeight": 546.875
+    },
+    "fallback": {
+      "width": 39932.12890625,
+      "ascent": 905,
+      "descent": 212,
+      "xHeight": 531.25
+    },
+    "sizeAdjust": 106.83,
+    "ascentOverride": 90.7,
+    "descentOverride": 22.56
+  },
+  {
+    "name": "Mono",
+    "weight": 400,
+    "package": "ibm-plex-mono",
+    "local": "Courier New",
+    "target": {
+      "width": 52800,
+      "ascent": 1025,
+      "descent": 275,
+      "xHeight": 515.625
+    },
+    "fallback": {
+      "width": 52808.59375,
+      "ascent": 833,
+      "descent": 300,
+      "xHeight": 421.875
+    },
+    "sizeAdjust": 99.98,
+    "ascentOverride": 102.52,
+    "descentOverride": 27.5
+  }
+]

@@ -2,6 +2,7 @@ import { useLayoutEffect, useRef } from 'react'
 import { captions, closingCopy, gateCopy, nicheCards, readingActs, statusCopy } from '../content/copy'
 import { factNotes } from '../content/facts'
 import Sources from './Sources'
+import '../styles/reading.css'
 
 export default function ListView({ fallback, overlay }: { fallback?: keyof typeof statusCopy; overlay: boolean }) {
   const heading = useRef<HTMLHeadingElement>(null)

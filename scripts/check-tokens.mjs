@@ -17,6 +17,7 @@ for (const declaration of declarations) {
   const reasons = []
   if (literalColour.test(css)) reasons.push('off-token colour')
   if ((property === 'font' || property === 'font-size') && literalLength.test(css)) reasons.push('off-scale font size')
+  if ((property === 'line-height' || property === 'letter-spacing') && css !== '0' && css !== 'normal' && !/^var\(--(?:leading|tracking)-[\w-]+\)$/.test(css)) reasons.push('untokened type metrics')
   if (/^(?:margin|padding|gap|row-gap|column-gap|text-underline-offset|inset|top|bottom|left|right)(?:-|$)/.test(property) &&
       literalLength.test(css)) reasons.push('untokened spacing')
   if (/^(?:animation|transition)(?:-|$)/.test(property)) {

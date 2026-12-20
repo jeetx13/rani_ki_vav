@@ -51,6 +51,7 @@ function setQuality(value: Quality) {
 }
 
 export function initDebug() {
+  document.documentElement.toggleAttribute('data-grid', params.get('grid') === '1')
   if (!debug) return
   window.__rkv = {
     setProgress: setDebugProgress, setSun, setQuality, state: () => ({ ...useStore.getState() }),

@@ -8,7 +8,8 @@ import { debug, initDebug, skipGate, syncDebugScroll } from './state/debug'
 import { useStore } from './state/store'
 import { motionPreference, useScrollProgress } from './state/useScrollProgress'
 import Gate from './ui/Gate'
-import ListView from './ui/ListView'
+
+const ListView = lazy(() => import('./ui/ListView'))
 
 let sceneRequest: Promise<typeof import('./scene/Scene')> | undefined
 const loadScene = () => (sceneRequest ??= import('./scene/Scene'))
@@ -233,7 +234,9 @@ export default function App() {
           </main>
         </SceneBoundary>
       )}
-      {(mode === 'reading' || readingFade) && <ListView fallback={fallback} overlay={readingFade} />}
+      {(mode === 'reading' || readingFade) && (
+        <Suspense fallback={null}><ListView fallback={fallback} overlay={readingFade} /></Suspense>
+      )}
     </>
   )
 }

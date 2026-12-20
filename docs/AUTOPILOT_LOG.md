@@ -189,3 +189,7 @@
 ## 2026-12-20 11:59 +05:30 - Pol2 skipped
 
 - G4 failed all three Lighthouse attempts (61, 62, 61; historical minimum 64). The third benchmark measured Medium 1244.8 ms and Lite 900.748 ms, one Canvas, 22 stable programs, unchanged 39/87374 and 37/79808 peaks, and Lite transition 183.3 ms during pronounced host slowdown. The third feature rerun was interrupted after the failed gates. The passing colour candidate's 108 UI captures, Gate budget, original feature/stability checks and both successful relative benchmark measurements are preserved. Restored production files to pol1, mark Pol2 skipped, no tag, continue Pol3.
+
+## 2026-12-20 12:10 +05:30 - Pol3 in progress
+
+- Implemented a 360–1440 fluid type scale with 1.2/1.25 ratios, matched fallback faces from browser-measured advance/ascent/descent metrics, balanced display text and a 22ch caption measure, tabular HUD numerals, and 16/24/56px alignment lines with a query-only grid overlay. Reading UI code and CSS now load lazily, reducing the initial built index JS from 173.93 to 167.79 kB and reserving Gate budget for the typography rules. Before images are copied from pol1 (Pol2 skipped). Added the resumable grid and specimen scripts. Two SIL OFL font alternatives are stored only in docs/review/polish/pol3/specimens/fonts, with their licenses and Latin subsets (Fraunces 18000/18096 bytes, Instrument Serif 21032). G1 passed 55 tests, lint/build and G2 zero. Running specimen comparisons, release check, viewport audits and edge checks.
