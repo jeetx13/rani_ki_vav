@@ -55,7 +55,7 @@ Semantic tokens on top of the palette: surface, surface-raised, text-1, text-2, 
 
 
 
-### [ ] 3. Typography and alignment (tag pol3)
+### [x] 3. Typography and alignment (tag pol3)
 
 - Fluid type scale from 360 to 1440 px using clamp() (Utopia-style method; ratio about 1.2 on mobile to 1.25 on desktop), tokens --step--2 to --step-6, each with line-height and letter-spacing (tight for display, tracked for caps and mono).
 

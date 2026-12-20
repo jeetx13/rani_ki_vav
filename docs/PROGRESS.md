@@ -69,3 +69,5 @@
 - Pol3 base sizes interpolate 16px to 18px with modular ratios 1.2 and 1.25 across 360–1440px. Grid margins are 16, 24 and 56px. Fallback metrics were measured in Chromium against the bundled faces, and Reading styles/code were moved into a lazy chunk to keep the Gate under budget. Specimen alternatives are review-only OFL font subsets.
 
 - Pol3 specimens at 33.48px show that all three faces pass caption contrast. Fraunces wraps S3 and S11 to three lines instead of two, and Instrument Serif provides only its 400 upright weight. Both are within 40 KB per subset but show no clear overall legibility gain; keep the PRD display face Cormorant Garamond.
+
+- Pol3 kept the verified typography candidate with original invisible warm-up DPR. Current-host Lighthouse on the archived release-2.1 scored 59 vs candidate 62, after historical release score 66 and significant host variation. Use contemporaneous tagged-release comparisons when the environment demonstrably changes, preserving historical and actual reports. The final candidate passed the remaining gates.
