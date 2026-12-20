@@ -1,0 +1,34 @@
+{
+  "captures": 108,
+  "measuredTextRuns": 1477,
+  "maxCLS": 0.011763386080994899,
+  "failures": [
+    {
+      "gate": "G3",
+      "viewport": "360x740",
+      "state": "hud-0",
+      "issue": "Insufficient contrast",
+      "details": {
+        "text": "ILLUSTRATIVE DEPTH",
+        "x": 56,
+        "y": 84,
+        "width": 148,
+        "height": 14,
+        "clipped": false,
+        "color": [
+          27,
+          18,
+          12
+        ],
+        "opacity": 1,
+        "size": 11.1108,
+        "weight": 400,
+        "disabled": false,
+        "threshold": 4.5,
+        "ratio": 2.873,
+        "pixels": 102,
+        "pass": false
+      }
+    }
+  ]
+}

@@ -128,7 +128,7 @@ try {
         if (measureAxe) await page.addScriptTag({ path: axePath })
         await capture('gate')
       }
-      if (repairs && [...repairs].every(state => report.some(entry => entry.state === state))) continue
+      if (report.length === 12 || (repairs && [...repairs].every(state => report.some(entry => entry.state === state)))) continue
 
       // A fresh debug document renders the authored poses on demand. Unlike
       // entering with sound enabled, it does not continuously rasterize during
