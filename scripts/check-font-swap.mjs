@@ -1,4 +1,4 @@
-/* global document, window, PerformanceObserver, requestAnimationFrame */
+/* global document, window, requestAnimationFrame */
 import assert from 'node:assert/strict'
 import { mkdir, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'

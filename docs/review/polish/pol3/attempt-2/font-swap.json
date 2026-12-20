@@ -1,0 +1,220 @@
+[
+  {
+    "viewport": "320x700",
+    "fallback": {
+      "fontStatus": "loading",
+      "elements": [
+        {
+          "selector": ".gate h1",
+          "x": 16,
+          "y": 200.078125,
+          "width": 288,
+          "height": 50.15625
+        },
+        {
+          "selector": ".gate__subtitle",
+          "x": 16,
+          "y": 258.234375,
+          "width": 288,
+          "height": 54.375
+        },
+        {
+          "selector": ".gate__button",
+          "x": 33.84375,
+          "y": 344.609375,
+          "width": 252.3125,
+          "height": 44
+        },
+        {
+          "selector": ".gate__note",
+          "x": 16,
+          "y": 589.375,
+          "width": 288,
+          "height": 38.625
+        }
+      ]
+    },
+    "bundled": {
+      "fontStatus": "loaded",
+      "elements": [
+        {
+          "selector": ".gate h1",
+          "x": 16,
+          "y": 200.078125,
+          "width": 288,
+          "height": 50.15625
+        },
+        {
+          "selector": ".gate__subtitle",
+          "x": 16,
+          "y": 258.234375,
+          "width": 288,
+          "height": 54.375
+        },
+        {
+          "selector": ".gate__button",
+          "x": 34.125,
+          "y": 344.609375,
+          "width": 251.75,
+          "height": 44
+        },
+        {
+          "selector": ".gate__note",
+          "x": 16,
+          "y": 589.375,
+          "width": 288,
+          "height": 38.625
+        }
+      ]
+    },
+    "shifts": [],
+    "cls": 0
+  },
+  {
+    "viewport": "390x844",
+    "fallback": {
+      "fontStatus": "loading",
+      "elements": [
+        {
+          "selector": ".gate h1",
+          "x": 16,
+          "y": 285.25,
+          "width": 358,
+          "height": 50.765625
+        },
+        {
+          "selector": ".gate__subtitle",
+          "x": 16,
+          "y": 344.015625,
+          "width": 358,
+          "height": 27.359375
+        },
+        {
+          "selector": ".gate__button",
+          "x": 68.515625,
+          "y": 403.375,
+          "width": 252.953125,
+          "height": 44
+        },
+        {
+          "selector": ".gate__note",
+          "x": 16,
+          "y": 733.28125,
+          "width": 358,
+          "height": 38.71875
+        }
+      ]
+    },
+    "bundled": {
+      "fontStatus": "loaded",
+      "elements": [
+        {
+          "selector": ".gate h1",
+          "x": 16,
+          "y": 285.25,
+          "width": 358,
+          "height": 50.765625
+        },
+        {
+          "selector": ".gate__subtitle",
+          "x": 16,
+          "y": 344.015625,
+          "width": 358,
+          "height": 27.359375
+        },
+        {
+          "selector": ".gate__button",
+          "x": 68.828125,
+          "y": 403.375,
+          "width": 252.328125,
+          "height": 44
+        },
+        {
+          "selector": ".gate__note",
+          "x": 16,
+          "y": 733.28125,
+          "width": 358,
+          "height": 38.71875
+        }
+      ]
+    },
+    "shifts": [],
+    "cls": 0
+  },
+  {
+    "viewport": "1440x900",
+    "fallback": {
+      "fontStatus": "loading",
+      "elements": [
+        {
+          "selector": ".gate h1",
+          "x": 400,
+          "y": 298.921875,
+          "width": 640,
+          "height": 72.078125
+        },
+        {
+          "selector": ".gate__subtitle",
+          "x": 400,
+          "y": 379,
+          "width": 640,
+          "height": 33.1875
+        },
+        {
+          "selector": ".gate__button",
+          "x": 582.359375,
+          "y": 444.1875,
+          "width": 275.28125,
+          "height": 44
+        },
+        {
+          "selector": ".gate__note",
+          "x": 56,
+          "y": 807.125,
+          "width": 1328,
+          "height": 20.875
+        }
+      ]
+    },
+    "bundled": {
+      "fontStatus": "loaded",
+      "elements": [
+        {
+          "selector": ".gate h1",
+          "x": 400,
+          "y": 298.921875,
+          "width": 640,
+          "height": 72.078125
+        },
+        {
+          "selector": ".gate__subtitle",
+          "x": 400,
+          "y": 379,
+          "width": 640,
+          "height": 33.1875
+        },
+        {
+          "selector": ".gate__button",
+          "x": 582.6875,
+          "y": 444.1875,
+          "width": 274.609375,
+          "height": 44
+        },
+        {
+          "selector": ".gate__note",
+          "x": 56,
+          "y": 807.125,
+          "width": 1328,
+          "height": 20.875
+        }
+      ]
+    },
+    "shifts": [
+      {
+        "value": 0.000038440929355281206,
+        "time": 190.29999995231628
+      }
+    ],
+    "cls": 0.000038440929355281206
+  }
+]
