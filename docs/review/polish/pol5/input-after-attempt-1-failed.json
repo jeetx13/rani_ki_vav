@@ -1,0 +1,340 @@
+{
+  "forward": {
+    "start": 720,
+    "initial": 0.2,
+    "trace": [
+      {
+        "time": 442.39999997615814,
+        "scroll": 733,
+        "pose": 0.20361
+      },
+      {
+        "time": 467,
+        "scroll": 733,
+        "pose": 0.20361
+      },
+      {
+        "time": 468.60000002384186,
+        "scroll": 744,
+        "pose": 0.20667
+      },
+      {
+        "time": 789.1000000238419,
+        "scroll": 744,
+        "pose": 0.20667
+      },
+      {
+        "time": 790.3999999761581,
+        "scroll": 781,
+        "pose": 0.21694
+      },
+      {
+        "time": 813.1000000238419,
+        "scroll": 781,
+        "pose": 0.21694
+      },
+      {
+        "time": 814.7000000476837,
+        "scroll": 798,
+        "pose": 0.22167
+      },
+      {
+        "time": 1254.3999999761581,
+        "scroll": 798,
+        "pose": 0.22167
+      },
+      {
+        "time": 1256.3999999761581,
+        "scroll": 853,
+        "pose": 0.23694
+      },
+      {
+        "time": 1276.7000000476837,
+        "scroll": 853,
+        "pose": 0.23694
+      },
+      {
+        "time": 1277.8999999761581,
+        "scroll": 858,
+        "pose": 0.23833
+      },
+      {
+        "time": 1490.7000000476837,
+        "scroll": 858,
+        "pose": 0.23833
+      },
+      {
+        "time": 1492.3000000715256,
+        "scroll": 926,
+        "pose": 0.25722
+      },
+      {
+        "time": 1743.3999999761581,
+        "scroll": 926,
+        "pose": 0.25722
+      },
+      {
+        "time": 1744.3999999761581,
+        "scroll": 949,
+        "pose": 0.26361
+      },
+      {
+        "time": 1986.1000000238419,
+        "scroll": 949,
+        "pose": 0.26361
+      },
+      {
+        "time": 1987.2000000476837,
+        "scroll": 956,
+        "pose": 0.26556
+      },
+      {
+        "time": 2255.399999976158,
+        "scroll": 956,
+        "pose": 0.26556
+      },
+      {
+        "time": 2257,
+        "scroll": 1012,
+        "pose": 0.28111
+      },
+      {
+        "time": 2498.5,
+        "scroll": 1012,
+        "pose": 0.28111
+      },
+      {
+        "time": 2499.5,
+        "scroll": 1031,
+        "pose": 0.28639
+      },
+      {
+        "time": 2718.600000023842,
+        "scroll": 1031,
+        "pose": 0.28639
+      },
+      {
+        "time": 2719.5,
+        "scroll": 1037,
+        "pose": 0.28806
+      },
+      {
+        "time": 2881.8000000715256,
+        "scroll": 1037,
+        "pose": 0.28806
+      },
+      {
+        "time": 2882.7000000476837,
+        "scroll": 1039,
+        "pose": 0.28861
+      },
+      {
+        "time": 3059.399999976158,
+        "scroll": 1039,
+        "pose": 0.28861
+      },
+      {
+        "time": 3060.399999976158,
+        "scroll": 1040,
+        "pose": 0.28889
+      },
+      {
+        "time": 3242.600000023842,
+        "scroll": 1040,
+        "pose": 0.28889
+      },
+      {
+        "time": 3243.5,
+        "scroll": 1040,
+        "pose": 0.28889
+      },
+      {
+        "time": 3267.399999976158,
+        "scroll": 1040,
+        "pose": 0.28889
+      }
+    ],
+    "scrollToPoseMs": 0,
+    "poseBeforeScrollEvent": true,
+    "inputToPoseMs": 1.899999976158142,
+    "range": 3600
+  },
+  "reverse": {
+    "start": 1040,
+    "initial": 0.28889,
+    "trace": [
+      {
+        "time": 318.90000009536743,
+        "scroll": 1027,
+        "pose": 0.28528
+      },
+      {
+        "time": 502.8000000715256,
+        "scroll": 1027,
+        "pose": 0.28528
+      },
+      {
+        "time": 504.10000002384186,
+        "scroll": 982,
+        "pose": 0.27278
+      },
+      {
+        "time": 517.9000000953674,
+        "scroll": 982,
+        "pose": 0.27278
+      },
+      {
+        "time": 518.7000000476837,
+        "scroll": 978,
+        "pose": 0.27167
+      },
+      {
+        "time": 678.9000000953674,
+        "scroll": 978,
+        "pose": 0.27167
+      },
+      {
+        "time": 679.8000000715256,
+        "scroll": 913,
+        "pose": 0.25361
+      },
+      {
+        "time": 848.4000000953674,
+        "scroll": 913,
+        "pose": 0.25361
+      },
+      {
+        "time": 849.2000000476837,
+        "scroll": 891,
+        "pose": 0.2475
+      },
+      {
+        "time": 1044.4000000953674,
+        "scroll": 891,
+        "pose": 0.2475
+      },
+      {
+        "time": 1045.4000000953674,
+        "scroll": 884,
+        "pose": 0.24556
+      },
+      {
+        "time": 1285.4000000953674,
+        "scroll": 884,
+        "pose": 0.24556
+      },
+      {
+        "time": 1286.8000000715256,
+        "scroll": 828,
+        "pose": 0.23
+      },
+      {
+        "time": 1521.3000000715256,
+        "scroll": 828,
+        "pose": 0.23
+      },
+      {
+        "time": 1522.5,
+        "scroll": 809,
+        "pose": 0.22472
+      },
+      {
+        "time": 1753,
+        "scroll": 809,
+        "pose": 0.22472
+      },
+      {
+        "time": 1754.1000000238419,
+        "scroll": 803,
+        "pose": 0.22306
+      },
+      {
+        "time": 2008.9000000953674,
+        "scroll": 803,
+        "pose": 0.22306
+      },
+      {
+        "time": 2009.8000000715256,
+        "scroll": 801,
+        "pose": 0.2225
+      },
+      {
+        "time": 2218.5,
+        "scroll": 801,
+        "pose": 0.2225
+      },
+      {
+        "time": 2219.4000000953674,
+        "scroll": 800,
+        "pose": 0.22222
+      },
+      {
+        "time": 2449.2000000476837,
+        "scroll": 800,
+        "pose": 0.22222
+      },
+      {
+        "time": 2450.2000000476837,
+        "scroll": 800,
+        "pose": 0.22222
+      },
+      {
+        "time": 2452.600000023842,
+        "scroll": 800,
+        "pose": 0.22222
+      }
+    ],
+    "scrollToPoseMs": 0,
+    "poseBeforeScrollEvent": true,
+    "inputToPoseMs": 2.200000047683716,
+    "range": 3600
+  },
+  "synthetic": {
+    "line": true,
+    "page": true,
+    "zoom": false,
+    "range": false,
+    "scrollingOverlay": false,
+    "insideDialog": false
+  },
+  "keyboard": [
+    {
+      "key": "PageDown",
+      "before": 0,
+      "after": 525
+    },
+    {
+      "key": "ArrowDown",
+      "before": 525,
+      "after": 565
+    },
+    {
+      "key": "Space",
+      "before": 565,
+      "after": 1090
+    },
+    {
+      "key": "PageUp",
+      "before": 1090,
+      "after": 565
+    },
+    {
+      "key": "ArrowUp",
+      "before": 565,
+      "after": 525
+    },
+    {
+      "key": "End",
+      "before": 525,
+      "after": 3600
+    },
+    {
+      "key": "Home",
+      "before": 3600,
+      "after": 0
+    }
+  ],
+  "touchCancelled": true,
+  "reducedWheelNative": false,
+  "error": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert.ok(report.reducedWheelNative)\n"
+}

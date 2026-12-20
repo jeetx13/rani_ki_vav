@@ -25,7 +25,7 @@ export function useScrollProgress(enabled: boolean) {
       const range = scrollRange()
       const { smooth } = useStore.getState()
       const dt = previousTime ? Math.min(0.1, (time - previousTime) / 1000) : 1 / 60
-      if (wheel.active && Math.abs(window.scrollY - lastWheelScroll) > 1) wheel.cancel()
+      if (wheel.active && (motionPreference.matches || !finePointer.matches || Math.abs(window.scrollY - lastWheelScroll) > 1)) wheel.cancel()
       const wheelPosition = wheel.step(window.scrollY, range, dt)
       if (wheelPosition !== null) {
         window.scrollTo(0, wheelPosition)
@@ -54,7 +54,7 @@ export function useScrollProgress(enabled: boolean) {
     }
 
     function onWheel(event: WheelEvent) {
-      if (event.defaultPrevented || !event.cancelable || event.ctrlKey || event.shiftKey ||
+      if (motionPreference.matches || !finePointer.matches || event.defaultPrevented || !event.cancelable || event.ctrlKey || event.shiftKey ||
           Math.abs(event.deltaX) > Math.abs(event.deltaY) || wheelInOverlay(event)) return
       const range = scrollRange()
       if (!range || useStore.getState().interactionPaused) return

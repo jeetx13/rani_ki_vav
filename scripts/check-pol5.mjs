@@ -4,6 +4,7 @@ import { mkdir, writeFile } from 'node:fs/promises'
 import { chromium } from 'playwright'
 
 const [address = 'http://127.0.0.1:4173/', directory = 'docs/review/polish/pol5', mode = 'after'] = process.argv.slice(2)
+await mkdir(directory, { recursive: true })
 const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] })
 const report = {}
 const url = new URL('?debug=1&skipGate=1&p=.2&quality=lite&perf=1', address).href
@@ -108,9 +109,15 @@ try {
       document.body.append(overlay)
       const scrollingOverlay = fire(50, 0, child)
       overlay.remove()
-      return { line, page, zoom, range, scrollingOverlay }
+      const dialog = document.createElement('dialog')
+      document.body.append(dialog)
+      dialog.showModal()
+      const insideDialog = fire(50, 0, dialog)
+      dialog.close()
+      dialog.remove()
+      return { line, page, zoom, range, scrollingOverlay, insideDialog }
     })
-    assert.deepEqual(report.synthetic, { line: true, page: true, zoom: false, range: false, scrollingOverlay: false })
+    assert.deepEqual(report.synthetic, { line: true, page: true, zoom: false, range: false, scrollingOverlay: false, insideDialog: false })
     await desktop.keyboard.press('Home')
     await desktop.waitForFunction(() => window.scrollY === 0 && window.__rkv.state().smooth < .001)
     for (const key of ['PageDown', 'ArrowDown', 'Space', 'PageUp', 'ArrowUp', 'End', 'Home']) {
@@ -128,24 +135,49 @@ try {
       if (key === 'End') assert.ok(after > before)
       if (key === 'Home') assert.equal(after, 0)
     }
+    report.touchCancelled = await desktop.evaluate(async () => {
+      const target = document.querySelector('main')
+      const event = new WheelEvent('wheel', { deltaY: 200, bubbles: true, cancelable: true })
+      target.dispatchEvent(event)
+      window.dispatchEvent(new Event('touchstart'))
+      const atCancel = window.scrollY
+      await new Promise(resolve => window.setTimeout(resolve, 350))
+      return event.defaultPrevented && window.scrollY === atCancel
+    })
+    assert.ok(report.touchCancelled)
+    await desktop.emulateMedia({ reducedMotion: 'reduce' })
+    report.reducedWheelNative = await desktop.evaluate(() => {
+      const event = new WheelEvent('wheel', { deltaY: 50, bubbles: true, cancelable: true })
+      document.querySelector('main').dispatchEvent(event)
+      return !event.defaultPrevented
+    })
+    assert.ok(report.reducedWheelNative)
   }
   await desktop.close()
   if (mode === 'after') {
     const mobile = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 1 })
     await ready(mobile)
+    await mobile.waitForTimeout(850)
     const bounds = () => mobile.locator('canvas').evaluate(canvas => ({ width: canvas.clientWidth, height: canvas.clientHeight }))
     const initial = await bounds()
+    const first = await mobile.evaluate(() => window.__rkvPerf())
+    await mobile.screenshot({ path: `${directory}/mobile-390x844.png` })
     await mobile.setViewportSize({ width: 390, height: 780 })
     await mobile.waitForTimeout(450)
     const collapsed = await bounds()
+    await mobile.screenshot({ path: `${directory}/mobile-toolbar-390x780.png` })
     await mobile.setViewportSize({ width: 844, height: 390 })
     await mobile.waitForTimeout(450)
     const turned = await bounds()
-    report.mobile = { initial, collapsed, turned, touchAction: await mobile.locator('main').evaluate(node => getComputedStyle(node).touchAction), fine: await mobile.evaluate(() => window.matchMedia('(pointer: fine)').matches) }
+    await mobile.screenshot({ path: `${directory}/mobile-rotated-844x390.png` })
+    const final = await mobile.evaluate(() => window.__rkvPerf())
+    report.mobile = { initial, collapsed, turned, touchAction: await mobile.locator('main').evaluate(node => getComputedStyle(node).touchAction), fine: await mobile.evaluate(() => window.matchMedia('(pointer: fine)').matches), mounts: final.canvasMounts, programs: [first.programCount, final.programCount] }
     assert.deepEqual(collapsed, initial)
     assert.deepEqual(turned, { width: 844, height: 390 })
     assert.equal(report.mobile.touchAction, 'pan-y')
     assert.equal(report.mobile.fine, false)
+    assert.equal(final.canvasMounts, 1)
+    assert.equal(first.programCount, final.programCount)
     await mobile.close()
   }
   await mkdir(directory, { recursive: true })
