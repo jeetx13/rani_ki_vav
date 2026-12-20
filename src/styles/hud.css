@@ -878,7 +878,7 @@
   .info-panel--share { width: 410px; }
 }
 
-@media (max-width: 340px) {
+@media (max-width: 376px) {
   .hud__depth { top: calc(var(--space-28) + var(--safe-top)); }
   .cross-section { top: calc(20 * var(--space-unit) + var(--safe-top)); }
 }
