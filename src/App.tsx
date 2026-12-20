@@ -7,6 +7,7 @@ import { initialQuality } from './lib/quality'
 import { debug, initDebug, skipGate, syncDebugScroll } from './state/debug'
 import { useStore } from './state/store'
 import { motionPreference, useScrollProgress } from './state/useScrollProgress'
+import { useStableViewport } from './state/useStableViewport'
 import Gate from './ui/Gate'
 
 const ListView = lazy(() => import('./ui/ListView'))
@@ -53,11 +54,13 @@ export default function App() {
   const [gateSound, setGateSound] = useState(true)
   const [fallback, setFallback] = useState<keyof typeof statusCopy>()
   const restoreGateFocus = useRef(false)
+  const stage = useRef<HTMLDivElement>(null)
   const inExperience = mode === 'experience'
   const liveGate = mode === 'gate' && ready
   const hudActive = inExperience && canScroll
 
   useScrollProgress(inExperience && canScroll && !readingFade && !interactionPaused)
+  useStableViewport(stage, sceneLoaded || inExperience)
   useEffect(() => {
     if (new URLSearchParams(window.location.search).get('perf') !== '1') return
     let alive = true
@@ -214,7 +217,7 @@ export default function App() {
             ref={(node) => { node?.toggleAttribute('inert', readingFade || mode === 'reading') }}>
             {(sceneLoaded || inExperience) && (
               <div className={`descent__experience${readingFade ? ' descent__experience--leaving' : ''}${(!inExperience && !liveGate) || !ready ? ' descent__experience--hidden' : ''}`}>
-                <div className="descent__stage" aria-hidden="true">
+                <div ref={stage} className="descent__stage" aria-hidden="true">
                   {sceneLoaded && (
                     <Suspense fallback={null}>
                       <Scene debug={debug} onContextLost={onContextLost} onReady={onReady}
