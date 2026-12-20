@@ -1,0 +1,2359 @@
+[
+  {
+    "state": "hud-0",
+    "viewport": "768x1024",
+    "text": [
+      {
+        "text": "RANI KI VAV",
+        "x": 24,
+        "y": 16,
+        "width": 91.671875,
+        "height": 15,
+        "clipped": false,
+        "color": [
+          27,
+          18,
+          12
+        ],
+        "opacity": 1,
+        "size": 11.2655,
+        "weight": 400,
+        "disabled": false,
+        "threshold": 4.5,
+        "ratio": 14.84,
+        "pixels": 39,
+        "pass": true
+      },
+      {
+        "text": "ILLUSTRATIVE DEPTH",
+        "x": 64,
+        "y": 84,
+        "width": 150,
+        "height": 15,
+        "clipped": false,
+        "color": [
+          27,
+          18,
+          12
+        ],
+        "opacity": 1,
+        "size": 11.2655,
+        "weight": 400,
+        "disabled": false,
+        "threshold": 4.5,
+        "ratio": 15.044,
+        "pixels": 108,
+        "pass": true
+      },
+      {
+        "text": "0",
+        "x": 64,
+        "y": 105.765625,
+        "width": 14.734375,
+        "height": 33,
+        "clipped": false,
+        "color": [
+          58,
+          42,
+          30
+        ],
+        "opacity": 1,
+        "size": 24.9613,
+        "weight": 400,
+        "disabled": false,
+        "threshold": 3,
+        "ratio": 11.195,
+        "pixels": 55,
+        "pass": true
+      },
+      {
+        "text": "M",
+        "x": 93.46875,
+        "y": 119.765625,
+        "width": 6.515625,
+        "height": 15,
+        "clipped": false,
+        "color": [
+          58,
+          42,
+          30
+        ],
+        "opacity": 1,
+        "size": 11.2655,
+        "weight": 400,
+        "disabled": false,
+        "threshold": 4.5,
+        "ratio": 11.218,
+        "pixels": 3,
+        "pass": true
+      },
+      {
+        "text": "0",
+        "x": 41,
+        "y": 80.1171875,
+        "width": 6.765625,
+        "height": 15,
+        "clipped": false,
+        "color": [
+          27,
+          18,
+          12
+        ],
+        "opacity": 1,
+        "size": 11.2655,
+        "weight": 400,
+        "disabled": false,
+        "threshold": 4.5,
+        "ratio": 15.044,
+        "pixels": 5,
+        "pass": true
+      },
+      {
+        "text": "5",
+        "x": 41,
+        "y": 217.4453125,
+        "width": 6.765625,
+        "height": 15,
+        "clipped": false,
+        "color": [
+          27,
+          18,
+          12
+        ],
+        "opacity": 1,
+        "size": 11.2655,
+        "weight": 400,
+        "disabled": false,
+        "threshold": 4.5,
+        "ratio": 15.075,
+        "pixels": 8,
+        "pass": true
+      },
+      {
+        "text": "10",
+        "x": 41,
+        "y": 354.7734375,
+        "width": 13.515625,
+        "height": 15,
+        "clipped": false,
+        "color": [
+          27,
+          18,
+          12
+        ],
+        "opacity": 1,
+        "size": 11.2655,
+        "weight": 400,
+        "disabled": false,
+        "threshold": 4.5,
+        "ratio": 14.467,
+        "pixels": 10,
+        "pass": true
+      },
+      {
+        "text": "15",
+        "x": 41,
+        "y": 492.1171875,
+        "width": 13.515625,
+        "height": 15,
+        "clipped": false,
+        "color": [
+          27,
+          18,
+          12
+        ],
+        "opacity": 1,
+        "size": 11.2655,
+        "weight": 400,
+        "disabled": false,
+        "threshold": 4.5,
+        "ratio": 13.917,
+        "pixels": 13,
+        "pass": true
+      },
+      {
+        "text": "20",
+        "x": 41,
+        "y": 629.4453125,
+        "width": 13.515625,
+        "height": 15,
+        "clipped": false,
+        "color": [
+          27,
+          18,
+          12
+        ],
+        "opacity": 1,
+        "size": 11.2655,
+        "weight": 400,
+        "disabled": false,
+        "threshold": 4.5,
+        "ratio": 14.467,
+        "pixels": 11,
+        "pass": true
+      },
+      {
+        "text": "25",
+        "x": 41,
+        "y": 766.7734375,
+        "width": 13.515625,
+        "height": 15,
+        "clipped": false,
+        "color": [
+          27,
+          18,
+          12
+        ],
+        "opacity": 1,
+        "size": 11.2655,
+        "weight": 400,
+        "disabled": false,
+        "threshold": 4.5,
+        "ratio": 14.293,
+        "pixels": 14,
+        "pass": true
+      },
+      {
+        "text": "30",
+        "x": 41,
+        "y": 904.1171875,
+        "width": 13.515625,
+        "height": 15,
+        "clipped": false,
+        "color": [
+          27,
+          18,
+          12
+        ],
+        "opacity": 1,
+        "size": 11.2655,
+        "weight": 400,
+        "disabled": false,
+        "threshold": 4.5,
+        "ratio": 14.263,
+        "pixels": 10,
+        "pass": true
+      },
+      {
+        "text": "SHAFT 30 M",
+        "x": 64,
+        "y": 904.1171875,
+        "width": 83.34375,
+        "height": 15,
+        "clipped": false,
+        "color": [
+          27,
+          18,
+          12
+        ],
+        "opacity": 1,
+        "size": 11.2655,
+        "weight": 400,
+        "disabled": false,
+        "threshold": 4.5,
+        "ratio": 14.199,
+        "pixels": 44,
+        "pass": true
+      },
+      {
+        "text": "CHASE THE LIGHT (ILLUSTRATIVE)",
+        "x": 259,
+        "y": 892.234375,
+        "width": 250,
+        "height": 15,
+        "clipped": false,
+        "color": [
+          27,
+          18,
+          12
+        ],
+        "opacity": 1,
+        "size": 11.2655,
+        "weight": 400,
+        "disabled": false,
+        "threshold": 4.5,
+        "ratio": 14.293,
+        "pixels": 156,
+        "pass": true
+      }
+    ],
+    "glass": [],
+    "overflow": 0,
+    "cls": 0,
+    "targets": [
+      {
+        "label": "Auto",
+        "width": 44,
+        "height": 44
+      },
+      {
+        "label": "Sound",
+        "width": 44,
+        "height": 44
+      },
+      {
+        "label": "Reading mode",
+        "width": 44,
+        "height": 44
+      },
+      {
+        "label": "",
+        "width": 295.390625,
+        "height": 44
+      },
+      {
+        "label": "Cross-section",
+        "width": 44,
+        "height": 44
+      },
+      {
+        "label": "Photo mode",
+        "width": 44,
+        "height": 44
+      },
+      {
+        "label": "Film mode",
+        "width": 44,
+        "height": 44
+      }
+    ],
+    "axe": null
+  },
+  {
+    "state": "hud-0.2",
+    "viewport": "768x1024",
+    "text": [
+      {
+        "text": "RANI KI VAV",
+        "x": 24,
+        "y": 16,
+        "width": 91.671875,
+        "height": 15,
+        "clipped": false,
+        "color": [
+          246,
+          235,
+          221
+        ],
+        "opacity": 1,
+        "size": 11.2655,
+        "weight": 400,
+        "disabled": false,
+        "threshold": 4.5,
+        "ratio": 14.179,
+        "pixels": 119,
+        "pass": true
+      },
+      {
+        "text": "ILLUSTRATIVE DEPTH",
+        "x": 64,
+        "y": 84,
+        "width": 150,
+        "height": 15,
+        "clipped": false,
+        "color": [
+          243,
+          227,
+          195
+        ],
+        "opacity": 1,
+        "size": 11.2655,
+        "weight": 400,
+        "disabled": false,
+        "threshold": 4.5,
+        "ratio": 12.542,
+        "pixels": 244,
+        "pass": true
+      },
+      {
+        "text": "3",
+        "x": 64,
+        "y": 105.765625,
+        "width": 14.734375,
+        "height": 33,
+        "clipped": false,
+        "color": [
+          245,
+          213,
+          138
+        ],
+        "opacity": 1,
+        "size": 24.9613,
+        "weight": 400,
+        "disabled": false,
+        "threshold": 3,
+        "ratio": 11.173,
+        "pixels": 61,
+        "pass": true
+      },
+      {
+        "text": "M",
+        "x": 93.46875,
+        "y": 119.765625,
+        "width": 6.515625,
+        "height": 15,
+        "clipped": false,
+        "color": [
+          245,
+          213,
+          138
+        ],
+        "opacity": 1,
+        "size": 11.2655,
+        "weight": 400,
+        "disabled": false,
+        "threshold": 4.5,
+        "ratio": 11.343,
+        "pixels": 8,
+        "pass": true
+      },
+      {
+        "text": "0",
+        "x": 41,
+        "y": 80.1171875,
+        "width": 6.765625,
+        "height": 15,
+        "clipped": false,
+        "color": [
+          245,
+          213,
+          138
+        ],
+        "opacity": 1,
+        "size": 11.2655,
+        "weight": 400,
+        "disabled": false,
+        "threshold": 4.5,
+        "ratio": 11.827,
+        "pixels": 11,
+        "pass": true
+      },
+      {
+        "text": "5",
+        "x": 41,
+        "y": 217.4453125,
+        "width": 6.765625,
+        "height": 15,
+        "clipped": false,
+        "color": [
+          217,
+          185,
+          138
+        ],
+        "opacity": 1,
+        "size": 11.2655,
+        "weight": 400,
+        "disabled": false,
+        "threshold": 4.5,
+        "ratio": 7.509,
+        "pixels": 11,
+        "pass": true
+      },
+      {
+        "text": "10",
+        "x": 41,
+        "y": 354.7734375,
+        "width": 13.515625,
+        "height": 15,
+        "clipped": false,
+        "color": [
+          217,
+          185,
+          138
+        ],
+        "opacity": 1,
+        "size": 11.2655,
+        "weight": 400,
+        "disabled": false,
+        "threshold": 4.5,
+        "ratio": 8.315,
+        "pixels": 15,
+        "pass": true
+      },
+      {
+        "text": "15",
+        "x": 41,
+        "y": 492.1171875,
+        "width": 13.515625,
+        "height": 15,
+        "clipped": false,
+        "color": [
+          217,
+          185,
+          138
+        ],
+        "opacity": 1,
+        "size": 11.2655,
+        "weight": 400,
+        "disabled": false,
+        "threshold": 4.5,
+        "ratio": 8.185,
+        "pixels": 20,
+        "pass": true
+      },
+      {
+        "text": "20",
+        "x": 41,
+        "y": 629.4453125,
+        "width": 13.515625,
+        "height": 15,
+        "clipped": false,
+        "color": [
+          217,
+          185,
+          138
+        ],
+        "opacity": 1,
+        "size": 11.2655,
+        "weight": 400,
+        "disabled": false,
+        "threshold": 4.5,
+        "ratio": 9.565,
+        "pixels": 16,
+        "pass": true
+      },
+      {
+        "text": "25",
+        "x": 41,
+        "y": 766.7734375,
+        "width": 13.515625,
+        "height": 15,
+        "clipped": false,
+        "color": [
+          217,
+          185,
+          138
+        ],
+        "opacity": 1,
+        "size": 11.2655,
+        "weight": 400,
+        "disabled": false,
+        "threshold": 4.5,
+        "ratio": 9.656,
+        "pixels": 4,
+        "pass": true
+      },
+      {
+        "text": "30",
+        "x": 41,
+        "y": 904.1171875,
+        "width": 13.515625,
+        "height": 15,
+        "clipped": false,
+        "color": [
+          217,
+          185,
+          138
+        ],
+        "opacity": 1,
+        "size": 11.2655,
+        "weight": 400,
+        "disabled": false,
+        "threshold": 4.5,
+        "ratio": 8.738,
+        "pixels": 15,
+        "pass": true
+      },
+      {
+        "text": "SHAFT 30 M",
+        "x": 64,
+        "y": 904.1171875,
+        "width": 83.34375,
+        "height": 15,
+        "clipped": false,
+        "color": [
+          217,
+          185,
+          138
+        ],
+        "opacity": 1,
+        "size": 11.2655,
+        "weight": 400,
+        "disabled": false,
+        "threshold": 4.5,
+        "ratio": 8.663,
+        "pixels": 68,
+        "pass": true
+      },
+      {
+        "text": "Seven",
+        "x": 68,
+        "y": 734.53125,
+        "width": 81.078125,
+        "height": 45,
+        "clipped": false,
+        "color": [
+          246,
+          235,
+          221
+        ],
+        "opacity": 1,
+        "size": 37.2458,
+        "weight": 500,
+        "disabled": false,
+        "threshold": 3,
+        "ratio": 9.647,
+        "pixels": 308,
+        "pass": true
+      },
+      {
+        "text": "levels",
+        "x": 157.0625,
+        "y": 734.53125,
+        "width": 74.40625,
+        "height": 45,
+        "clipped": false,
+        "color": [
+          246,
+          235,
+          221
+        ],
+        "opacity": 1,
+        "size": 37.2458,
+        "weight": 500,
+        "disabled": false,
+        "threshold": 3,
+        "ratio": 9.69,
+        "pixels": 309,
+        "pass": true
+      },
+      {
+        "text": "of",
+        "x": 239.453125,
+        "y": 734.53125,
+        "width": 27.828125,
+        "height": 45,
+        "clipped": false,
+        "color": [
+          246,
+          235,
+          221
+        ],
+        "opacity": 1,
+        "size": 37.2458,
+        "weight": 500,
+        "disabled": false,
+        "threshold": 3,
+        "ratio": 9.795,
+        "pixels": 138,
+        "pass": true
+      },
+      {
+        "text": "stairs.",
+        "x": 275.265625,
+        "y": 734.53125,
+        "width": 79.4375,
+        "height": 45,
+        "clipped": false,
+        "color": [
+          246,
+          235,
+          221
+        ],
+        "opacity": 1,
+        "size": 37.2458,
+        "weight": 500,
+        "disabled": false,
+        "threshold": 3,
+        "ratio": 8.036,
+        "pixels": 304,
+        "pass": true
+      },
+      {
+        "text": "CHASE THE LIGHT (ILLUSTRATIVE)",
+        "x": 259,
+        "y": 892.234375,
+        "width": 250,
+        "height": 15,
+        "clipped": false,
+        "color": [
+          246,
+          235,
+          221
+        ],
+        "opacity": 1,
+        "size": 11.2655,
+        "weight": 400,
+        "disabled": false,
+        "threshold": 4.5,
+        "ratio": 13.409,
+        "pixels": 377,
+        "pass": true
+      }
+    ],
+    "glass": [],
+    "overflow": 0,
+    "cls": 0,
+    "targets": [
+      {
+        "label": "Auto",
+        "width": 44,
+        "height": 44
+      },
+      {
+        "label": "Sound",
+        "width": 44,
+        "height": 44
+      },
+      {
+        "label": "Reading mode",
+        "width": 44,
+        "height": 44
+      },
+      {
+        "label": "",
+        "width": 295.390625,
+        "height": 44
+      },
+      {
+        "label": "Cross-section",
+        "width": 44,
+        "height": 44
+      },
+      {
+        "label": "Photo mode",
+        "width": 44,
+        "height": 44
+      },
+      {
+        "label": "Film mode",
+        "width": 44,
+        "height": 44
+      }
+    ],
+    "axe": null
+  },
+  {
+    "state": "hud-0.45",
+    "viewport": "768x1024",
+    "text": [
+      {
+        "text": "RANI KI VAV",
+        "x": 24,
+        "y": 16,
+        "width": 91.671875,
+        "height": 15,
+        "clipped": false,
+        "color": [
+          246,
+          235,
+          221
+        ],
+        "opacity": 1,
+        "size": 11.2655,
+        "weight": 400,
+        "disabled": false,
+        "threshold": 4.5,
+        "ratio": 15.713,
+        "pixels": 119,
+        "pass": true
+      },
+      {
+        "text": "ILLUSTRATIVE DEPTH",
+        "x": 64,
+        "y": 84,
+        "width": 150,
+        "height": 15,
+        "clipped": false,
+        "color": [
+          243,
+          227,
+          195
+        ],
+        "opacity": 1,
+        "size": 11.2655,
+        "weight": 400,
+        "disabled": false,
+        "threshold": 4.5,
+        "ratio": 14.726,
+        "pixels": 244,
+        "pass": true
+      },
+      {
+        "text": "12",
+        "x": 64,
+        "y": 105.765625,
+        "width": 29.453125,
+        "height": 33,
+        "clipped": false,
+        "color": [
+          245,
+          213,
+          138
+        ],
+        "opacity": 1,
+        "size": 24.9613,
+        "weight": 400,
+        "disabled": false,
+        "threshold": 3,
+        "ratio": 13.111,
+        "pixels": 128,
+        "pass": true
+      },
+      {
+        "text": "M",
+        "x": 108.1875,
+        "y": 119.765625,
+        "width": 6.515625,
+        "height": 15,
+        "clipped": false,
+        "color": [
+          245,
+          213,
+          138
+        ],
+        "opacity": 1,
+        "size": 11.2655,
+        "weight": 400,
+        "disabled": false,
+        "threshold": 4.5,
+        "ratio": 13.182,
+        "pixels": 14,
+        "pass": true
+      },
+      {
+        "text": "0",
+        "x": 41,
+        "y": 80.1171875,
+        "width": 6.765625,
+        "height": 15,
+        "clipped": false,
+        "color": [
+          245,
+          213,
+          138
+        ],
+        "opacity": 1,
+        "size": 11.2655,
+        "weight": 400,
+        "disabled": false,
+        "threshold": 4.5,
+        "ratio": 13.081,
+        "pixels": 11,
+        "pass": true
+      },
+      {
+        "text": "5",
+        "x": 41,
+        "y": 217.4453125,
+        "width": 6.765625,
+        "height": 15,
+        "clipped": false,
+        "color": [
+          245,
+          213,
+          138
+        ],
+        "opacity": 1,
+        "size": 11.2655,
+        "weight": 400,
+        "disabled": false,
+        "threshold": 4.5,
+        "ratio": 11.111,
+        "pixels": 11,
+        "pass": true
+      },
+      {
+        "text": "10",
+        "x": 41,
+        "y": 354.7734375,
+        "width": 13.515625,
+        "height": 15,
+        "clipped": false,
+        "color": [
+          245,
+          213,
+          138
+        ],
+        "opacity": 1,
+        "size": 11.2655,
+        "weight": 400,
+        "disabled": false,
+        "threshold": 4.5,
+        "ratio": 13.216,
+        "pixels": 18,
+        "pass": true
+      },
+      {
+        "text": "15",
+        "x": 41,
+        "y": 492.1171875,
+        "width": 13.515625,
+        "height": 15,
+        "clipped": false,
+        "color": [
+          217,
+          185,
+          138
+        ],
+        "opacity": 1,
+        "size": 11.2655,
+        "weight": 400,
+        "disabled": false,
+        "threshold": 4.5,
+        "ratio": 9.938,
+        "pixels": 20,
+        "pass": true
+      },
+      {
+        "text": "20",
+        "x": 41,
+        "y": 629.4453125,
+        "width": 13.515625,
+        "height": 15,
+        "clipped": false,
+        "color": [
+          217,
+          185,
+          138
+        ],
+        "opacity": 1,
+        "size": 11.2655,
+        "weight": 400,
+        "disabled": false,
+        "threshold": 4.5,
+        "ratio": 9.994,
+        "pixels": 16,
+        "pass": true
+      },
+      {
+        "text": "25",
+        "x": 41,
+        "y": 766.7734375,
+        "width": 13.515625,
+        "height": 15,
+        "clipped": false,
+        "color": [
+          217,
+          185,
+          138
+        ],
+        "opacity": 1,
+        "size": 11.2655,
+        "weight": 400,
+        "disabled": false,
+        "threshold": 4.5,
+        "ratio": 9.971,
+        "pixels": 4,
+        "pass": true
+      },
+      {
+        "text": "30",
+        "x": 41,
+        "y": 904.1171875,
+        "width": 13.515625,
+        "height": 15,
+        "clipped": false,
+        "color": [
+          217,
+          185,
+          138
+        ],
+        "opacity": 1,
+        "size": 11.2655,
+        "weight": 400,
+        "disabled": false,
+        "threshold": 4.5,
+        "ratio": 9.409,
+        "pixels": 15,
+        "pass": true
+      },
+      {
+        "text": "SHAFT 30 M",
+        "x": 64,
+        "y": 904.1171875,
+        "width": 83.34375,
+        "height": 15,
+        "clipped": false,
+        "color": [
+          217,
+          185,
+          138
+        ],
+        "opacity": 1,
+        "size": 11.2655,
+        "weight": 400,
+        "disabled": false,
+        "threshold": 4.5,
+        "ratio": 9.116,
+        "pixels": 68,
+        "pass": true
+      },
+      {
+        "text": "Every",
+        "x": 68,
+        "y": 710.765625,
+        "width": 77.84375,
+        "height": 45,
+        "clipped": false,
+        "color": [
+          246,
+          235,
+          221
+        ],
+        "opacity": 1,
+        "size": 37.2458,
+        "weight": 500,
+        "disabled": false,
+        "threshold": 3,
+        "ratio": 15.408,
+        "pixels": 279,
+        "pass": true
+      },
+      {
+        "text": "wall",
+        "x": 153.828125,
+        "y": 710.765625,
+        "width": 56.796875,
+        "height": 45,
+        "clipped": false,
+        "color": [
+          246,
+          235,
+          221
+        ],
+        "opacity": 1,
+        "size": 37.2458,
+        "weight": 500,
+        "disabled": false,
+        "threshold": 3,
+        "ratio": 15.592,
+        "pixels": 253,
+        "pass": true
+      },
+      {
+        "text": "is",
+        "x": 218.609375,
+        "y": 710.765625,
+        "width": 21.15625,
+        "height": 45,
+        "clipped": false,
+        "color": [
+          246,
+          235,
+          221
+        ],
+        "opacity": 1,
+        "size": 37.2458,
+        "weight": 500,
+        "disabled": false,
+        "threshold": 3,
+        "ratio": 15.738,
+        "pixels": 90,
+        "pass": true
+      },
+      {
+        "text": "a",
+        "x": 247.75,
+        "y": 710.765625,
+        "width": 14.90625,
+        "height": 45,
+        "clipped": false,
+        "color": [
+          246,
+          235,
+          221
+        ],
+        "opacity": 1,
+        "size": 37.2458,
+        "weight": 500,
+        "disabled": false,
+        "threshold": 3,
+        "ratio": 15.965,
+        "pixels": 59,
+        "pass": true
+      },
+      {
+        "text": "story.",
+        "x": 270.640625,
+        "y": 710.765625,
+        "width": 74.1875,
+        "height": 45,
+        "clipped": false,
+        "color": [
+          246,
+          235,
+          221
+        ],
+        "opacity": 1,
+        "size": 37.2458,
+        "weight": 500,
+        "disabled": false,
+        "threshold": 3,
+        "ratio": 12.519,
+        "pixels": 273,
+        "pass": true
+      },
+      {
+        "text": "Tap the glowing niches.",
+        "x": 68,
+        "y": 762.484375,
+        "width": 191.671875,
+        "height": 15,
+        "clipped": false,
+        "color": [
+          245,
+          213,
+          138
+        ],
+        "opacity": 1,
+        "size": 11.2655,
+        "weight": 400,
+        "disabled": false,
+        "threshold": 4.5,
+        "ratio": 12.971,
+        "pixels": 197,
+        "pass": true
+      },
+      {
+        "text": "CHASE THE LIGHT (ILLUSTRATIVE)",
+        "x": 259,
+        "y": 892.234375,
+        "width": 250,
+        "height": 15,
+        "clipped": false,
+        "color": [
+          246,
+          235,
+          221
+        ],
+        "opacity": 1,
+        "size": 11.2655,
+        "weight": 400,
+        "disabled": false,
+        "threshold": 4.5,
+        "ratio": 14.491,
+        "pixels": 377,
+        "pass": true
+      }
+    ],
+    "glass": [],
+    "overflow": 0,
+    "cls": 0.000931169546674937,
+    "targets": [
+      {
+        "label": "Auto",
+        "width": 44,
+        "height": 44
+      },
+      {
+        "label": "Sound",
+        "width": 44,
+        "height": 44
+      },
+      {
+        "label": "Reading mode",
+        "width": 44,
+        "height": 44
+      },
+      {
+        "label": "",
+        "width": 295.390625,
+        "height": 44
+      },
+      {
+        "label": "Cross-section",
+        "width": 44,
+        "height": 44
+      },
+      {
+        "label": "Photo mode",
+        "width": 44,
+        "height": 44
+      },
+      {
+        "label": "Film mode",
+        "width": 44,
+        "height": 44
+      }
+    ],
+    "axe": null
+  },
+  {
+    "state": "hud-0.7",
+    "viewport": "768x1024",
+    "text": [
+      {
+        "text": "RANI KI VAV",
+        "x": 24,
+        "y": 16,
+        "width": 91.671875,
+        "height": 15,
+        "clipped": false,
+        "color": [
+          246,
+          235,
+          221
+        ],
+        "opacity": 1,
+        "size": 11.2655,
+        "weight": 400,
+        "disabled": false,
+        "threshold": 4.5,
+        "ratio": 15.713,
+        "pixels": 119,
+        "pass": true
+      },
+      {
+        "text": "ILLUSTRATIVE DEPTH",
+        "x": 64,
+        "y": 84,
+        "width": 150,
+        "height": 15,
+        "clipped": false,
+        "color": [
+          243,
+          227,
+          195
+        ],
+        "opacity": 1,
+        "size": 11.2655,
+        "weight": 400,
+        "disabled": false,
+        "threshold": 4.5,
+        "ratio": 14.479,
+        "pixels": 242,
+        "pass": true
+      },
+      {
+        "text": "19",
+        "x": 64,
+        "y": 105.765625,
+        "width": 29.453125,
+        "height": 33,
+        "clipped": false,
+        "color": [
+          245,
+          213,
+          138
+        ],
+        "opacity": 1,
+        "size": 24.9613,
+        "weight": 400,
+        "disabled": false,
+        "threshold": 3,
+        "ratio": 13.105,
+        "pixels": 128,
+        "pass": true
+      },
+      {
+        "text": "M",
+        "x": 108.1875,
+        "y": 119.765625,
+        "width": 6.515625,
+        "height": 15,
+        "clipped": false,
+        "color": [
+          245,
+          213,
+          138
+        ],
+        "opacity": 1,
+        "size": 11.2655,
+        "weight": 400,
+        "disabled": false,
+        "threshold": 4.5,
+        "ratio": 13.111,
+        "pixels": 14,
+        "pass": true
+      },
+      {
+        "text": "0",
+        "x": 41,
+        "y": 80.1171875,
+        "width": 6.765625,
+        "height": 15,
+        "clipped": false,
+        "color": [
+          245,
+          213,
+          138
+        ],
+        "opacity": 1,
+        "size": 11.2655,
+        "weight": 400,
+        "disabled": false,
+        "threshold": 4.5,
+        "ratio": 13.105,
+        "pixels": 11,
+        "pass": true
+      },
+      {
+        "text": "5",
+        "x": 41,
+        "y": 217.4453125,
+        "width": 6.765625,
+        "height": 15,
+        "clipped": false,
+        "color": [
+          245,
+          213,
+          138
+        ],
+        "opacity": 1,
+        "size": 11.2655,
+        "weight": 400,
+        "disabled": false,
+        "threshold": 4.5,
+        "ratio": 13.128,
+        "pixels": 11,
+        "pass": true
+      },
+      {
+        "text": "10",
+        "x": 41,
+        "y": 354.7734375,
+        "width": 13.515625,
+        "height": 15,
+        "clipped": false,
+        "color": [
+          245,
+          213,
+          138
+        ],
+        "opacity": 1,
+        "size": 11.2655,
+        "weight": 400,
+        "disabled": false,
+        "threshold": 4.5,
+        "ratio": 12.751,
+        "pixels": 18,
+        "pass": true
+      },
+      {
+        "text": "15",
+        "x": 41,
+        "y": 492.1171875,
+        "width": 13.515625,
+        "height": 15,
+        "clipped": false,
+        "color": [
+          245,
+          213,
+          138
+        ],
+        "opacity": 1,
+        "size": 11.2655,
+        "weight": 400,
+        "disabled": false,
+        "threshold": 4.5,
+        "ratio": 12.979,
+        "pixels": 21,
+        "pass": true
+      },
+      {
+        "text": "20",
+        "x": 41,
+        "y": 629.4453125,
+        "width": 13.515625,
+        "height": 15,
+        "clipped": false,
+        "color": [
+          217,
+          185,
+          138
+        ],
+        "opacity": 1,
+        "size": 11.2655,
+        "weight": 400,
+        "disabled": false,
+        "threshold": 4.5,
+        "ratio": 9.768,
+        "pixels": 14,
+        "pass": true
+      },
+      {
+        "text": "25",
+        "x": 41,
+        "y": 766.7734375,
+        "width": 13.515625,
+        "height": 15,
+        "clipped": false,
+        "color": [
+          217,
+          185,
+          138
+        ],
+        "opacity": 1,
+        "size": 11.2655,
+        "weight": 400,
+        "disabled": false,
+        "threshold": 4.5,
+        "ratio": 9.72,
+        "pixels": 6,
+        "pass": true
+      },
+      {
+        "text": "30",
+        "x": 41,
+        "y": 904.1171875,
+        "width": 13.515625,
+        "height": 15,
+        "clipped": false,
+        "color": [
+          217,
+          185,
+          138
+        ],
+        "opacity": 1,
+        "size": 11.2655,
+        "weight": 400,
+        "disabled": false,
+        "threshold": 4.5,
+        "ratio": 9.803,
+        "pixels": 15,
+        "pass": true
+      },
+      {
+        "text": "SHAFT 30 M",
+        "x": 64,
+        "y": 904.1171875,
+        "width": 83.34375,
+        "height": 15,
+        "clipped": false,
+        "color": [
+          217,
+          185,
+          138
+        ],
+        "opacity": 1,
+        "size": 11.2655,
+        "weight": 400,
+        "disabled": false,
+        "threshold": 4.5,
+        "ratio": 9.72,
+        "pixels": 68,
+        "pass": true
+      },
+      {
+        "text": "The",
+        "x": 68,
+        "y": 651.09375,
+        "width": 55.5,
+        "height": 45,
+        "clipped": false,
+        "color": [
+          246,
+          235,
+          221
+        ],
+        "opacity": 1,
+        "size": 37.2458,
+        "weight": 500,
+        "disabled": false,
+        "threshold": 3,
+        "ratio": 13.181,
+        "pixels": 251,
+        "pass": true
+      },
+      {
+        "text": "corridor",
+        "x": 131.484375,
+        "y": 651.09375,
+        "width": 115.53125,
+        "height": 45,
+        "clipped": false,
+        "color": [
+          246,
+          235,
+          221
+        ],
+        "opacity": 1,
+        "size": 37.2458,
+        "weight": 500,
+        "disabled": false,
+        "threshold": 3,
+        "ratio": 7.304,
+        "pixels": 493,
+        "pass": true
+      },
+      {
+        "text": "ends",
+        "x": 255,
+        "y": 651.09375,
+        "width": 63.359375,
+        "height": 45,
+        "clipped": false,
+        "color": [
+          246,
+          235,
+          221
+        ],
+        "opacity": 1,
+        "size": 37.2458,
+        "weight": 500,
+        "disabled": false,
+        "threshold": 3,
+        "ratio": 4.709,
+        "pixels": 290,
+        "pass": true
+      },
+      {
+        "text": "at",
+        "x": 326.34375,
+        "y": 651.09375,
+        "width": 26.75,
+        "height": 45,
+        "clipped": false,
+        "color": [
+          246,
+          235,
+          221
+        ],
+        "opacity": 1,
+        "size": 37.2458,
+        "weight": 500,
+        "disabled": false,
+        "threshold": 3,
+        "ratio": 4.924,
+        "pixels": 108,
+        "pass": true
+      },
+      {
+        "text": "a",
+        "x": 68,
+        "y": 692.8125,
+        "width": 14.90625,
+        "height": 45,
+        "clipped": false,
+        "color": [
+          246,
+          235,
+          221
+        ],
+        "opacity": 1,
+        "size": 37.2458,
+        "weight": 500,
+        "disabled": false,
+        "threshold": 3,
+        "ratio": 14.176,
+        "pixels": 60,
+        "pass": true
+      },
+      {
+        "text": "tank,",
+        "x": 90.890625,
+        "y": 692.8125,
+        "width": 70.421875,
+        "height": 45,
+        "clipped": false,
+        "color": [
+          246,
+          235,
+          221
+        ],
+        "opacity": 1,
+        "size": 37.2458,
+        "weight": 500,
+        "disabled": false,
+        "threshold": 3,
+        "ratio": 12.974,
+        "pixels": 297,
+        "pass": true
+      },
+      {
+        "text": "twenty-three",
+        "x": 169.296875,
+        "y": 692.8125,
+        "width": 179.125,
+        "height": 45,
+        "clipped": false,
+        "color": [
+          246,
+          235,
+          221
+        ],
+        "opacity": 1,
+        "size": 37.2458,
+        "weight": 500,
+        "disabled": false,
+        "threshold": 3,
+        "ratio": 6.982,
+        "pixels": 691,
+        "pass": true
+      },
+      {
+        "text": "metres",
+        "x": 68,
+        "y": 734.53125,
+        "width": 93.21875,
+        "height": 45,
+        "clipped": false,
+        "color": [
+          246,
+          235,
+          221
+        ],
+        "opacity": 1,
+        "size": 37.2458,
+        "weight": 500,
+        "disabled": false,
+        "threshold": 3,
+        "ratio": 11.804,
+        "pixels": 362,
+        "pass": true
+      },
+      {
+        "text": "down.",
+        "x": 169.203125,
+        "y": 734.53125,
+        "width": 85.25,
+        "height": 45,
+        "clipped": false,
+        "color": [
+          246,
+          235,
+          221
+        ],
+        "opacity": 1,
+        "size": 37.2458,
+        "weight": 500,
+        "disabled": false,
+        "threshold": 3,
+        "ratio": 8.922,
+        "pixels": 342,
+        "pass": true
+      },
+      {
+        "text": "CHASE THE LIGHT (ILLUSTRATIVE)",
+        "x": 259,
+        "y": 892.234375,
+        "width": 250,
+        "height": 15,
+        "clipped": false,
+        "color": [
+          246,
+          235,
+          221
+        ],
+        "opacity": 1,
+        "size": 11.2655,
+        "weight": 400,
+        "disabled": false,
+        "threshold": 4.5,
+        "ratio": 15.268,
+        "pixels": 377,
+        "pass": true
+      }
+    ],
+    "glass": [],
+    "overflow": 0,
+    "cls": 0.003621556970756501,
+    "targets": [
+      {
+        "label": "Auto",
+        "width": 44,
+        "height": 44
+      },
+      {
+        "label": "Sound",
+        "width": 44,
+        "height": 44
+      },
+      {
+        "label": "Reading mode",
+        "width": 44,
+        "height": 44
+      },
+      {
+        "label": "",
+        "width": 295.390625,
+        "height": 44
+      },
+      {
+        "label": "Cross-section",
+        "width": 44,
+        "height": 44
+      },
+      {
+        "label": "Photo mode",
+        "width": 44,
+        "height": 44
+      },
+      {
+        "label": "Film mode",
+        "width": 44,
+        "height": 44
+      }
+    ],
+    "axe": null
+  },
+  {
+    "state": "hud-0.9",
+    "viewport": "768x1024",
+    "text": [
+      {
+        "text": "RANI KI VAV",
+        "x": 24,
+        "y": 16,
+        "width": 91.671875,
+        "height": 15,
+        "clipped": false,
+        "color": [
+          246,
+          235,
+          221
+        ],
+        "opacity": 1,
+        "size": 11.2655,
+        "weight": 400,
+        "disabled": false,
+        "threshold": 4.5,
+        "ratio": 15.676,
+        "pixels": 119,
+        "pass": true
+      },
+      {
+        "text": "ILLUSTRATIVE DEPTH",
+        "x": 64,
+        "y": 84,
+        "width": 150,
+        "height": 15,
+        "clipped": false,
+        "color": [
+          243,
+          227,
+          195
+        ],
+        "opacity": 1,
+        "size": 11.2655,
+        "weight": 400,
+        "disabled": false,
+        "threshold": 4.5,
+        "ratio": 14.57,
+        "pixels": 244,
+        "pass": true
+      },
+      {
+        "text": "24",
+        "x": 64,
+        "y": 105.765625,
+        "width": 29.453125,
+        "height": 33,
+        "clipped": false,
+        "color": [
+          245,
+          213,
+          138
+        ],
+        "opacity": 1,
+        "size": 24.9613,
+        "weight": 400,
+        "disabled": false,
+        "threshold": 3,
+        "ratio": 12.971,
+        "pixels": 121,
+        "pass": true
+      },
+      {
+        "text": "M",
+        "x": 108.1875,
+        "y": 119.765625,
+        "width": 6.515625,
+        "height": 15,
+        "clipped": false,
+        "color": [
+          245,
+          213,
+          138
+        ],
+        "opacity": 1,
+        "size": 11.2655,
+        "weight": 400,
+        "disabled": false,
+        "threshold": 4.5,
+        "ratio": 12.971,
+        "pixels": 14,
+        "pass": true
+      },
+      {
+        "text": "0",
+        "x": 41,
+        "y": 80.1171875,
+        "width": 6.765625,
+        "height": 15,
+        "clipped": false,
+        "color": [
+          245,
+          213,
+          138
+        ],
+        "opacity": 1,
+        "size": 11.2655,
+        "weight": 400,
+        "disabled": false,
+        "threshold": 4.5,
+        "ratio": 12.971,
+        "pixels": 11,
+        "pass": true
+      },
+      {
+        "text": "5",
+        "x": 41,
+        "y": 217.4453125,
+        "width": 6.765625,
+        "height": 15,
+        "clipped": false,
+        "color": [
+          245,
+          213,
+          138
+        ],
+        "opacity": 1,
+        "size": 11.2655,
+        "weight": 400,
+        "disabled": false,
+        "threshold": 4.5,
+        "ratio": 12.971,
+        "pixels": 11,
+        "pass": true
+      },
+      {
+        "text": "10",
+        "x": 41,
+        "y": 354.7734375,
+        "width": 13.515625,
+        "height": 15,
+        "clipped": false,
+        "color": [
+          245,
+          213,
+          138
+        ],
+        "opacity": 1,
+        "size": 11.2655,
+        "weight": 400,
+        "disabled": false,
+        "threshold": 4.5,
+        "ratio": 12.971,
+        "pixels": 18,
+        "pass": true
+      },
+      {
+        "text": "15",
+        "x": 41,
+        "y": 492.1171875,
+        "width": 13.515625,
+        "height": 15,
+        "clipped": false,
+        "color": [
+          245,
+          213,
+          138
+        ],
+        "opacity": 1,
+        "size": 11.2655,
+        "weight": 400,
+        "disabled": false,
+        "threshold": 4.5,
+        "ratio": 12.421,
+        "pixels": 21,
+        "pass": true
+      },
+      {
+        "text": "20",
+        "x": 41,
+        "y": 629.4453125,
+        "width": 13.515625,
+        "height": 15,
+        "clipped": false,
+        "color": [
+          245,
+          213,
+          138
+        ],
+        "opacity": 1,
+        "size": 11.2655,
+        "weight": 400,
+        "disabled": false,
+        "threshold": 4.5,
+        "ratio": 13.002,
+        "pixels": 18,
+        "pass": true
+      },
+      {
+        "text": "25",
+        "x": 41,
+        "y": 766.7734375,
+        "width": 13.515625,
+        "height": 15,
+        "clipped": false,
+        "color": [
+          217,
+          185,
+          138
+        ],
+        "opacity": 1,
+        "size": 11.2655,
+        "weight": 400,
+        "disabled": false,
+        "threshold": 4.5,
+        "ratio": 9.967,
+        "pixels": 4,
+        "pass": true
+      },
+      {
+        "text": "30",
+        "x": 41,
+        "y": 904.1171875,
+        "width": 13.515625,
+        "height": 15,
+        "clipped": false,
+        "color": [
+          217,
+          185,
+          138
+        ],
+        "opacity": 1,
+        "size": 11.2655,
+        "weight": 400,
+        "disabled": false,
+        "threshold": 4.5,
+        "ratio": 9.911,
+        "pixels": 15,
+        "pass": true
+      },
+      {
+        "text": "TANK 23 M",
+        "x": 38,
+        "y": 703.953125,
+        "width": 27.03125,
+        "height": 15,
+        "clipped": false,
+        "color": [
+          217,
+          185,
+          138
+        ],
+        "opacity": 1,
+        "size": 11.2655,
+        "weight": 400,
+        "disabled": false,
+        "threshold": 4.5,
+        "ratio": 9.967,
+        "pixels": 5,
+        "pass": true
+      },
+      {
+        "text": "TANK 23 M",
+        "x": 38,
+        "y": 719.71875,
+        "width": 27.03125,
+        "height": 15,
+        "clipped": false,
+        "color": [
+          217,
+          185,
+          138
+        ],
+        "opacity": 1,
+        "size": 11.2655,
+        "weight": 400,
+        "disabled": false,
+        "threshold": 4.5,
+        "ratio": 9.911,
+        "pixels": 9,
+        "pass": true
+      },
+      {
+        "text": "SHAFT 30 M",
+        "x": 64,
+        "y": 904.1171875,
+        "width": 83.34375,
+        "height": 15,
+        "clipped": false,
+        "color": [
+          217,
+          185,
+          138
+        ],
+        "opacity": 1,
+        "size": 11.2655,
+        "weight": 400,
+        "disabled": false,
+        "threshold": 4.5,
+        "ratio": 9.911,
+        "pixels": 68,
+        "pass": true
+      },
+      {
+        "text": "Excavated",
+        "x": 68,
+        "y": 692.8125,
+        "width": 138.5,
+        "height": 45,
+        "clipped": false,
+        "color": [
+          246,
+          235,
+          221
+        ],
+        "opacity": 1,
+        "size": 37.2458,
+        "weight": 500,
+        "disabled": false,
+        "threshold": 3,
+        "ratio": 15.521,
+        "pixels": 564,
+        "pass": true
+      },
+      {
+        "text": "in",
+        "x": 214.484375,
+        "y": 692.8125,
+        "width": 27.9375,
+        "height": 45,
+        "clipped": false,
+        "color": [
+          246,
+          235,
+          221
+        ],
+        "opacity": 1,
+        "size": 37.2458,
+        "weight": 500,
+        "disabled": false,
+        "threshold": 3,
+        "ratio": 15.597,
+        "pixels": 117,
+        "pass": true
+      },
+      {
+        "text": "the",
+        "x": 250.40625,
+        "y": 692.8125,
+        "width": 44.359375,
+        "height": 45,
+        "clipped": false,
+        "color": [
+          246,
+          235,
+          221
+        ],
+        "opacity": 1,
+        "size": 37.2458,
+        "weight": 500,
+        "disabled": false,
+        "threshold": 3,
+        "ratio": 15.65,
+        "pixels": 197,
+        "pass": true
+      },
+      {
+        "text": "1940s.",
+        "x": 302.75,
+        "y": 692.8125,
+        "width": 79.890625,
+        "height": 45,
+        "clipped": false,
+        "color": [
+          246,
+          235,
+          221
+        ],
+        "opacity": 1,
+        "size": 37.2458,
+        "weight": 500,
+        "disabled": false,
+        "threshold": 3,
+        "ratio": 15.597,
+        "pixels": 303,
+        "pass": true
+      },
+      {
+        "text": "Restored",
+        "x": 68,
+        "y": 734.53125,
+        "width": 124.609375,
+        "height": 45,
+        "clipped": false,
+        "color": [
+          246,
+          235,
+          221
+        ],
+        "opacity": 1,
+        "size": 37.2458,
+        "weight": 500,
+        "disabled": false,
+        "threshold": 3,
+        "ratio": 15.528,
+        "pixels": 550,
+        "pass": true
+      },
+      {
+        "text": "in",
+        "x": 200.59375,
+        "y": 734.53125,
+        "width": 27.9375,
+        "height": 45,
+        "clipped": false,
+        "color": [
+          246,
+          235,
+          221
+        ],
+        "opacity": 1,
+        "size": 37.2458,
+        "weight": 500,
+        "disabled": false,
+        "threshold": 3,
+        "ratio": 15.563,
+        "pixels": 117,
+        "pass": true
+      },
+      {
+        "text": "the",
+        "x": 236.515625,
+        "y": 734.53125,
+        "width": 44.359375,
+        "height": 45,
+        "clipped": false,
+        "color": [
+          246,
+          235,
+          221
+        ],
+        "opacity": 1,
+        "size": 37.2458,
+        "weight": 500,
+        "disabled": false,
+        "threshold": 3,
+        "ratio": 15.664,
+        "pixels": 197,
+        "pass": true
+      },
+      {
+        "text": "1980s.",
+        "x": 288.859375,
+        "y": 734.53125,
+        "width": 81.234375,
+        "height": 45,
+        "clipped": false,
+        "color": [
+          246,
+          235,
+          221
+        ],
+        "opacity": 1,
+        "size": 37.2458,
+        "weight": 500,
+        "disabled": false,
+        "threshold": 3,
+        "ratio": 15.65,
+        "pixels": 350,
+        "pass": true
+      },
+      {
+        "text": "CHASE THE LIGHT (ILLUSTRATIVE)",
+        "x": 259,
+        "y": 892.234375,
+        "width": 250,
+        "height": 15,
+        "clipped": false,
+        "color": [
+          246,
+          235,
+          221
+        ],
+        "opacity": 1,
+        "size": 11.2655,
+        "weight": 400,
+        "disabled": false,
+        "threshold": 4.5,
+        "ratio": 15.117,
+        "pixels": 377,
+        "pass": true
+      }
+    ],
+    "glass": [],
+    "overflow": 0,
+    "cls": 0.003621556970756501,
+    "targets": [
+      {
+        "label": "Auto",
+        "width": 44,
+        "height": 44
+      },
+      {
+        "label": "Sound",
+        "width": 44,
+        "height": 44
+      },
+      {
+        "label": "Reading mode",
+        "width": 44,
+        "height": 44
+      },
+      {
+        "label": "",
+        "width": 295.390625,
+        "height": 44
+      },
+      {
+        "label": "Cross-section",
+        "width": 44,
+        "height": 44
+      },
+      {
+        "label": "Photo mode",
+        "width": 44,
+        "height": 44
+      },
+      {
+        "label": "Film mode",
+        "width": 44,
+        "height": 44
+      }
+    ],
+    "axe": null
+  },
+  {
+    "state": "niche",
+    "viewport": "768x1024",
+    "text": [
+      {
+        "text": "The cosmic form.",
+        "x": 409,
+        "y": 704.734375,
+        "width": 167.3125,
+        "height": 30,
+        "clipped": false,
+        "color": [
+          43,
+          29,
+          20
+        ],
+        "opacity": 1,
+        "size": 24.9613,
+        "weight": 600,
+        "disabled": false,
+        "threshold": 3,
+        "ratio": 13.85,
+        "pixels": 324,
+        "pass": true
+      },
+      {
+        "text": "Vishwarupa, the cosmic form of Vishnu, appears here too. Vishnu's sculptures outnumber those of any other deity.",
+        "x": 409,
+        "y": 745.1875,
+        "width": 251.140625,
+        "height": 20,
+        "clipped": false,
+        "color": [
+          43,
+          29,
+          20
+        ],
+        "opacity": 1,
+        "size": 16.7551,
+        "weight": 400,
+        "disabled": false,
+        "threshold": 4.5,
+        "ratio": 13.85,
+        "pixels": 416,
+        "pass": true
+      },
+      {
+        "text": "Vishwarupa, the cosmic form of Vishnu, appears here too. Vishnu's sculptures outnumber those of any other deity.",
+        "x": 409,
+        "y": 771.140625,
+        "width": 274.4375,
+        "height": 20,
+        "clipped": false,
+        "color": [
+          43,
+          29,
+          20
+        ],
+        "opacity": 1,
+        "size": 16.7551,
+        "weight": 400,
+        "disabled": false,
+        "threshold": 4.5,
+        "ratio": 13.85,
+        "pixels": 454,
+        "pass": true
+      },
+      {
+        "text": "Vishwarupa, the cosmic form of Vishnu, appears here too. Vishnu's sculptures outnumber those of any other deity.",
+        "x": 409,
+        "y": 797.09375,
+        "width": 275.625,
+        "height": 20,
+        "clipped": false,
+        "color": [
+          43,
+          29,
+          20
+        ],
+        "opacity": 1,
+        "size": 16.7551,
+        "weight": 400,
+        "disabled": false,
+        "threshold": 4.5,
+        "ratio": 13.85,
+        "pixels": 491,
+        "pass": true
+      },
+      {
+        "text": "Vishwarupa, the cosmic form of Vishnu, appears here too. Vishnu's sculptures outnumber those of any other deity.",
+        "x": 409,
+        "y": 823.046875,
+        "width": 89.796875,
+        "height": 20,
+        "clipped": false,
+        "color": [
+          43,
+          29,
+          20
+        ],
+        "opacity": 1,
+        "size": 16.7551,
+        "weight": 400,
+        "disabled": false,
+        "threshold": 4.5,
+        "ratio": 13.85,
+        "pixels": 173,
+        "pass": true
+      },
+      {
+        "text": "Source",
+        "x": 409,
+        "y": 864.359375,
+        "width": 46.46875,
+        "height": 16,
+        "clipped": false,
+        "color": [
+          58,
+          42,
+          30
+        ],
+        "opacity": 1,
+        "size": 13.7364,
+        "weight": 500,
+        "disabled": false,
+        "threshold": 4.5,
+        "ratio": 11.665,
+        "pixels": 65,
+        "pass": true
+      }
+    ],
+    "glass": [],
+    "overflow": 0,
+    "cls": 0.003621556970756501,
+    "targets": [
+      {
+        "label": "Close",
+        "width": 44,
+        "height": 44
+      },
+      {
+        "label": "Source",
+        "width": 46.46875,
+        "height": 44
+      }
+    ],
+    "axe": null
+  }
+]

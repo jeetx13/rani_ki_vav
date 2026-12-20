@@ -881,7 +881,7 @@
   .cross-section { top: calc(20 * var(--space-unit) + var(--safe-top)); }
 }
 
-@media (max-width: 360px) {
+@media (max-width: 430px) {
   /* The closing card owns the same narrow column. Retain the depth readout
      while preventing the hidden portions of the ruler from competing. */
   .hud:has(.closing) :is(.depth-ruler__line, .depth-ruler__landmark) { visibility: hidden; }
