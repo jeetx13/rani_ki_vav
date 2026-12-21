@@ -346,15 +346,6 @@ html[data-grid]::after {
   background: radial-gradient(ellipse at 49% 28%, var(--umber-800), var(--umber-950) 78%);
 }
 
-@media (pointer: coarse) {
-  .descent { touch-action: pan-y; }
-  .descent__stage {
-    bottom: auto;
-    height: var(--stage-height, 100vh);
-    height: var(--stage-height, 100lvh);
-  }
-}
-
 .descent__stage::after {
   position: absolute;
   inset: 0;
