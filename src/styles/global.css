@@ -350,9 +350,8 @@ html[data-grid]::after {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 159 159'%3E%3Cfilter id='film'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.83' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23F6EBDD' filter='url(%23film)' d='M0 0h159v159H0z'/%3E%3C/svg%3E");
-  background-size: 159px;
-  mix-blend-mode: soft-light;
+  background-image: url('./grain.png');
+  background-size: 64px;
   opacity: 0.03;
   content: '';
 }

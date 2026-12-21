@@ -1,0 +1,26 @@
+{
+  "before": {
+    "idle": false,
+    "filters": 0,
+    "backdrop": "none",
+    "frames": 2
+  },
+  "open": {
+    "idle": true,
+    "filters": 0,
+    "backdrop": "blur(8px)",
+    "frames": 3
+  },
+  "settled": {
+    "idle": true,
+    "filters": 0,
+    "backdrop": "blur(8px)",
+    "frames": 3
+  },
+  "closed": {
+    "idle": false,
+    "filters": 0,
+    "backdrop": "none",
+    "frames": 4
+  }
+}

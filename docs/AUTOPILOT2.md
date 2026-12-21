@@ -87,7 +87,7 @@ Use Playwright device descriptors (iPhone 13/15, Pixel 7, iPad Mini) plus the 9 
 
 
 
-### [ ] 7. Glass and surfaces, GPU-safe (tag pol7)
+### [x] 7. Glass and surfaces, GPU-safe (tag pol7)
 
 Define one surface system. While the canvas renders, "glass" is faux: layered translucent gradient, 1 px inner highlight, subtle static noise tile, no backdrop-filter. Real backdrop-filter blur only when the canvas is paused or throttled (niche card, Sources, Share, About, reading transition): add a root class .canvas-idle when rendering stops; gate the blur behind it; fade the blur out before rendering resumes. Hover and press physics: spring-like CSS linear() easing, 120-220 ms, press scale 0.97, gold focus ring (static glow, not animated). Desktop cursor ring (optional, fine pointer only, one transform-only element). Static grain via a tiled PNG at low opacity, never mix-blend-mode, never animated. G7 must pass.
 

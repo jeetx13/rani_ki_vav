@@ -44,6 +44,7 @@ function FrameSupport({ plan, debug, onContextLost, onReady, onProgress, onFailu
     let frame = 0
     let wake: (() => void) | undefined
     let dirty = true
+    let photoRequested = false
     let lastInput = performance.now()
     let lastRendered = 0
     let previousActive = false
@@ -88,6 +89,8 @@ function FrameSupport({ plan, debug, onContextLost, onReady, onProgress, onFailu
       if (!alive || document.hidden) return
       const state = useStore.getState()
       if (state.mode === 'reading') return
+      if (state.interactionPaused && !photoRequested) return
+      photoRequested = false
       if (transitionUntil) {
         markTransitionFrame(now)
         if (now < transitionUntil) {
@@ -145,6 +148,11 @@ function FrameSupport({ plan, debug, onContextLost, onReady, onProgress, onFailu
       const mode = useStore.getState().mode
       if (mode === 'gate' && (event?.type === 'pointerdown' || event?.type === 'keydown')) gateFreezeUntil = lastInput + 1200
       if (!plan.warming && mode !== 'reading') schedule()
+    }
+
+    function photoActivity() {
+      photoRequested = true
+      activity()
     }
 
     function visibility() {
@@ -235,11 +243,12 @@ function FrameSupport({ plan, debug, onContextLost, onReady, onProgress, onFailu
         }
       }
       if (state.smooth !== previous.smooth || state.sun !== previous.sun || state.quality !== previous.quality ||
-          state.mode !== previous.mode || state.audioStatus !== previous.audioStatus) activity()
+          state.mode !== previous.mode || state.audioStatus !== previous.audioStatus ||
+          state.interactionPaused !== previous.interactionPaused) activity()
     })
     inputEvents.forEach((event) => window.addEventListener(event, activity, { passive: true }))
     window.addEventListener('resize', activity)
-    window.addEventListener(photoFrameEvent, activity)
+    window.addEventListener(photoFrameEvent, photoActivity)
     motionPreference.addEventListener('change', activity)
     document.addEventListener('visibilitychange', visibility)
     canvas.addEventListener('webglcontextlost', onContextLost)
@@ -252,7 +261,7 @@ function FrameSupport({ plan, debug, onContextLost, onReady, onProgress, onFailu
       unsubscribe()
       inputEvents.forEach((event) => window.removeEventListener(event, activity))
       window.removeEventListener('resize', activity)
-      window.removeEventListener(photoFrameEvent, activity)
+      window.removeEventListener(photoFrameEvent, photoActivity)
       motionPreference.removeEventListener('change', activity)
       document.removeEventListener('visibilitychange', visibility)
       canvas.removeEventListener('webglcontextlost', onContextLost)

@@ -93,7 +93,10 @@ try {
                 color, opacity, size: parseFloat(style.fontSize), weight: Number(style.fontWeight), disabled: Boolean(element.closest(':disabled')) })
             }
           }
-          const glass = [...document.querySelectorAll('*')].filter(element => getComputedStyle(element).backdropFilter !== 'none')
+          const glass = [...document.querySelectorAll('*')].filter(element =>
+            getComputedStyle(element).backdropFilter !== 'none' ||
+            (!document.documentElement.classList.contains('canvas-idle') && element.matches('dialog[open]') &&
+              getComputedStyle(element, '::backdrop').backdropFilter !== 'none'))
             .filter(element => element.getBoundingClientRect().width > 0 && element.getBoundingClientRect().height > 0)
             .map(element => element.className)
           let cls = 0, session = 0, first = -Infinity, last = -Infinity

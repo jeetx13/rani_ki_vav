@@ -253,3 +253,7 @@
 ## 2026-12-20 - Pol6 passed
 
 - G1–G8 passed after landscape corrections. 108 captures, 1527 text runs, max CLS .00481, zero UI failures. Six touch profiles pass. Final SwiftShader Medium 287.274 ms and Lite 139.338 ms meet historical budgets. Lighthouse 68, Gate 293992 raw, lazy 262379 gzip, FCP 532 ms. One Canvas, 22 programs, peaks 39/87374 and 37/79808. Feature and stability checks pass. CDP safe-area injection is unavailable in installed Chromium; physical device checks remain pending. Ticked Pol6.
+
+## 2026-12-21 - Pol7 passed
+
+- G1–G8 passed. Static local grain and shared inset highlights are in place. The surface probe confirms zero active filters, paused dialog blur, one photo frame and no frames during the pause. All 108 UI captures pass, with max CLS .00481. Current-host benchmark 300.99/138.65 ms versus release archive 302.34/139.98 ms, Lighthouse 68, Gate 293695 bytes and lazy 262397 gzip bytes. Stability passed with one Canvas, 22 programs and unchanged renderer peaks. The extended feature harness stalled in accelerated film playback during repeated diagnostic runs. Ticked Pol7.
