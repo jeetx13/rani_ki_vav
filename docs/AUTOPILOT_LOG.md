@@ -243,3 +243,13 @@
 ## 2026-12-20 - Pol5 skipped
 
 - Three renderer attempts exceeded G4. Candidate Medium/Lite 338.757/159.085 ms, 325.667/164.831 ms, and 304.004/149.206 ms. The contemporaneous release archive measured 289.765/135.482 ms. Final Medium is within 5%, Lite is 10.1% slower. All input, UI, token and stability checks passed. Restored Pol4 production code under the queue failure policy. Candidate evidence remains in docs/review/polish/pol5/. Continue Pol6.
+
+## 2026-12-20 - Pol6 in progress
+
+- Added short landscape panel composition, coarse-pointer touch behavior, contrast-more borders, 16px minimum input typography, and a local manifest with generated icons. Tests, lint, build and token checks pass after correcting the input token. Device emulation passed six profiles after adding pan-y and enlarging the landscape slider target. The installed Chromium does not support CDP safe-area injection, so physical safe-area validation remains pending.
+
+- Pol6 correction 3 passed 108 UI captures, 1527 text runs, max CLS .00481 and zero failures. Landscape closing now clears the HUD tools; the panel scrolls when needed. Six device profiles passed the prior correction. Final renderer and release checks are running against the corrected build.
+
+## 2026-12-20 - Pol6 passed
+
+- G1–G8 passed after landscape corrections. 108 captures, 1527 text runs, max CLS .00481, zero UI failures. Six touch profiles pass. Final SwiftShader Medium 287.274 ms and Lite 139.338 ms meet historical budgets. Lighthouse 68, Gate 293992 raw, lazy 262379 gzip, FCP 532 ms. One Canvas, 22 programs, peaks 39/87374 and 37/79808. Feature and stability checks pass. CDP safe-area injection is unavailable in installed Chromium; physical device checks remain pending. Ticked Pol6.

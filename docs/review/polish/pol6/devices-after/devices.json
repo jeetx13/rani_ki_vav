@@ -1,0 +1,4197 @@
+[
+  {
+    "name": "iPhone 13",
+    "viewport": {
+      "width": 390,
+      "height": 664
+    },
+    "descriptorBrowser": "webkit",
+    "engine": "chromium",
+    "failures": [
+      "Native vertical touch scroll unavailable"
+    ],
+    "states": {
+      "gate": {
+        "width": 390,
+        "height": 664,
+        "overflow": 0,
+        "targets": [
+          {
+            "label": "Descend",
+            "x": 137.03125,
+            "y": 279.015625,
+            "width": 115.9375,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Sound",
+            "x": 59.203125,
+            "y": 492.28125,
+            "width": 56.5625,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Lite",
+            "x": 172,
+            "y": 492.28125,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Reading mode",
+            "x": 224,
+            "y": 492.28125,
+            "width": 106.78125,
+            "height": 44,
+            "reachable": true
+          }
+        ],
+        "scope": "gate gate--live",
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 664
+        },
+        "scrollHeight": 664,
+        "clientHeight": 664,
+        "touch": true,
+        "hover": false
+      },
+      "hud": {
+        "width": 390,
+        "height": 664,
+        "overflow": 0,
+        "targets": [
+          {
+            "label": "Auto",
+            "x": 226,
+            "y": 12,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Sound",
+            "x": 278,
+            "y": 12,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Reading mode",
+            "x": 330,
+            "y": 12,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "",
+            "x": 63.578125,
+            "y": 548,
+            "width": 287.421875,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Cross-section",
+            "x": 226,
+            "y": 60,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Photo mode",
+            "x": 278,
+            "y": 60,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Film mode",
+            "x": 330,
+            "y": 60,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          }
+        ],
+        "scope": "hud",
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 664
+        },
+        "scrollHeight": 664,
+        "clientHeight": 664,
+        "touch": true,
+        "hover": false
+      },
+      "carvings": {
+        "width": 390,
+        "height": 664,
+        "overflow": 0,
+        "targets": [
+          {
+            "label": "Auto",
+            "x": 226,
+            "y": 12,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Sound",
+            "x": 278,
+            "y": 12,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Reading mode",
+            "x": 330,
+            "y": 12,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "",
+            "x": 63.578125,
+            "y": 548,
+            "width": 287.421875,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Cross-section",
+            "x": 226,
+            "y": 60,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Photo mode",
+            "x": 278,
+            "y": 60,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Film mode",
+            "x": 330,
+            "y": 60,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          }
+        ],
+        "scope": "hud",
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 664
+        },
+        "scrollHeight": 738,
+        "clientHeight": 664,
+        "touch": true,
+        "hover": false
+      },
+      "closing": {
+        "width": 390,
+        "height": 664,
+        "overflow": 0,
+        "targets": [
+          {
+            "label": "Auto",
+            "x": 226,
+            "y": 12,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Sound",
+            "x": 278,
+            "y": 12,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Reading mode",
+            "x": 330,
+            "y": 12,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Share my depth",
+            "x": 37,
+            "y": 428,
+            "width": 123.1875,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Sources",
+            "x": 37,
+            "y": 476,
+            "width": 102.65625,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "About",
+            "x": 143.65625,
+            "y": 476,
+            "width": 102.671875,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Replay",
+            "x": 250.328125,
+            "y": 476,
+            "width": 102.65625,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "",
+            "x": 63.578125,
+            "y": 548,
+            "width": 287.421875,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Cross-section",
+            "x": 226,
+            "y": 60,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Photo mode",
+            "x": 278,
+            "y": 60,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Film mode",
+            "x": 330,
+            "y": 60,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          }
+        ],
+        "scope": "hud",
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 664
+        },
+        "scrollHeight": 830,
+        "clientHeight": 664,
+        "touch": true,
+        "hover": false
+      },
+      "share": {
+        "width": 390,
+        "height": 664,
+        "overflow": 0,
+        "targets": [
+          {
+            "label": "Close",
+            "x": 317,
+            "y": 84.640625,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Share",
+            "x": 41,
+            "y": 531,
+            "width": 69.9375,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Save image",
+            "x": 118.9375,
+            "y": 531,
+            "width": 113.609375,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Copy link",
+            "x": 240.546875,
+            "y": 531,
+            "width": 96.265625,
+            "height": 44,
+            "reachable": true
+          }
+        ],
+        "scope": "info-panel info-panel--share",
+        "bounds": {
+          "x": 16,
+          "y": 73.640625,
+          "width": 358,
+          "height": 518.359375
+        },
+        "scrollHeight": 516,
+        "clientHeight": 516,
+        "touch": true,
+        "hover": false
+      },
+      "contrast-more": {
+        "width": 390,
+        "height": 664,
+        "overflow": 0,
+        "targets": [
+          {
+            "label": "Auto",
+            "x": 226,
+            "y": 12,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Sound",
+            "x": 278,
+            "y": 12,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Reading mode",
+            "x": 330,
+            "y": 12,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "",
+            "x": 63.578125,
+            "y": 548,
+            "width": 287.421875,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Cross-section",
+            "x": 226,
+            "y": 60,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Photo mode",
+            "x": 278,
+            "y": 60,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Film mode",
+            "x": 330,
+            "y": 60,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          }
+        ],
+        "scope": "hud",
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 664
+        },
+        "scrollHeight": 664,
+        "clientHeight": 664,
+        "touch": true,
+        "hover": false
+      },
+      "forced-colors": {
+        "width": 390,
+        "height": 664,
+        "overflow": 0,
+        "targets": [
+          {
+            "label": "Auto",
+            "x": 226,
+            "y": 12,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Sound",
+            "x": 278,
+            "y": 12,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Reading mode",
+            "x": 330,
+            "y": 12,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "",
+            "x": 63.578125,
+            "y": 548,
+            "width": 287.421875,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Cross-section",
+            "x": 226,
+            "y": 60,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Photo mode",
+            "x": 278,
+            "y": 60,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Film mode",
+            "x": 330,
+            "y": 60,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          }
+        ],
+        "scope": "hud",
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 664
+        },
+        "scrollHeight": 664,
+        "clientHeight": 664,
+        "touch": true,
+        "hover": false
+      },
+      "reading": {
+        "width": 390,
+        "height": 664,
+        "overflow": 0,
+        "targets": [
+          {
+            "label": "Replay",
+            "x": 16,
+            "y": 201.046875,
+            "width": 50.96875,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Threshold",
+            "x": 16,
+            "y": 466.234375,
+            "width": 71.5,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Descent",
+            "x": 99.5,
+            "y": 466.234375,
+            "width": 60.171875,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Carvings",
+            "x": 171.671875,
+            "y": 466.234375,
+            "width": 64.390625,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Tank and shaft",
+            "x": 248.0625,
+            "y": 466.234375,
+            "width": 100.78125,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Ascent",
+            "x": 360.84375,
+            "y": 466.234375,
+            "width": 51.96875,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Sources",
+            "x": 424.8125,
+            "y": 466.234375,
+            "width": 59.765625,
+            "height": 44,
+            "reachable": false
+          },
+          {
+            "label": "Source – The ten avatars.",
+            "x": 16,
+            "y": 2008.71875,
+            "width": 53.71875,
+            "height": 44,
+            "reachable": false
+          },
+          {
+            "label": "Source – On the cosmic serpent.",
+            "x": 16,
+            "y": 2162.859375,
+            "width": 53.71875,
+            "height": 44,
+            "reachable": false
+          },
+          {
+            "label": "Source – The cosmic form.",
+            "x": 16,
+            "y": 2341.890625,
+            "width": 53.71875,
+            "height": 44,
+            "reachable": false
+          },
+          {
+            "label": "Source – The goddess.",
+            "x": 16,
+            "y": 2471.140625,
+            "width": 53.71875,
+            "height": 44,
+            "reachable": false
+          },
+          {
+            "label": "Source – Celestial beings.",
+            "x": 16,
+            "y": 2650.171875,
+            "width": 53.71875,
+            "height": 44,
+            "reachable": false
+          },
+          {
+            "label": "Source – Serpent princess and dancers.",
+            "x": 16,
+            "y": 2804.3125,
+            "width": 53.71875,
+            "height": 44,
+            "reachable": false
+          },
+          {
+            "label": "Source – Everyday life.",
+            "x": 16,
+            "y": 2983.34375,
+            "width": 53.71875,
+            "height": 44,
+            "reachable": false
+          },
+          {
+            "label": "Source – Patterns and beasts.",
+            "x": 16,
+            "y": 3212.15625,
+            "width": 53.71875,
+            "height": 44,
+            "reachable": false
+          },
+          {
+            "label": "Rani-ki-Vav (the Queen's Stepwell) at Patan, Gujarat",
+            "x": 16,
+            "y": 4856.5625,
+            "width": 358,
+            "height": 54.734375,
+            "reachable": false
+          },
+          {
+            "label": "CC-BY-SA IGO 3.0",
+            "x": 179.953125,
+            "y": 4923.296875,
+            "width": 117.53125,
+            "height": 44,
+            "reachable": false
+          },
+          {
+            "label": "Rani ki Vav",
+            "x": 16,
+            "y": 5059.09375,
+            "width": 358,
+            "height": 48.953125,
+            "reachable": false
+          },
+          {
+            "label": "CC BY-SA",
+            "x": 16,
+            "y": 5120.046875,
+            "width": 63.96875,
+            "height": 44,
+            "reachable": false
+          }
+        ],
+        "scope": "",
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 5290
+        },
+        "scrollHeight": 5290,
+        "clientHeight": 5290,
+        "touch": true,
+        "hover": false
+      }
+    },
+    "safeArea": {
+      "unavailable": "Error: cdpSession.send: Protocol error (Emulation.setSafeAreaInsets): 'Emulation.setSafeAreaInsets' wasn't found"
+    },
+    "input": {
+      "fontSize": 16.0551,
+      "stageTouch": "auto",
+      "shareFontSize": 16.0551
+    },
+    "canvas": {
+      "mounts": 1,
+      "programs": 22,
+      "warmupPrograms": 22
+    }
+  },
+  {
+    "name": "iPhone 15",
+    "viewport": {
+      "width": 393,
+      "height": 659
+    },
+    "descriptorBrowser": "webkit",
+    "engine": "chromium",
+    "failures": [
+      "Native vertical touch scroll unavailable"
+    ],
+    "states": {
+      "gate": {
+        "width": 393,
+        "height": 659,
+        "overflow": 0,
+        "targets": [
+          {
+            "label": "Descend",
+            "x": 138.515625,
+            "y": 276.546875,
+            "width": 115.96875,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Sound",
+            "x": 60.703125,
+            "y": 487.28125,
+            "width": 56.5625,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Lite",
+            "x": 173.5,
+            "y": 487.28125,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Reading mode",
+            "x": 225.5,
+            "y": 487.28125,
+            "width": 106.78125,
+            "height": 44,
+            "reachable": true
+          }
+        ],
+        "scope": "gate gate--live",
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 393,
+          "height": 659
+        },
+        "scrollHeight": 659,
+        "clientHeight": 659,
+        "touch": true,
+        "hover": false
+      },
+      "hud": {
+        "width": 393,
+        "height": 659,
+        "overflow": 0,
+        "targets": [
+          {
+            "label": "Auto",
+            "x": 229,
+            "y": 12,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Sound",
+            "x": 281,
+            "y": 12,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Reading mode",
+            "x": 333,
+            "y": 12,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "",
+            "x": 63.8984375,
+            "y": 543,
+            "width": 289.796875,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Cross-section",
+            "x": 229,
+            "y": 60,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Photo mode",
+            "x": 281,
+            "y": 60,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Film mode",
+            "x": 333,
+            "y": 60,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          }
+        ],
+        "scope": "hud",
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 393,
+          "height": 659
+        },
+        "scrollHeight": 659,
+        "clientHeight": 659,
+        "touch": true,
+        "hover": false
+      },
+      "carvings": {
+        "width": 393,
+        "height": 659,
+        "overflow": 0,
+        "targets": [
+          {
+            "label": "Auto",
+            "x": 229,
+            "y": 12,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Sound",
+            "x": 281,
+            "y": 12,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Reading mode",
+            "x": 333,
+            "y": 12,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "",
+            "x": 63.8984375,
+            "y": 543,
+            "width": 289.796875,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Cross-section",
+            "x": 229,
+            "y": 60,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Photo mode",
+            "x": 281,
+            "y": 60,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Film mode",
+            "x": 333,
+            "y": 60,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          }
+        ],
+        "scope": "hud",
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 393,
+          "height": 659
+        },
+        "scrollHeight": 731,
+        "clientHeight": 659,
+        "touch": true,
+        "hover": false
+      },
+      "closing": {
+        "width": 393,
+        "height": 659,
+        "overflow": 0,
+        "targets": [
+          {
+            "label": "Auto",
+            "x": 229,
+            "y": 12,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Sound",
+            "x": 281,
+            "y": 12,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Reading mode",
+            "x": 333,
+            "y": 12,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Share my depth",
+            "x": 38,
+            "y": 423,
+            "width": 123.1875,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Sources",
+            "x": 38,
+            "y": 471,
+            "width": 103.328125,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "About",
+            "x": 145.328125,
+            "y": 471,
+            "width": 103.328125,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Replay",
+            "x": 252.65625,
+            "y": 471,
+            "width": 103.34375,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "",
+            "x": 63.8984375,
+            "y": 543,
+            "width": 289.796875,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Cross-section",
+            "x": 229,
+            "y": 60,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Photo mode",
+            "x": 281,
+            "y": 60,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Film mode",
+            "x": 333,
+            "y": 60,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          }
+        ],
+        "scope": "hud",
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 393,
+          "height": 659
+        },
+        "scrollHeight": 822,
+        "clientHeight": 659,
+        "touch": true,
+        "hover": false
+      },
+      "share": {
+        "width": 393,
+        "height": 659,
+        "overflow": 0,
+        "targets": [
+          {
+            "label": "Close",
+            "x": 320,
+            "y": 77.125,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Share",
+            "x": 41,
+            "y": 526,
+            "width": 69.96875,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Save image",
+            "x": 118.96875,
+            "y": 526,
+            "width": 113.671875,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Copy link",
+            "x": 240.640625,
+            "y": 526,
+            "width": 96.3125,
+            "height": 44,
+            "reachable": true
+          }
+        ],
+        "scope": "info-panel info-panel--share",
+        "bounds": {
+          "x": 16,
+          "y": 66.125,
+          "width": 361,
+          "height": 520.875
+        },
+        "scrollHeight": 519,
+        "clientHeight": 519,
+        "touch": true,
+        "hover": false
+      },
+      "contrast-more": {
+        "width": 393,
+        "height": 659,
+        "overflow": 0,
+        "targets": [
+          {
+            "label": "Auto",
+            "x": 229,
+            "y": 12,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Sound",
+            "x": 281,
+            "y": 12,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Reading mode",
+            "x": 333,
+            "y": 12,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "",
+            "x": 63.8984375,
+            "y": 543,
+            "width": 289.796875,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Cross-section",
+            "x": 229,
+            "y": 60,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Photo mode",
+            "x": 281,
+            "y": 60,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Film mode",
+            "x": 333,
+            "y": 60,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          }
+        ],
+        "scope": "hud",
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 393,
+          "height": 659
+        },
+        "scrollHeight": 659,
+        "clientHeight": 659,
+        "touch": true,
+        "hover": false
+      },
+      "forced-colors": {
+        "width": 393,
+        "height": 659,
+        "overflow": 0,
+        "targets": [
+          {
+            "label": "Auto",
+            "x": 229,
+            "y": 12,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Sound",
+            "x": 281,
+            "y": 12,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Reading mode",
+            "x": 333,
+            "y": 12,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "",
+            "x": 63.8984375,
+            "y": 543,
+            "width": 289.796875,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Cross-section",
+            "x": 229,
+            "y": 60,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Photo mode",
+            "x": 281,
+            "y": 60,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Film mode",
+            "x": 333,
+            "y": 60,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          }
+        ],
+        "scope": "hud",
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 393,
+          "height": 659
+        },
+        "scrollHeight": 659,
+        "clientHeight": 659,
+        "touch": true,
+        "hover": false
+      },
+      "reading": {
+        "width": 393,
+        "height": 659,
+        "overflow": 0,
+        "targets": [
+          {
+            "label": "Replay",
+            "x": 16,
+            "y": 201.109375,
+            "width": 51,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Threshold",
+            "x": 16,
+            "y": 467.75,
+            "width": 71.5,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Descent",
+            "x": 99.5,
+            "y": 467.75,
+            "width": 60.171875,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Carvings",
+            "x": 171.671875,
+            "y": 467.75,
+            "width": 64.390625,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Tank and shaft",
+            "x": 248.0625,
+            "y": 467.75,
+            "width": 100.78125,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Ascent",
+            "x": 360.84375,
+            "y": 467.75,
+            "width": 51.96875,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Sources",
+            "x": 424.8125,
+            "y": 467.75,
+            "width": 59.765625,
+            "height": 44,
+            "reachable": false
+          },
+          {
+            "label": "Source – The ten avatars.",
+            "x": 16,
+            "y": 2010.625,
+            "width": 53.75,
+            "height": 44,
+            "reachable": false
+          },
+          {
+            "label": "Source – On the cosmic serpent.",
+            "x": 16,
+            "y": 2164.78125,
+            "width": 53.75,
+            "height": 44,
+            "reachable": false
+          },
+          {
+            "label": "Source – The cosmic form.",
+            "x": 16,
+            "y": 2343.828125,
+            "width": 53.75,
+            "height": 44,
+            "reachable": false
+          },
+          {
+            "label": "Source – The goddess.",
+            "x": 16,
+            "y": 2473.09375,
+            "width": 53.75,
+            "height": 44,
+            "reachable": false
+          },
+          {
+            "label": "Source – Celestial beings.",
+            "x": 16,
+            "y": 2652.140625,
+            "width": 53.75,
+            "height": 44,
+            "reachable": false
+          },
+          {
+            "label": "Source – Serpent princess and dancers.",
+            "x": 16,
+            "y": 2806.296875,
+            "width": 53.75,
+            "height": 44,
+            "reachable": false
+          },
+          {
+            "label": "Source – Everyday life.",
+            "x": 16,
+            "y": 2985.34375,
+            "width": 53.75,
+            "height": 44,
+            "reachable": false
+          },
+          {
+            "label": "Source – Patterns and beasts.",
+            "x": 16,
+            "y": 3214.171875,
+            "width": 53.75,
+            "height": 44,
+            "reachable": false
+          },
+          {
+            "label": "Rani-ki-Vav (the Queen's Stepwell) at Patan, Gujarat",
+            "x": 16,
+            "y": 4858.609375,
+            "width": 361,
+            "height": 54.71875,
+            "reachable": false
+          },
+          {
+            "label": "CC-BY-SA IGO 3.0",
+            "x": 179.953125,
+            "y": 4925.328125,
+            "width": 117.53125,
+            "height": 44,
+            "reachable": false
+          },
+          {
+            "label": "Rani ki Vav",
+            "x": 16,
+            "y": 5061.109375,
+            "width": 361,
+            "height": 48.953125,
+            "reachable": false
+          },
+          {
+            "label": "CC BY-SA",
+            "x": 16,
+            "y": 5122.0625,
+            "width": 63.96875,
+            "height": 44,
+            "reachable": false
+          }
+        ],
+        "scope": "",
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 393,
+          "height": 5292.015625
+        },
+        "scrollHeight": 5292,
+        "clientHeight": 5292,
+        "touch": true,
+        "hover": false
+      }
+    },
+    "safeArea": {
+      "unavailable": "Error: cdpSession.send: Protocol error (Emulation.setSafeAreaInsets): 'Emulation.setSafeAreaInsets' wasn't found"
+    },
+    "input": {
+      "fontSize": 16.0606,
+      "stageTouch": "auto",
+      "shareFontSize": 16.0606
+    },
+    "canvas": {
+      "mounts": 1,
+      "programs": 22,
+      "warmupPrograms": 22
+    }
+  },
+  {
+    "name": "Pixel 7",
+    "viewport": {
+      "width": 412,
+      "height": 839
+    },
+    "descriptorBrowser": "chromium",
+    "engine": "chromium",
+    "failures": [
+      "Native vertical touch scroll unavailable"
+    ],
+    "states": {
+      "gate": {
+        "width": 412,
+        "height": 839,
+        "overflow": 0,
+        "targets": [
+          {
+            "label": "Descend",
+            "x": 147.953125,
+            "y": 366.734375,
+            "width": 116.09375,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Sound",
+            "x": 70.078125,
+            "y": 667.1875,
+            "width": 56.625,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Lite",
+            "x": 183,
+            "y": 667.1875,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Reading mode",
+            "x": 235,
+            "y": 667.1875,
+            "width": 106.90625,
+            "height": 44,
+            "reachable": true
+          }
+        ],
+        "scope": "gate gate--live",
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 412,
+          "height": 839
+        },
+        "scrollHeight": 839,
+        "clientHeight": 839,
+        "touch": true,
+        "hover": false
+      },
+      "hud": {
+        "width": 412,
+        "height": 839,
+        "overflow": 0,
+        "targets": [
+          {
+            "label": "Auto",
+            "x": 248,
+            "y": 12,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Sound",
+            "x": 300,
+            "y": 12,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Reading mode",
+            "x": 352,
+            "y": 12,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "",
+            "x": 70.609375,
+            "y": 723,
+            "width": 295.390625,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Cross-section",
+            "x": 248,
+            "y": 60,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Photo mode",
+            "x": 300,
+            "y": 60,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Film mode",
+            "x": 352,
+            "y": 60,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          }
+        ],
+        "scope": "hud",
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 412,
+          "height": 839
+        },
+        "scrollHeight": 839,
+        "clientHeight": 839,
+        "touch": true,
+        "hover": false
+      },
+      "carvings": {
+        "width": 412,
+        "height": 839,
+        "overflow": 0,
+        "targets": [
+          {
+            "label": "Auto",
+            "x": 248,
+            "y": 12,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Sound",
+            "x": 300,
+            "y": 12,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Reading mode",
+            "x": 352,
+            "y": 12,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "",
+            "x": 70.609375,
+            "y": 723,
+            "width": 295.390625,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Cross-section",
+            "x": 248,
+            "y": 60,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Photo mode",
+            "x": 300,
+            "y": 60,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Film mode",
+            "x": 352,
+            "y": 60,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          }
+        ],
+        "scope": "hud",
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 412,
+          "height": 839
+        },
+        "scrollHeight": 983,
+        "clientHeight": 839,
+        "touch": true,
+        "hover": false
+      },
+      "closing": {
+        "width": 412,
+        "height": 839,
+        "overflow": 0,
+        "targets": [
+          {
+            "label": "Auto",
+            "x": 248,
+            "y": 12,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Sound",
+            "x": 300,
+            "y": 12,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Reading mode",
+            "x": 352,
+            "y": 12,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Share my depth",
+            "x": 57,
+            "y": 603,
+            "width": 123.34375,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Sources",
+            "x": 57,
+            "y": 651,
+            "width": 103.328125,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "About",
+            "x": 164.328125,
+            "y": 651,
+            "width": 103.328125,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Replay",
+            "x": 271.65625,
+            "y": 651,
+            "width": 103.34375,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "",
+            "x": 70.609375,
+            "y": 723,
+            "width": 295.390625,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Cross-section",
+            "x": 248,
+            "y": 60,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Photo mode",
+            "x": 300,
+            "y": 60,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Film mode",
+            "x": 352,
+            "y": 60,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          }
+        ],
+        "scope": "hud",
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 412,
+          "height": 839
+        },
+        "scrollHeight": 1110,
+        "clientHeight": 839,
+        "touch": true,
+        "hover": false
+      },
+      "share": {
+        "width": 412,
+        "height": 839,
+        "overflow": 0,
+        "targets": [
+          {
+            "label": "Close",
+            "x": 339,
+            "y": 257.03125,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Share",
+            "x": 41,
+            "y": 706,
+            "width": 70.046875,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Save image",
+            "x": 119.046875,
+            "y": 706,
+            "width": 113.828125,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Copy link",
+            "x": 240.875,
+            "y": 706,
+            "width": 96.4375,
+            "height": 44,
+            "reachable": true
+          }
+        ],
+        "scope": "info-panel info-panel--share",
+        "bounds": {
+          "x": 16,
+          "y": 246.03125,
+          "width": 380,
+          "height": 520.96875
+        },
+        "scrollHeight": 519,
+        "clientHeight": 519,
+        "touch": true,
+        "hover": false
+      },
+      "contrast-more": {
+        "width": 412,
+        "height": 839,
+        "overflow": 0,
+        "targets": [
+          {
+            "label": "Auto",
+            "x": 248,
+            "y": 12,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Sound",
+            "x": 300,
+            "y": 12,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Reading mode",
+            "x": 352,
+            "y": 12,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "",
+            "x": 70.609375,
+            "y": 723,
+            "width": 295.390625,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Cross-section",
+            "x": 248,
+            "y": 60,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Photo mode",
+            "x": 300,
+            "y": 60,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Film mode",
+            "x": 352,
+            "y": 60,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          }
+        ],
+        "scope": "hud",
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 412,
+          "height": 839
+        },
+        "scrollHeight": 839,
+        "clientHeight": 839,
+        "touch": true,
+        "hover": false
+      },
+      "forced-colors": {
+        "width": 412,
+        "height": 839,
+        "overflow": 0,
+        "targets": [
+          {
+            "label": "Auto",
+            "x": 248,
+            "y": 12,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Sound",
+            "x": 300,
+            "y": 12,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Reading mode",
+            "x": 352,
+            "y": 12,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "",
+            "x": 70.609375,
+            "y": 723,
+            "width": 295.390625,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Cross-section",
+            "x": 248,
+            "y": 60,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Photo mode",
+            "x": 300,
+            "y": 60,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Film mode",
+            "x": 352,
+            "y": 60,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          }
+        ],
+        "scope": "hud",
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 412,
+          "height": 839
+        },
+        "scrollHeight": 839,
+        "clientHeight": 839,
+        "touch": true,
+        "hover": false
+      },
+      "reading": {
+        "width": 412,
+        "height": 839,
+        "overflow": 0,
+        "targets": [
+          {
+            "label": "Replay",
+            "x": 16,
+            "y": 201.65625,
+            "width": 51.09375,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Threshold",
+            "x": 16,
+            "y": 477.4375,
+            "width": 71.609375,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Descent",
+            "x": 99.609375,
+            "y": 477.4375,
+            "width": 60.25,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Carvings",
+            "x": 171.859375,
+            "y": 477.4375,
+            "width": 64.46875,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Tank and shaft",
+            "x": 248.328125,
+            "y": 477.4375,
+            "width": 100.921875,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Ascent",
+            "x": 361.25,
+            "y": 477.4375,
+            "width": 52.03125,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Sources",
+            "x": 425.28125,
+            "y": 477.4375,
+            "width": 59.84375,
+            "height": 44,
+            "reachable": false
+          },
+          {
+            "label": "Source – The ten avatars.",
+            "x": 16,
+            "y": 1958.140625,
+            "width": 53.859375,
+            "height": 44,
+            "reachable": false
+          },
+          {
+            "label": "Source – On the cosmic serpent.",
+            "x": 16,
+            "y": 2112.484375,
+            "width": 53.859375,
+            "height": 44,
+            "reachable": false
+          },
+          {
+            "label": "Source – The cosmic form.",
+            "x": 16,
+            "y": 2291.765625,
+            "width": 53.859375,
+            "height": 44,
+            "reachable": false
+          },
+          {
+            "label": "Source – The goddess.",
+            "x": 16,
+            "y": 2421.171875,
+            "width": 53.859375,
+            "height": 44,
+            "reachable": false
+          },
+          {
+            "label": "Source – Celestial beings.",
+            "x": 16,
+            "y": 2600.453125,
+            "width": 53.859375,
+            "height": 44,
+            "reachable": false
+          },
+          {
+            "label": "Source – Serpent princess and dancers.",
+            "x": 16,
+            "y": 2754.796875,
+            "width": 53.859375,
+            "height": 44,
+            "reachable": false
+          },
+          {
+            "label": "Source – Everyday life.",
+            "x": 16,
+            "y": 2934.078125,
+            "width": 53.859375,
+            "height": 44,
+            "reachable": false
+          },
+          {
+            "label": "Source – Patterns and beasts.",
+            "x": 16,
+            "y": 3138.296875,
+            "width": 53.859375,
+            "height": 44,
+            "reachable": false
+          },
+          {
+            "label": "Rani-ki-Vav (the Queen's Stepwell) at Patan, Gujarat",
+            "x": 16,
+            "y": 4783.453125,
+            "width": 380,
+            "height": 54.78125,
+            "reachable": false
+          },
+          {
+            "label": "CC-BY-SA IGO 3.0",
+            "x": 180.1875,
+            "y": 4850.234375,
+            "width": 117.703125,
+            "height": 44,
+            "reachable": false
+          },
+          {
+            "label": "Rani ki Vav",
+            "x": 16,
+            "y": 4985.984375,
+            "width": 380,
+            "height": 48.90625,
+            "reachable": false
+          },
+          {
+            "label": "CC BY-SA",
+            "x": 16,
+            "y": 5046.890625,
+            "width": 64.0625,
+            "height": 44,
+            "reachable": false
+          }
+        ],
+        "scope": "",
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 412,
+          "height": 5216.796875
+        },
+        "scrollHeight": 5217,
+        "clientHeight": 5217,
+        "touch": true,
+        "hover": false
+      }
+    },
+    "safeArea": {
+      "unavailable": "Error: cdpSession.send: Protocol error (Emulation.setSafeAreaInsets): 'Emulation.setSafeAreaInsets' wasn't found"
+    },
+    "input": {
+      "fontSize": 16.0958,
+      "stageTouch": "auto",
+      "shareFontSize": 16.0958
+    },
+    "canvas": {
+      "mounts": 1,
+      "programs": 22,
+      "warmupPrograms": 22
+    }
+  },
+  {
+    "name": "iPad Mini",
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "descriptorBrowser": "webkit",
+    "engine": "chromium",
+    "failures": [
+      "Native vertical touch scroll unavailable"
+    ],
+    "states": {
+      "gate": {
+        "width": 768,
+        "height": 1024,
+        "overflow": 0,
+        "targets": [
+          {
+            "label": "Descend",
+            "x": 324.546875,
+            "y": 463.09375,
+            "width": 118.890625,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Sound",
+            "x": 245.78125,
+            "y": 851.1875,
+            "width": 57.6875,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Lite",
+            "x": 360.9375,
+            "y": 851.1875,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Reading mode",
+            "x": 412.9375,
+            "y": 851.1875,
+            "width": 109.28125,
+            "height": 44,
+            "reachable": true
+          }
+        ],
+        "scope": "gate gate--live",
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 768,
+          "height": 1024
+        },
+        "scrollHeight": 1024,
+        "clientHeight": 1024,
+        "touch": true,
+        "hover": false
+      },
+      "hud": {
+        "width": 768,
+        "height": 1024,
+        "overflow": 0,
+        "targets": [
+          {
+            "label": "Auto",
+            "x": 596,
+            "y": 12,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Sound",
+            "x": 648,
+            "y": 12,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Reading mode",
+            "x": 700,
+            "y": 12,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "",
+            "x": 248.609375,
+            "y": 908,
+            "width": 295.390625,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Cross-section",
+            "x": 596,
+            "y": 60,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Photo mode",
+            "x": 648,
+            "y": 60,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Film mode",
+            "x": 700,
+            "y": 60,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          }
+        ],
+        "scope": "hud",
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 768,
+          "height": 1024
+        },
+        "scrollHeight": 1024,
+        "clientHeight": 1024,
+        "touch": true,
+        "hover": false
+      },
+      "carvings": {
+        "width": 768,
+        "height": 1024,
+        "overflow": 0,
+        "targets": [
+          {
+            "label": "Auto",
+            "x": 596,
+            "y": 12,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Sound",
+            "x": 648,
+            "y": 12,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Reading mode",
+            "x": 700,
+            "y": 12,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "",
+            "x": 248.609375,
+            "y": 908,
+            "width": 295.390625,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Cross-section",
+            "x": 596,
+            "y": 60,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Photo mode",
+            "x": 648,
+            "y": 60,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Film mode",
+            "x": 700,
+            "y": 60,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          }
+        ],
+        "scope": "hud",
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 768,
+          "height": 1024
+        },
+        "scrollHeight": 1242,
+        "clientHeight": 1024,
+        "touch": true,
+        "hover": false
+      },
+      "closing": {
+        "width": 768,
+        "height": 1024,
+        "overflow": 0,
+        "targets": [
+          {
+            "label": "Auto",
+            "x": 596,
+            "y": 12,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Sound",
+            "x": 648,
+            "y": 12,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Reading mode",
+            "x": 700,
+            "y": 12,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Share my depth",
+            "x": 397,
+            "y": 815.003662109375,
+            "width": 125.9375,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Sources",
+            "x": 397,
+            "y": 863.003662109375,
+            "width": 106,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "About",
+            "x": 507,
+            "y": 863.003662109375,
+            "width": 106,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Replay",
+            "x": 617,
+            "y": 863.003662109375,
+            "width": 106,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "",
+            "x": 248.609375,
+            "y": 908,
+            "width": 295.390625,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Cross-section",
+            "x": 596,
+            "y": 60,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Photo mode",
+            "x": 648,
+            "y": 60,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Film mode",
+            "x": 700,
+            "y": 60,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          }
+        ],
+        "scope": "hud",
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 768,
+          "height": 1024
+        },
+        "scrollHeight": 1406,
+        "clientHeight": 1024,
+        "touch": true,
+        "hover": false
+      },
+      "share": {
+        "width": 768,
+        "height": 1024,
+        "overflow": 0,
+        "targets": [
+          {
+            "label": "Close",
+            "x": 687,
+            "y": 400.046875,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Share",
+            "x": 359,
+            "y": 851,
+            "width": 71.859375,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Save image",
+            "x": 438.859375,
+            "y": 851,
+            "width": 117.4375,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Copy link",
+            "x": 564.296875,
+            "y": 851,
+            "width": 99.328125,
+            "height": 44,
+            "reachable": true
+          }
+        ],
+        "scope": "info-panel info-panel--share",
+        "bounds": {
+          "x": 334,
+          "y": 389.046875,
+          "width": 410,
+          "height": 522.953125
+        },
+        "scrollHeight": 521,
+        "clientHeight": 521,
+        "touch": true,
+        "hover": false
+      },
+      "contrast-more": {
+        "width": 768,
+        "height": 1024,
+        "overflow": 0,
+        "targets": [
+          {
+            "label": "Auto",
+            "x": 596,
+            "y": 12,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Sound",
+            "x": 648,
+            "y": 12,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Reading mode",
+            "x": 700,
+            "y": 12,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "",
+            "x": 248.609375,
+            "y": 908,
+            "width": 295.390625,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Cross-section",
+            "x": 596,
+            "y": 60,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Photo mode",
+            "x": 648,
+            "y": 60,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Film mode",
+            "x": 700,
+            "y": 60,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          }
+        ],
+        "scope": "hud",
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 768,
+          "height": 1024
+        },
+        "scrollHeight": 1024,
+        "clientHeight": 1024,
+        "touch": true,
+        "hover": false
+      },
+      "forced-colors": {
+        "width": 768,
+        "height": 1024,
+        "overflow": 0,
+        "targets": [
+          {
+            "label": "Auto",
+            "x": 596,
+            "y": 12,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Sound",
+            "x": 648,
+            "y": 12,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Reading mode",
+            "x": 700,
+            "y": 12,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "",
+            "x": 248.609375,
+            "y": 908,
+            "width": 295.390625,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Cross-section",
+            "x": 596,
+            "y": 60,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Photo mode",
+            "x": 648,
+            "y": 60,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Film mode",
+            "x": 700,
+            "y": 60,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          }
+        ],
+        "scope": "hud",
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 768,
+          "height": 1024
+        },
+        "scrollHeight": 1024,
+        "clientHeight": 1024,
+        "touch": true,
+        "hover": false
+      },
+      "reading": {
+        "width": 768,
+        "height": 1024,
+        "overflow": 0,
+        "targets": [
+          {
+            "label": "Replay",
+            "x": 24,
+            "y": 225.96875,
+            "width": 53.1875,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Threshold",
+            "x": 24,
+            "y": 694.078125,
+            "width": 73.265625,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Descent",
+            "x": 109.265625,
+            "y": 694.078125,
+            "width": 61.625,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Carvings",
+            "x": 182.890625,
+            "y": 694.078125,
+            "width": 65.953125,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Tank and shaft",
+            "x": 260.84375,
+            "y": 694.078125,
+            "width": 103.359375,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Ascent",
+            "x": 376.203125,
+            "y": 694.078125,
+            "width": 53.1875,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Sources",
+            "x": 441.390625,
+            "y": 694.078125,
+            "width": 61.203125,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Source – The ten avatars.",
+            "x": 24,
+            "y": 2207.296875,
+            "width": 56.0625,
+            "height": 44,
+            "reachable": false
+          },
+          {
+            "label": "Source – On the cosmic serpent.",
+            "x": 24,
+            "y": 2339.703125,
+            "width": 56.0625,
+            "height": 44,
+            "reachable": false
+          },
+          {
+            "label": "Source – The cosmic form.",
+            "x": 24,
+            "y": 2498.0625,
+            "width": 56.0625,
+            "height": 44,
+            "reachable": false
+          },
+          {
+            "label": "Source – The goddess.",
+            "x": 24,
+            "y": 2630.46875,
+            "width": 56.0625,
+            "height": 44,
+            "reachable": false
+          },
+          {
+            "label": "Source – Celestial beings.",
+            "x": 24,
+            "y": 2788.828125,
+            "width": 56.0625,
+            "height": 44,
+            "reachable": false
+          },
+          {
+            "label": "Source – Serpent princess and dancers.",
+            "x": 24,
+            "y": 2921.234375,
+            "width": 56.0625,
+            "height": 44,
+            "reachable": false
+          },
+          {
+            "label": "Source – Everyday life.",
+            "x": 24,
+            "y": 3079.59375,
+            "width": 56.0625,
+            "height": 44,
+            "reachable": false
+          },
+          {
+            "label": "Source – Patterns and beasts.",
+            "x": 24,
+            "y": 3263.90625,
+            "width": 56.0625,
+            "height": 44,
+            "reachable": false
+          },
+          {
+            "label": "Rani-ki-Vav (the Queen's Stepwell) at Patan, Gujarat",
+            "x": 24,
+            "y": 4901.90625,
+            "width": 720,
+            "height": 48.78125,
+            "reachable": false
+          },
+          {
+            "label": "CC-BY-SA IGO 3.0",
+            "x": 192.484375,
+            "y": 4962.6875,
+            "width": 120.78125,
+            "height": 44,
+            "reachable": false
+          },
+          {
+            "label": "Rani ki Vav",
+            "x": 24,
+            "y": 5099.203125,
+            "width": 720,
+            "height": 48.78125,
+            "reachable": false
+          },
+          {
+            "label": "CC BY-SA",
+            "x": 24,
+            "y": 5159.984375,
+            "width": 65.734375,
+            "height": 44,
+            "reachable": false
+          }
+        ],
+        "scope": "",
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 768,
+          "height": 5344.171875
+        },
+        "scrollHeight": 5344,
+        "clientHeight": 5344,
+        "touch": true,
+        "hover": false
+      }
+    },
+    "safeArea": {
+      "unavailable": "Error: cdpSession.send: Protocol error (Emulation.setSafeAreaInsets): 'Emulation.setSafeAreaInsets' wasn't found"
+    },
+    "input": {
+      "fontSize": 16.7551,
+      "stageTouch": "auto",
+      "shareFontSize": 16.7551
+    },
+    "canvas": {
+      "mounts": 1,
+      "programs": 22,
+      "warmupPrograms": 22
+    }
+  },
+  {
+    "name": "iPhone 13 landscape",
+    "viewport": {
+      "width": 750,
+      "height": 342
+    },
+    "descriptorBrowser": "webkit",
+    "engine": "chromium",
+    "failures": [
+      "hud:  target under 44px",
+      "Native vertical touch scroll unavailable"
+    ],
+    "states": {
+      "gate": {
+        "width": 750,
+        "height": 342,
+        "overflow": 0,
+        "targets": [
+          {
+            "label": "Descend",
+            "x": 315.609375,
+            "y": 117.78125,
+            "width": 118.765625,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Sound",
+            "x": 236.90625,
+            "y": 206.671875,
+            "width": 57.625,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Lite",
+            "x": 351.921875,
+            "y": 206.671875,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Reading mode",
+            "x": 403.921875,
+            "y": 206.671875,
+            "width": 109.15625,
+            "height": 44,
+            "reachable": true
+          }
+        ],
+        "scope": "gate gate--live",
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 750,
+          "height": 363.453125
+        },
+        "scrollHeight": 363,
+        "clientHeight": 363,
+        "touch": true,
+        "hover": false
+      },
+      "hud": {
+        "width": 750,
+        "height": 342,
+        "overflow": 0,
+        "targets": [
+          {
+            "label": "Auto",
+            "x": 586,
+            "y": 12,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Sound",
+            "x": 638,
+            "y": 12,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Reading mode",
+            "x": 690,
+            "y": 12,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "",
+            "x": 40.609375,
+            "y": 226.0343780517578,
+            "width": 295.390625,
+            "height": 43.99998474121094,
+            "reachable": true
+          },
+          {
+            "label": "Cross-section",
+            "x": 586,
+            "y": 60,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Photo mode",
+            "x": 638,
+            "y": 60,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Film mode",
+            "x": 690,
+            "y": 60,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          }
+        ],
+        "scope": "hud",
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 750,
+          "height": 342
+        },
+        "scrollHeight": 342,
+        "clientHeight": 342,
+        "touch": true,
+        "hover": false
+      },
+      "carvings": {
+        "width": 750,
+        "height": 342,
+        "overflow": 0,
+        "targets": [
+          {
+            "label": "Auto",
+            "x": 586,
+            "y": 12,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Sound",
+            "x": 638,
+            "y": 12,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Reading mode",
+            "x": 690,
+            "y": 12,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "",
+            "x": 40.609375,
+            "y": 226,
+            "width": 295.390625,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Cross-section",
+            "x": 586,
+            "y": 60,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Photo mode",
+            "x": 638,
+            "y": 60,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Film mode",
+            "x": 690,
+            "y": 60,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          }
+        ],
+        "scope": "hud",
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 750,
+          "height": 342
+        },
+        "scrollHeight": 342,
+        "clientHeight": 342,
+        "touch": true,
+        "hover": false
+      },
+      "closing": {
+        "width": 750,
+        "height": 342,
+        "overflow": 0,
+        "targets": [
+          {
+            "label": "Auto",
+            "x": 586,
+            "y": 12,
+            "width": 44,
+            "height": 44,
+            "reachable": false
+          },
+          {
+            "label": "Sound",
+            "x": 638,
+            "y": 12,
+            "width": 44,
+            "height": 44,
+            "reachable": false
+          },
+          {
+            "label": "Reading mode",
+            "x": 690,
+            "y": 12,
+            "width": 44,
+            "height": 44,
+            "reachable": false
+          },
+          {
+            "label": "Share my depth",
+            "x": 387,
+            "y": 233.125,
+            "width": 125.78125,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Sources",
+            "x": 387,
+            "y": 281.125,
+            "width": 108.65625,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "About",
+            "x": 499.65625,
+            "y": 281.125,
+            "width": 108.671875,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Replay",
+            "x": 612.328125,
+            "y": 281.125,
+            "width": 108.65625,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "",
+            "x": 40.609375,
+            "y": 226,
+            "width": 295.390625,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Cross-section",
+            "x": 586,
+            "y": 60,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Photo mode",
+            "x": 638,
+            "y": 60,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Film mode",
+            "x": 690,
+            "y": 60,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          }
+        ],
+        "scope": "hud",
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 750,
+          "height": 342
+        },
+        "scrollHeight": 342,
+        "clientHeight": 342,
+        "touch": true,
+        "hover": false
+      },
+      "share": {
+        "width": 750,
+        "height": 342,
+        "overflow": 0,
+        "targets": [
+          {
+            "label": "Close",
+            "x": 677,
+            "y": 19,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Share",
+            "x": 357,
+            "y": 212.34375,
+            "width": 71.78125,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Save image",
+            "x": 436.78125,
+            "y": 212.34375,
+            "width": 117.28125,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Copy link",
+            "x": 562.0625,
+            "y": 212.34375,
+            "width": 99.203125,
+            "height": 44,
+            "reachable": true
+          }
+        ],
+        "scope": "info-panel info-panel--share",
+        "bounds": {
+          "x": 344,
+          "y": 8,
+          "width": 390,
+          "height": 261.34375
+        },
+        "scrollHeight": 259,
+        "clientHeight": 259,
+        "touch": true,
+        "hover": false
+      },
+      "contrast-more": {
+        "width": 750,
+        "height": 342,
+        "overflow": 0,
+        "targets": [
+          {
+            "label": "Auto",
+            "x": 586,
+            "y": 12,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Sound",
+            "x": 638,
+            "y": 12,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Reading mode",
+            "x": 690,
+            "y": 12,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "",
+            "x": 40.609375,
+            "y": 226,
+            "width": 295.390625,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Cross-section",
+            "x": 586,
+            "y": 60,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Photo mode",
+            "x": 638,
+            "y": 60,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Film mode",
+            "x": 690,
+            "y": 60,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          }
+        ],
+        "scope": "hud",
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 750,
+          "height": 342
+        },
+        "scrollHeight": 342,
+        "clientHeight": 342,
+        "touch": true,
+        "hover": false
+      },
+      "forced-colors": {
+        "width": 750,
+        "height": 342,
+        "overflow": 0,
+        "targets": [
+          {
+            "label": "Auto",
+            "x": 586,
+            "y": 12,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Sound",
+            "x": 638,
+            "y": 12,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Reading mode",
+            "x": 690,
+            "y": 12,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "",
+            "x": 40.609375,
+            "y": 226,
+            "width": 295.390625,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Cross-section",
+            "x": 586,
+            "y": 60,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Photo mode",
+            "x": 638,
+            "y": 60,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Film mode",
+            "x": 690,
+            "y": 60,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          }
+        ],
+        "scope": "hud",
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 750,
+          "height": 342
+        },
+        "scrollHeight": 342,
+        "clientHeight": 342,
+        "touch": true,
+        "hover": false
+      },
+      "reading": {
+        "width": 750,
+        "height": 342,
+        "overflow": 0,
+        "targets": [
+          {
+            "label": "Replay",
+            "x": 16,
+            "y": 224.578125,
+            "width": 53.09375,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Threshold",
+            "x": 16,
+            "y": 689.9375,
+            "width": 73.171875,
+            "height": 44,
+            "reachable": false
+          },
+          {
+            "label": "Descent",
+            "x": 101.171875,
+            "y": 689.9375,
+            "width": 61.546875,
+            "height": 44,
+            "reachable": false
+          },
+          {
+            "label": "Carvings",
+            "x": 174.71875,
+            "y": 689.9375,
+            "width": 65.859375,
+            "height": 44,
+            "reachable": false
+          },
+          {
+            "label": "Tank and shaft",
+            "x": 252.578125,
+            "y": 689.9375,
+            "width": 103.21875,
+            "height": 44,
+            "reachable": false
+          },
+          {
+            "label": "Ascent",
+            "x": 367.796875,
+            "y": 689.9375,
+            "width": 53.109375,
+            "height": 44,
+            "reachable": false
+          },
+          {
+            "label": "Sources",
+            "x": 432.90625,
+            "y": 689.9375,
+            "width": 61.125,
+            "height": 44,
+            "reachable": false
+          },
+          {
+            "label": "Source – The ten avatars.",
+            "x": 16,
+            "y": 2262.953125,
+            "width": 55.96875,
+            "height": 44,
+            "reachable": false
+          },
+          {
+            "label": "Source – On the cosmic serpent.",
+            "x": 16,
+            "y": 2395.203125,
+            "width": 55.96875,
+            "height": 44,
+            "reachable": false
+          },
+          {
+            "label": "Source – The cosmic form.",
+            "x": 16,
+            "y": 2553.359375,
+            "width": 55.96875,
+            "height": 44,
+            "reachable": false
+          },
+          {
+            "label": "Source – The goddess.",
+            "x": 16,
+            "y": 2685.609375,
+            "width": 55.96875,
+            "height": 44,
+            "reachable": false
+          },
+          {
+            "label": "Source – Celestial beings.",
+            "x": 16,
+            "y": 2843.765625,
+            "width": 55.96875,
+            "height": 44,
+            "reachable": false
+          },
+          {
+            "label": "Source – Serpent princess and dancers.",
+            "x": 16,
+            "y": 2976.015625,
+            "width": 55.96875,
+            "height": 44,
+            "reachable": false
+          },
+          {
+            "label": "Source – Everyday life.",
+            "x": 16,
+            "y": 3134.171875,
+            "width": 55.96875,
+            "height": 44,
+            "reachable": false
+          },
+          {
+            "label": "Source – Patterns and beasts.",
+            "x": 16,
+            "y": 3318.234375,
+            "width": 55.96875,
+            "height": 44,
+            "reachable": false
+          },
+          {
+            "label": "Rani-ki-Vav (the Queen's Stepwell) at Patan, Gujarat",
+            "x": 16,
+            "y": 5062.5,
+            "width": 718,
+            "height": 48.8125,
+            "reachable": false
+          },
+          {
+            "label": "CC-BY-SA IGO 3.0",
+            "x": 184.25,
+            "y": 5123.3125,
+            "width": 120.609375,
+            "height": 44,
+            "reachable": false
+          },
+          {
+            "label": "Rani ki Vav",
+            "x": 16,
+            "y": 5259.84375,
+            "width": 718,
+            "height": 48.8125,
+            "reachable": false
+          },
+          {
+            "label": "CC BY-SA",
+            "x": 16,
+            "y": 5320.65625,
+            "width": 65.640625,
+            "height": 44,
+            "reachable": false
+          }
+        ],
+        "scope": "",
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 750,
+          "height": 5503.96875
+        },
+        "scrollHeight": 5504,
+        "clientHeight": 5504,
+        "touch": true,
+        "hover": false
+      }
+    },
+    "safeArea": {
+      "unavailable": "Error: cdpSession.send: Protocol error (Emulation.setSafeAreaInsets): 'Emulation.setSafeAreaInsets' wasn't found"
+    },
+    "input": {
+      "fontSize": 16.7218,
+      "stageTouch": "auto",
+      "shareFontSize": 16.7218
+    },
+    "canvas": {
+      "mounts": 1,
+      "programs": 22,
+      "warmupPrograms": 22
+    }
+  },
+  {
+    "name": "844x390 touch",
+    "viewport": {
+      "width": 844,
+      "height": 390
+    },
+    "descriptorBrowser": "webkit",
+    "engine": "chromium",
+    "failures": [
+      "Native vertical touch scroll unavailable"
+    ],
+    "states": {
+      "gate": {
+        "width": 844,
+        "height": 390,
+        "overflow": 0,
+        "targets": [
+          {
+            "label": "Descend",
+            "x": 362.25,
+            "y": 131.828125,
+            "width": 119.484375,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Sound",
+            "x": 283.25,
+            "y": 232.96875,
+            "width": 57.9375,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Lite",
+            "x": 398.90625,
+            "y": 232.96875,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Reading mode",
+            "x": 450.90625,
+            "y": 232.96875,
+            "width": 109.828125,
+            "height": 44,
+            "reachable": true
+          }
+        ],
+        "scope": "gate gate--live",
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 844,
+          "height": 390
+        },
+        "scrollHeight": 390,
+        "clientHeight": 390,
+        "touch": true,
+        "hover": false
+      },
+      "hud": {
+        "width": 844,
+        "height": 390,
+        "overflow": 0,
+        "targets": [
+          {
+            "label": "Auto",
+            "x": 672,
+            "y": 12,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Sound",
+            "x": 724,
+            "y": 12,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Reading mode",
+            "x": 776,
+            "y": 12,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "",
+            "x": 48.609375,
+            "y": 274,
+            "width": 295.390625,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Cross-section",
+            "x": 672,
+            "y": 60,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Photo mode",
+            "x": 724,
+            "y": 60,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Film mode",
+            "x": 776,
+            "y": 60,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          }
+        ],
+        "scope": "hud",
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 844,
+          "height": 390
+        },
+        "scrollHeight": 390,
+        "clientHeight": 390,
+        "touch": true,
+        "hover": false
+      },
+      "carvings": {
+        "width": 844,
+        "height": 390,
+        "overflow": 0,
+        "targets": [
+          {
+            "label": "Auto",
+            "x": 672,
+            "y": 12,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Sound",
+            "x": 724,
+            "y": 12,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Reading mode",
+            "x": 776,
+            "y": 12,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "",
+            "x": 48.609375,
+            "y": 274,
+            "width": 295.390625,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Cross-section",
+            "x": 672,
+            "y": 60,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Photo mode",
+            "x": 724,
+            "y": 60,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Film mode",
+            "x": 776,
+            "y": 60,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          }
+        ],
+        "scope": "hud",
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 844,
+          "height": 390
+        },
+        "scrollHeight": 390,
+        "clientHeight": 390,
+        "touch": true,
+        "hover": false
+      },
+      "closing": {
+        "width": 844,
+        "height": 390,
+        "overflow": 0,
+        "targets": [
+          {
+            "label": "Auto",
+            "x": 672,
+            "y": 12,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Sound",
+            "x": 724,
+            "y": 12,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Reading mode",
+            "x": 776,
+            "y": 12,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Share my depth",
+            "x": 473,
+            "y": 277,
+            "width": 126.53125,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Sources",
+            "x": 473,
+            "y": 325,
+            "width": 108.65625,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "About",
+            "x": 585.65625,
+            "y": 325,
+            "width": 108.671875,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Replay",
+            "x": 698.328125,
+            "y": 325,
+            "width": 108.65625,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "",
+            "x": 48.609375,
+            "y": 274,
+            "width": 295.390625,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Cross-section",
+            "x": 672,
+            "y": 60,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Photo mode",
+            "x": 724,
+            "y": 60,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Film mode",
+            "x": 776,
+            "y": 60,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          }
+        ],
+        "scope": "hud",
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 844,
+          "height": 390
+        },
+        "scrollHeight": 392,
+        "clientHeight": 390,
+        "touch": true,
+        "hover": false
+      },
+      "share": {
+        "width": 844,
+        "height": 390,
+        "overflow": 0,
+        "targets": [
+          {
+            "label": "Close",
+            "x": 763,
+            "y": 19,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Share",
+            "x": 423,
+            "y": 212.859375,
+            "width": 72.234375,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Save image",
+            "x": 503.234375,
+            "y": 212.859375,
+            "width": 118.203125,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Copy link",
+            "x": 629.4375,
+            "y": 212.859375,
+            "width": 99.9375,
+            "height": 44,
+            "reachable": true
+          }
+        ],
+        "scope": "info-panel info-panel--share",
+        "bounds": {
+          "x": 410,
+          "y": 8,
+          "width": 410,
+          "height": 261.859375
+        },
+        "scrollHeight": 260,
+        "clientHeight": 260,
+        "touch": true,
+        "hover": false
+      },
+      "contrast-more": {
+        "width": 844,
+        "height": 390,
+        "overflow": 0,
+        "targets": [
+          {
+            "label": "Auto",
+            "x": 672,
+            "y": 12,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Sound",
+            "x": 724,
+            "y": 12,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Reading mode",
+            "x": 776,
+            "y": 12,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "",
+            "x": 48.609375,
+            "y": 274,
+            "width": 295.390625,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Cross-section",
+            "x": 672,
+            "y": 60,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Photo mode",
+            "x": 724,
+            "y": 60,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Film mode",
+            "x": 776,
+            "y": 60,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          }
+        ],
+        "scope": "hud",
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 844,
+          "height": 390
+        },
+        "scrollHeight": 390,
+        "clientHeight": 390,
+        "touch": true,
+        "hover": false
+      },
+      "forced-colors": {
+        "width": 844,
+        "height": 390,
+        "overflow": 0,
+        "targets": [
+          {
+            "label": "Auto",
+            "x": 672,
+            "y": 12,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Sound",
+            "x": 724,
+            "y": 12,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Reading mode",
+            "x": 776,
+            "y": 12,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "",
+            "x": 48.609375,
+            "y": 274,
+            "width": 295.390625,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Cross-section",
+            "x": 672,
+            "y": 60,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Photo mode",
+            "x": 724,
+            "y": 60,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Film mode",
+            "x": 776,
+            "y": 60,
+            "width": 44,
+            "height": 44,
+            "reachable": true
+          }
+        ],
+        "scope": "hud",
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 844,
+          "height": 390
+        },
+        "scrollHeight": 390,
+        "clientHeight": 390,
+        "touch": true,
+        "hover": false
+      },
+      "reading": {
+        "width": 844,
+        "height": 390,
+        "overflow": 0,
+        "targets": [
+          {
+            "label": "Replay",
+            "x": 24,
+            "y": 231.859375,
+            "width": 53.640625,
+            "height": 44,
+            "reachable": true
+          },
+          {
+            "label": "Threshold",
+            "x": 24,
+            "y": 744.109375,
+            "width": 73.640625,
+            "height": 44,
+            "reachable": false
+          },
+          {
+            "label": "Descent",
+            "x": 109.640625,
+            "y": 744.109375,
+            "width": 61.9375,
+            "height": 44,
+            "reachable": false
+          },
+          {
+            "label": "Carvings",
+            "x": 183.578125,
+            "y": 744.109375,
+            "width": 66.28125,
+            "height": 44,
+            "reachable": false
+          },
+          {
+            "label": "Tank and shaft",
+            "x": 261.859375,
+            "y": 744.109375,
+            "width": 103.90625,
+            "height": 44,
+            "reachable": false
+          },
+          {
+            "label": "Ascent",
+            "x": 377.765625,
+            "y": 744.109375,
+            "width": 53.4375,
+            "height": 44,
+            "reachable": false
+          },
+          {
+            "label": "Sources",
+            "x": 443.203125,
+            "y": 744.109375,
+            "width": 61.515625,
+            "height": 44,
+            "reachable": false
+          },
+          {
+            "label": "Source – The ten avatars.",
+            "x": 24,
+            "y": 2345.5,
+            "width": 56.53125,
+            "height": 44,
+            "reachable": false
+          },
+          {
+            "label": "Source – On the cosmic serpent.",
+            "x": 24,
+            "y": 2478.53125,
+            "width": 56.53125,
+            "height": 44,
+            "reachable": false
+          },
+          {
+            "label": "Source – The cosmic form.",
+            "x": 24,
+            "y": 2637.734375,
+            "width": 56.53125,
+            "height": 44,
+            "reachable": false
+          },
+          {
+            "label": "Source – The goddess.",
+            "x": 24,
+            "y": 2770.765625,
+            "width": 56.53125,
+            "height": 44,
+            "reachable": false
+          },
+          {
+            "label": "Source – Celestial beings.",
+            "x": 24,
+            "y": 2929.96875,
+            "width": 56.53125,
+            "height": 44,
+            "reachable": false
+          },
+          {
+            "label": "Source – Serpent princess and dancers.",
+            "x": 24,
+            "y": 3063,
+            "width": 56.53125,
+            "height": 44,
+            "reachable": false
+          },
+          {
+            "label": "Source – Everyday life.",
+            "x": 24,
+            "y": 3222.203125,
+            "width": 56.53125,
+            "height": 44,
+            "reachable": false
+          },
+          {
+            "label": "Source – Patterns and beasts.",
+            "x": 24,
+            "y": 3407.578125,
+            "width": 56.53125,
+            "height": 44,
+            "reachable": false
+          },
+          {
+            "label": "Rani-ki-Vav (the Queen's Stepwell) at Patan, Gujarat",
+            "x": 24,
+            "y": 5176.203125,
+            "width": 796,
+            "height": 48.65625,
+            "reachable": false
+          },
+          {
+            "label": "CC-BY-SA IGO 3.0",
+            "x": 193.46875,
+            "y": 5236.859375,
+            "width": 121.5,
+            "height": 44,
+            "reachable": false
+          },
+          {
+            "label": "Rani ki Vav",
+            "x": 24,
+            "y": 5373.328125,
+            "width": 796,
+            "height": 48.65625,
+            "reachable": false
+          },
+          {
+            "label": "CC BY-SA",
+            "x": 24,
+            "y": 5433.984375,
+            "width": 66.125,
+            "height": 44,
+            "reachable": false
+          }
+        ],
+        "scope": "",
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 844,
+          "height": 5621.828125
+        },
+        "scrollHeight": 5622,
+        "clientHeight": 5622,
+        "touch": true,
+        "hover": false
+      }
+    },
+    "safeArea": {
+      "unavailable": "Error: cdpSession.send: Protocol error (Emulation.setSafeAreaInsets): 'Emulation.setSafeAreaInsets' wasn't found"
+    },
+    "input": {
+      "fontSize": 16.8959,
+      "stageTouch": "auto",
+      "shareFontSize": 16.8959
+    },
+    "canvas": {
+      "mounts": 1,
+      "programs": 22,
+      "warmupPrograms": 22
+    }
+  }
+]

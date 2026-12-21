@@ -1,0 +1,33 @@
+{
+  "captures": 108,
+  "measuredTextRuns": 1530,
+  "maxCLS": 0.004809676339285715,
+  "failures": [
+    {
+      "gate": "G3",
+      "viewport": "844x390",
+      "state": "closing",
+      "issue": "Unmeasured visible text",
+      "details": {
+        "text": "M",
+        "x": 799.265625,
+        "y": 84.140625,
+        "width": 7.734375,
+        "height": 15,
+        "clipped": false,
+        "color": [
+          245,
+          213,
+          138
+        ],
+        "opacity": 1,
+        "size": 11.2943,
+        "weight": 400,
+        "disabled": false,
+        "threshold": 4.5,
+        "unmeasured": true,
+        "pixels": 0
+      }
+    }
+  ]
+}

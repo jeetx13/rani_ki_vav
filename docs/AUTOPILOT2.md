@@ -81,7 +81,7 @@ Camera damping remains the only smoothing. Measure input-to-camera latency from 
 
 
 
-### [ ] 6. Mobile optimization (tag pol6)
+### [x] 6. Mobile optimization (tag pol6)
 
 Use Playwright device descriptors (iPhone 13/15, Pixel 7, iPad Mini) plus the 9 viewports. Safe areas on all fixed elements; thumb-zone review (primary controls reachable; Embarko badge keep-out respected); landscape-phone reflow (height < 480: hide ruler labels, shrink captions); hover rules only inside @media (hover: hover) and (pointer: fine); :active feedback; touch-action: manipulation; no accidental long-press menus on the canvas; inputs at 16 px; forced-colors and prefers-contrast: more support; web manifest with icons, apple-touch-icon, theme-color matching the Gate.
 
