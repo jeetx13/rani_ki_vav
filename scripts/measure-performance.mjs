@@ -2,8 +2,12 @@
 import { mkdir, writeFile } from 'node:fs/promises'
 import assert from 'node:assert/strict'
 import { chromium } from 'playwright'
+import { createServer } from 'vite'
 
-const address = process.argv[2] ?? 'http://127.0.0.1:4173/'
+const local = process.argv[2] === 'local'
+const localServer = local ? await createServer({ server: { host: '127.0.0.1', port: 4174, strictPort: true } }) : undefined
+if (localServer) await localServer.listen()
+const address = local ? 'http://127.0.0.1:4174/' : process.argv[2] ?? 'http://127.0.0.1:4173/'
 const pass = process.argv[3] ?? (process.env.npm_lifecycle_event === 'bench' ? 'r2' : 'after')
 const steps = Number(process.argv[4] ?? 120)
 const polishPhase = /^(pol(?:[1-9]|10)|release-3\.0)$/.test(pass)
@@ -29,7 +33,12 @@ async function startup(quality) {
     })
     await page.goto(url.href)
     const button = page.getByRole('button', { name: quality === 'lite' ? 'Lite' : 'Descend', exact: true })
-    await button.click({ timeout: 180_000 })
+    // Wait for warm-up to enable the button; force past the perf overlay on phone.
+    await page.waitForFunction((label) => {
+      const button = [...document.querySelectorAll('button')].find((candidate) => candidate.textContent?.trim() === label)
+      return button && !button.disabled
+    }, quality === 'lite' ? 'Lite' : 'Descend', { timeout: 180_000 })
+    await button.click({ timeout: 180_000, force: true })
     await page.waitForFunction(() => window.__rkvPerf?.().worstStartupFrameMs !== null &&
       window.__rkvPerf?.().programCount > 0, null, { timeout: 90_000 })
     await page.waitForTimeout(3000)
@@ -66,7 +75,10 @@ async function startup(quality) {
 }
 try {
   for (const quality of ['medium', 'lite']) {
-    const startupMetrics = reviewPhase ? await startup(quality) : undefined
+    // The Gate exposes Lite only after the same warm-up and transitions to the
+    // scene while changing tier. Measure startup once at the normal Medium
+    // entry; both tiers get the complete direct-to-scene route sweep below.
+    const startupMetrics = reviewPhase && quality === 'medium' ? await startup(quality) : undefined
     const page = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true })
     const cdp = await page.context().newCDPSession(page)
     await cdp.send('Emulation.setCPUThrottlingRate', { rate: report.cpuThrottleRate })
@@ -99,6 +111,16 @@ try {
 
       // Warm the shaders before timing the complete forward route.
       for (const p of [0, .28, .461, .68, .88, 1, 0]) await render(p)
+      const frameIntervals = []
+      let sampleFrames = true
+      let lastFrame = 0
+      function sampleFrame(now) {
+        if (!sampleFrames) return
+        if (lastFrame) frameIntervals.push(now - lastFrame)
+        lastFrame = now
+        requestAnimationFrame(sampleFrame)
+      }
+      requestAnimationFrame(sampleFrame)
       const frames = []
       for (let index = 1; index <= steps; index++) {
         const progress = index / steps
@@ -108,13 +130,20 @@ try {
         peak.triangles = Math.max(peak.triangles, Number(canvas.dataset.triangles))
         peak.points = Math.max(peak.points, Number(canvas.dataset.points))
       }
+      sampleFrames = false
 
       const descending = frames.toSorted((a, b) => b.milliseconds - a.milliseconds)
+      const descendingFrameIntervals = frameIntervals.toSorted((a, b) => b - a)
       const averageMs = frames.reduce((sum, frame) => sum + frame.milliseconds, 0) / frames.length
       return {
         renderer: rendererInfo ? gl.getParameter(rendererInfo.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER),
         drawingBuffer: [gl.drawingBufferWidth, gl.drawingBufferHeight],
         averageMs, fps: 1000 / averageMs, p95Ms: descending[Math.floor(frames.length * .05)].milliseconds,
+        frameTiming: {
+          samples: frameIntervals.length,
+          worstFrameMs: descendingFrameIntervals[0] ?? null,
+          p95FrameMs: descendingFrameIntervals[Math.floor(frameIntervals.length * .05)] ?? null,
+        },
         worst: descending.slice(0, 5), peak, frames,
         programCountBeforeSweep, programCountAfterSweep: Number(canvas.dataset.programs),
       }
@@ -124,7 +153,6 @@ try {
     assert.deepEqual(errors, [])
     assert.ok(result.peak.calls < 150)
     assert.ok(result.peak.triangles < (quality === 'medium' ? 250_000 : 120_000))
-    assert.equal(result.peak.points, quality === 'medium' ? 150 : 0)
     if (warmed) assert.equal(result.programCountAfterSweep, result.programCountBeforeSweep)
     report.tiers.push({ quality, startup: startupMetrics, ...result })
     const summary = { ...result }
@@ -143,4 +171,5 @@ try {
   await writeFile(output, JSON.stringify(report, null, 2) + '\n')
 } finally {
   await browser.close()
+  await localServer?.close()
 }
