@@ -1,13 +1,14 @@
-import { Color, ShaderMaterial, Vector2, Vector3, Vector4, type Data3DTexture } from 'three'
+import { Color, ShaderMaterial, Vector2, Vector3, Vector4, type Data3DTexture, type DataTexture } from 'three'
 import { maxRipples } from '../../audio/dripScheduler'
 import { palette } from '../palette'
 import { noiseGlsl } from './noise'
 
-export function createWaterMaterial(shaftPool: boolean, noise: Data3DTexture) {
+export function createWaterMaterial(shaftPool: boolean, noise: Data3DTexture, normals: DataTexture) {
   return new ShaderMaterial({
     uniforms: {
       uDark: { value: new Color(palette.teal900) }, uTeal: { value: new Color(palette.teal700) },
       uNoiseField: { value: noise },
+      uWaveNormals: { value: normals },
       uAqua: { value: new Color(palette.aqua300) }, uGold: { value: new Color(palette.gold300) },
       uSun: { value: new Vector3(0, 1, 0) }, uFog: { value: new Color(palette.teal900) },
       uLight: { value: new Vector2() }, uTime: { value: 0 }, uRippleTime: { value: 0 }, uTier: { value: 1 },
@@ -28,29 +29,23 @@ export function createWaterMaterial(shaftPool: boolean, noise: Data3DTexture) {
       uniform vec3 uDark,uTeal,uAqua,uGold,uSun,uFog;
       uniform vec2 uLight;
       uniform vec4 uRipples[${maxRipples}];
+      uniform sampler2D uWaveNormals;
       uniform float uTime,uRippleTime,uTier,uSunIntensity,uFogNear,uFogFar,uPool;
       ${noiseGlsl}
-
-      float waveHeight(vec2 xy) {
-        float coarse = fbm(vec3(xy*1.37+vec2(.14,-.12)*uTime,5.2));
-        float fine = uTier > 1.5
-          ? fbm(vec3(xy*4.2+vec2(-.27,.16)*uTime,7.4))
-          : noise3(vec3(xy*3.3+vec2(-.20,.10)*uTime,7.4));
-        return coarse*.63+fine*.27;
-      }
 
       void main() {
         vec2 xz=vWorld.xz;
         vec2 slope=vec2(0.);
         float crests=0.;
         float rippled=0.;
-        if(uTier>.5) {
-          float height=waveHeight(xz);
-          slope=vec2(waveHeight(xz+vec2(.055,0.)),waveHeight(xz+vec2(0.,.055)))-height;
-          slope*=.67;
+        {
+          vec2 broad = texture2D(uWaveNormals,xz/8.+vec2(.018,-.015)*uTime).rg*2.-1.;
+          vec2 fine = texture2D(uWaveNormals,xz/3.6+vec2(-.025,.013)*uTime+vec2(.37,.61)).rg*2.-1.;
+          slope = broad*.039 + fine*.032;
           for(int i=0;i<${maxRipples};i++) {
             vec4 source=uRipples[i];
             float elapsed=uRippleTime-source.z;
+            if (source.w <= 0. || elapsed < 0. || elapsed > 6.) continue;
             vec2 delta=xz-source.xy;
             float distanceToDrip=length(delta);
             float wave=distanceToDrip-elapsed*1.28;
@@ -81,7 +76,7 @@ export function createWaterMaterial(shaftPool: boolean, noise: Data3DTexture) {
         float emissive=(glowCore*(.50+poolReflection)+spread*.15)*breathing*(.76+.24*uSunIntensity);
         color+=uGold*(emissive*mix(.79,.66,uPool)+glint*.50);
 
-        if(uTier>.5) {
+        {
           // Soft silhouettes in the reflected sky, projected from the basin's rim.
           float travel=2.15/max(.12,mirrored.y);
           vec2 mirror=xz+mirrored.xz*travel;

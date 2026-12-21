@@ -11,13 +11,15 @@ import { gradeAt } from './grade'
 import { shaft, tank } from './layout'
 import { tankLight, wellLight } from './LightShafts'
 import { createWaterMaterial } from './materials/water'
+import { createWaterNormals } from './materials/waterNormals'
 
 const tiers = { lite: 0, medium: 1, high: 2 }
 
 export default function Water({ plan, debug, direction, noise }: { plan: FramePlan; debug: boolean; direction: Vector3; noise: Data3DTexture }) {
-  const tankMaterial = useMemo(() => createWaterMaterial(false, noise), [noise])
-  const wellMaterial = useMemo(() => createWaterMaterial(true, noise), [noise])
-  useEffect(() => () => { tankMaterial.dispose(); wellMaterial.dispose() }, [tankMaterial, wellMaterial])
+  const normals = useMemo(createWaterNormals, [])
+  const tankMaterial = useMemo(() => createWaterMaterial(false, noise, normals), [noise, normals])
+  const wellMaterial = useMemo(() => createWaterMaterial(true, noise, normals), [noise, normals])
+  useEffect(() => () => { tankMaterial.dispose(); wellMaterial.dispose(); normals.dispose() }, [tankMaterial, wellMaterial, normals])
 
   const x = tank.start + tank.length / 2
   useFrame(({ clock }) => {
@@ -26,7 +28,7 @@ export default function Water({ plan, debug, direction, noise }: { plan: FramePl
     const time = debug || plan.warming ? smooth * 15 + 1.38 : motionPreference.matches ? 1.38 : clock.elapsedTime
     const grade = gradeAt(smooth)
     const rippleTime = (debug && !audioSessionStarted()) || plan.warming ? time : dripTime(smooth)
-    const events = quality === 'lite' || rippleTime === undefined || (!debug && motionPreference.matches)
+    const events = rippleTime === undefined || (!debug && motionPreference.matches)
       ? [] : dripsBetween(rippleTime - rippleLifetime, rippleTime)
     for (const material of [tankMaterial, wellMaterial]) {
       const well = material === wellMaterial
