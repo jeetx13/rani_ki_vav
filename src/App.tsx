@@ -4,6 +4,7 @@ import {
 import { startDescentAudio, setDescentMuted } from './audio/engine'
 import { gateCopy, statusCopy } from './content/copy'
 import { initialQuality } from './lib/quality'
+import { motionDuration, transitionMode } from './lib/motion'
 import { debug, initDebug, skipGate, syncDebugScroll } from './state/debug'
 import { useStore } from './state/store'
 import { motionPreference, useScrollProgress } from './state/useScrollProgress'
@@ -145,8 +146,8 @@ export default function App() {
   useEffect(() => {
     if (!inExperience || !showGate) return
     const reduced = motionPreference.matches
-    const scrollTimer = window.setTimeout(() => setCanScroll(true), reduced ? 0 : 600)
-    const gateTimer = window.setTimeout(() => setShowGate(false), reduced ? 0 : 700)
+    const scrollTimer = window.setTimeout(() => setCanScroll(true), reduced ? 0 : motionDuration.reading)
+    const gateTimer = window.setTimeout(() => setShowGate(false), reduced ? 0 : motionDuration.gate)
     return () => {
       window.clearTimeout(scrollTimer)
       window.clearTimeout(gateTimer)
@@ -161,29 +162,33 @@ export default function App() {
         if (mode === 'reading') return
         if (!motionPreference.matches) {
           setReadingFade(true)
-          timer = setTimeout(openReading, 300)
+          timer = setTimeout(openReading, motionDuration.panel)
         } else {
           openReading()
         }
       } else if (mode === 'reading') {
-        restoreGateFocus.current = true
-        setFallback(undefined)
-        setReadingFade(false)
-        setReady(false)
-        setShowGate(true)
-        setCanScroll(false)
-        window.scrollTo(0, 0)
-        useStore.setState({ mode: 'gate', progress: 0, smooth: 0, depth: 0, maxDepth: 0, captionId: null })
+        transitionMode(() => {
+          restoreGateFocus.current = true
+          setFallback(undefined)
+          setReadingFade(false)
+          setReady(false)
+          setShowGate(true)
+          setCanScroll(false)
+          window.scrollTo(0, 0)
+          useStore.setState({ mode: 'gate', progress: 0, smooth: 0, depth: 0, maxDepth: 0, captionId: null })
+        })
       } else {
         setReadingFade(false)
       }
     }
 
     function openReading() {
-      setDescentMuted(true)
-      setReadingFade(false)
-      useStore.setState({ mode: 'reading', audioOn: false })
-      window.scrollTo(0, 0)
+      transitionMode(() => {
+        setDescentMuted(true)
+        setReadingFade(false)
+        useStore.setState({ mode: 'reading', audioOn: false })
+        window.scrollTo(0, 0)
+      })
     }
 
     window.addEventListener('hashchange', onHashChange)

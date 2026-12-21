@@ -9,7 +9,7 @@
   z-index: 3;
   inset: 0;
   overflow: hidden;
-  animation: gate-appear calc(var(--duration-300) * var(--motion-factor)) var(--ease-out) both;
+  animation: gate-appear calc(var(--duration-320) * var(--motion-factor)) var(--ease-out) both;
 }
 
 .reading__hero {

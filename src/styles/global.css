@@ -69,6 +69,19 @@ html[data-grid]::after {
   outline-offset: 4px;
 }
 
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: mode-crossfade calc(var(--duration-320) * var(--motion-factor)) var(--ease-out) both;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) { animation-direction: reverse; }
+
+@keyframes mode-crossfade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   :root {
     --motion-factor: 0;
@@ -119,7 +132,7 @@ html[data-grid]::after {
   clip-path: polygon(44% 0, 56% 0, 100% 100%, 0% 100%);
   background: linear-gradient(to bottom, color-mix(in srgb,var(--gold-300) 55%,transparent), transparent);
   opacity: 0.65;
-  animation: shaft-breathe calc(var(--duration-6000) * var(--motion-factor)) var(--ease-in-out) infinite;
+  animation: shaft-breathe calc(var(--ambient-breath) * var(--motion-factor)) var(--ease-in-out) infinite;
   pointer-events: none;
 }
 
@@ -165,7 +178,7 @@ html[data-grid]::after {
   font-size: var(--step-0);
   font-weight: 500;
   cursor: pointer;
-  transition: transform calc(var(--duration-quick) * var(--motion-factor)) var(--ease-out);
+  transition: transform calc(var(--duration-200) * var(--motion-factor)) var(--ease-spring);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -176,7 +189,7 @@ html[data-grid]::after {
 }
 
 .gate__button:active:enabled {
-  transform: scale(calc(1 - 0.02 * var(--motion-factor)));
+  transform: scale(calc(1 - 0.03 * var(--motion-factor)));
 }
 
 .gate__button:disabled {
@@ -189,7 +202,7 @@ html[data-grid]::after {
   border: 1px solid color-mix(in srgb,var(--cream-100) 35%,transparent);
   border-top-color: var(--cream-100);
   border-radius: 50%;
-  animation: spinner-turn calc(var(--duration-1000) * var(--motion-factor)) var(--ease-in-out) infinite;
+  animation: spinner-turn calc(var(--duration-900) * var(--motion-factor)) var(--ease-in-out) infinite;
 }
 
 .gate__spinner[data-progress="true"] {
@@ -287,11 +300,11 @@ html[data-grid]::after {
   z-index: 2;
   inset: 0;
   pointer-events: none;
-  animation: fade-out calc(var(--duration-gate) * var(--motion-factor)) var(--ease-out) both;
+  animation: fade-out calc(var(--duration-900) * var(--motion-factor)) var(--ease-out) both;
 }
 
 .gate--leaving .gate__button {
-  animation: fade-out calc(var(--duration-quick) * var(--motion-factor)) var(--ease-out) both;
+  animation: fade-out calc(var(--duration-200) * var(--motion-factor)) var(--ease-out) both;
 }
 
 @keyframes gate-appear {
@@ -335,7 +348,7 @@ html[data-grid]::after {
 }
 
 .descent__experience--leaving {
-  animation: fade-out calc(var(--duration-300) * var(--motion-factor)) var(--ease-out) both;
+  animation: fade-out calc(var(--duration-320) * var(--motion-factor)) var(--ease-out) both;
 }
 
 .descent__experience--hidden {

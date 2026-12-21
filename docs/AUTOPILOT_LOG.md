@@ -257,3 +257,8 @@
 ## 2026-12-21 - Pol7 passed
 
 - G1–G8 passed. Static local grain and shared inset highlights are in place. The surface probe confirms zero active filters, paused dialog blur, one photo frame and no frames during the pause. All 108 UI captures pass, with max CLS .00481. Current-host benchmark 300.99/138.65 ms versus release archive 302.34/139.98 ms, Lighthouse 68, Gate 293695 bytes and lazy 262397 gzip bytes. Stability passed with one Canvas, 22 programs and unchanged renderer peaks. The extended feature harness stalled in accelerated film playback during repeated diagnostic runs. Ticked Pol7.
+
+## 2026-12-21 - Pol8 passed
+
+- Added the shared 120/200/320/600/900 ms motion scale, spring easing, stagger utilities and progressive mode transitions with a reduced-motion path. Ambient breathing retains its separate six-second cycle.
+- G1–G8 passed. 57 tests, lint, build and token checks pass. All 108 captures pass with max CLS .00481. Lighthouse scored 62 versus the current-host release-2.1 score of 59. Gate 294304 raw, lazy 262434 gzip. SwiftShader Medium/Lite 283.44/131.53 ms, one Canvas, 22 stable programs, renderer peaks 39/87374 and 37/79808. Native, fallback and reduced motion navigation and stability checks pass. Ticked Pol8.

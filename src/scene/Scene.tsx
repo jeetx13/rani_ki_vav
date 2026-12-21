@@ -3,6 +3,7 @@ import { memo, useEffect, useMemo, useState } from 'react'
 import { NoToneMapping } from 'three'
 import { prepareDescentAudio } from '../audio/engine'
 import { connectPerf, markTransitionFrame, markWarmup, perfEnabled } from '../lib/perf'
+import { motionDuration } from '../lib/motion'
 import { capturePhotoFrame, photoFrameEvent } from '../lib/photoFrame'
 import { createQualityGovernor, qualityPixelCap, qualityTiers } from '../lib/quality'
 import { useStore } from '../state/store'
@@ -235,7 +236,7 @@ function FrameSupport({ plan, debug, onContextLost, onReady, onProgress, onFailu
       if (state.mode !== previous.mode) {
         lastRendered = 0
         if (state.mode === 'experience' && previous.mode === 'gate' && !motionPreference.matches) {
-          transitionUntil = performance.now() + 700
+          transitionUntil = performance.now() + motionDuration.gate
         } else transitionUntil = 0
         if (state.mode === 'gate' && !plan.warming) {
           gateNeedsFrame = true

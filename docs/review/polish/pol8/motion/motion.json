@@ -1,0 +1,17 @@
+[
+  {
+    "mode": "native",
+    "reading": "0.32s",
+    "spring": "linear(0, .48 18%, .86 36%, 1.035 58%, 1)"
+  },
+  {
+    "mode": "fallback",
+    "reading": "0.32s",
+    "spring": "linear(0, .48 18%, .86 36%, 1.035 58%, 1)"
+  },
+  {
+    "mode": "reduced",
+    "reading": "0s",
+    "spring": "linear(0, .48 18%, .86 36%, 1.035 58%, 1)"
+  }
+]

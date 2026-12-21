@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
+import { motionDuration } from '../lib/motion'
 import { motionPreference } from '../state/useScrollProgress'
 import Icon from './Icon'
 
@@ -33,14 +34,14 @@ export default function InfoPanel({ kind, onClose, onBack, children }: {
     if (onBack) { onBack(); return }
     if (motionPreference.matches) { onClose(); return }
     setClosing(true)
-    dismissal.current = setTimeout(onClose, 240)
+    dismissal.current = setTimeout(onClose, motionDuration.fast)
   }
 
   return (
     <dialog ref={dialog} className={`info-panel info-panel--${kind}`} data-closing={closing}
       aria-labelledby="info-heading" onClick={(event) => { if (event.target === event.currentTarget) dismiss() }}
       onCancel={(event) => { event.preventDefault(); dismiss() }}>
-      <div className="info-panel__content">
+      <div className="info-panel__content motion-stagger">
         <button className="info-panel__close" type="button" data-panel-close
           aria-label={onBack ? 'Back' : 'Close'} onClick={dismiss}>
           <Icon>{onBack ? <path d="M19 12H5m6-6-6 6 6 6" /> : <path d="m6 6 12 12M18 6 6 18" />}</Icon>

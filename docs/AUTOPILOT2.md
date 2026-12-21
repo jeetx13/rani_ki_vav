@@ -93,7 +93,7 @@ Define one surface system. While the canvas renders, "glass" is faux: layered tr
 
 
 
-### [ ] 8. Motion system (tag pol8)
+### [x] 8. Motion system (tag pol8)
 
 Duration tokens 120, 200, 320, 600, 900 ms; easing tokens out, in-out, spring (linear()). Migrate every transition and animation to tokens; lint for strays. Transform and opacity only; will-change on at most 6 elements. View Transitions for mode switches as progressive enhancement with a plain crossfade fallback. Stagger utilities for HUD and card entrances. prefers-reduced-motion parity: same content, no movement.
 

@@ -17,10 +17,13 @@
 
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-spring: linear(0, .48 18%, .86 36%, 1.035 58%, 1);
+  --duration-120: 120ms;
+  --duration-200: 200ms;
+  --duration-320: 320ms;
+  --duration-600: 600ms;
+  --duration-900: 900ms;
   --motion-factor: 1;
-  --duration-quick: 200ms;
-  --duration-gate: 700ms;
-  --duration-hud-fade: 220ms;
   --gate-scrim-block: 84px;
   --gate-scrim-inline: 100px;
   --space-unit: var(--space-2);
@@ -83,10 +86,8 @@
   --section-gap: clamp(var(--space-6), 5vw, var(--space-12));
   --content-max: 1100px;
   --space-16: 64px;
-  --duration-6000: 6s;
-  --duration-1000: 1s;
+  --ambient-breath: 6s;
   --space-18: 72px;
-  --duration-300: 300ms;
   --fluid-0-24em: 0.24em;
   --space-22: 88px;
   --space-14: 56px;

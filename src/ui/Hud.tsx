@@ -74,8 +74,8 @@ export default function Hud({ active, focusOnMount }: { active: boolean; focusOn
     <div className="hud" data-grade={grade} data-film={film} ref={hud} tabIndex={-1}>
       {film && <div className="film-bars" aria-hidden="true" />}
       <div className="hud__scrim" aria-hidden="true" />
-      <div className="hud__wordmark hud__enter" tabIndex={-1} ref={heading}>{hudCopy.wordmark}</div>
-      <div className="hud__tools hud__enter">
+      <div className="hud__wordmark hud__enter motion-stagger" tabIndex={-1} ref={heading}>{hudCopy.wordmark}</div>
+      <div className="hud__tools hud__enter motion-stagger">
         <button className="hud__icon hud__auto" type="button" aria-label={hudCopy.auto} data-auto-button
           aria-pressed={auto.active} disabled={auto.reduced} onClick={auto.toggle}>
           <Icon><path d="M8 5.5v13l10-6.5Z" /><path d="M4 8v8" /></Icon>
@@ -88,18 +88,18 @@ export default function Hud({ active, focusOnMount }: { active: boolean; focusOn
           <Icon><path d="M12 6.5c-2-2-5-2.5-9-2v13c4-.5 7 0 9 2 2-2 5-2.5 9-2v-13c-4-.5-7 0-9 2Zm0 0v13" /></Icon>
         </a>
       </div>
-      <div className="hud__depth hud__enter"><DepthRuler /></div>
+      <div className="hud__depth hud__enter motion-stagger"><DepthRuler /></div>
       <Hotspots onOpen={(index) => detail.open('niche', index)} />
       <Caption />
       <AudioHud />
       <Closing replaying={replaying} onSources={() => detail.open('sources')} onAbout={() => detail.open('about')}
         onShare={() => detail.open('share')}
         onReplay={() => { auto.stop(); heading.current?.focus({ preventScroll: true }); replay() }} />
-      <div className="hud__sun hud__enter"><SunSlider showHint={active && !skipGate} /></div>
-      <div className="hud__scroll hud__enter" aria-hidden="true">
+      <div className="hud__sun hud__enter motion-stagger"><SunSlider showHint={active && !skipGate} /></div>
+      <div className="hud__scroll hud__enter motion-stagger" aria-hidden="true">
         <div data-visible={scrollHint}><Icon><path d="M12 4v15m-5-5 5 5 5-5" /></Icon></div>
       </div>
-      <div className="hud__tools hud__premium">
+      <div className="hud__tools hud__premium motion-stagger">
         <button className="hud__icon" type="button" aria-label={premiumCopy.section}
           aria-expanded={sectionOpen} aria-controls={sectionOpen ? 'section-panel' : undefined}
           onClick={() => setSectionOpen(current => !current)}>
