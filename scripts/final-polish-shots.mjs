@@ -4,7 +4,7 @@ import { chromium } from 'playwright'
 import { createServer } from 'vite'
 
 const [folder, state = 's5', progress = '0.28'] = process.argv.slice(2)
-if (!folder || !/^\d{2}-[a-z-]+$/.test(folder) || !/^s\d+$/.test(state) || !/^0(?:\.\d+)?|1(?:\.0+)?$/.test(progress)) {
+if (!folder || !/^\d{2}-[a-z-]+$/.test(folder) || !/^(?:gate|closing|s\d+)$/.test(state) || !/^(?:0(?:\.\d+)?|1(?:\.0+)?)$/.test(progress)) {
   throw new Error('Usage: node scripts/final-polish-shots.mjs 01-carvings s5 0.28')
 }
 
@@ -19,12 +19,19 @@ try {
     const page = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: 1 })
     page.setDefaultTimeout(120_000)
     const url = new URL('http://127.0.0.1:4174/')
-    for (const [key, value] of Object.entries({ debug: '1', p: progress, skipGate: '1', hud: '0', quality: 'medium', sun: '30' })) {
+    const query = state === 'gate'
+      ? { debug: '1', quality: 'medium', sun: '30' }
+      : { debug: '1', p: progress, skipGate: '1', hud: '1', quality: 'medium', sun: '30' }
+    for (const [key, value] of Object.entries(query)) {
       url.searchParams.set(key, value)
     }
     await page.goto(url.href, { waitUntil: 'domcontentloaded' })
-    await page.locator('canvas[data-draw-calls]').waitFor()
-    await page.locator(`canvas[data-camera-progress="${Number(progress).toFixed(5)}"]`).waitFor()
+    if (state === 'gate') await page.getByRole('button', { name: 'Descend', exact: true }).waitFor()
+    else {
+      await page.locator('canvas[data-draw-calls]').waitFor()
+      await page.locator(`canvas[data-camera-progress="${Number(progress).toFixed(5)}"]`).waitFor()
+      if (state === 'closing') await page.getByRole('heading', { name: 'Rani ki Vav today.' }).waitFor()
+    }
     const path = resolve(directory, `${state}-${width}x${height}.png`)
     await page.screenshot({ path, animations: 'disabled' })
     process.stdout.write(`${path}\n`)

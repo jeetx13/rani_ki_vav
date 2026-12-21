@@ -12,4 +12,11 @@ describe('live Gate design tokens', () => {
       expect(declarations, selector).not.toMatch(/transition:\s*(?:filter|color|box-shadow|mix-blend-mode)/)
     }
   })
+
+  it('keeps the live Gate gradient full-screen with an unboxed footer', () => {
+    const css = ['global.css', 'hud.css'].map(file => readFileSync(new URL(file, import.meta.url), 'utf8')).join('\n')
+    expect(css).toMatch(/\.gate--live::before\s*\{\s*opacity:\s*1/)
+    expect(css).not.toMatch(/\.gate--live \.gate__footer\s*\{[^}]*background:\s*color-mix/)
+    expect(css).not.toMatch(/\.gate__content::before/)
+  })
 })
