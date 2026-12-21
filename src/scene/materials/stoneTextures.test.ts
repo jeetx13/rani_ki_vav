@@ -19,10 +19,11 @@ it('bakes repeatable, bounded albedo, height and cavity maps', () => {
   expect(packed[3]).toBe(Math.round(a.cavity[0] * 255))
 })
 
-it('keeps the tier resolutions and the loop-free six-fetch stone shader budget', () => {
+it('keeps the tier resolutions and the loop-free stone shader budget', () => {
   expect(stoneTextureSize).toEqual({ high: 1024, medium: 512, lite: 256 })
   const source = readFileSync('src/scene/materials/stone.ts', 'utf8')
   const fragment = source.split('const fragmentShader')[1].split('export function createStoneMaterial')[0]
   expect(fragment).not.toMatch(/\b(?:noise3|fbm|for|while|roofShadow|beamPool)\s*\(/)
-  expect(fragment.match(/\b(?:texture|texture2D(?:GradEXT)?)\s*\(/g)).toHaveLength(6)
+  // Six sites for masonry, plus a single atlas fetch in carved-column variants.
+  expect(fragment.match(/\b(?:texture|texture2D(?:GradEXT)?)\s*\(/g)).toHaveLength(7)
 })

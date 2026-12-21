@@ -1,4 +1,4 @@
-import { Color, ShaderMaterial, Vector3 } from 'three'
+import { Color, ShaderMaterial, Vector3, type Texture } from 'three'
 import type { Quality } from '../../lib/quality'
 import { shaft } from '../layout'
 import type { LightTextures } from '../lighting'
@@ -9,6 +9,9 @@ const vertexShader = /* glsl */`
   varying vec3 vWorld;
   varying vec3 vNormal;
   varying float vBlockClass;
+  #ifdef COLUMN_ORNAMENT
+    varying vec3 vColumnLocal;
+  #endif
   #ifdef USE_INSTANCING
     attribute float stoneClass;
   #endif
@@ -16,6 +19,9 @@ const vertexShader = /* glsl */`
     vec4 point = vec4(position, 1.0);
     vec3 surfaceNormal = normal;
     vBlockClass = 0.0;
+    #ifdef COLUMN_ORNAMENT
+      vColumnLocal = position;
+    #endif
     #ifdef USE_INSTANCING
       vBlockClass = stoneClass;
       point = instanceMatrix * point;
@@ -35,6 +41,10 @@ const fragmentShader = /* glsl */`
   varying vec3 vNormal;
   varying float vBlockClass;
   uniform sampler2D uAlbedo, uReliefMap, uMacro;
+  #ifdef COLUMN_ORNAMENT
+    varying vec3 vColumnLocal;
+    uniform sampler2D uOrnamentAtlas;
+  #endif
   uniform highp sampler3D uAoVolume, uSunVolumeA, uSunVolumeB;
   uniform vec3 uSand, uMid, uUmber, uPlateau, uAmbient, uFog, uSun, uLightInvSize, uSunTint;
   uniform float uLightStep, uSunBlend;
@@ -125,11 +135,29 @@ const fragmentShader = /* glsl */`
     vec2 edgeNormal = edge.x < edge.y ? vec2(sign(cell.x-.5),0.) : vec2(0.,sign(cell.y-.5));
     vec2 bump = (relief.rg*2.0-1.0)*mix(.58,1.0,dry)*(STONE_DETAIL == 2 ? 1.04 : STONE_DETAIL == 1 ? .91 : .79)
       + edgeNormal*chamfer*(1.0-uRelief)*.60;
+    #ifdef COLUMN_ORNAMENT
+      // Three courses of carved medallions wrap the circular shaft between
+      // its square plinth and capital, using the same atlas as the wall reliefs.
+      float shaftY = vColumnLocal.y+.5;
+      float turn = atan(vColumnLocal.z,vColumnLocal.x)/6.2831853+.5;
+      vec2 panel = vec2(turn*4.,shaftY*3.);
+      float motif = mod(floor(panel.x)+floor(panel.y)*3.,8.);
+      vec2 atlasTile = vec2(mod(motif,4.),floor(motif/4.));
+      vec4 columnRelief = texture2D(uOrnamentAtlas,(atlasTile+fract(panel)*.94+.03)/vec2(4.,2.));
+      float carvedBand = smoothstep(.075,.17,shaftY)*(1.-smoothstep(.83,.925,shaftY));
+      tangent = normalize(vec3(-vColumnLocal.z,0.,vColumnLocal.x));
+      bitangent = vec3(0.,1.,0.);
+      bump = bump*.50+(columnRelief.rg*2.-1.)*1.18*carvedBand;
+    #endif
     normal = normalize(normal + tangent*bump.x + bitangent*bump.y);
     float sun = max(0.0,dot(normal,uSun));
     vec3 stone = mix(mix(uSand,uMid,.46+.12*macro),albedo.rgb,.58+.42*dry)*(.77+macro*.36+tint*.16);
     float cavity = mix(mix(.48,.18,dry),1.0,relief.a);
     float mortar = mix(.30,1.0,mix(joint,1.0,uRelief));
+    #ifdef COLUMN_ORNAMENT
+      mortar = mix(mortar,1.,carvedBand*.91);
+      stone *= mix(1.,(.48+1.07*columnRelief.b)*(.53+.47*columnRelief.a),carvedBand);
+    #endif
     float lip = 1.0+chamfer*(.12+.14*edgeNormal.y)*(1.0-uRelief);
     float depth = smoothstep(0.,22.,-p.y);
     float bottomWeather = (1.0-smoothstep(-19.,-2.,p.y))*(.16+.25*mottling);
@@ -145,6 +173,10 @@ const fragmentShader = /* glsl */`
     float occlusion = .16+.58*ao;
     vec3 lit = stone * ((uAmbient * hemisphere*uAmbientStrength*occlusion + warmBounce + coolSky)*contact
       + uSunTint*sun*uSunIntensity*visibility*.51);
+    #ifdef COLUMN_ORNAMENT
+      float carvedRake = max(0.,dot(normal,normalize(vec3(-.64,.55,.52))));
+      lit += stone*(.14+.75*carvedRake)*columnRelief.b*carvedBand*dry;
+    #endif
     float deepWall = smoothstep(51.,62.,p.x) * inside * (1.0-up);
     float doorway = smoothstep(5.7,6.05,p.x) * (1.0-smoothstep(7.,7.2,p.x));
     lit *= (1.0-deepWall*.82*(1.0-bore)) * (1.0-doorway*(1.0-up)*.44);
@@ -179,8 +211,8 @@ const fragmentShader = /* glsl */`
     if(uRelief>.5) {
       float rake = max(0.,dot(normal,normalize(vec3(-.74,.51,-uPanelSide*.48))));
       float bevel = 1.0-smoothstep(.54,.97,abs(normal.z));
-      vec3 carving = stone*(.28+.66*rake + .15*up);
-      carving += uReliefGold*uNicheLight*(.025+.43*bevel)*(.27+.73*rake);
+      vec3 carving = stone*(.20+.78*rake + .13*up);
+      carving += uReliefGold*uNicheLight*(.018+.62*bevel)*(.18+.82*rake);
       lit = carving*mix(.60,1.0,uNicheLight);
     }
     lit = mix(lit, stone*(.60 + .16*sun*uSunIntensity), ground);
@@ -216,5 +248,13 @@ export function createStoneMaterial(quality: Quality, textures: StoneTextureSet,
     },
     vertexShader,
     fragmentShader,
+  })
+}
+
+export function createCarvedColumnMaterial(stone: ShaderMaterial, atlas: Texture) {
+  return new ShaderMaterial({
+    vertexShader: stone.vertexShader, fragmentShader: stone.fragmentShader,
+    defines: { ...stone.defines, COLUMN_ORNAMENT: 1 },
+    uniforms: { ...stone.uniforms, uOrnamentAtlas: { value: atlas } },
   })
 }
