@@ -75,7 +75,7 @@ Semantic tokens on top of the palette: surface, surface-raised, text-1, text-2, 
 
 
 
-### [ ] 5. Scroll feel and input (tag pol5)
+### [~] 5. Scroll feel and input (tag pol5)
 
 Camera damping remains the only smoothing. Measure input-to-camera latency from a scroll event to the pose change; document it. Desktop wheel: a tiny wheelSmooth module (no library), active only for fine pointer and non-reduced-motion, that normalizes line/page deltas, clamps per-event delta, and eases scrollTo toward a target; it must not engage inside dialogs or scrollable overlays, must cancel on touch or key input, and never overshoot. Keyboard (Space, PageUp, PageDown, arrows, Home, End) must feel identical. Mobile: native scroll only, touch-action: pan-y, overscroll-behavior: none. Handle iOS toolbar collapse: debounce canvas resize for height changes under 120 px and keep the canvas at the large viewport height. Playwright test: wheel sequences produce monotonic progress with no jumps.
 

@@ -1,0 +1,1778 @@
+{
+  "note": "SwiftShader measurements are relative only; hardware performance will differ.",
+  "cpuThrottleRate": 4,
+  "viewport": {
+    "width": 390,
+    "height": 844,
+    "deviceScaleFactor": 2
+  },
+  "steps": 120,
+  "tiers": [
+    {
+      "quality": "medium",
+      "startup": {
+        "worstFrameFirst3sMs": 803.6999999284744,
+        "programCountBeforeScroll": 22,
+        "programCountAfterScroll": 22,
+        "canvasMounts": 1,
+        "warmupProgramCount": 22,
+        "programPeakAfterWarmup": 22,
+        "worstTransitionFrameMs": 99.89999999999964,
+        "lighting": {
+          "bakeMs": 332.89999997615814,
+          "reduced": false
+        },
+        "beforeScroll": {
+          "fpsAverage": 2.394062724473747,
+          "fps1PercentLow": 1.2442453652967467,
+          "frameMs": 380.39999997615814,
+          "gpuMs": null,
+          "sampleCount": 9,
+          "drawCalls": 39,
+          "triangles": 87374,
+          "pixelRatio": 1.25,
+          "canvasSize": [
+            487,
+            1055
+          ],
+          "tier": "medium",
+          "longtasks": 33,
+          "canvasMounts": 1,
+          "descendToFirstUnder40Ms": null,
+          "worstStartupFrameMs": 803.6999999284744,
+          "programCount": 22,
+          "warmupProgramCount": 22,
+          "warmupMs": 3322.2999999523163,
+          "programPeakAfterWarmup": 22,
+          "worstTransitionFrameMs": 99.89999999999964,
+          "renderedFrames": 13,
+          "transitionFrames": [
+            {
+              "atMs": 17.300000023842586,
+              "frameMs": 17.300000023842586
+            },
+            {
+              "atMs": 33.90000002384113,
+              "frameMs": 16.599999999998545
+            },
+            {
+              "atMs": 67.20000002384222,
+              "frameMs": 33.30000000000109
+            },
+            {
+              "atMs": 83.90000002384113,
+              "frameMs": 16.69999999999891
+            },
+            {
+              "atMs": 100.60000002384186,
+              "frameMs": 16.700000000000728
+            },
+            {
+              "atMs": 117.30000002384259,
+              "frameMs": 16.700000000000728
+            },
+            {
+              "atMs": 133.90000002384113,
+              "frameMs": 16.599999999998545
+            },
+            {
+              "atMs": 150.60000002384186,
+              "frameMs": 16.700000000000728
+            },
+            {
+              "atMs": 167.30000002384259,
+              "frameMs": 16.700000000000728
+            },
+            {
+              "atMs": 184.0000000238415,
+              "frameMs": 16.69999999999891
+            },
+            {
+              "atMs": 200.60000002384186,
+              "frameMs": 16.600000000000364
+            },
+            {
+              "atMs": 217.30000002384259,
+              "frameMs": 16.700000000000728
+            },
+            {
+              "atMs": 233.90000002384113,
+              "frameMs": 16.599999999998545
+            },
+            {
+              "atMs": 250.60000002384186,
+              "frameMs": 16.700000000000728
+            },
+            {
+              "atMs": 267.3000000238426,
+              "frameMs": 16.700000000000728
+            },
+            {
+              "atMs": 283.90000002384113,
+              "frameMs": 16.599999999998545
+            },
+            {
+              "atMs": 300.60000002384186,
+              "frameMs": 16.700000000000728
+            },
+            {
+              "atMs": 317.3000000238426,
+              "frameMs": 16.700000000000728
+            },
+            {
+              "atMs": 333.90000002384113,
+              "frameMs": 16.599999999998545
+            },
+            {
+              "atMs": 350.60000002384186,
+              "frameMs": 16.700000000000728
+            },
+            {
+              "atMs": 367.3000000238426,
+              "frameMs": 16.700000000000728
+            },
+            {
+              "atMs": 384.0000000238415,
+              "frameMs": 16.69999999999891
+            },
+            {
+              "atMs": 400.60000002384186,
+              "frameMs": 16.600000000000364
+            },
+            {
+              "atMs": 417.3000000238426,
+              "frameMs": 16.700000000000728
+            },
+            {
+              "atMs": 433.90000002384113,
+              "frameMs": 16.599999999998545
+            },
+            {
+              "atMs": 450.5000000238415,
+              "frameMs": 16.600000000000364
+            },
+            {
+              "atMs": 467.3000000238426,
+              "frameMs": 16.80000000000109
+            },
+            {
+              "atMs": 483.90000002384113,
+              "frameMs": 16.599999999998545
+            },
+            {
+              "atMs": 500.60000002384186,
+              "frameMs": 16.700000000000728
+            },
+            {
+              "atMs": 517.3000000238426,
+              "frameMs": 16.700000000000728
+            },
+            {
+              "atMs": 533.9000000238411,
+              "frameMs": 16.599999999998545
+            },
+            {
+              "atMs": 550.6000000238419,
+              "frameMs": 16.700000000000728
+            },
+            {
+              "atMs": 567.3000000238426,
+              "frameMs": 16.700000000000728
+            },
+            {
+              "atMs": 583.9000000238411,
+              "frameMs": 16.599999999998545
+            },
+            {
+              "atMs": 600.6000000238419,
+              "frameMs": 16.700000000000728
+            },
+            {
+              "atMs": 617.3000000238426,
+              "frameMs": 16.700000000000728
+            },
+            {
+              "atMs": 717.2000000238422,
+              "frameMs": 99.89999999999964
+            }
+          ],
+          "cameraProgress": 0
+        },
+        "afterScroll": {
+          "fpsAverage": 2.6665430009116764,
+          "fps1PercentLow": 1.2442453652967467,
+          "frameMs": 307,
+          "gpuMs": null,
+          "sampleCount": 23,
+          "drawCalls": 20,
+          "triangles": 53394,
+          "pixelRatio": 1.25,
+          "canvasSize": [
+            487,
+            1055
+          ],
+          "tier": "medium",
+          "longtasks": 48,
+          "canvasMounts": 1,
+          "descendToFirstUnder40Ms": null,
+          "worstStartupFrameMs": 803.6999999284744,
+          "programCount": 22,
+          "warmupProgramCount": 22,
+          "warmupMs": 3322.2999999523163,
+          "programPeakAfterWarmup": 22,
+          "worstTransitionFrameMs": 99.89999999999964,
+          "renderedFrames": 27,
+          "transitionFrames": [
+            {
+              "atMs": 17.300000023842586,
+              "frameMs": 17.300000023842586
+            },
+            {
+              "atMs": 33.90000002384113,
+              "frameMs": 16.599999999998545
+            },
+            {
+              "atMs": 67.20000002384222,
+              "frameMs": 33.30000000000109
+            },
+            {
+              "atMs": 83.90000002384113,
+              "frameMs": 16.69999999999891
+            },
+            {
+              "atMs": 100.60000002384186,
+              "frameMs": 16.700000000000728
+            },
+            {
+              "atMs": 117.30000002384259,
+              "frameMs": 16.700000000000728
+            },
+            {
+              "atMs": 133.90000002384113,
+              "frameMs": 16.599999999998545
+            },
+            {
+              "atMs": 150.60000002384186,
+              "frameMs": 16.700000000000728
+            },
+            {
+              "atMs": 167.30000002384259,
+              "frameMs": 16.700000000000728
+            },
+            {
+              "atMs": 184.0000000238415,
+              "frameMs": 16.69999999999891
+            },
+            {
+              "atMs": 200.60000002384186,
+              "frameMs": 16.600000000000364
+            },
+            {
+              "atMs": 217.30000002384259,
+              "frameMs": 16.700000000000728
+            },
+            {
+              "atMs": 233.90000002384113,
+              "frameMs": 16.599999999998545
+            },
+            {
+              "atMs": 250.60000002384186,
+              "frameMs": 16.700000000000728
+            },
+            {
+              "atMs": 267.3000000238426,
+              "frameMs": 16.700000000000728
+            },
+            {
+              "atMs": 283.90000002384113,
+              "frameMs": 16.599999999998545
+            },
+            {
+              "atMs": 300.60000002384186,
+              "frameMs": 16.700000000000728
+            },
+            {
+              "atMs": 317.3000000238426,
+              "frameMs": 16.700000000000728
+            },
+            {
+              "atMs": 333.90000002384113,
+              "frameMs": 16.599999999998545
+            },
+            {
+              "atMs": 350.60000002384186,
+              "frameMs": 16.700000000000728
+            },
+            {
+              "atMs": 367.3000000238426,
+              "frameMs": 16.700000000000728
+            },
+            {
+              "atMs": 384.0000000238415,
+              "frameMs": 16.69999999999891
+            },
+            {
+              "atMs": 400.60000002384186,
+              "frameMs": 16.600000000000364
+            },
+            {
+              "atMs": 417.3000000238426,
+              "frameMs": 16.700000000000728
+            },
+            {
+              "atMs": 433.90000002384113,
+              "frameMs": 16.599999999998545
+            },
+            {
+              "atMs": 450.5000000238415,
+              "frameMs": 16.600000000000364
+            },
+            {
+              "atMs": 467.3000000238426,
+              "frameMs": 16.80000000000109
+            },
+            {
+              "atMs": 483.90000002384113,
+              "frameMs": 16.599999999998545
+            },
+            {
+              "atMs": 500.60000002384186,
+              "frameMs": 16.700000000000728
+            },
+            {
+              "atMs": 517.3000000238426,
+              "frameMs": 16.700000000000728
+            },
+            {
+              "atMs": 533.9000000238411,
+              "frameMs": 16.599999999998545
+            },
+            {
+              "atMs": 550.6000000238419,
+              "frameMs": 16.700000000000728
+            },
+            {
+              "atMs": 567.3000000238426,
+              "frameMs": 16.700000000000728
+            },
+            {
+              "atMs": 583.9000000238411,
+              "frameMs": 16.599999999998545
+            },
+            {
+              "atMs": 600.6000000238419,
+              "frameMs": 16.700000000000728
+            },
+            {
+              "atMs": 617.3000000238426,
+              "frameMs": 16.700000000000728
+            },
+            {
+              "atMs": 717.2000000238422,
+              "frameMs": 99.89999999999964
+            }
+          ],
+          "cameraProgress": 0.6999294679913438
+        }
+      },
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "drawingBuffer": [
+        487,
+        1055
+      ],
+      "averageMs": 338.7566666632891,
+      "fps": 2.9519714249460396,
+      "p95Ms": 530.1000000238419,
+      "worst": [
+        {
+          "progress": 0.19166666666666668,
+          "milliseconds": 603.1000000238419
+        },
+        {
+          "progress": 0.18333333333333332,
+          "milliseconds": 600.5
+        },
+        {
+          "progress": 0.2,
+          "milliseconds": 566.2000000476837
+        },
+        {
+          "progress": 0.5583333333333333,
+          "milliseconds": 555.3999999761581
+        },
+        {
+          "progress": 0.08333333333333333,
+          "milliseconds": 553
+        }
+      ],
+      "peak": {
+        "calls": 39,
+        "triangles": 87374,
+        "points": 150
+      },
+      "frames": [
+        {
+          "progress": 0.008333333333333333,
+          "milliseconds": 399.5
+        },
+        {
+          "progress": 0.016666666666666666,
+          "milliseconds": 423.7999999523163
+        },
+        {
+          "progress": 0.025,
+          "milliseconds": 433.7999999523163
+        },
+        {
+          "progress": 0.03333333333333333,
+          "milliseconds": 449.8000000715256
+        },
+        {
+          "progress": 0.041666666666666664,
+          "milliseconds": 451
+        },
+        {
+          "progress": 0.05,
+          "milliseconds": 471.5
+        },
+        {
+          "progress": 0.058333333333333334,
+          "milliseconds": 484.2000000476837
+        },
+        {
+          "progress": 0.06666666666666667,
+          "milliseconds": 490.1999999284744
+        },
+        {
+          "progress": 0.075,
+          "milliseconds": 513.2999999523163
+        },
+        {
+          "progress": 0.08333333333333333,
+          "milliseconds": 553
+        },
+        {
+          "progress": 0.09166666666666666,
+          "milliseconds": 548.2999999523163
+        },
+        {
+          "progress": 0.1,
+          "milliseconds": 516.8999999761581
+        },
+        {
+          "progress": 0.10833333333333334,
+          "milliseconds": 500.7000000476837
+        },
+        {
+          "progress": 0.11666666666666667,
+          "milliseconds": 468.7999999523163
+        },
+        {
+          "progress": 0.125,
+          "milliseconds": 476.39999997615814
+        },
+        {
+          "progress": 0.13333333333333333,
+          "milliseconds": 514.1000000238419
+        },
+        {
+          "progress": 0.14166666666666666,
+          "milliseconds": 490.89999997615814
+        },
+        {
+          "progress": 0.15,
+          "milliseconds": 524.3000000715256
+        },
+        {
+          "progress": 0.15833333333333333,
+          "milliseconds": 510
+        },
+        {
+          "progress": 0.16666666666666666,
+          "milliseconds": 497.60000002384186
+        },
+        {
+          "progress": 0.175,
+          "milliseconds": 525.0999999046326
+        },
+        {
+          "progress": 0.18333333333333332,
+          "milliseconds": 600.5
+        },
+        {
+          "progress": 0.19166666666666668,
+          "milliseconds": 603.1000000238419
+        },
+        {
+          "progress": 0.2,
+          "milliseconds": 566.2000000476837
+        },
+        {
+          "progress": 0.20833333333333334,
+          "milliseconds": 519.0999999046326
+        },
+        {
+          "progress": 0.21666666666666667,
+          "milliseconds": 500.2000000476837
+        },
+        {
+          "progress": 0.225,
+          "milliseconds": 457.40000009536743
+        },
+        {
+          "progress": 0.23333333333333334,
+          "milliseconds": 483.09999990463257
+        },
+        {
+          "progress": 0.24166666666666667,
+          "milliseconds": 508.10000002384186
+        },
+        {
+          "progress": 0.25,
+          "milliseconds": 505.7999999523163
+        },
+        {
+          "progress": 0.25833333333333336,
+          "milliseconds": 498.10000002384186
+        },
+        {
+          "progress": 0.26666666666666666,
+          "milliseconds": 530.1000000238419
+        },
+        {
+          "progress": 0.275,
+          "milliseconds": 449.10000002384186
+        },
+        {
+          "progress": 0.2833333333333333,
+          "milliseconds": 403.60000002384186
+        },
+        {
+          "progress": 0.2916666666666667,
+          "milliseconds": 389.89999997615814
+        },
+        {
+          "progress": 0.3,
+          "milliseconds": 402.89999997615814
+        },
+        {
+          "progress": 0.30833333333333335,
+          "milliseconds": 399.6999999284744
+        },
+        {
+          "progress": 0.31666666666666665,
+          "milliseconds": 426.2000000476837
+        },
+        {
+          "progress": 0.325,
+          "milliseconds": 438.5
+        },
+        {
+          "progress": 0.3333333333333333,
+          "milliseconds": 439
+        },
+        {
+          "progress": 0.3416666666666667,
+          "milliseconds": 419.89999997615814
+        },
+        {
+          "progress": 0.35,
+          "milliseconds": 407
+        },
+        {
+          "progress": 0.35833333333333334,
+          "milliseconds": 405.7000000476837
+        },
+        {
+          "progress": 0.36666666666666664,
+          "milliseconds": 400.6999999284744
+        },
+        {
+          "progress": 0.375,
+          "milliseconds": 234.5
+        },
+        {
+          "progress": 0.38333333333333336,
+          "milliseconds": 191.90000009536743
+        },
+        {
+          "progress": 0.39166666666666666,
+          "milliseconds": 202.09999990463257
+        },
+        {
+          "progress": 0.4,
+          "milliseconds": 147.10000002384186
+        },
+        {
+          "progress": 0.4083333333333333,
+          "milliseconds": 244.60000002384186
+        },
+        {
+          "progress": 0.4166666666666667,
+          "milliseconds": 253.09999990463257
+        },
+        {
+          "progress": 0.425,
+          "milliseconds": 145.89999997615814
+        },
+        {
+          "progress": 0.43333333333333335,
+          "milliseconds": 138
+        },
+        {
+          "progress": 0.44166666666666665,
+          "milliseconds": 243.20000004768372
+        },
+        {
+          "progress": 0.45,
+          "milliseconds": 453.39999997615814
+        },
+        {
+          "progress": 0.4583333333333333,
+          "milliseconds": 318.7999999523163
+        },
+        {
+          "progress": 0.4666666666666667,
+          "milliseconds": 184.70000004768372
+        },
+        {
+          "progress": 0.475,
+          "milliseconds": 217.5
+        },
+        {
+          "progress": 0.48333333333333334,
+          "milliseconds": 308.2999999523163
+        },
+        {
+          "progress": 0.49166666666666664,
+          "milliseconds": 334.7999999523163
+        },
+        {
+          "progress": 0.5,
+          "milliseconds": 277.40000009536743
+        },
+        {
+          "progress": 0.5083333333333333,
+          "milliseconds": 205.5
+        },
+        {
+          "progress": 0.5166666666666667,
+          "milliseconds": 253.89999997615814
+        },
+        {
+          "progress": 0.525,
+          "milliseconds": 363.39999997615814
+        },
+        {
+          "progress": 0.5333333333333333,
+          "milliseconds": 269.7999999523163
+        },
+        {
+          "progress": 0.5416666666666666,
+          "milliseconds": 158.40000009536743
+        },
+        {
+          "progress": 0.55,
+          "milliseconds": 264.1999999284744
+        },
+        {
+          "progress": 0.5583333333333333,
+          "milliseconds": 555.3999999761581
+        },
+        {
+          "progress": 0.5666666666666667,
+          "milliseconds": 350.5
+        },
+        {
+          "progress": 0.575,
+          "milliseconds": 283.8000000715256
+        },
+        {
+          "progress": 0.5833333333333334,
+          "milliseconds": 303.89999997615814
+        },
+        {
+          "progress": 0.5916666666666667,
+          "milliseconds": 335
+        },
+        {
+          "progress": 0.6,
+          "milliseconds": 283
+        },
+        {
+          "progress": 0.6083333333333333,
+          "milliseconds": 304.8000000715256
+        },
+        {
+          "progress": 0.6166666666666667,
+          "milliseconds": 321.6999999284744
+        },
+        {
+          "progress": 0.625,
+          "milliseconds": 299.60000002384186
+        },
+        {
+          "progress": 0.6333333333333333,
+          "milliseconds": 337.8000000715256
+        },
+        {
+          "progress": 0.6416666666666667,
+          "milliseconds": 253
+        },
+        {
+          "progress": 0.65,
+          "milliseconds": 252.60000002384186
+        },
+        {
+          "progress": 0.6583333333333333,
+          "milliseconds": 231.30000007152557
+        },
+        {
+          "progress": 0.6666666666666666,
+          "milliseconds": 237.09999990463257
+        },
+        {
+          "progress": 0.675,
+          "milliseconds": 196.80000007152557
+        },
+        {
+          "progress": 0.6833333333333333,
+          "milliseconds": 314.5
+        },
+        {
+          "progress": 0.6916666666666667,
+          "milliseconds": 351.5
+        },
+        {
+          "progress": 0.7,
+          "milliseconds": 352.1999999284744
+        },
+        {
+          "progress": 0.7083333333333334,
+          "milliseconds": 355.3000000715256
+        },
+        {
+          "progress": 0.7166666666666667,
+          "milliseconds": 383
+        },
+        {
+          "progress": 0.725,
+          "milliseconds": 340.10000002384186
+        },
+        {
+          "progress": 0.7333333333333333,
+          "milliseconds": 365.10000002384186
+        },
+        {
+          "progress": 0.7416666666666667,
+          "milliseconds": 402.7000000476837
+        },
+        {
+          "progress": 0.75,
+          "milliseconds": 340.59999990463257
+        },
+        {
+          "progress": 0.7583333333333333,
+          "milliseconds": 313
+        },
+        {
+          "progress": 0.7666666666666667,
+          "milliseconds": 283.1999999284744
+        },
+        {
+          "progress": 0.775,
+          "milliseconds": 238.5
+        },
+        {
+          "progress": 0.7833333333333333,
+          "milliseconds": 188.39999997615814
+        },
+        {
+          "progress": 0.7916666666666666,
+          "milliseconds": 209.89999997615814
+        },
+        {
+          "progress": 0.8,
+          "milliseconds": 240.10000002384186
+        },
+        {
+          "progress": 0.8083333333333333,
+          "milliseconds": 233.29999995231628
+        },
+        {
+          "progress": 0.8166666666666667,
+          "milliseconds": 248.20000004768372
+        },
+        {
+          "progress": 0.825,
+          "milliseconds": 247.40000009536743
+        },
+        {
+          "progress": 0.8333333333333334,
+          "milliseconds": 210.19999992847443
+        },
+        {
+          "progress": 0.8416666666666667,
+          "milliseconds": 214.60000002384186
+        },
+        {
+          "progress": 0.85,
+          "milliseconds": 206
+        },
+        {
+          "progress": 0.8583333333333333,
+          "milliseconds": 198.69999992847443
+        },
+        {
+          "progress": 0.8666666666666667,
+          "milliseconds": 194.10000002384186
+        },
+        {
+          "progress": 0.875,
+          "milliseconds": 188.69999992847443
+        },
+        {
+          "progress": 0.8833333333333333,
+          "milliseconds": 208
+        },
+        {
+          "progress": 0.8916666666666667,
+          "milliseconds": 187
+        },
+        {
+          "progress": 0.9,
+          "milliseconds": 187.39999997615814
+        },
+        {
+          "progress": 0.9083333333333333,
+          "milliseconds": 186.29999995231628
+        },
+        {
+          "progress": 0.9166666666666666,
+          "milliseconds": 223.70000004768372
+        },
+        {
+          "progress": 0.925,
+          "milliseconds": 203.39999997615814
+        },
+        {
+          "progress": 0.9333333333333333,
+          "milliseconds": 209.10000002384186
+        },
+        {
+          "progress": 0.9416666666666667,
+          "milliseconds": 231.60000002384186
+        },
+        {
+          "progress": 0.95,
+          "milliseconds": 220
+        },
+        {
+          "progress": 0.9583333333333334,
+          "milliseconds": 210.09999990463257
+        },
+        {
+          "progress": 0.9666666666666667,
+          "milliseconds": 212.5
+        },
+        {
+          "progress": 0.975,
+          "milliseconds": 203.80000007152557
+        },
+        {
+          "progress": 0.9833333333333333,
+          "milliseconds": 198.19999992847443
+        },
+        {
+          "progress": 0.9916666666666667,
+          "milliseconds": 202.10000002384186
+        },
+        {
+          "progress": 1,
+          "milliseconds": 194.39999997615814
+        }
+      ],
+      "programCountBeforeSweep": 22,
+      "programCountAfterSweep": 22
+    },
+    {
+      "quality": "lite",
+      "startup": {
+        "worstFrameFirst3sMs": 767.1000000238419,
+        "programCountBeforeScroll": 22,
+        "programCountAfterScroll": 22,
+        "canvasMounts": 1,
+        "warmupProgramCount": 22,
+        "programPeakAfterWarmup": 22,
+        "worstTransitionFrameMs": 66.70000000000073,
+        "lighting": {
+          "bakeMs": 372.8000000715256,
+          "reduced": false
+        },
+        "beforeScroll": {
+          "fpsAverage": 2.959933266902104,
+          "fps1PercentLow": 1.303611002436344,
+          "frameMs": 325,
+          "gpuMs": null,
+          "sampleCount": 11,
+          "drawCalls": 37,
+          "triangles": 79808,
+          "pixelRatio": 1,
+          "canvasSize": [
+            390,
+            844
+          ],
+          "tier": "lite",
+          "longtasks": 56,
+          "canvasMounts": 1,
+          "descendToFirstUnder40Ms": null,
+          "worstStartupFrameMs": 767.1000000238419,
+          "programCount": 22,
+          "warmupProgramCount": 22,
+          "warmupMs": 3166.4000000953674,
+          "programPeakAfterWarmup": 22,
+          "worstTransitionFrameMs": 66.70000000000073,
+          "renderedFrames": 36,
+          "transitionFrames": [
+            {
+              "atMs": 16.100000071524846,
+              "frameMs": 16.100000071524846
+            },
+            {
+              "atMs": 49.40000007152412,
+              "frameMs": 33.29999999999927
+            },
+            {
+              "atMs": 66.10000007152485,
+              "frameMs": 16.700000000000728
+            },
+            {
+              "atMs": 132.80000007152557,
+              "frameMs": 66.70000000000073
+            },
+            {
+              "atMs": 149.40000007152412,
+              "frameMs": 16.599999999998545
+            },
+            {
+              "atMs": 166.20000007152703,
+              "frameMs": 16.80000000000291
+            },
+            {
+              "atMs": 182.80000007152557,
+              "frameMs": 16.599999999998545
+            },
+            {
+              "atMs": 199.40000007152412,
+              "frameMs": 16.599999999998545
+            },
+            {
+              "atMs": 216.10000007152485,
+              "frameMs": 16.700000000000728
+            },
+            {
+              "atMs": 232.80000007152557,
+              "frameMs": 16.700000000000728
+            },
+            {
+              "atMs": 249.40000007152412,
+              "frameMs": 16.599999999998545
+            },
+            {
+              "atMs": 266.10000007152485,
+              "frameMs": 16.700000000000728
+            },
+            {
+              "atMs": 282.8000000715256,
+              "frameMs": 16.700000000000728
+            },
+            {
+              "atMs": 299.4000000715241,
+              "frameMs": 16.599999999998545
+            },
+            {
+              "atMs": 316.20000007152703,
+              "frameMs": 16.80000000000291
+            },
+            {
+              "atMs": 332.8000000715256,
+              "frameMs": 16.599999999998545
+            },
+            {
+              "atMs": 349.4000000715241,
+              "frameMs": 16.599999999998545
+            },
+            {
+              "atMs": 366.10000007152485,
+              "frameMs": 16.700000000000728
+            },
+            {
+              "atMs": 382.8000000715256,
+              "frameMs": 16.700000000000728
+            },
+            {
+              "atMs": 399.4000000715241,
+              "frameMs": 16.599999999998545
+            },
+            {
+              "atMs": 416.10000007152485,
+              "frameMs": 16.700000000000728
+            },
+            {
+              "atMs": 432.8000000715256,
+              "frameMs": 16.700000000000728
+            },
+            {
+              "atMs": 449.5000000715263,
+              "frameMs": 16.700000000000728
+            },
+            {
+              "atMs": 466.10000007152485,
+              "frameMs": 16.599999999998545
+            },
+            {
+              "atMs": 482.70000007152703,
+              "frameMs": 16.600000000002183
+            },
+            {
+              "atMs": 499.5000000715263,
+              "frameMs": 16.799999999999272
+            },
+            {
+              "atMs": 516.1000000715248,
+              "frameMs": 16.599999999998545
+            },
+            {
+              "atMs": 532.8000000715256,
+              "frameMs": 16.700000000000728
+            },
+            {
+              "atMs": 549.4000000715241,
+              "frameMs": 16.599999999998545
+            },
+            {
+              "atMs": 566.200000071527,
+              "frameMs": 16.80000000000291
+            },
+            {
+              "atMs": 582.8000000715256,
+              "frameMs": 16.599999999998545
+            },
+            {
+              "atMs": 599.4000000715241,
+              "frameMs": 16.599999999998545
+            },
+            {
+              "atMs": 616.1000000715248,
+              "frameMs": 16.700000000000728
+            },
+            {
+              "atMs": 632.8000000715256,
+              "frameMs": 16.700000000000728
+            },
+            {
+              "atMs": 699.4000000715241,
+              "frameMs": 66.59999999999854
+            },
+            {
+              "atMs": 732.8000000715256,
+              "frameMs": 33.400000000001455
+            }
+          ],
+          "cameraProgress": 0
+        },
+        "afterScroll": {
+          "fpsAverage": 3.3320517749583494,
+          "fps1PercentLow": 1.303611002436344,
+          "frameMs": 214.29999995231628,
+          "gpuMs": null,
+          "sampleCount": 26,
+          "drawCalls": 20,
+          "triangles": 53394,
+          "pixelRatio": 1,
+          "canvasSize": [
+            390,
+            844
+          ],
+          "tier": "lite",
+          "longtasks": 72,
+          "canvasMounts": 1,
+          "descendToFirstUnder40Ms": null,
+          "worstStartupFrameMs": 767.1000000238419,
+          "programCount": 22,
+          "warmupProgramCount": 22,
+          "warmupMs": 3166.4000000953674,
+          "programPeakAfterWarmup": 22,
+          "worstTransitionFrameMs": 66.70000000000073,
+          "renderedFrames": 51,
+          "transitionFrames": [
+            {
+              "atMs": 16.100000071524846,
+              "frameMs": 16.100000071524846
+            },
+            {
+              "atMs": 49.40000007152412,
+              "frameMs": 33.29999999999927
+            },
+            {
+              "atMs": 66.10000007152485,
+              "frameMs": 16.700000000000728
+            },
+            {
+              "atMs": 132.80000007152557,
+              "frameMs": 66.70000000000073
+            },
+            {
+              "atMs": 149.40000007152412,
+              "frameMs": 16.599999999998545
+            },
+            {
+              "atMs": 166.20000007152703,
+              "frameMs": 16.80000000000291
+            },
+            {
+              "atMs": 182.80000007152557,
+              "frameMs": 16.599999999998545
+            },
+            {
+              "atMs": 199.40000007152412,
+              "frameMs": 16.599999999998545
+            },
+            {
+              "atMs": 216.10000007152485,
+              "frameMs": 16.700000000000728
+            },
+            {
+              "atMs": 232.80000007152557,
+              "frameMs": 16.700000000000728
+            },
+            {
+              "atMs": 249.40000007152412,
+              "frameMs": 16.599999999998545
+            },
+            {
+              "atMs": 266.10000007152485,
+              "frameMs": 16.700000000000728
+            },
+            {
+              "atMs": 282.8000000715256,
+              "frameMs": 16.700000000000728
+            },
+            {
+              "atMs": 299.4000000715241,
+              "frameMs": 16.599999999998545
+            },
+            {
+              "atMs": 316.20000007152703,
+              "frameMs": 16.80000000000291
+            },
+            {
+              "atMs": 332.8000000715256,
+              "frameMs": 16.599999999998545
+            },
+            {
+              "atMs": 349.4000000715241,
+              "frameMs": 16.599999999998545
+            },
+            {
+              "atMs": 366.10000007152485,
+              "frameMs": 16.700000000000728
+            },
+            {
+              "atMs": 382.8000000715256,
+              "frameMs": 16.700000000000728
+            },
+            {
+              "atMs": 399.4000000715241,
+              "frameMs": 16.599999999998545
+            },
+            {
+              "atMs": 416.10000007152485,
+              "frameMs": 16.700000000000728
+            },
+            {
+              "atMs": 432.8000000715256,
+              "frameMs": 16.700000000000728
+            },
+            {
+              "atMs": 449.5000000715263,
+              "frameMs": 16.700000000000728
+            },
+            {
+              "atMs": 466.10000007152485,
+              "frameMs": 16.599999999998545
+            },
+            {
+              "atMs": 482.70000007152703,
+              "frameMs": 16.600000000002183
+            },
+            {
+              "atMs": 499.5000000715263,
+              "frameMs": 16.799999999999272
+            },
+            {
+              "atMs": 516.1000000715248,
+              "frameMs": 16.599999999998545
+            },
+            {
+              "atMs": 532.8000000715256,
+              "frameMs": 16.700000000000728
+            },
+            {
+              "atMs": 549.4000000715241,
+              "frameMs": 16.599999999998545
+            },
+            {
+              "atMs": 566.200000071527,
+              "frameMs": 16.80000000000291
+            },
+            {
+              "atMs": 582.8000000715256,
+              "frameMs": 16.599999999998545
+            },
+            {
+              "atMs": 599.4000000715241,
+              "frameMs": 16.599999999998545
+            },
+            {
+              "atMs": 616.1000000715248,
+              "frameMs": 16.700000000000728
+            },
+            {
+              "atMs": 632.8000000715256,
+              "frameMs": 16.700000000000728
+            },
+            {
+              "atMs": 699.4000000715241,
+              "frameMs": 66.59999999999854
+            },
+            {
+              "atMs": 732.8000000715256,
+              "frameMs": 33.400000000001455
+            }
+          ],
+          "cameraProgress": 0.6999849170207553
+        }
+      },
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "drawingBuffer": [
+        390,
+        844
+      ],
+      "averageMs": 159.08499999841055,
+      "fps": 6.285947763836887,
+      "p95Ms": 223.09999990463257,
+      "worst": [
+        {
+          "progress": 0.19166666666666668,
+          "milliseconds": 255.70000004768372
+        },
+        {
+          "progress": 0.18333333333333332,
+          "milliseconds": 250.60000002384186
+        },
+        {
+          "progress": 0.45,
+          "milliseconds": 247.19999992847443
+        },
+        {
+          "progress": 0.2,
+          "milliseconds": 238.69999992847443
+        },
+        {
+          "progress": 0.5583333333333333,
+          "milliseconds": 233
+        }
+      ],
+      "peak": {
+        "calls": 37,
+        "triangles": 79808,
+        "points": 0
+      },
+      "frames": [
+        {
+          "progress": 0.008333333333333333,
+          "milliseconds": 151.5
+        },
+        {
+          "progress": 0.016666666666666666,
+          "milliseconds": 161.40000009536743
+        },
+        {
+          "progress": 0.025,
+          "milliseconds": 173.30000007152557
+        },
+        {
+          "progress": 0.03333333333333333,
+          "milliseconds": 191.79999995231628
+        },
+        {
+          "progress": 0.041666666666666664,
+          "milliseconds": 186.69999992847443
+        },
+        {
+          "progress": 0.05,
+          "milliseconds": 202.39999997615814
+        },
+        {
+          "progress": 0.058333333333333334,
+          "milliseconds": 199.89999997615814
+        },
+        {
+          "progress": 0.06666666666666667,
+          "milliseconds": 210.30000007152557
+        },
+        {
+          "progress": 0.075,
+          "milliseconds": 213.40000009536743
+        },
+        {
+          "progress": 0.08333333333333333,
+          "milliseconds": 220
+        },
+        {
+          "progress": 0.09166666666666666,
+          "milliseconds": 223.09999990463257
+        },
+        {
+          "progress": 0.1,
+          "milliseconds": 208.5
+        },
+        {
+          "progress": 0.10833333333333334,
+          "milliseconds": 205.60000002384186
+        },
+        {
+          "progress": 0.11666666666666667,
+          "milliseconds": 194.89999997615814
+        },
+        {
+          "progress": 0.125,
+          "milliseconds": 200.09999990463257
+        },
+        {
+          "progress": 0.13333333333333333,
+          "milliseconds": 199.5
+        },
+        {
+          "progress": 0.14166666666666666,
+          "milliseconds": 196.30000007152557
+        },
+        {
+          "progress": 0.15,
+          "milliseconds": 206.79999995231628
+        },
+        {
+          "progress": 0.15833333333333333,
+          "milliseconds": 208
+        },
+        {
+          "progress": 0.16666666666666666,
+          "milliseconds": 216.89999997615814
+        },
+        {
+          "progress": 0.175,
+          "milliseconds": 232
+        },
+        {
+          "progress": 0.18333333333333332,
+          "milliseconds": 250.60000002384186
+        },
+        {
+          "progress": 0.19166666666666668,
+          "milliseconds": 255.70000004768372
+        },
+        {
+          "progress": 0.2,
+          "milliseconds": 238.69999992847443
+        },
+        {
+          "progress": 0.20833333333333334,
+          "milliseconds": 219.5
+        },
+        {
+          "progress": 0.21666666666666667,
+          "milliseconds": 204.20000004768372
+        },
+        {
+          "progress": 0.225,
+          "milliseconds": 194.79999995231628
+        },
+        {
+          "progress": 0.23333333333333334,
+          "milliseconds": 199.5
+        },
+        {
+          "progress": 0.24166666666666667,
+          "milliseconds": 211.19999992847443
+        },
+        {
+          "progress": 0.25,
+          "milliseconds": 212.80000007152557
+        },
+        {
+          "progress": 0.25833333333333336,
+          "milliseconds": 212.39999997615814
+        },
+        {
+          "progress": 0.26666666666666666,
+          "milliseconds": 216.70000004768372
+        },
+        {
+          "progress": 0.275,
+          "milliseconds": 185.19999992847443
+        },
+        {
+          "progress": 0.2833333333333333,
+          "milliseconds": 161.80000007152557
+        },
+        {
+          "progress": 0.2916666666666667,
+          "milliseconds": 160.29999995231628
+        },
+        {
+          "progress": 0.3,
+          "milliseconds": 177.79999995231628
+        },
+        {
+          "progress": 0.30833333333333335,
+          "milliseconds": 166
+        },
+        {
+          "progress": 0.31666666666666665,
+          "milliseconds": 184.39999997615814
+        },
+        {
+          "progress": 0.325,
+          "milliseconds": 198.89999997615814
+        },
+        {
+          "progress": 0.3333333333333333,
+          "milliseconds": 193.60000002384186
+        },
+        {
+          "progress": 0.3416666666666667,
+          "milliseconds": 186.80000007152557
+        },
+        {
+          "progress": 0.35,
+          "milliseconds": 176.39999997615814
+        },
+        {
+          "progress": 0.35833333333333334,
+          "milliseconds": 166.89999997615814
+        },
+        {
+          "progress": 0.36666666666666664,
+          "milliseconds": 163.30000007152557
+        },
+        {
+          "progress": 0.375,
+          "milliseconds": 106.79999995231628
+        },
+        {
+          "progress": 0.38333333333333336,
+          "milliseconds": 100.10000002384186
+        },
+        {
+          "progress": 0.39166666666666666,
+          "milliseconds": 107.59999990463257
+        },
+        {
+          "progress": 0.4,
+          "milliseconds": 79.30000007152557
+        },
+        {
+          "progress": 0.4083333333333333,
+          "milliseconds": 100.5
+        },
+        {
+          "progress": 0.4166666666666667,
+          "milliseconds": 118.5
+        },
+        {
+          "progress": 0.425,
+          "milliseconds": 79.79999995231628
+        },
+        {
+          "progress": 0.43333333333333335,
+          "milliseconds": 86.20000004768372
+        },
+        {
+          "progress": 0.44166666666666665,
+          "milliseconds": 135.39999997615814
+        },
+        {
+          "progress": 0.45,
+          "milliseconds": 247.19999992847443
+        },
+        {
+          "progress": 0.4583333333333333,
+          "milliseconds": 176.5
+        },
+        {
+          "progress": 0.4666666666666667,
+          "milliseconds": 128.80000007152557
+        },
+        {
+          "progress": 0.475,
+          "milliseconds": 133.09999990463257
+        },
+        {
+          "progress": 0.48333333333333334,
+          "milliseconds": 174
+        },
+        {
+          "progress": 0.49166666666666664,
+          "milliseconds": 181.5
+        },
+        {
+          "progress": 0.5,
+          "milliseconds": 161.29999995231628
+        },
+        {
+          "progress": 0.5083333333333333,
+          "milliseconds": 128.20000004768372
+        },
+        {
+          "progress": 0.5166666666666667,
+          "milliseconds": 144.60000002384186
+        },
+        {
+          "progress": 0.525,
+          "milliseconds": 196.60000002384186
+        },
+        {
+          "progress": 0.5333333333333333,
+          "milliseconds": 148.79999995231628
+        },
+        {
+          "progress": 0.5416666666666666,
+          "milliseconds": 111.5
+        },
+        {
+          "progress": 0.55,
+          "milliseconds": 143.09999990463257
+        },
+        {
+          "progress": 0.5583333333333333,
+          "milliseconds": 233
+        },
+        {
+          "progress": 0.5666666666666667,
+          "milliseconds": 146.60000002384186
+        },
+        {
+          "progress": 0.575,
+          "milliseconds": 128
+        },
+        {
+          "progress": 0.5833333333333334,
+          "milliseconds": 138.90000009536743
+        },
+        {
+          "progress": 0.5916666666666667,
+          "milliseconds": 154.89999997615814
+        },
+        {
+          "progress": 0.6,
+          "milliseconds": 129.10000002384186
+        },
+        {
+          "progress": 0.6083333333333333,
+          "milliseconds": 137.19999992847443
+        },
+        {
+          "progress": 0.6166666666666667,
+          "milliseconds": 165.5
+        },
+        {
+          "progress": 0.625,
+          "milliseconds": 145.60000002384186
+        },
+        {
+          "progress": 0.6333333333333333,
+          "milliseconds": 158.69999992847443
+        },
+        {
+          "progress": 0.6416666666666667,
+          "milliseconds": 130.70000004768372
+        },
+        {
+          "progress": 0.65,
+          "milliseconds": 126
+        },
+        {
+          "progress": 0.6583333333333333,
+          "milliseconds": 121.20000004768372
+        },
+        {
+          "progress": 0.6666666666666666,
+          "milliseconds": 126.5
+        },
+        {
+          "progress": 0.675,
+          "milliseconds": 102.70000004768372
+        },
+        {
+          "progress": 0.6833333333333333,
+          "milliseconds": 136.69999992847443
+        },
+        {
+          "progress": 0.6916666666666667,
+          "milliseconds": 161.20000004768372
+        },
+        {
+          "progress": 0.7,
+          "milliseconds": 169.39999997615814
+        },
+        {
+          "progress": 0.7083333333333334,
+          "milliseconds": 174.89999997615814
+        },
+        {
+          "progress": 0.7166666666666667,
+          "milliseconds": 184
+        },
+        {
+          "progress": 0.725,
+          "milliseconds": 192.10000002384186
+        },
+        {
+          "progress": 0.7333333333333333,
+          "milliseconds": 183.60000002384186
+        },
+        {
+          "progress": 0.7416666666666667,
+          "milliseconds": 178.70000004768372
+        },
+        {
+          "progress": 0.75,
+          "milliseconds": 170.30000007152557
+        },
+        {
+          "progress": 0.7583333333333333,
+          "milliseconds": 162.40000009536743
+        },
+        {
+          "progress": 0.7666666666666667,
+          "milliseconds": 153.5
+        },
+        {
+          "progress": 0.775,
+          "milliseconds": 121.09999990463257
+        },
+        {
+          "progress": 0.7833333333333333,
+          "milliseconds": 121.30000007152557
+        },
+        {
+          "progress": 0.7916666666666666,
+          "milliseconds": 120.89999997615814
+        },
+        {
+          "progress": 0.8,
+          "milliseconds": 140.70000004768372
+        },
+        {
+          "progress": 0.8083333333333333,
+          "milliseconds": 128.59999990463257
+        },
+        {
+          "progress": 0.8166666666666667,
+          "milliseconds": 135.19999992847443
+        },
+        {
+          "progress": 0.825,
+          "milliseconds": 146.20000004768372
+        },
+        {
+          "progress": 0.8333333333333334,
+          "milliseconds": 134.5
+        },
+        {
+          "progress": 0.8416666666666667,
+          "milliseconds": 132.20000004768372
+        },
+        {
+          "progress": 0.85,
+          "milliseconds": 129.20000004768372
+        },
+        {
+          "progress": 0.8583333333333333,
+          "milliseconds": 121.79999995231628
+        },
+        {
+          "progress": 0.8666666666666667,
+          "milliseconds": 105
+        },
+        {
+          "progress": 0.875,
+          "milliseconds": 105.89999997615814
+        },
+        {
+          "progress": 0.8833333333333333,
+          "milliseconds": 103.10000002384186
+        },
+        {
+          "progress": 0.8916666666666667,
+          "milliseconds": 101.29999995231628
+        },
+        {
+          "progress": 0.9,
+          "milliseconds": 103
+        },
+        {
+          "progress": 0.9083333333333333,
+          "milliseconds": 113.79999995231628
+        },
+        {
+          "progress": 0.9166666666666666,
+          "milliseconds": 126.5
+        },
+        {
+          "progress": 0.925,
+          "milliseconds": 122.10000002384186
+        },
+        {
+          "progress": 0.9333333333333333,
+          "milliseconds": 128.80000007152557
+        },
+        {
+          "progress": 0.9416666666666667,
+          "milliseconds": 128.89999997615814
+        },
+        {
+          "progress": 0.95,
+          "milliseconds": 125
+        },
+        {
+          "progress": 0.9583333333333334,
+          "milliseconds": 116.09999990463257
+        },
+        {
+          "progress": 0.9666666666666667,
+          "milliseconds": 119.40000009536743
+        },
+        {
+          "progress": 0.975,
+          "milliseconds": 102.5
+        },
+        {
+          "progress": 0.9833333333333333,
+          "milliseconds": 105.19999992847443
+        },
+        {
+          "progress": 0.9916666666666667,
+          "milliseconds": 103.89999997615814
+        },
+        {
+          "progress": 1,
+          "milliseconds": 107.29999995231628
+        }
+      ],
+      "programCountBeforeSweep": 22,
+      "programCountAfterSweep": 22
+    }
+  ]
+}

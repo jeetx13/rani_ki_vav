@@ -1,0 +1,49 @@
+{
+  "tiers": {
+    "warmupPrograms": 22,
+    "switches": [
+      {
+        "quality": "high",
+        "progress": 0.45,
+        "programs": 22,
+        "canvasMounts": 1
+      },
+      {
+        "quality": "lite",
+        "progress": 0.7,
+        "programs": 22,
+        "canvasMounts": 1
+      },
+      {
+        "quality": "medium",
+        "progress": 0.88,
+        "programs": 22,
+        "canvasMounts": 1
+      },
+      {
+        "quality": "high",
+        "progress": 1,
+        "programs": 22,
+        "canvasMounts": 1
+      },
+      {
+        "quality": "medium",
+        "progress": 0,
+        "programs": 22,
+        "canvasMounts": 1
+      }
+    ],
+    "sameCanvas": true,
+    "webglCanvases": 1
+  },
+  "scheduling": {
+    "idle": {
+      "frames": 10,
+      "seconds": 3.0207999999523163,
+      "fps": 3.3103813559844584
+    },
+    "hiddenFramesIn800Ms": 0,
+    "resumed": true,
+    "canvasMountsAfterReading": 1
+  }
+}
