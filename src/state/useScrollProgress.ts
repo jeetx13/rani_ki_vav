@@ -21,7 +21,9 @@ export function useScrollProgress(enabled: boolean) {
       const range = scrollRange()
       const progress = range ? Math.min(1, Math.max(0, window.scrollY / range)) : 0
       const { smooth } = useStore.getState()
-      const dt = previousTime ? Math.min(0.1, (time - previousTime) / 1000) : 1 / 60
+      // Slow frames still advance the camera by elapsed time, so it can
+      // catch the current scroll position without a long trailing motion.
+      const dt = previousTime ? Math.min(0.25, (time - previousTime) / 1000) : 1 / 60
       const velocity = (progress - previousTarget) / Math.max(dt, 1 / 120)
       if (progress !== previousTarget) stepSize = Math.abs(progress - smooth)
       previousTarget = progress

@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest'
-import { createQualityGovernor, initialQuality, qualityPixelCap } from './quality'
+import { calibratedQuality, createQualityGovernor, initialQuality, qualityPixelCap } from './quality'
 
 it('starts at Lite at either hardware threshold and defaults to Medium', () => {
   expect(initialQuality(4, 8)).toBe('lite')
@@ -35,4 +35,16 @@ it('raises resolution only after 90 fast frames and ignores resumed-tab samples'
   for (let i = 0; i < 89; i++) expect(governor.sample('lite', .6, 1, 10, 3500 + i * 10)).toBeNull()
   expect(governor.sample('lite', .6, 1, 10, 4400)).toEqual({ quality: 'lite', ratio: .7 })
   for (let i = 0; i < 100; i++) expect(governor.sample('lite', 1, 1, 10, 4500 + i * 10)).toBeNull()
+})
+
+it('calibrates slow startup and reacts to sustained severe frames promptly', () => {
+  expect(calibratedQuality('high', 2, 16)).toEqual({ quality: 'high', ratio: 2 })
+  expect(calibratedQuality('high', 2, 200)).toEqual({ quality: 'medium', ratio: .8 })
+  expect(calibratedQuality('lite', 1, 500)).toEqual({ quality: 'lite', ratio: .35 })
+  const governor = createQualityGovernor(0)
+  expect(governor.sample('high', 2, 2, 200, 1600)).toBeNull()
+  expect(governor.sample('high', 2, 2, 200, 1800)).toBeNull()
+  expect(governor.sample('high', 2, 2, 200, 2000)).toEqual({ quality: 'medium', ratio: 1.25 })
+  for (let i = 0; i < 2; i++) expect(governor.sample('medium', 1.25, 1.25, 200, 2200 + i * 200)).toBeNull()
+  expect(governor.sample('medium', 1.25, 1.25, 200, 2600)).toEqual({ quality: 'medium', ratio: 1 })
 })

@@ -5,7 +5,7 @@ import { prepareDescentAudio } from '../audio/engine'
 import { connectPerf, markTransitionFrame, markWarmup, perfEnabled } from '../lib/perf'
 import { motionDuration } from '../lib/motion'
 import { capturePhotoFrame, photoFrameEvent } from '../lib/photoFrame'
-import { createQualityGovernor, qualityPixelCap, qualityTiers } from '../lib/quality'
+import { calibratedQuality, createQualityGovernor, motionPixelFloor, qualityPixelCap, qualityTiers } from '../lib/quality'
 import { useStore } from '../state/store'
 import { motionPreference } from '../state/useScrollProgress'
 import CameraRig from './CameraRig'
@@ -18,7 +18,7 @@ import World from './World'
 
 const warmPoses = [0, .2, .45, .7, .88]
 const idleInterval = 1000 / 30
-const gateInterval = 1000 / 12
+const gateInterval = 1000 / 4
 const inputEvents = ['scroll', 'wheel', 'pointermove', 'pointerdown', 'touchstart', 'keydown', 'input', 'change'] as const
 const handheld = window.matchMedia('(pointer: coarse)').matches
 const capFor = (quality: FramePlan['quality']) => Math.max(1, Math.min(window.devicePixelRatio, qualityPixelCap(quality, handheld)))
@@ -54,12 +54,17 @@ function FrameSupport({ plan, debug, onContextLost, onReady, onProgress, onFailu
     let gateNeedsFrame = false
     let gateFreezeUntil = 0
     let ratio = gl.getPixelRatio()
+    let motionRatio = ratio
+    let moving = false
+    const context = gl.getContext() as WebGL2RenderingContext
+    let pendingFrame: WebGLSync | null = null
     let governor: ReturnType<typeof createQualityGovernor> | undefined
     const directToneMapping = gl.toneMapping
     const tracker = perfEnabled ? connectPerf(gl) : undefined
     const initialTier = useStore.getState().quality
 
     function changeRatio(next: number) {
+      if (ratio === next) return
       ratio = next
       setDpr(next)
       setRatio(next)
@@ -91,7 +96,6 @@ function FrameSupport({ plan, debug, onContextLost, onReady, onProgress, onFailu
       const state = useStore.getState()
       if (state.mode === 'reading') return
       if (state.interactionPaused && !photoRequested) return
-      photoRequested = false
       if (transitionUntil) {
         markTransitionFrame(now)
         if (now < transitionUntil) {
@@ -105,6 +109,9 @@ function FrameSupport({ plan, debug, onContextLost, onReady, onProgress, onFailu
       const gate = state.mode === 'gate'
       const demand = motionPreference.matches || (debug && state.audioStatus === 'idle')
       const active = !gate && !demand && now - lastInput < 1500
+      const nextMoving = !gate && !demand && now - lastInput < 750
+      const motionChanged = moving !== nextMoving
+      moving = nextMoving
       if (!demand && active !== previousActive) governor?.reset(now)
       previousActive = active
       const elapsed = lastRendered ? now - lastRendered : 0
@@ -113,15 +120,40 @@ function FrameSupport({ plan, debug, onContextLost, onReady, onProgress, onFailu
         if (!demand) schedule()
         return
       }
+      // Keep at most one submitted scene frame in flight. A slow GPU can
+      // otherwise display a backlog of old camera poses long after a scroll.
+      if (!debug && pendingFrame) {
+        const status = context.clientWaitSync(pendingFrame, 0, 0)
+        if (status === context.TIMEOUT_EXPIRED && !photoRequested) {
+          schedule()
+          return
+        }
+        context.deleteSync(pendingFrame)
+        pendingFrame = null
+      }
+      const takePhoto = photoRequested
+      photoRequested = false
       if (state.quality !== plan.quality) {
         changeTier(state.quality)
+        motionRatio = Math.min(motionRatio, capFor(state.quality))
         changeRatio(debug ? capFor(state.quality) : Math.min(ratio, capFor(state.quality)))
         governor?.reset(now)
       }
-      if (active && !debug && elapsed > 0) {
-        const next = governor?.sample(state.quality, ratio, capFor(state.quality), elapsed, now)
+      if (motionChanged && !debug) {
+        // Restore the full resting image after input settles. Only the moving
+        // frame uses the lower resolution needed by a slow renderer.
+        changeRatio(moving ? Math.min(motionRatio, capFor(state.quality)) : capFor(state.quality))
+        governor?.reset(now)
+      }
+      if (takePhoto && !debug) {
+        changeRatio(capFor(state.quality))
+        moving = false
+      }
+      if (moving && !motionChanged && !debug && elapsed > 0) {
+        const next = governor?.sample(state.quality, ratio, capFor(state.quality), elapsed, now, motionPixelFloor)
         if (next) {
-          if (next.ratio !== ratio) changeRatio(next.ratio)
+          motionRatio = next.ratio
+          changeRatio(next.ratio)
           if (next.quality !== state.quality) {
             changeTier(next.quality)
             useStore.setState({ quality: next.quality })
@@ -132,10 +164,13 @@ function FrameSupport({ plan, debug, onContextLost, onReady, onProgress, onFailu
       lastRendered = now
       animationTime += elapsed / 1000
       render(animationTime)
+      if (!debug) {
+        pendingFrame = context.fenceSync(context.SYNC_GPU_COMMANDS_COMPLETE, 0)
+        if (pendingFrame) context.flush()
+      }
       if (gate) {
-        // The live Gate breathes without accumulating GPU work during a gesture.
-        drainGPU()
         if (gateNeedsFrame) {
+          drainGPU()
           gateNeedsFrame = false
           onReady()
         }
@@ -161,6 +196,8 @@ function FrameSupport({ plan, debug, onContextLost, onReady, onProgress, onFailu
       cancelAnimationFrame(frame)
       frame = 0
       lastRendered = 0
+      if (pendingFrame) context.deleteSync(pendingFrame)
+      pendingFrame = null
       tracker?.resume()
       governor?.reset(performance.now(), 1500)
       if (!document.hidden) {
@@ -213,6 +250,19 @@ function FrameSupport({ plan, debug, onContextLost, onReady, onProgress, onFailu
       if (!alive) return
       changeRatio(capFor(initialTier))
       plan.pose = null
+      // Calibrate against completed work while the Gate still covers the scene.
+      // This avoids spending the first seconds of a slow descent scaling down.
+      const calibrationStart = performance.now()
+      render(0, false)
+      drainGPU()
+      const calibrated = debug ? { quality: initialTier, ratio }
+        : calibratedQuality(initialTier, ratio, performance.now() - calibrationStart)
+      if (calibrated.quality !== initialTier) {
+        changeTier(calibrated.quality)
+        useStore.setState({ quality: calibrated.quality })
+      }
+      motionRatio = calibrated.ratio
+      changeRatio(capFor(calibrated.quality))
       plan.warming = false
       // Present the real initial pose and drain warm-up work before enabling the Gate.
       render(0)
@@ -257,6 +307,7 @@ function FrameSupport({ plan, debug, onContextLost, onReady, onProgress, onFailu
     return () => {
       alive = false
       cancelAnimationFrame(frame)
+      if (pendingFrame) context.deleteSync(pendingFrame)
       wake?.()
       tracker?.dispose()
       unsubscribe()
@@ -305,7 +356,10 @@ export default memo(function Scene(props: SceneProps) {
       if (textures) disposeLighting(textures)
     }
   }, [onFailure])
-  const glOptions = useMemo(() => ({ antialias: initialTier !== 'lite', alpha: false, powerPreference: 'high-performance' as const }), [initialTier])
+  // Touch devices use the adaptive render scale for edge smoothing. Desktop
+  // retains native antialiasing for the full-resolution resting view.
+  const glOptions = useMemo(() => ({ antialias: !handheld && initialTier !== 'lite', alpha: false,
+    powerPreference: 'high-performance' as const }), [initialTier])
   if (!lighting) return null
   return (
     <Canvas aria-hidden="true" frameloop="never" camera={{ near: .1, far: 220 }} gl={glOptions}
