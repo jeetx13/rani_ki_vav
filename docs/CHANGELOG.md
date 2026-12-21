@@ -1,5 +1,14 @@
 # Change log and PRD deviations
 
+## 3.0 — Polish and release
+
+- Pol1 and Pol3–Pol4 add responsive typography, alignment, reading navigation and clearer Gate and Closing composition.
+- Pol6 improves touch layouts, safe-area handling, forced-colour support and the local web manifest.
+- Pol7–Pol8 introduce static grain, paused dialog surfaces, shared motion timings and progressive mode transitions.
+- Pol9 reduces persistent compositing and updates hotspot positions directly during the scene frame.
+- Pol2, Pol5 and Pol10 candidates were skipped after performance checks. Their evidence and the Pol10 principles study remain in the review directory.
+- The final verification, contact sheets and remaining device checks are recorded in [release-3.0](review/polish/release-3.0/RELEASE.md).
+
 ## 2.1 — Performance, lighting and premium interaction release
 
 - R0 added the `?perf=1` renderer report, startup and scroll benchmarks, two-viewport contact sheets and objective image metrics.

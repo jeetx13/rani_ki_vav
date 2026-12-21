@@ -273,3 +273,9 @@
 - The principles study is in docs/review/polish/principles.md. Context7 was unavailable, so official CSS documentation was used. Awwwards blocked direct access. Public page content and indexed gallery descriptions informed the study.
 - Three benchmark attempts were unstable. The paired run measured Medium/Lite 247.64/137.87 ms versus archive 248.03/127.16 ms. Lite exceeded the paired 5% budget. The first candidate was 2247.27/1075.17 ms and the final retry 468.58/267.85 ms. Other checks passed, including 108 captures, 57 tests, lint, build, Lighthouse 65 and release budgets.
 - Restored production styles to pol9 under the three-attempt rule. Kept study and candidate evidence. No pol10 tag. Continue Pol11.
+
+## 2026-12-21 - Pol11 release complete
+
+- Final restored Pol9 production build passed 57 tests, lint, token checks, contrast (1,527 measured runs), axe (24 primary states, zero violations) and check:release. Lighthouse mobile scored 67. SwiftShader Medium/Lite measured 293.90/137.29 ms, one Canvas, 22 stable programs, and unchanged renderer peaks.
+- Gate 294,304 raw bytes, lazy 262,437 gzip bytes. Generated 12 before/after contact sheets across nine viewports and verified the upload zip has a root index.html. Release gate table and pending device checks are in docs/review/polish/release-3.0/RELEASE.md.
+- Ticked Pol11. Pol2, Pol5 and Pol10 remain skipped with their evidence preserved.

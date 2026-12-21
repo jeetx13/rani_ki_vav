@@ -111,7 +111,7 @@ Time-box 20 minutes. Using Context7, read current docs for CSS linear() easing, 
 
 
 
-### [ ] 11. Release (tag release-3.0)
+### [x] 11. Release (tag release-3.0)
 
 Run test, lint, build, bench, Lighthouse, check-tokens, contrast, axe and check:release. Produce before/after contact sheets for every state, the CHANGELOG, the upload zip, and a final table of gates passed, skipped and failed.
 
