@@ -30,7 +30,7 @@ import { timeLightTint } from './timeLight'
 import Water from './Water'
 
 const up = new Vector3(0, 1, 0)
-const dustCounts = { high: 450, medium: 150, lite: 0 }
+const dustCounts = { high: 450, medium: 150, lite: 150 }
 const squareBatches = [plateauBlocks, ...partitionMasonry(stairRenderBlocks), ...partitionMasonry(wallRenderBlocks)]
 const roundedBatches = [...partitionMasonry(pavilionBlocks), ...partitionMasonry(recessBlocks)]
 
@@ -60,11 +60,11 @@ export default function World({ plan, debug, lighting, stoneBake }: {
   const stone = variants.high
   useEffect(() => () => {
     variants.high.uniforms.uMacro.value.dispose()
-    Object.values(variants).forEach((material) => {
-      material.uniforms.uAlbedo.value.dispose()
-      material.uniforms.uReliefMap.value.dispose()
-      material.dispose()
-    })
+    const materials = Object.values(variants)
+    for (const texture of new Set(materials.flatMap(material => [
+      material.uniforms.uAlbedo.value, material.uniforms.uReliefMap.value,
+    ]))) texture.dispose()
+    materials.forEach(material => material.dispose())
   }, [variants])
   const resource = useMemo(() => {
     const zenith = getComputedStyle(document.documentElement).getPropertyValue('--sky-zenith').trim()

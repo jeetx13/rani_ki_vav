@@ -199,7 +199,7 @@ const fragmentShader = /* glsl */`
 
 export function createStoneMaterial(quality: Quality, textures: StoneTextureSet, lighting: LightTextures) {
   return new ShaderMaterial({
-    defines: { STONE_DETAIL: quality === 'high' ? 2 : quality === 'medium' ? 1 : 0 },
+    defines: { STONE_DETAIL: quality === 'high' ? 2 : 1 },
     uniforms: {
       uSand: { value: new Color(palette.sand300) }, uMid: { value: new Color(palette.sand500) },
       uUmber: { value: new Color(palette.umber800) },

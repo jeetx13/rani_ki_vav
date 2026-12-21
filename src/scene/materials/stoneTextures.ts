@@ -171,5 +171,6 @@ export function createStoneTextures(bake: StoneBakeTiers): Record<Quality, Stone
     relief: texture(bake[quality].relief, quality),
     macro,
   })
-  return { high: create('high'), medium: create('medium'), lite: create('lite') }
+  const medium = create('medium')
+  return { high: create('high'), medium, lite: medium }
 }
