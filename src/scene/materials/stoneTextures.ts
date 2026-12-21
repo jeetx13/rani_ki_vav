@@ -65,8 +65,8 @@ export function bakeStone(size: number): StoneBake {
       const rose = threshold(.45, .82, cloud)
       const green = threshold(.75, .96, inclusion) * .32
       const mineralEdge = threshold(.37, .63, inclusion) - .5
-      const variation = (layer - .5) * 38 + mineralEdge * 28 + (grit - .5) * 88 +
-        (fine - .5) * 38 + quartz * 36 - pit * 87 + pitRim * 38 - vein * 19
+      const variation = (layer - .5) * 48 + mineralEdge * 38 + (grit - .5) * 78 +
+        (fine - .5) * 14 + quartz * 24 - pit * 72 + pitRim * 31 - vein * 17
       // Silt, ochre and pale mineral grains, with small rose and grey-green inclusions.
       const red = mix(mix(224, 233, rose), 155, green)
       const greenChannel = mix(mix(184, 191, rose), 158, green)
@@ -76,9 +76,9 @@ export function bakeStone(size: number): StoneBake {
       albedo[i * 4 + 1] = linearBytes[Math.round(clamp(greenChannel + variation * .93, 0, 255))]
       albedo[i * 4 + 2] = linearBytes[Math.round(clamp(blue + variation * .78, 0, 255))]
       albedo[i * 4 + 3] = Math.round(cloud * 255)
-      height[i] = clamp(.51 + (layer - .5) * .20 + (inclusion - .5) * .13 +
-        (grit - .5) * .25 + (fine - .5) * .09 - pit * .40 + pitRim * .035 - chips * .12)
-      cavity[i] = clamp(1 - pit * .85 - chips * .42 - vein * .14)
+      height[i] = clamp(.51 + (layer - .5) * .22 + (inclusion - .5) * .15 +
+        (grit - .5) * .21 + (fine - .5) * .03 - pit * .36 + pitRim * .035 - chips * .09)
+      cavity[i] = clamp(1 - pit * .76 - chips * .34 - vein * .12)
     }
   }
   return { size, albedo, height, cavity }

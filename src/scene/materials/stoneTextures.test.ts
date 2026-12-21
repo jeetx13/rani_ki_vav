@@ -13,6 +13,7 @@ it('bakes repeatable, bounded albedo, height and cavity maps', () => {
   expect(Math.min(...a.height)).toBeGreaterThanOrEqual(0)
   expect(Math.min(...a.cavity)).toBeGreaterThanOrEqual(0)
   expect(Math.max(...a.cavity) - Math.min(...a.cavity)).toBeGreaterThan(.1)
+  expect(Math.max(...a.height) - Math.min(...a.height)).toBeGreaterThan(.25)
   const packed = packStoneRelief(a)
   expect(packed.length).toBe(a.albedo.length)
   expect(packed[2]).toBe(Math.round(a.height[0] * 255))
@@ -26,4 +27,6 @@ it('keeps the tier resolutions and the loop-free stone shader budget', () => {
   expect(fragment).not.toMatch(/\b(?:noise3|fbm|for|while|roofShadow|beamPool)\s*\(/)
   // Six sites for masonry, plus a single atlas fetch in carved-column variants.
   expect(fragment.match(/\b(?:texture|texture2D(?:GradEXT)?)\s*\(/g)).toHaveLength(7)
+  expect(fragment).toMatch(/vec2\(\.60,\.30\).*\*1\.6/)
+  expect(fragment).toMatch(/float mortar = mix\(\.58,1\.0/)
 })

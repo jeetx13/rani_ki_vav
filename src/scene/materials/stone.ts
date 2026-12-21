@@ -107,7 +107,7 @@ const fragmentShader = /* glsl */`
       #include <colorspace_fragment>
       return;
     }
-    vec2 dimensions = vBlockClass < .5 ? vec2(.60,.30) : vBlockClass < 1.5 ? vec2(.90,.45) : vec2(1.20,.45);
+    vec2 dimensions = (vBlockClass < .5 ? vec2(.60,.30) : vBlockClass < 1.5 ? vec2(.90,.45) : vec2(1.20,.45))*1.6;
     float row = floor(course.y/dimensions.y);
     vec2 br = vec2(course.x + mod(row,2.0)*dimensions.x*.5,course.y);
     vec2 grid = br/dimensions;
@@ -153,7 +153,7 @@ const fragmentShader = /* glsl */`
     float sun = max(0.0,dot(normal,uSun));
     vec3 stone = mix(mix(uSand,uMid,.46+.12*macro),albedo.rgb,.58+.42*dry)*(.77+macro*.36+tint*.16);
     float cavity = mix(mix(.48,.18,dry),1.0,relief.a);
-    float mortar = mix(.30,1.0,mix(joint,1.0,uRelief));
+    float mortar = mix(.58,1.0,mix(joint,1.0,uRelief));
     #ifdef COLUMN_ORNAMENT
       mortar = mix(mortar,1.,carvedBand*.91);
       stone *= mix(1.,(.48+1.07*columnRelief.b)*(.53+.47*columnRelief.a),carvedBand);
