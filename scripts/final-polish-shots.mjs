@@ -43,7 +43,13 @@ try {
         const meterVisibility = await page.locator('.audio-meter').evaluate(element => window.getComputedStyle(element).display)
         if (meterVisibility !== 'none') throw new Error(`Debug audio meter overlaps More at ${width}px`)
       }
-      if (state === 'closing') await page.getByRole('heading', { name: 'Rani ki Vav today.' }).waitFor()
+      if (state === 'closing') {
+        await page.getByRole('heading', { name: 'Rani ki Vav today.' }).waitFor()
+        for (const selector of ['.hud__depth', '.hud__sun']) {
+          const visibility = await page.locator(selector).evaluate(element => window.getComputedStyle(element).visibility)
+          if (visibility !== 'hidden') throw new Error(`${selector} remains visible with the closing card`)
+        }
+      }
     }
     const path = resolve(directory, `${state}-${width}x${height}.png`)
     await page.screenshot({ path, animations: 'disabled' })

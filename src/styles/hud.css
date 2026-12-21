@@ -949,11 +949,7 @@
   .hud:has(.hud__more-menu) .audio-meter { display: none; }
 }
 
-@media (max-width: 430px) {
-  /* The closing card owns the same narrow column. Retain the depth readout
-     while preventing the hidden portions of the ruler from competing. */
-  .hud:has(.closing) :is(.depth-ruler__line, .depth-ruler__landmark) { visibility: hidden; }
-}
+.hud:has(.closing) :is(.hud__depth, .hud__sun) { visibility: hidden; }
 
 @media (max-height: 480px) {
   .depth-ruler__tick > span, .depth-ruler__landmark { visibility: hidden; }
