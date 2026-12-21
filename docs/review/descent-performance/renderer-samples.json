@@ -1,0 +1,34 @@
+[
+  {
+    "viewport": "mobile",
+    "progress": 0.461,
+    "calls": 19,
+    "triangles": 48056,
+    "points": 0,
+    "programs": 20
+  },
+  {
+    "viewport": "mobile",
+    "progress": 0.88,
+    "calls": 11,
+    "triangles": 26892,
+    "points": 0,
+    "programs": 20
+  },
+  {
+    "viewport": "desktop",
+    "progress": 0.461,
+    "calls": 25,
+    "triangles": 64476,
+    "points": 0,
+    "programs": 20
+  },
+  {
+    "viewport": "desktop",
+    "progress": 0.88,
+    "calls": 11,
+    "triangles": 26892,
+    "points": 0,
+    "programs": 20
+  }
+]
