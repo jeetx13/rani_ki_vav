@@ -1,0 +1,35 @@
+{
+  "viewport": "390x844",
+  "cpuThrottleRate": 4,
+  "layerMeasurement": "CDP LayerTree after scene warm-up with GPU compositing enabled",
+  "phases": [
+    {
+      "phase": "scroll",
+      "elapsed": 20.063,
+      "metricsPerSecond": {
+        "ScriptDuration": 0.06613467577132034,
+        "TaskDuration": 0.11427991825748891,
+        "LayoutCount": 3.688381597966406,
+        "RecalcStyleCount": 5.482729402382495
+      },
+      "layers": 17,
+      "peakLayers": 32,
+      "reactRendersPerSecond": 49.145192643174006,
+      "reactCommitsPerSecond": 3.2896376414294974
+    },
+    {
+      "phase": "idle",
+      "elapsed": 10.002,
+      "metricsPerSecond": {
+        "ScriptDuration": 0,
+        "TaskDuration": 0.015197860427914467,
+        "LayoutCount": 0,
+        "RecalcStyleCount": 0
+      },
+      "layers": 17,
+      "peakLayers": 17,
+      "reactRendersPerSecond": 0,
+      "reactCommitsPerSecond": 0
+    }
+  ]
+}

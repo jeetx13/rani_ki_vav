@@ -36,10 +36,14 @@ export default function ListView({ fallback, overlay }: { fallback?: keyof typeo
     if (overlay) return
     const acts = [...document.querySelectorAll<HTMLElement>('.reading__act[data-act]')]
     let frame = 0
+    let observer: IntersectionObserver | undefined
     function update() {
       frame = 0
       const range = document.documentElement.scrollHeight - window.innerHeight
       if (progress.current) progress.current.value = range > 0 ? Math.min(100, Math.max(0, window.scrollY / range * 100)) : 100
+      if (!observer) updateAct()
+    }
+    function updateAct() {
       const line = (navigation.current?.getBoundingClientRect().height ?? 0) + 1
       let current = 0
       for (const [index, act] of acts.entries()) {
@@ -53,13 +57,26 @@ export default function ListView({ fallback, overlay }: { fallback?: keyof typeo
     function schedule() {
       if (!frame) frame = requestAnimationFrame(update)
     }
-    update()
+    function observe() {
+      observer?.disconnect()
+      if ('IntersectionObserver' in window) {
+        const top = Math.min(window.innerHeight - 2, Math.ceil(navigation.current?.getBoundingClientRect().height ?? 0))
+        observer = new IntersectionObserver(updateAct, {
+          rootMargin: `-${top}px 0px -${window.innerHeight - top - 1}px 0px`,
+        })
+        acts.forEach(act => observer?.observe(act))
+      }
+      updateAct()
+      schedule()
+    }
+    observe()
     window.addEventListener('scroll', schedule, { passive: true })
-    window.addEventListener('resize', schedule)
+    window.addEventListener('resize', observe)
     return () => {
+      observer?.disconnect()
       cancelAnimationFrame(frame)
       window.removeEventListener('scroll', schedule)
-      window.removeEventListener('resize', schedule)
+      window.removeEventListener('resize', observe)
     }
   }, [overlay])
 

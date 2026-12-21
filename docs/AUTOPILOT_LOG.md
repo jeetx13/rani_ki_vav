@@ -262,3 +262,8 @@
 
 - Added the shared 120/200/320/600/900 ms motion scale, spring easing, stagger utilities and progressive mode transitions with a reduced-motion path. Ambient breathing retains its separate six-second cycle.
 - G1–G8 passed. 57 tests, lint, build and token checks pass. All 108 captures pass with max CLS .00481. Lighthouse scored 62 versus the current-host release-2.1 score of 59. Gate 294304 raw, lazy 262434 gzip. SwiftShader Medium/Lite 283.44/131.53 ms, one Canvas, 22 stable programs, renderer peaks 39/87374 and 37/79808. Native, fallback and reduced motion navigation and stability checks pass. Ticked Pol8.
+
+## 2026-12-21 - Pol9 passed
+
+- G1–G8 passed with 57 tests and 108 UI captures. Final CDP scroll/idle report records 17 settled layers and 32 transient peak versus Pol1 25/44. The starting peak target remains slightly exceeded during entrances. Idle CPU task time was 2.61%, zero idle React renders, scroll layout 3.58/s and style recalculation 5.32/s.
+- Medium/Lite 276.19/129.68 ms, one Canvas and 22 stable programs, unchanged renderer peaks. Lighthouse 63 versus same-host release archive 59. Gate 294304 raw, lazy 262437 gzip. Corrected HUD containment and centering after visual inspection. Ticked Pol9.

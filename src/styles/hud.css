@@ -48,11 +48,8 @@
 
 .gate--live .gate__content::before { opacity: 1; }
 .gate--live .gate__footer { background: color-mix(in srgb, var(--umber-950) 88%, transparent); }
-.gate--live { will-change: opacity; }
-
 .descent__hud {
   transition: opacity calc(var(--duration-200) * var(--motion-factor)) var(--ease-out);
-  will-change: opacity;
 }
 
 .descent__hud--waiting { opacity: 0; pointer-events: none; }
@@ -260,6 +257,7 @@
 
 .hud__depth {
   --order: 2;
+  width: min(70vw, calc(5 * var(--space-12)));
   top: calc(var(--space-22) + var(--safe-top));
   bottom: calc(var(--space-28) + var(--safe-bottom));
   left: var(--grid-left);
@@ -379,6 +377,7 @@
 
 .hud__sun {
   --order: 3;
+  --hud-enter-x: -50%;
   bottom: calc(var(--space-18) + var(--safe-bottom));
   left: 50%;
   transform: translateX(-50%);
@@ -452,6 +451,7 @@
 
 .hud__scroll {
   --order: 4;
+  --hud-enter-x: -50%;
   left: 50%;
   bottom: calc(var(--space-5) + var(--safe-bottom));
   transform: translateX(-50%);
@@ -484,23 +484,30 @@
   z-index: -1;
   inset: calc(-1 * var(--offset-26)) calc(-1 * var(--space-3)) calc(-1 * var(--offset-26)) calc(-1 * var(--space-6));
   background: radial-gradient(ellipse at 29% 50%, color-mix(in srgb,var(--umber-950) 64%,transparent), color-mix(in srgb,var(--umber-950) 27%,transparent) 47%, transparent 74%);
-  animation: caption-fade calc(var(--duration-320) * var(--motion-factor)) var(--ease-out) both;
   content: '';
 }
 
-.caption__line { position: relative; isolation: isolate; width: 100%; }
+.caption__line {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  animation: caption-fade calc(var(--duration-320) * var(--motion-factor)) var(--ease-out) both;
+}
 .hud[data-grade='plateau'] .caption__line::before {
   background: radial-gradient(ellipse at 29% 50%, color-mix(in srgb,var(--cream-100) 90%,transparent), color-mix(in srgb,var(--cream-100) 41%,transparent) 46%, transparent 73%);
 }
 
 .caption p, .caption h2 { margin: 0; }
 .caption h2 { font: inherit; }
-.caption__words { text-wrap: balance; }
+.caption__words {
+  text-wrap: balance;
+  animation: caption-in calc(var(--duration-600) * var(--motion-factor)) var(--ease-out) backwards;
+}
 
 .caption__words > span {
   display: inline-block;
   white-space: pre;
-  animation: caption-in calc(var(--duration-600) * var(--motion-factor)) var(--ease-out) both;
+  animation: caption-fade calc(var(--duration-600) * var(--motion-factor)) var(--ease-out) backwards;
   animation-delay: calc((var(--duration-120) / 3) * var(--word) * var(--motion-factor));
 }
 
@@ -533,8 +540,13 @@
 }
 
 @keyframes hud-in {
-  from { opacity: 0; transform: translateY(var(--space-unit)); }
-  to { opacity: 1; transform: translateY(0); }
+  from { opacity: 0; transform: translate(var(--hud-enter-x, 0), var(--space-unit)); }
+  to { opacity: 1; transform: translate(var(--hud-enter-x, 0), 0); }
+}
+
+.hud__wordmark, .hud__tools, .hud__depth, .hud__sun {
+  contain: layout paint style;
+  overflow-clip-margin: var(--space-3);
 }
 
 @keyframes caption-in {
@@ -546,12 +558,12 @@
   to { opacity: 0; transform: translateY(calc(-1 * var(--space-unit))); }
 }
 
-.caption__hint { animation: caption-fade var(--duration-320) var(--ease-out) var(--duration-200) both; }
+.caption__hint { opacity: 1; }
 
 @keyframes caption-fade { from { opacity: 0; } }
 
 @media (prefers-reduced-motion: reduce) {
-  .hud__enter, .caption__words > span, .caption__hint { animation: none; }
+  .hud__enter, .caption__words, .caption__words > span, .caption__hint { animation: none; }
   .caption__line { animation: caption-fade var(--duration-120) var(--ease-out) both; }
   .caption__line--leaving { animation: caption-fade var(--duration-120) var(--ease-out) reverse both; }
 }
@@ -599,8 +611,11 @@
 .hotspot span::after {
   position: absolute;
   content: '';
-  animation: niche-pulse calc(2 * var(--duration-900)) var(--ease-out) infinite;
   pointer-events: none;
+}
+
+.hotspot[data-highlighted='true'] span::after {
+  animation: niche-pulse calc(2 * var(--duration-900)) var(--ease-out) infinite;
 }
 
 .hotspot[data-highlighted='true'] span {
@@ -890,7 +905,7 @@
 @media (max-height: 480px) {
   .depth-ruler__tick > span, .depth-ruler__landmark { visibility: hidden; }
   .caption { font-size: var(--step-2); line-height: var(--leading-2); letter-spacing: var(--tracking-2); }
-  .hud__sun { left: var(--grid-left); transform: none; width: min(44vw, 320px); }
+  .hud__sun { --hud-enter-x: 0; left: var(--grid-left); transform: none; width: min(44vw, 320px); }
 }
 
 /* Keep short landscape panels and their actions within the safe viewport. */

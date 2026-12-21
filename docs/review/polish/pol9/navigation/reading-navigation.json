@@ -1,0 +1,40 @@
+[
+  {
+    "viewport": "390x844",
+    "layout": {
+      "columns": 1,
+      "width": 390,
+      "sticky": "sticky",
+      "visibility": "auto",
+      "overflow": 0
+    },
+    "jump": {
+      "top": 0,
+      "progress": 35.477001703577514,
+      "hash": "#reading-act-2",
+      "target": 63.71875
+    },
+    "directAnchor": true
+  },
+  {
+    "viewport": "1440x900",
+    "layout": {
+      "columns": 2,
+      "width": 1100,
+      "sticky": "sticky",
+      "visibility": "auto",
+      "overflow": 0
+    },
+    "jump": {
+      "top": 0,
+      "progress": 38.46686677441699,
+      "hash": "#reading-act-2",
+      "target": 63.515625
+    },
+    "directAnchor": true
+  },
+  {
+    "gateSoundPreference": "muted descent",
+    "singleCanvas": true
+  }
+]

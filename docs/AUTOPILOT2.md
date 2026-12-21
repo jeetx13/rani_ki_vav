@@ -99,7 +99,7 @@ Duration tokens 120, 200, 320, 600, 900 ms; easing tokens out, in-out, spring (l
 
 
 
-### [ ] 9. CPU/GPU budget pass (tag pol9)
+### [x] 9. CPU/GPU budget pass (tag pol9)
 
 Re-run the item 1 CDP measurements and compare. Targets (starting values, tune from baseline): idle script+task time under 5% of wall time; layout count under 5/s during scroll; style recalcs under 30/s; composited layers under 30; React renders at idle under 5/s; no full-screen blended or filtered layers; bench within +5% of release-2.1. Use contain: layout paint style on HUD parts, passive listeners, IntersectionObserver instead of scroll handlers, one rAF per frame shared across UI.
 

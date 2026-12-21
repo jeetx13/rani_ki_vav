@@ -54,13 +54,13 @@ export default function Hud({ active, focusOnMount }: { active: boolean; focusOn
     if (focusOnMount) heading.current?.focus({ preventScroll: true })
     let timer: ReturnType<typeof setTimeout> | undefined
     function scrolled() {
-      if (!useStore.getState().progress && !window.scrollY) return
-      window.removeEventListener('scroll', scrolled)
+      if (!useStore.getState().progress) return
+      unsubscribe()
       timer = setTimeout(() => setScrollHint(false), 4000)
     }
-    window.addEventListener('scroll', scrolled, { passive: true })
+    const unsubscribe = useStore.subscribe(scrolled)
     return () => {
-      window.removeEventListener('scroll', scrolled)
+      unsubscribe()
       clearTimeout(timer)
     }
   }, [active, focusOnMount])
