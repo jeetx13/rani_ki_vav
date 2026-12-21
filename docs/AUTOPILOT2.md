@@ -105,7 +105,7 @@ Re-run the item 1 CDP measurements and compare. Targets (starting values, tune f
 
 
 
-### [ ] 10. Principles study and final polish (tag pol10)
+### [~] 10. Principles study and final polish (tag pol10)
 
 Time-box 20 minutes. Using Context7, read current docs for CSS linear() easing, text-wrap, View Transitions, scroll-driven animations, content-visibility and contain, oklch and color-mix, and fluid type methods. Browse (view-only) well-regarded craft sites for principles of type pairing, rhythm, hover physics and loading choreography: apple.com product pages, linear.app, stripe.com, vercel.com, plus the Awwwards gallery and Codrops tutorials for technique ideas. Write principles only to docs/review/polish/principles.md. Do not copy code, layout, text, assets or distinctive interactions. Apply at most 5 further refinements that fit the quiet identity; each passes all gates. No mascots, popups, banners, confetti or autoplay video.
 

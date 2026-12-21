@@ -267,3 +267,9 @@
 
 - G1–G8 passed with 57 tests and 108 UI captures. Final CDP scroll/idle report records 17 settled layers and 32 transient peak versus Pol1 25/44. The starting peak target remains slightly exceeded during entrances. Idle CPU task time was 2.61%, zero idle React renders, scroll layout 3.58/s and style recalculation 5.32/s.
 - Medium/Lite 276.19/129.68 ms, one Canvas and 22 stable programs, unchanged renderer peaks. Lighthouse 63 versus same-host release archive 59. Gate 294304 raw, lazy 262437 gzip. Corrected HUD containment and centering after visual inspection. Ticked Pol9.
+
+## 2026-12-21 - Pol10 skipped
+
+- The principles study is in docs/review/polish/principles.md. Context7 was unavailable, so official CSS documentation was used. Awwwards blocked direct access. Public page content and indexed gallery descriptions informed the study.
+- Three benchmark attempts were unstable. The paired run measured Medium/Lite 247.64/137.87 ms versus archive 248.03/127.16 ms. Lite exceeded the paired 5% budget. The first candidate was 2247.27/1075.17 ms and the final retry 468.58/267.85 ms. Other checks passed, including 108 captures, 57 tests, lint, build, Lighthouse 65 and release budgets.
+- Restored production styles to pol9 under the three-attempt rule. Kept study and candidate evidence. No pol10 tag. Continue Pol11.
