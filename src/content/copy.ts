@@ -23,6 +23,7 @@ export const hudCopy = {
 } as const
 
 export const premiumCopy = {
+  more: 'More',
   section: 'Cross-section',
   sectionSummary: 'Seven flights · four pavilions',
   east: 'EAST',

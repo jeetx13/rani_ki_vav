@@ -1,0 +1,3 @@
+Item 5 keeps Sound and Reading in the phone header and adds a More menu for Auto, Cross-section, Photo mode, and Film mode. On screens up to 600px, the ruler loses its backing box, moves clear of the sun slider, and hides its labels while More is open. Captures at 360, 390 and 430px were inspected. Menu bounds and ruler-label suppression were also asserted in Playwright. The 1440px capture confirms desktop controls remain in place.
+
+Verification passed with 64 tests, lint, and production build. The first review exposed the debug audio meter overlapping Cross-section in More. It now hides while the menu is open.

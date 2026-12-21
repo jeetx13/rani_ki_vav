@@ -27,8 +27,12 @@ export default function Hud({ active, focusOnMount }: { active: boolean; focusOn
   const grade = useStore(({ smooth }) => smooth < .087 ? 'plateau' : 'inside')
   const [film, setFilm] = useState(false)
   const [sectionOpen, setSectionOpen] = useState(false)
+  const [moreOpen, setMoreOpen] = useState(false)
   const auto = useAutoDescent(autoplay, active, film)
   const filmButton = useRef<HTMLButtonElement>(null)
+  const mobileFilmButton = useRef<HTMLButtonElement>(null)
+  const moreButton = useRef<HTMLButtonElement>(null)
+  const moreMenu = useRef<HTMLDivElement>(null)
   const hud = useRef<HTMLDivElement>(null)
   const { replaying, replay } = useReplay()
   const detail = useDetailPanel()
@@ -38,16 +42,29 @@ export default function Hud({ active, focusOnMount }: { active: boolean; focusOn
   useEffect(() => {
     if (film && !auto.active) {
       setFilm(false)
-      requestAnimationFrame(() => filmButton.current?.focus({ preventScroll: true }))
+      requestAnimationFrame(() => (mobileFilmButton.current ?? filmButton.current)?.focus({ preventScroll: true }))
     }
   }, [film, auto.active])
 
   function startFilm() {
+    setMoreOpen(false)
     setSectionOpen(false)
     setFilm(true)
     auto.start()
     hud.current?.focus({ preventScroll: true })
   }
+
+  useEffect(() => {
+    if (!moreOpen) return
+    moreMenu.current?.querySelector<HTMLButtonElement>('button')?.focus({ preventScroll: true })
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key !== 'Escape') return
+      setMoreOpen(false)
+      moreButton.current?.focus({ preventScroll: true })
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [moreOpen])
 
   useEffect(() => {
     if (!active) return
@@ -87,6 +104,22 @@ export default function Hud({ active, focusOnMount }: { active: boolean; focusOn
         <a className="hud__icon" href="#reading" aria-label={gateCopy.reading} onClick={auto.stop}>
           <Icon><path d="M12 6.5c-2-2-5-2.5-9-2v13c4-.5 7 0 9 2 2-2 5-2.5 9-2v-13c-4-.5-7 0-9 2Zm0 0v13" /></Icon>
         </a>
+        <button ref={moreButton} className="hud__more" type="button" aria-expanded={moreOpen}
+          aria-controls="mobile-more-menu" onClick={() => setMoreOpen(open => !open)}>
+          {premiumCopy.more}
+        </button>
+        {moreOpen && <div className="hud__more-menu" id="mobile-more-menu" ref={moreMenu} role="group" aria-label={premiumCopy.more}>
+          <button type="button" aria-label={hudCopy.auto} aria-pressed={auto.active} disabled={auto.reduced}
+            onClick={() => { auto.toggle(); setMoreOpen(false) }}>{hudCopy.auto}</button>
+          <button type="button" aria-expanded={sectionOpen}
+            onClick={() => { setSectionOpen(open => !open); setMoreOpen(false) }}>{premiumCopy.section}</button>
+          <button type="button" onClick={() => { auto.stop(); detail.open('photo'); setMoreOpen(false) }}>
+            {premiumCopy.photo}
+          </button>
+          <button ref={mobileFilmButton} type="button" disabled={auto.reduced} aria-pressed={film} onClick={startFilm}>
+            {premiumCopy.film}
+          </button>
+        </div>}
       </div>
       <div className="hud__depth hud__enter motion-stagger"><DepthRuler /></div>
       <Hotspots onOpen={(index) => detail.open('niche', index)} />
