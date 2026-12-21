@@ -1,6 +1,18 @@
 # Rani ki Vav
 
-The static Gate paints first. Select **Descend** to enter the 3D stepwell and start the synthesized sound. The descent leads from the plateau and four pavilions to the tank and well shaft, then rises toward the shaft opening.
+[**Explore the live experience on Embarko**](https://rani-ki-vav.embarko.app/)
+
+A cinematic, scroll-driven 3D interpretation of Rani ki Vav, the stepwell in Patan, Gujarat. Descend through the pavilions and stairs to the water, then rise through the shaft toward the sky.
+
+## Experience
+
+- Native scrolling guides an authored camera path through a procedural scene.
+- Sun controls, depth markers, carving hotspots and source notes invite closer exploration.
+- Synthesized sound responds to depth, with synchronized drips and water ripples.
+- Reading mode, reduced-motion stills and WebGL fallbacks provide alternate ways through the experience.
+- Photo export, sharing, a live cross-section and an optional film descent are available in the interface.
+
+The reconstruction and depth display are illustrative. Scene geometry, textures and audio are generated locally.
 
 ## Setup
 
@@ -9,55 +21,59 @@ Use Node.js 20 or newer and npm.
 ```sh
 npm ci
 npx playwright install chromium
+npm run dev
 ```
+
+Open the local URL printed by Vite. Select **Descend** to enter the scene and enable sound.
+
+## Build and preview
+
+```sh
+npm run build
+npm run preview
+```
+
+The static production output is in `dist/`.
+
+## Commands
 
 | Command | Purpose |
 | --- | --- |
-| `npm run dev` | Start Vite for local development |
-| `npm run build` | Type-check and write the production site to `dist/` |
+| `npm run dev` | Start the development server |
+| `npm run build` | Type-check and build the static site |
 | `npm run preview` | Serve the production build locally |
-| `npm run test` | Run Vitest once |
+| `npm run test` | Run Vitest |
 | `npm run lint` | Run ESLint |
-| `npm run shots -- http://127.0.0.1:4173/ phase-6` | Capture reading mode, the reduced-motion experience and the share dialog at both review sizes |
-| `npm run shots -- http://127.0.0.1:4173/ phase-7 after` | Capture the twelve art-direction shots on Medium mobile and High desktop |
-| `npm run shots -- http://127.0.0.1:4173/ phase-8` | Capture the final S1–S12 frames at both viewports |
-| `npm run og` | Regenerate the 1200×630 social preview from the share-card drawing code |
-| `npm run sweep -- http://127.0.0.1:4173/` | Sweep the full camera route in 400 steps and measure Medium and Lite |
-| `npm run performance -- http://127.0.0.1:4173/ after` | Run the 4× CPU-throttled Medium and Lite mobile sweep |
-| `npm run bench -- http://127.0.0.1:4173/ release-2.1 120` | Record the current production sweep and startup/renderer metrics |
-| `npm run sheet -- http://127.0.0.1:4173/ release-2.1` | Create the S1–S12 contact sheet at both review sizes |
-| `npm run lighthouse -- http://127.0.0.1:4173/ after` | Run mobile Lighthouse and save HTML and JSON |
-| `npm run check:release -- http://127.0.0.1:4173/` | Check Gate first paint, asset budgets, keyboard operation and strict subpath hosting |
-| `node scripts/check-niches.mjs http://127.0.0.1:4173/` | Check the eight hotspots, dialogs, and exact scroll restoration in Chromium |
-| `node scripts/check-audio.mjs http://127.0.0.1:4173/` | Check the native Web Audio graph, blocked-audio retry, depth response, and visibility handling |
-| `node scripts/check-phase6.mjs http://127.0.0.1:4173/` | Check share actions, reading mode, WebGL fallbacks, reduced motion, auto-descend and social metadata in Chromium |
-| `node scripts/check-r5b.mjs http://127.0.0.1:4173/` | Check illustrative light grade, cross-section, photo and film modes |
+| `npm run shots -- http://127.0.0.1:4173/ phase-8` | Capture the twelve review shots at both viewports |
+| `npm run sheet -- http://127.0.0.1:4173/ release-3.0` | Generate review contact sheets |
+| `npm run sweep -- http://127.0.0.1:4173/` | Measure the camera sweep |
+| `npm run bench -- http://127.0.0.1:4173/ release-3.0 120` | Measure rendering and startup |
+| `npm run performance -- http://127.0.0.1:4173/ after` | Run the throttled mobile benchmark |
+| `npm run lighthouse -- http://127.0.0.1:4173/ after` | Run mobile Lighthouse |
+| `npm run check:release -- http://127.0.0.1:4173/` | Check production hosting and release budgets |
+| `npm run og` | Regenerate the social preview image |
 
-Append `?debug=1&skipGate=1&hud=1&p=0.2&sun=30&quality=medium` to the preview URL to inspect the HUD. `window.__rkv` provides `setProgress`, `setSun`, `setQuality` and `state()` for browser checks.
+Run browser checks against a running preview. The debug URL `?debug=1&skipGate=1&hud=1&p=0.2&sun=30&quality=medium` exposes `window.__rkv` for scene inspection. On a device, use `?perf=1` to collect a renderer report.
 
-## Structure
+## Project structure
 
 | Path | Contents |
 | --- | --- |
-| `src/scene/` | Procedural masonry, water, light, reliefs, camera and renderer |
-| `src/audio/` | Synthesized layers, mixer and synchronized ripple scheduler |
-| `src/state/` and `src/lib/` | Store, native-scroll controls, pure engines and tests |
-| `src/ui/` and `src/styles/` | Gate, HUD, dialogs, reading page and design tokens |
-| `src/content/` | Approved copy, facts and source credits |
-| `public/` | Favicon, generated Open Graph image and robots.txt |
-| `scripts/` | Reproducible screenshot and release checks |
-| `docs/` | PRD, art direction, progress, change log, and phase reviews |
-
-The build produces the static site in `dist/` and a gzip-sized bundle treemap in `docs/review/phase-8/bundle.html`.
+| `src/scene/` | Procedural geometry, materials, lighting, camera and rendering |
+| `src/audio/` | Synthesized sound and synchronized drip scheduling |
+| `src/state/` and `src/lib/` | State, scroll controls and tested utilities |
+| `src/ui/` and `src/styles/` | Gate, HUD, dialogs, reading mode and design tokens |
+| `src/content/` | Copy, facts and source credits |
+| `public/` | Icons, manifest and social preview |
+| `scripts/` | Browser checks, benchmarks and capture tools |
+| `docs/` | Specification, art direction, progress and release evidence |
 
 ## Deploy to Embarko
 
-Run `npm ci` and `npm run build`, then upload the contents of `dist/` as static files in the Embarko dashboard. The directory containing `index.html` should also contain `assets/`, `og-image.png`, `favicon.svg` and `robots.txt`. A ZIP should have these files at its root. Open the assigned Embarko URL, select **Descend**, and confirm the HUD appears and the sound fades in. Choose **Keep** if Embarko prompts you to retain the deployment, and verify that it is listed in your account.
+Run `npm ci` and `npm run build`, then upload the contents of `dist/` as a static site. If uploading a ZIP, place `index.html`, `assets/` and the other built files at the archive root. Vite uses relative asset paths for directory hosting.
 
-On iOS Safari, repeat the tap with Silent Mode off, then test with it on to record any difference. Toggle Sound and switch tabs to check that audio fades, suspends, and resumes.
+The canonical URL and social metadata point to [rani-ki-vav.embarko.app](https://rani-ki-vav.embarko.app/). If the deployment address changes, update the URLs in `index.html`, regenerate the social image with `npm run og` and rebuild.
 
-For Android and GPU-accelerated desktop performance verification, open the deployed URL with `?perf=1`, complete the descent and use **Copy report** to save the measured frame and renderer statistics. The local SwiftShader benchmark is a relative comparison. The release archive is `rani-ki-vav-release-2.1.zip`.
+## Release notes
 
-Vite builds with relative asset URLs, so the same output also works under a directory path such as `/stepwell/`.
-
-The canonical and social metadata use `https://rani-ki-vav.embarko.app/`. If Embarko assigns a different address, update the absolute URLs in `index.html`, run `npm run og`, and rebuild before uploading.
+See the [release 3.0 verification report](docs/review/polish/release-3.0/RELEASE.md), [change log](docs/CHANGELOG.md) and [progress log](docs/PROGRESS.md). Physical-device audio, native sharing and hardware GPU performance still need device verification.
