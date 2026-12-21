@@ -8,7 +8,14 @@ import { reliefMotifs } from './materials/reliefAtlas'
 import { palette } from './palette'
 import { pavilionMasonry } from './Pavilions'
 
-type Panel = { position: [number, number, number]; rotation: number; width: number; height: number; motif: number }
+type Panel = { position: [number, number, number]; rotation: number; width: number; height: number; motif: number; band?: boolean }
+
+function variedWidths(span: number, unit: number) {
+  const count = Math.max(2, Math.round(span / unit))
+  const weights = Array.from({ length: count }, (_, index) => .72 + ((index * 7 + 3) % 5) * .14)
+  const total = weights.reduce((sum, weight) => sum + weight, 0)
+  return weights.map(weight => span * weight / total)
+}
 
 function wallReliefs() {
   const panels: Panel[] = []
@@ -38,17 +45,24 @@ function friezes() {
     if (roll || yaw || height < .14 || height > .43) continue
     if (length > 2.5 && depth < 1.8) {
       const side = Math.sign(z) || 1
-      const count = Math.ceil(length / .67)
-      for (let index = 0; index < count; index++) panels.push({
-        position: [x - length / 2 + length * (index + .5) / count, y, z - side * (depth / 2 + .008)],
-        rotation: side > 0 ? Math.PI : 0, width: length / count * .94, height: height * .72, motif: index % 4,
+      let cursor = x - length / 2
+      variedWidths(length, .74).forEach((segment, index) => {
+        panels.push({ position: [cursor + segment / 2, y, z - side * (depth / 2 + .008)],
+          rotation: side > 0 ? Math.PI : 0, width: segment * .995, height: height * .78,
+          motif: (index * 3 + Math.floor(Math.abs(x) * 2)) % reliefMotifs.length, band: true })
+        cursor += segment
       })
     } else if (depth > 2.5 && length < 1.8) {
-      const count = Math.ceil(depth / .67)
-      for (const side of [-1, 1]) for (let index = 0; index < count; index++) panels.push({
-        position: [x + side * (length / 2 + .008), y, z - depth / 2 + depth * (index + .5) / count],
-        rotation: side * Math.PI / 2, width: depth / count * .93, height: height * .72, motif: (index + 2) % 8,
-      })
+      const segments = variedWidths(depth, .74)
+      for (const side of [-1, 1]) {
+        let cursor = z - depth / 2
+        segments.forEach((segment, index) => {
+          panels.push({ position: [x + side * (length / 2 + .008), y, cursor + segment / 2],
+            rotation: side * Math.PI / 2, width: segment * .995, height: height * .78,
+            motif: (index * 5 + 1) % reliefMotifs.length, band: true })
+          cursor += segment
+        })
+      }
     } else if (stoneClass !== 2 && length >= .65 && length <= 1.1 && depth >= .65 && depth <= 1.15 && Math.abs(z) > 3) {
       const side = Math.sign(z)
       panels.push({ position: [x, y, z - side * (depth / 2 + .008)], rotation: side > 0 ? Math.PI : 0,
@@ -99,6 +113,7 @@ export function createOrnaments(lighting: LightTextures, albedo: Texture, surfac
   const panels = [...wallReliefPanels, ...friezePanels, ...shaftReliefPanels, ...nicheFrames()]
   const geometry = new PlaneGeometry()
   geometry.setAttribute('ornamentStyle', new InstancedBufferAttribute(Float32Array.from(panels, panel => panel.motif), 1))
+  geometry.setAttribute('ornamentBand', new InstancedBufferAttribute(Float32Array.from(panels, panel => panel.band ? 1 : 0), 1))
   const material = new ShaderMaterial({
     uniforms: {
       uAtlas: { value: atlas }, uAlbedo: { value: albedo }, uSurface: { value: surface },
@@ -110,12 +125,15 @@ export function createOrnaments(lighting: LightTextures, albedo: Texture, surfac
     },
     vertexShader: /* glsl */`
       attribute float ornamentStyle;
+      attribute float ornamentBand;
       varying vec2 vUv;
       varying float vMotif;
+      varying float vBand;
       varying vec3 vWorld,vTangent,vBitangent,vNormal;
       void main() {
         vUv = uv;
         vMotif = ornamentStyle;
+        vBand = ornamentBand;
         vec4 world = modelMatrix*instanceMatrix*vec4(position,1.);
         mat3 basis = mat3(modelMatrix)*mat3(instanceMatrix);
         vTangent = normalize(basis[0]);
@@ -127,6 +145,7 @@ export function createOrnaments(lighting: LightTextures, albedo: Texture, surfac
     fragmentShader: /* glsl */`
       varying vec2 vUv;
       varying float vMotif;
+      varying float vBand;
       varying vec3 vWorld,vTangent,vBitangent,vNormal;
       uniform sampler2D uAtlas,uAlbedo,uSurface;
       uniform highp sampler3D uAo,uSunA,uSunB;
@@ -134,11 +153,12 @@ export function createOrnaments(lighting: LightTextures, albedo: Texture, surfac
       uniform float uSunIntensity,uAmbientStrength,uNear,uFar,uProgress,uBlend,uStep;
       void main() {
         vec2 tile = vec2(mod(vMotif,4.),floor(vMotif/4.));
-        vec4 relief = texture2D(uAtlas,(tile+vUv*.94+.03)/vec2(4.,2.));
+        vec2 reliefUv = vBand > .5 ? vUv*.68+.16 : vUv*.94+.03;
+        vec4 relief = texture2D(uAtlas,(tile+reliefUv)/vec2(4.,2.));
         vec2 quarryUV = vec2(dot(vWorld,vTangent),vWorld.y)/2.7+vec2(.63,.09);
         vec3 albedo = texture2D(uAlbedo,quarryUV).rgb;
         vec4 grain = texture2D(uSurface,quarryUV);
-        vec2 detail = (relief.rg*2.-1.)*1.24+(grain.rg*2.-1.)*.57;
+        vec2 detail = (relief.rg*2.-1.)*1.42+(grain.rg*2.-1.)*.48;
         vec3 bump = normalize(vNormal+vTangent*detail.x+vBitangent*detail.y);
         vec3 coord = (vWorld+vNormal*uStep*.92-vec3(-8.,-32.,-12.))*uInvSize;
         float ao = 1., visibility = 1.;
@@ -148,13 +168,13 @@ export function createOrnaments(lighting: LightTextures, albedo: Texture, surfac
         }
         float sun = max(0.,dot(bump,uSun));
         float rake = max(0.,dot(bump,normalize(vTangent*(-.62)+vBitangent*.75+vNormal*.38)));
-        vec3 stone = mix(mix(uMid,uSand,.28+.60*relief.b),albedo,.67)*(.54+.73*relief.b)*(.47+.53*grain.a)*(.58+.42*relief.a);
+        vec3 stone = mix(mix(uMid,uSand,.28+.60*relief.b),albedo,.67)*(.40+.92*relief.b)*(.47+.53*grain.a)*(.48+.52*relief.a);
         float dry = 1.-smoothstep(.52,.71,uProgress);
         float contact = .52+.48*ao;
         vec3 bounce = vec3(.18,.079,.031)*(.25+.75*visibility)*.43;
         vec3 sky = vec3(.05,.105,.125)*ao*uAmbientStrength;
         vec3 lit = stone*((uAmbient*uAmbientStrength*(.16+.58*ao)*.70+bounce+sky)*contact+sun*uSunIntensity*visibility*.51);
-        lit += stone*(.065+.52*rake)*relief.b*dry;
+        lit += stone*(.045+.62*rake)*relief.b*dry;
         float shade = smoothstep(.14,.83,(1.-visibility)*.77+(1.-ao)*.36)*(.28+.72*dry);
         lit = mix(lit*vec3(1.04,.99,.94),lit*vec3(.44,1.03,1.35),shade*.84);
         float depth = length(cameraPosition-vWorld);

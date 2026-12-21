@@ -24,6 +24,9 @@ describe('procedural architectural ornament', () => {
   it('bakes distinct framed normal and height tiles for each motif', () => {
     const atlas = bakeReliefAtlas()
     expect(reliefMotifs).toHaveLength(8)
+    expect(reliefMotifs).not.toContain('horse')
+    expect(reliefMotifs).not.toContain('elephant')
+    expect(reliefMotifs).not.toContain('lion')
     expect(atlas.pixels).toHaveLength(atlas.width * atlas.height * 4)
     const tile = atlas.width / 4
     const signatures = new Set<number>()
@@ -38,6 +41,11 @@ describe('procedural architectural ornament', () => {
       signatures.add(total)
     }
     expect(signatures.size).toBe(reliefMotifs.length)
+  })
+
+  it('uses varied panel widths and open, continuous frieze bands', () => {
+    expect(new Set(friezePanels.map(panel => panel.width.toFixed(3))).size).toBeGreaterThan(5)
+    expect(friezePanels.filter(panel => panel.band).length).toBeGreaterThan(20)
   })
 
   it('uses a connected, smooth-normal shaft between square terminals', () => {
