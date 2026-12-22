@@ -79,6 +79,6 @@ export default function Niches({ variants, plan, debug }: {
 
   return parts.map(({ geometries, materials, position: [x, y], side }, index) => (
     <mesh key={index} args={[geometries.high, materials.high]} position={[x, y, side * 9.98]}
-      rotation-y={side > 0 ? Math.PI : 0} userData={{ tierMaterials: materials, tierGeometries: geometries }} dispose={null} />
+      scale={1.08} rotation-y={side > 0 ? Math.PI : 0} userData={{ tierMaterials: materials, tierGeometries: geometries }} dispose={null} />
   ))
 }

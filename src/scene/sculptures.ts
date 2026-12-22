@@ -86,84 +86,171 @@ const halo = (x = 0, y = .44, size = .23): Piece =>
   ({ shape: oval(x, y, size, size * 1.06, .83), depth: .071 })
 
 function standing() {
-  return [halo(), ...figure({ legs: stance, arms: [
-    [[-.13,.25],[-.32,.43],[-.41,.55]], [[.13,.25],[.32,.43],[.41,.55]],
-    [[-.13,.26],[-.37,.30],[-.52,.28]], [[.13,.26],[.37,.30],[.52,.28]], ...arms,
-  ] })]
+  return [
+    halo(0, .44, .26),
+    { shape: oval(0, .06, .34, .38, .86), depth: .082 },
+    ...figure({ legs: stance, scale: 1.04, arms: [
+      [[-.13,.25],[-.34,.44],[-.44,.57]], [[.13,.25],[.34,.44],[.44,.57]],
+      [[-.13,.26],[-.39,.30],[-.54,.28]], [[.13,.26],[.39,.30],[.54,.28]], ...arms,
+    ] }),
+    // Four emblems held gently at the four upper hands for a classic Dashavatara silhouette.
+    { shape: oval(-.45, .58, .065, .065, .45), depth: .155 },
+    { shape: oval(.45, .58, .055, .080), depth: .155 },
+    { shape: oval(-.54, .28, .055, .055), depth: .148 },
+    { shape: oval(.54, .28, .055, .072), depth: .148 },
+  ]
 }
 
 function reclining(): Piece[] {
-  const coils = [-.35, -.13, .09, .31].map((x, i) => ({
-    shape: oval(x, -.38 + Math.sin(i) * .024, .25, .16, .57), depth: .095 + i * .007,
+  // Thick layered serpent coils forming a sculptural horizontal bed.
+  const coils = [-.38, -.14, .10, .34].map((x, i) => ({
+    shape: oval(x, -.36 + Math.sin(i * 1.1) * .02, .23, .14, .42), depth: .115 + i * .014,
   }))
-  const canopy = [-.40, -.26, -.12, .02, .16].map((x, i) => ({
-    shape: ribbon([[x * .52 - .15, -.22], [x - .09, .36], [x, .48 - Math.abs(i - 2) * .045]], .064),
-    depth: .080 + i * .006,
-  }))
-  const torso = polygon([[-.38,.14],[-.17,.16],[-.01,.02],[.23,.002],[.52,-.18],
-    [.52,-.29],[.23,-.22],[-.08,-.13],[-.25,-.07],[-.46,.01]])
-  return [...coils, ...canopy, halo(-.33,.13,.19),
-    { shape: torso, depth: .146 },
-    { shape: oval(-.405,.128,.107,.113), depth: .16 },
-    { shape: ribbon([[-.29,.055],[-.12,-.13],[.102,-.099]], .051), depth: .169 },
+  const bed = { shape: ribbon([[-.54, -.26], [-.15, -.25], [.22, -.26], [.54, -.28]], .055, .85), depth: .145 }
+  // Seven fanned cobra hoods arching majestically over Vishnu's head.
+  const hoods = [-.48, -.39, -.30, -.21, -.12, -.03, .06].map((x, i) => {
+    const centerOffset = Math.abs(i - 3)
+    const topY = .48 - centerOffset * .042
+    const hood = new Shape()
+    hood.moveTo(x - .028, -.18)
+    hood.quadraticCurveTo(x - .072, .22, x - .015, topY)
+    hood.quadraticCurveTo(x + .015, topY + .03, x + .048, topY - .015)
+    hood.quadraticCurveTo(x + .078, .22, x + .028, -.18)
+    hood.closePath()
+    return { shape: hood, depth: .095 + (3 - centerOffset) * .012 }
+  })
+  // Reclining silhouette: raised chest/head resting on bent arm, relaxed torso, extended legs.
+  const torso = new Shape()
+  torso.moveTo(-.41, .09)
+  torso.quadraticCurveTo(-.22, .16, -.02, .05)
+  torso.quadraticCurveTo(.19, -.05, .48, -.12)
+  torso.lineTo(.54, -.23)
+  torso.quadraticCurveTo(.22, -.23, -.10, -.17)
+  torso.quadraticCurveTo(-.32, -.12, -.46, -.04)
+  torso.closePath()
+  return [
+    ...coils,
+    bed,
+    ...hoods,
+    halo(-.36, .12, .21),
+    { shape: torso, depth: .205 },
+    // Crowned head & raised supporting arm
+    { shape: oval(-.41, .14, .102, .112), depth: .228 },
+    { shape: polygon([[-.48, .20], [-.44, .31], [-.39, .34], [-.34, .30], [-.33, .20]]), depth: .208 },
+    { shape: ribbon([[-.32, .08], [-.44, -.04], [-.41, .06]], .048), depth: .222 },
+    // Lotus stem & bloom rising from navel
+    { shape: ribbon([[.02, .02], [.06, .19], [.13, .31]], .024, .75), depth: .165 },
+    { shape: oval(.14, .35, .095, .068, .28), depth: .182 },
+    // Draped waist sash & outstretched crossed feet
+    { shape: ribbon([[-.06, -.02], [-.02, -.15], [.02, -.24]], .036), depth: .218 },
+    { shape: oval(.51, -.12, .055, .082), depth: .185 },
   ]
 }
 
 function cosmic() {
-  const rays = Array.from({ length: 10 }, (_, i) => {
-    const a = i * Math.PI / 5
-    return { shape: oval(Math.sin(a) * .45, .08 + Math.cos(a) * .59, .034, .045), depth: .078 }
+  const rays = Array.from({ length: 12 }, (_, i) => {
+    const a = i * Math.PI / 6
+    return { shape: oval(Math.sin(a) * .45, .06 + Math.cos(a) * .56, .038, .052), depth: .10 }
   })
-  return [halo(0, .09, .402), ...rays, ...figure({ legs: stance, scale: .94, arms: [
-    [[-.13,.27],[-.29,.38],[-.24,.57]], [[.13,.27],[.29,.38],[.24,.57]],
-    [[-.13,.25],[-.32,.21],[-.42,.03]], [[.13,.25],[.32,.21],[.42,.03]],
-  ] })]
+  return [
+    halo(0, .06, .43),
+    halo(0, .06, .31),
+    ...rays,
+    ...figure({ legs: stance, scale: .98, arms: [
+      [[-.13,.27],[-.32,.40],[-.25,.59]], [[.13,.27],[.32,.40],[.25,.59]],
+      [[-.13,.25],[-.36,.22],[-.45,.02]], [[.13,.25],[.36,.22],[.45,.02]],
+    ] }),
+  ]
 }
 
 function battle() {
-  return [halo(-.066,.435), ...figure({ at: [-.07,.065], scale: .92,
-    arms: [[[-.13,.24],[-.29,.40],[-.13,.56]], [[.13,.26],[.35,.18],[.44,.39]]],
-    legs: [[[-.09,-.11],[-.20,-.32],[-.39,-.51]], [[.10,-.12],[.24,-.28],[.40,-.50]]],
-  }), { shape: ribbon([[.52,.59],[.36,.17],[.17,-.36]], .021, 1), depth: .127 },
-  { shape: oval(.31,-.49,.22,.106), depth: .087 }]
+  // Sweeping trident (trishula) held diagonally downward toward the demon silhouette.
+  const shaft = ribbon([[.48, .58], [.34, .18], [.17, -.32]], .024, 1)
+  const prongCenter = ribbon([[.48, .58], [.53, .72]], .018, .6)
+  const prongLeft = ribbon([[.46, .54], [.38, .62], [.42, .70]], .016, .6)
+  const prongRight = ribbon([[.50, .52], [.58, .58], [.60, .66]], .016, .6)
+  // Distinct crouching Mahishasura silhouette below the trident tip.
+  const mahishaBody = oval(.28, -.48, .21, .115)
+  const mahishaHead = oval(.44, -.41, .085, .075)
+  const horns = [
+    ribbon([[.46, -.35], [.52, -.29], [.49, -.25]], .019),
+    ribbon([[.41, -.35], [.36, -.29], [.38, -.25]], .019),
+  ]
+  return [
+    halo(-.08, .44, .25),
+    ...figure({ at: [-.09, .06], scale: .96,
+      arms: [
+        [[-.13,.24],[-.33,.40],[-.16,.58]],
+        [[-.13,.26],[-.39,.14],[-.45,.32]],
+        [[.13,.26],[.36,.20],[.46,.42]],
+        [[.13,.24],[.30,.02],[.22,-.18]],
+      ],
+      legs: [[[-.09,-.11],[-.24,-.31],[-.42,-.54]], [[.10,-.12],[.26,-.28],[.41,-.48]]],
+    }),
+    // Shield disk on raised left hand
+    { shape: oval(-.45, .34, .105, .105, .42), depth: .165 },
+    { shape: shaft, depth: .182 },
+    { shape: prongCenter, depth: .192 },
+    { shape: prongLeft, depth: .192 },
+    { shape: prongRight, depth: .192 },
+    { shape: mahishaBody, depth: .142 },
+    { shape: mahishaHead, depth: .158 },
+    ...horns.map((h) => ({ shape: h, depth: .15 })),
+  ]
 }
 
 function dancer() {
-  return [halo(-.07,.40,.213), ...figure({ at: [-.08, -.018],
-    arms: [[[-.13,.28],[-.32,.49],[-.09,.66]], [[.13,.26],[.35,.33],[.50,.17]]],
-    legs: [[[-.09,-.13],[-.28,-.36],[-.16,-.61]], [[.09,-.13],[.29,-.34],[.12,-.52]]],
-  }), { shape: ribbon([[.27,.18],[.33,-.13],[.50,-.40],[.29,-.59]], .022), depth: .084 }]
+  return [
+    halo(-.07, .42, .23),
+    ...figure({ at: [-.08, -.01], scale: 1.02,
+      arms: [[[-.13,.28],[-.35,.50],[-.08,.67]], [[.13,.26],[.37,.35],[.52,.17]]],
+      legs: [[[-.09,-.13],[-.30,-.36],[-.16,-.61]], [[.09,-.13],[.32,-.34],[.12,-.52]]],
+    }),
+    { shape: ribbon([[.25,.19],[.36,-.12],[.52,-.38],[.30,-.59]], .028), depth: .135 },
+    { shape: ribbon([[-.24,.18],[-.41,-.06],[-.34,-.34]], .024), depth: .128 },
+  ]
 }
 
 function serpent() {
-  const pieces = figure({ at: [-.17,.09], scale: .91, arms: [
-    [[-.13,.24],[-.36,.24],[-.42,.41]], [[.13,.27],[.31,.19],[.47,.10]],
+  // Graceful Nagakanya: arched upper body, sweeping long hair, unmistakable undulating S-coiled serpent tail,
+  // and distinct swan (hamsa) silhouette beside her.
+  const pieces = figure({ at: [-.16, .12], scale: .96, arms: [
+    [[-.13,.24],[-.36,.24],[-.41,.44]],
+    [[.13,.27],[.31,.20],[.46,.12]],
   ], legs: [] })
+  const hood = halo(-.16, .52, .22)
+  const hairSweep = ribbon([[-.26, .48], [-.41, .34], [-.44, .12], [-.35, -.08]], .046, .5)
   const tail = new Shape()
-  tail.moveTo(-.27,-.12)
-  tail.bezierCurveTo(-.45,-.34,.25,-.37,.10,-.57)
-  tail.bezierCurveTo(.06,-.62,-.32,-.63,-.38,-.53)
-  tail.bezierCurveTo(-.10,-.58,.08,-.51,-.05,-.46)
-  tail.bezierCurveTo(-.33,-.39,-.38,-.35,-.08,-.15)
+  tail.moveTo(-.27, -.08)
+  tail.bezierCurveTo(-.50, -.26, .28, -.31, .16, -.50)
+  tail.bezierCurveTo(.10, -.60, -.36, -.64, -.46, -.51)
+  tail.bezierCurveTo(-.52, -.42, -.12, -.54, .02, -.46)
+  tail.bezierCurveTo(.09, -.41, -.36, -.36, -.10, -.12)
   tail.closePath()
-  const swan = new Shape()
-  swan.moveTo(.21,-.44)
-  swan.quadraticCurveTo(.32,-.62,.54,-.43)
-  swan.quadraticCurveTo(.43,-.46,.42,-.32)
-  swan.quadraticCurveTo(.43,-.14,.57,-.21)
-  swan.lineTo(.51,-.175)
-  swan.quadraticCurveTo(.36,-.11,.34,-.32)
-  swan.quadraticCurveTo(.38,-.42,.21,-.44)
-  return [...pieces, { shape: tail, depth: .134 }, { shape: swan, depth: .128 }]
+  // Distinct curved-neck swan (hamsa) facing her
+  const swanBody = oval(.36, -.44, .17, .105)
+  const swanWing = polygon([[.30, -.42], [.46, -.37], [.52, -.48], [.36, -.49]])
+  const swanNeck = ribbon([[.25, -.42], [.22, -.24], [.28, -.10], [.36, -.12]], .036, .72)
+  const swanHead = oval(.37, -.11, .048, .042)
+  return [
+    hood,
+    { shape: hairSweep, depth: .125 },
+    ...pieces,
+    { shape: tail, depth: .192 },
+    { shape: swanBody, depth: .165 },
+    { shape: swanWing, depth: .182 },
+    { shape: swanNeck, depth: .176 },
+    { shape: swanHead, depth: .185 },
+  ]
 }
 
 function everyday() {
   return [
-    ...figure({ at: [-.27,-.13], scale: .76, legs: stance,
-      arms: [[[-.13,.23],[-.30,.35],[-.22,.52]], [[.13,.24],[.31,.18],[.43,.24]]] }),
-    ...figure({ at: [.28,-.25], scale: .59, legs: stance,
-      arms: [[[-.13,.25],[-.30,.32],[-.43,.32]], arms[1]] }),
-    { shape: oval(-.45,.37,.075,.11,.67), depth: .124 },
+    ...figure({ at: [-.27,-.11], scale: .82, legs: stance,
+      arms: [[[-.13,.23],[-.30,.36],[-.22,.54]], [[.13,.24],[.32,.18],[.44,.26]]] }),
+    ...figure({ at: [.29,-.22], scale: .64, legs: stance,
+      arms: [[[-.13,.25],[-.30,.33],[-.44,.33]], arms[1]] }),
+    { shape: oval(-.45,.39,.082,.118,.58), depth: .168 },
   ]
 }
 
@@ -171,26 +258,26 @@ function pattern(): Piece[] {
   const lattice: Piece[] = []
   for (const y of [-.16, .07, .30, .53]) {
     for (const x of [-.33, -.11, .11, .33]) {
-      const diamond = polygon([[x,y+.108],[x+.093,y],[x,y-.108],[x-.093,y]])
+      const diamond = polygon([[x,y+.112],[x+.096,y],[x,y-.112],[x-.096,y]])
       const hole = new Path()
-      hole.moveTo(x,y+.053)
-      hole.lineTo(x-.049,y)
-      hole.lineTo(x,y-.053)
-      hole.lineTo(x+.049,y)
+      hole.moveTo(x,y+.052)
+      hole.lineTo(x-.048,y)
+      hole.lineTo(x,y-.052)
+      hole.lineTo(x+.048,y)
       hole.closePath()
       diamond.holes.push(hole)
-      lattice.push({ shape: diamond, depth: .105 })
+      lattice.push({ shape: diamond, depth: .135 })
     }
   }
   return [...lattice,
-    { shape: oval(-.31,-.465,.142,.092), depth: .139 },
-    { shape: oval(-.432,-.421,.079,.081,.60), depth: .158 },
-    { shape: ribbon([[-.43,-.48],[-.46,-.57],[-.52,-.57]], .029), depth: .153 },
-    { shape: oval(.32,-.465,.139,.088), depth: .139 },
-    { shape: oval(.428,-.413,.086,.080,.65), depth: .158 },
-    { shape: ribbon([[.22,-.44],[.17,-.37],[.20,-.32]], .022), depth: .127 },
+    { shape: oval(-.31,-.46,.15,.098), depth: .175 },
+    { shape: oval(-.435,-.415,.085,.085,.55), depth: .198 },
+    { shape: ribbon([[-.43,-.47],[-.47,-.57],[-.53,-.57]], .032), depth: .188 },
+    { shape: oval(.32,-.46,.148,.094), depth: .175 },
+    { shape: oval(.432,-.408,.092,.084,.60), depth: .198 },
+    { shape: ribbon([[.22,-.43],[.17,-.36],[.20,-.31]], .025), depth: .165 },
     ...[-.37,-.24,.265,.37].map((x) => ({
-      shape: ribbon([[x,-.50],[x-.015,-.57],[x+.015,-.6]],.023), depth: .12,
+      shape: ribbon([[x,-.49],[x-.015,-.57],[x+.015,-.6]],.026), depth: .152,
     })),
   ]
 }
@@ -198,18 +285,22 @@ function pattern(): Piece[] {
 const presets = [standing, reclining, cosmic, battle, dancer, serpent, everyday, pattern]
 
 export function sculptNiche(index: number, quality: Quality) {
-  const detail = quality === 'lite' ? 'medium' : quality
   const pieces: Piece[] = [
-    { shape: cartouche(.65, .82), depth: .073 },
-    { shape: cartouche(.577, .744), depth: .043 },
-    { shape: polygon([[-.65,-.70],[.65,-.70],[.58,-.762],[-.58,-.762]]), depth: .091 },
+    { shape: cartouche(.69, .86), depth: .11 },
+    { shape: cartouche(.605, .775), depth: .062 },
+    { shape: polygon([[-.69,-.72],[.69,-.72],[.61,-.79],[-.61,-.79]]), depth: .13 },
     ...presets[index](),
   ]
   const layers = new Map<number, Shape[]>()
   for (const { depth, shape } of pieces) layers.set(depth, [...(layers.get(depth) ?? []), shape])
   const volumes = [...layers].map(([depth, shapes]) => new ExtrudeGeometry(shapes, {
-    depth, steps: 1, curveSegments: detail === 'high' ? 5 : 4,
-    bevelEnabled: true, bevelSegments: detail === 'high' ? 2 : 1, bevelThickness: .012, bevelSize: .013,
+    depth: depth * 1.15,
+    steps: 1,
+    curveSegments: quality === 'high' ? 6 : quality === 'medium' ? 5 : 2,
+    bevelEnabled: quality !== 'lite',
+    bevelSegments: quality === 'high' ? 2 : 1,
+    bevelThickness: quality === 'high' ? .026 : .018,
+    bevelSize: quality === 'high' ? .018 : .014,
   }))
   const relief = mergeGeometries(volumes)
   volumes.forEach((volume) => volume.dispose())
