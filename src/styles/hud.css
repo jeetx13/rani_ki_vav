@@ -909,7 +909,7 @@
 }
 
 @media (max-width: 376px) {
-  .hud__depth { top: calc(var(--space-28) + var(--safe-top)); bottom: calc(var(--space-36) + var(--safe-bottom)); }
+  .hud__depth { top: calc(var(--space-28) + var(--safe-top)); bottom: calc(var(--space-36) + var(--space-4) + var(--safe-bottom)); }
   .cross-section { top: calc(20 * var(--space-unit) + var(--safe-top)); }
 }
 
@@ -961,7 +961,13 @@
     touch-action: manipulation;
   }
   .hud__more-menu button[aria-pressed='true'], .hud__more-menu button[aria-expanded='true'] { color: var(--gold-300); }
-  .hud__depth { width: min(54vw, calc(5 * var(--space-12))); }
+  .hud__depth {
+    width: min(54vw, calc(5 * var(--space-12)));
+    bottom: calc(var(--space-36) + var(--space-4) + var(--safe-bottom));
+  }
+  .caption {
+    bottom: max(calc(var(--fluid-24svh) + var(--safe-bottom)), calc(var(--space-36) + var(--space-11) + var(--safe-bottom)));
+  }
   .hud .depth-ruler__readout,
   .hud .depth-ruler__tick > span,
   .hud .depth-ruler__landmark {
