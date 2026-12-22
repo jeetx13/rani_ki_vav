@@ -195,11 +195,19 @@ const fragmentShader = /* glsl */`
       float towardRake = dot(wellOffset/max(.03,length(wellOffset)),vec2(.72,-.69));
       float arc = .18+.82*smoothstep(-.66,.82,towardRake);
       float rise = smoothstep(.895,.987,uProgress);
-      vec3 wellBounce = mix(vec3(.028,.072,.081),vec3(.57,.35,.17),wellHeight);
-      lit += stone * wellBounce * bore * (.48+rimBounce*.99) * (.50+.50*arc);
-      float relief = (.045+.23*up)*arc*(.82+.25*mottling)*bore;
-      vec3 rakingLight = mix(vec3(.09,.16,.165),mix(uMid,uSand,up*.62),.27+.64*rise);
+      vec3 wellBounce = mix(vec3(.07,.16,.175),vec3(.60,.39,.20),wellHeight);
+      lit += stone * wellBounce * bore * (.62+rimBounce*1.05) * (.50+.50*arc);
+      float relief = (.075+.27*up)*arc*(.82+.25*mottling)*bore;
+      vec3 rakingLight = mix(vec3(.14,.25,.25),mix(uMid,uSand,up*.62),.27+.64*rise);
       lit += rakingLight * relief * (1.0+wellHeight*.7);
+    }
+    float darkZone = smoothstep(.56, .66, uProgress) * (1.0 - smoothstep(.88, .96, uProgress));
+    if (darkZone > .001 && uRelief < .5) {
+      vec3 viewDir = normalize(cameraPosition - p);
+      float rim = pow(1.0 - max(0.0, dot(normal, viewDir)), 2.6);
+      float topEdge = .35 + .65 * up;
+      vec3 rimColor = mix(vec3(.24, .58, .56), vec3(.78, .66, .38), clamp(bore * .4 + up * .4, 0.0, 1.0));
+      lit += rimColor * rim * topEdge * darkZone * (.16 + .20 * bore) * (.65 + .35 * ao);
     }
     float reveal = smoothstep(.365,.415,uProgress)*(1.0-smoothstep(.635,.686,uProgress));
     if (reveal > .001 && uRelief < .5) {

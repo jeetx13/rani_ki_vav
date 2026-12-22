@@ -25,7 +25,7 @@ export const acts = [
   { start: 0.12, end: 0.43, from: grade(sand300, 14, 100, warm, 0.9, 1.6, 0.40, 0.35),
     to: grade(umber900, 14, 60, warm, 0.45, 1.6, 0.40, 0.35) },
   { start: 0.43, end: 0.64, from: grade(umber900, 9, 60, bronze, 0.35, 1.2, 0.35, 0.40) },
-  { start: 0.64, end: 0.90, from: grade(teal900, 7, 55, cool, 0.25, 1.0, 0.55, 0.50) },
+  { start: 0.64, end: 0.90, from: grade(teal900, 7, 68, cool, 0.50, 1.45, 0.55, 0.50) },
   { start: 0.90, end: 1, from: grade(teal900, 20, 120, warm, 0.9, 2.0, 0.50, 0.40),
     to: grade(sand100, 20, 120, warm, 0.9, 2.0, 0.50, 0.40) },
 ]

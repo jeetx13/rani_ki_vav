@@ -5,7 +5,7 @@ it('uses the PRD endpoints and fades toward deep umber during Act II', () => {
   expect(gradeAt(0)).toMatchObject({ near: 40, far: 160, sunIntensity: 2.2, ambientStrength: 0.9 })
   expect(gradeAt(0.25).far).toBeGreaterThan(gradeAt(0.38).far)
   expect(gradeAt(0.52)).toMatchObject({ near: 9, far: 60, sunIntensity: 1.2, bloom: 0.40 })
-  expect(gradeAt(0.75)).toMatchObject({ near: 7, far: 55, shaftOpacity: 0.55, bloom: 0.50 })
+  expect(gradeAt(0.75)).toMatchObject({ near: 7, far: 68, ambientStrength: 0.50, sunIntensity: 1.45, shaftOpacity: 0.55, bloom: 0.50 })
   expect(gradeAt(1).fog).toEqual(gradeAt(0).fog)
 })
 

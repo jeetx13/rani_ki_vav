@@ -61,8 +61,8 @@ export function createWaterMaterial(shaftPool: boolean, noise: Data3DTexture, no
         vec3 view=normalize(cameraPosition-vWorld);
         vec3 mirrored=reflect(-view,normal);
         float fresnel=pow(1.-clamp(dot(view,normal),0.,1.),3.2);
-        vec3 color=mix(uDark*.51,uTeal*.73,fresnel);
-        color=mix(color,uAqua*.39,pow(fresnel,4.)*.40);
+        vec3 color=mix(uDark*.72,uTeal*.95,fresnel);
+        color=mix(color,uAqua*.58,pow(fresnel,3.2)*.48);
         float edgeGlow=.74+.24*noise3(vec3(xz*.68,1.));
         color*=edgeGlow;
         float glint=pow(max(0.,dot(mirrored,uSun)),uTier>1.5?104.:58.)*uSunIntensity;
@@ -84,7 +84,7 @@ export function createWaterMaterial(shaftPool: boolean, noise: Data3DTexture, no
           float pillared=.51+.49*smoothstep(.20,.36,abs(fract((mirror.x-38.2)*.49)-.5));
           vec3 reflection=mix(uTeal*.66,uGold*.13,1.-edge*pillared);
           color=mix(color,reflection,fresnel*.33*(1.-uPool));
-          color+=uAqua*crests*.19+uGold*rippled*spread*.072;
+          color+=uAqua*crests*.32+uGold*rippled*spread*.095;
         }
         float distanceToEye=length(cameraPosition-vWorld);
         float haze=smoothstep(uFogNear,uFogFar,distanceToEye)*.55;
