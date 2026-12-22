@@ -34,9 +34,7 @@ export default defineConfig({
         const directory = filename.slice(0, filename.lastIndexOf('/') + 1)
         const css = style.source.replace(/url\(\.\/([^)]*)\)/g, `url(./${directory}$1)`)
         html.source = html.source.replace(link, () => `<style>${css}</style>`)
-        if (!Object.values(bundle).some((item) => item.type === 'chunk' && item.code.includes(filename))) {
-          delete bundle[filename]
-        }
+        // Keep the emitted stylesheet so Vite's preload dependency map never references a missing file.
       },
     },
   }, visualizer({ filename: 'docs/review/phase-8/bundle.html', gzipSize: true, template: 'treemap' })],

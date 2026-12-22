@@ -4,6 +4,10 @@ import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises'
 import { extname, resolve } from 'node:path'
 import { gzipSync } from 'node:zlib'
 import { chromium } from 'playwright'
+import { checkDistAssets } from './check-dist-assets.mjs'
+
+const distAssets = await checkDistAssets(resolve('dist'))
+assert.deepEqual(distAssets.missing, [], `Missing dist assets: ${JSON.stringify(distAssets.missing)}`)
 
 const address = new URL(process.argv[2] ?? 'http://127.0.0.1:4173/')
 const directory = process.argv[3] ?? 'docs/review/phase-8'
@@ -132,6 +136,7 @@ try {
   assert.equal(await nested.evaluate(async () => (await fetch('assets/missing.png')).status), 404)
   assert.deepEqual(failures, [])
   assert.ok(responses.some((file) => /assets\/Scene-/.test(file)))
+  report.distAssets = distAssets
   report.relativeMount = { url: mount.href, requests: responses, missingStatus: 404 }
   await nested.close()
   await mkdir(directory, { recursive: true })
