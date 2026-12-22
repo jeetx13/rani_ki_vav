@@ -1038,6 +1038,10 @@
   pointer-events: none;
   content: '';
 }
-.canvas-idle .info-panel::backdrop {
+.canvas-idle .info-panel:not(.info-panel--niche)::backdrop {
   backdrop-filter: blur(var(--space-2));
+}
+.info-panel--niche::backdrop {
+  background: color-mix(in srgb, var(--umber-950) 18%, transparent);
+  backdrop-filter: none;
 }

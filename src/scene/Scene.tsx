@@ -56,6 +56,9 @@ function FrameSupport({ plan, debug, onContextLost, onReady, onProgress, onFailu
     let ratio = gl.getPixelRatio()
     let motionRatio = ratio
     let moving = false
+    let lastCanvasWidth = gl.domElement.width
+    let lastCanvasHeight = gl.domElement.height
+    let lastCanvasRatio = ratio
     const context = gl.getContext() as WebGL2RenderingContext
     let pendingFrame: WebGLSync | null = null
     let governor: ReturnType<typeof createQualityGovernor> | undefined
@@ -95,7 +98,16 @@ function FrameSupport({ plan, debug, onContextLost, onReady, onProgress, onFailu
       if (!alive || document.hidden) return
       const state = useStore.getState()
       if (state.mode === 'reading') return
-      if (state.interactionPaused && !photoRequested) return
+      if (state.interactionPaused && !photoRequested) {
+        const currentRatio = gl.getPixelRatio()
+        if (canvas.width === lastCanvasWidth && canvas.height === lastCanvasHeight && currentRatio === lastCanvasRatio) return
+        lastCanvasWidth = canvas.width
+        lastCanvasHeight = canvas.height
+        lastCanvasRatio = currentRatio
+        dirty = false
+        render(animationTime, false)
+        return
+      }
       if (transitionUntil) {
         markTransitionFrame(now)
         if (now < transitionUntil) {
@@ -163,6 +175,9 @@ function FrameSupport({ plan, debug, onContextLost, onReady, onProgress, onFailu
       dirty = false
       lastRendered = now
       animationTime += elapsed / 1000
+      lastCanvasWidth = canvas.width
+      lastCanvasHeight = canvas.height
+      lastCanvasRatio = gl.getPixelRatio()
       render(animationTime)
       if (!debug) {
         pendingFrame = context.fenceSync(context.SYNC_GPU_COMMANDS_COMPLETE, 0)
@@ -265,6 +280,9 @@ function FrameSupport({ plan, debug, onContextLost, onReady, onProgress, onFailu
       changeRatio(capFor(calibrated.quality))
       plan.warming = false
       // Present the real initial pose and drain warm-up work before enabling the Gate.
+      lastCanvasWidth = canvas.width
+      lastCanvasHeight = canvas.height
+      lastCanvasRatio = gl.getPixelRatio()
       render(0)
       drainGPU()
       markWarmup(gl, performance.now() - started)
@@ -297,6 +315,14 @@ function FrameSupport({ plan, debug, onContextLost, onReady, onProgress, onFailu
           state.mode !== previous.mode || state.audioStatus !== previous.audioStatus ||
           state.interactionPaused !== previous.interactionPaused) activity()
     })
+    function handleResize() {
+      if (!plan.warming && useStore.getState().mode !== 'reading') {
+        dirty = true
+        schedule()
+      }
+    }
+    const resizeObserver = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(handleResize) : undefined
+    resizeObserver?.observe(canvas)
     inputEvents.forEach((event) => window.addEventListener(event, activity, { passive: true }))
     window.addEventListener('resize', activity)
     window.addEventListener(photoFrameEvent, photoActivity)
@@ -307,6 +333,7 @@ function FrameSupport({ plan, debug, onContextLost, onReady, onProgress, onFailu
     return () => {
       alive = false
       cancelAnimationFrame(frame)
+      resizeObserver?.disconnect()
       if (pendingFrame) context.deleteSync(pendingFrame)
       wake?.()
       tracker?.dispose()
