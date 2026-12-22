@@ -107,7 +107,7 @@ const fragmentShader = /* glsl */`
       #include <colorspace_fragment>
       return;
     }
-    vec2 dimensions = (vBlockClass < .5 ? vec2(.60,.30) : vBlockClass < 1.5 ? vec2(.90,.45) : vec2(1.20,.45))*1.6;
+    vec2 dimensions = (vBlockClass < .5 ? vec2(.90,.45) : vBlockClass < 1.5 ? vec2(1.25,.60) : vec2(1.65,.65))*1.45;
     float row = floor(course.y/dimensions.y);
     vec2 br = vec2(course.x + mod(row,2.0)*dimensions.x*.5,course.y);
     vec2 grid = br/dimensions;
@@ -126,15 +126,15 @@ const fragmentShader = /* glsl */`
     vec4 relief = vec4(.5,.5,.5,.94);
     if (detail > 0.0) relief = mix(relief,texture2DGradEXT(uReliefMap,microUV,dx,dy),detail);
     float dry = 1.0-smoothstep(.52,.71,uProgress);
-    // Height variation erodes the joint's edges and drives the chamfer normal.
-    vec2 edge = min(cell,1.0-cell)*dimensions + vec2(.024,.018)*(relief.b-.5);
+    // Height variation gently softens dressed stone joints and drives a subtle chamfer normal.
+    vec2 edge = min(cell,1.0-cell)*dimensions + vec2(.014,.010)*(relief.b-.5);
     float jointDistance = min(edge.x,edge.y);
-    float aa = min(.025,fwidth(jointDistance)*.55);
-    float joint = smoothstep(.004,.015+aa,jointDistance);
-    float chamfer = smoothstep(.005,.017,jointDistance)*(1.0-smoothstep(.022,.046+aa,jointDistance));
+    float aa = min(.02,fwidth(jointDistance)*.55);
+    float joint = smoothstep(.0015,.0075+aa,jointDistance);
+    float chamfer = smoothstep(.002,.010,jointDistance)*(1.0-smoothstep(.014,.032+aa,jointDistance));
     vec2 edgeNormal = edge.x < edge.y ? vec2(sign(cell.x-.5),0.) : vec2(0.,sign(cell.y-.5));
-    vec2 bump = (relief.rg*2.0-1.0)*mix(.58,1.0,dry)*(STONE_DETAIL == 2 ? 1.04 : STONE_DETAIL == 1 ? .91 : .79)
-      + edgeNormal*chamfer*(1.0-uRelief)*.60;
+    vec2 bump = (relief.rg*2.0-1.0)*mix(.44, .78, dry)*(STONE_DETAIL == 2 ? .95 : STONE_DETAIL == 1 ? .84 : .72)
+      + edgeNormal*chamfer*(1.0-uRelief)*.42;
     #ifdef COLUMN_ORNAMENT
       // Three courses of carved medallions wrap the circular shaft between
       // its square plinth and capital, using the same atlas as the wall reliefs.
@@ -152,8 +152,8 @@ const fragmentShader = /* glsl */`
     normal = normalize(normal + tangent*bump.x + bitangent*bump.y);
     float sun = max(0.0,dot(normal,uSun));
     vec3 stone = mix(mix(uSand,uMid,.46+.12*macro),albedo.rgb,.58+.42*dry)*(.77+macro*.36+tint*.16);
-    float cavity = mix(mix(.48,.18,dry),1.0,relief.a);
-    float mortar = mix(.58,1.0,mix(joint,1.0,uRelief));
+    float cavity = mix(mix(.78,.68,dry),1.0,relief.a);
+    float mortar = mix(.82,1.0,mix(joint,1.0,uRelief));
     #ifdef COLUMN_ORNAMENT
       mortar = mix(mortar,1.,carvedBand*.91);
       stone *= mix(1.,(.48+1.07*columnRelief.b)*(.53+.47*columnRelief.a),carvedBand);

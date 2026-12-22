@@ -65,20 +65,20 @@ export function bakeStone(size: number): StoneBake {
       const rose = threshold(.45, .82, cloud)
       const green = threshold(.75, .96, inclusion) * .32
       const mineralEdge = threshold(.37, .63, inclusion) - .5
-      const variation = (layer - .5) * 48 + mineralEdge * 38 + (grit - .5) * 78 +
-        (fine - .5) * 14 + quartz * 24 - pit * 72 + pitRim * 31 - vein * 17
-      // Silt, ochre and pale mineral grains, with small rose and grey-green inclusions.
-      const red = mix(mix(224, 233, rose), 155, green)
-      const greenChannel = mix(mix(184, 191, rose), 158, green)
-      const blue = mix(mix(135, 159, rose), 130, green)
+      const variation = (layer - .5) * 32 + mineralEdge * 22 + (grit - .5) * 36 +
+        (fine - .5) * 8 + quartz * 14 - pit * 24 + pitRim * 14 - vein * 10
+      // Warm dressed sandstone: silt, ochre and soft pale mineral grains without harsh black pits.
+      const red = mix(mix(226, 234, rose), 175, green)
+      const greenChannel = mix(mix(188, 194, rose), 172, green)
+      const blue = mix(mix(140, 162, rose), 144, green)
       // Store linear reflectance so sampling and mipmap averaging are already in lighting space.
       albedo[i * 4] = linearBytes[Math.round(clamp(red + variation, 0, 255))]
       albedo[i * 4 + 1] = linearBytes[Math.round(clamp(greenChannel + variation * .93, 0, 255))]
       albedo[i * 4 + 2] = linearBytes[Math.round(clamp(blue + variation * .78, 0, 255))]
       albedo[i * 4 + 3] = Math.round(cloud * 255)
-      height[i] = clamp(.51 + (layer - .5) * .22 + (inclusion - .5) * .15 +
-        (grit - .5) * .21 + (fine - .5) * .03 - pit * .36 + pitRim * .035 - chips * .09)
-      cavity[i] = clamp(1 - pit * .76 - chips * .34 - vein * .12)
+      height[i] = clamp(.52 + (layer - .5) * .16 + (inclusion - .5) * .10 +
+        (grit - .5) * .12 + (fine - .5) * .02 - pit * .12 + pitRim * .02 - chips * .04)
+      cavity[i] = clamp(1 - pit * .28 - chips * .10 - vein * .06)
     }
   }
   return { size, albedo, height, cavity }

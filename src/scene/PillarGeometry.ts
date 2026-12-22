@@ -1,11 +1,29 @@
 import { BufferGeometry, Float32BufferAttribute } from 'three'
 
-const segments = 24
-// The terminal rings square off into the stepped plinth and bracketed capital.
-// The gently fluted middle remains round and uses continuous vertex normals.
+const segments = 16
+// Classic Maru-Gurjara stepped profile: carved square plinth & torus base,
+// multi-banded fluted shaft with collar rings, and flared cushion capital
+// meeting the square abacus and pavilion brackets.
 const profiles = [
-  [-.5, 1, 1], [-.44, 1, 1], [-.38, .62, 1], [-.31, 0, 1.04], [-.28, 0, 1.10], [-.23, 0, .98],
-  [.20, 0, .98], [.23, 0, 1.10], [.28, 0, 1.04], [.37, .62, 1], [.44, 1, 1], [.5, 1, 1],
+  [-0.50, 1.00, 1.12],
+  [-0.45, 1.00, 1.12],
+  [-0.43, 0.90, 0.98],
+  [-0.39, 0.55, 0.92],
+  [-0.35, 0.00, 1.16],
+  [-0.31, 0.00, 0.88],
+  [-0.27, 0.00, 0.98],
+  [-0.14, 0.00, 0.96],
+  [-0.10, 0.00, 1.11],
+  [-0.06, 0.00, 0.95],
+  [0.10, 0.00, 0.95],
+  [0.14, 0.00, 1.12],
+  [0.18, 0.00, 0.88],
+  [0.24, 0.00, 1.04],
+  [0.31, 0.00, 1.19],
+  [0.36, 0.25, 0.93],
+  [0.42, 0.85, 1.09],
+  [0.46, 1.00, 1.16],
+  [0.50, 1.00, 1.16],
 ] as const
 
 export function createPillarGeometry() {
@@ -16,7 +34,7 @@ export function createPillarGeometry() {
       const angle = index * Math.PI * 2 / segments
       const x = Math.cos(angle), z = Math.sin(angle)
       const corner = .48 / Math.max(Math.abs(x), Math.abs(z))
-      const flute = .46 - .026 * (.5 + .5 * Math.cos(angle * 8))
+      const flute = .46 - .028 * (.5 + .5 * Math.cos(angle * 8))
       const radius = (corner * square + flute * (1 - square)) * scale
       positions.push(x * radius, y, z * radius)
       if (ring === profiles.length - 1) continue
