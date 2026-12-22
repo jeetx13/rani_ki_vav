@@ -1,0 +1,21 @@
+{
+  "step": 2,
+  "name": "stable resolution and mobile viewport range",
+  "validation": {
+    "unitTests": "passed: 25 files, 67 tests",
+    "lint": "passed",
+    "productionBuild": "passed",
+    "beforeAfterHardwareMeasurements": "blocked by invalid Step 0 native-scroll baseline and unavailable visible-browser preview",
+    "screenshots": "capture attempted at the production preview; Playwright browser executable is absent and the connected browser cannot reach the local preview"
+  },
+  "changes": [
+    "Removed React state updates from pixel-ratio changes; the renderer's setDpr is now the only mutable DPR source.",
+    "Removed resolution changes at motion start and stop. Slow samples may lower DPR during movement, and queued increases are applied only after 1.5 seconds idle.",
+    "Kept one selected initial ratio through warm-up and used it as the initial Canvas DPR.",
+    "Changed scroll normalization to the stable layout viewport height and the descent scroll extent and stage to the large viewport unit."
+  ],
+  "limitations": [
+    "No actual phone address-bar transition or rotation test was possible in this environment.",
+    "No new visual screenshots are included because the browser automation binary is unavailable. Existing Step 0 screenshots are unchanged."
+  ]
+}

@@ -342,7 +342,7 @@ html[data-grid]::after {
 
 .descent {
   height: 700vh;
-  height: 700svh;
+  height: 700lvh;
 }
 
 .descent__experience,
@@ -362,6 +362,9 @@ html[data-grid]::after {
 }
 
 .descent__stage {
+  height: 100vh;
+  height: 100lvh;
+  bottom: auto;
   background: radial-gradient(ellipse at 49% 28%, var(--umber-800), var(--umber-950) 78%);
 }
 

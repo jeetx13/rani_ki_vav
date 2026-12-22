@@ -36,8 +36,8 @@ type SceneProps = {
   onFailure: () => void
 }
 
-function FrameSupport({ plan, debug, onContextLost, onReady, onProgress, onFailure, setRatio }: SceneProps & {
-  plan: FramePlan; setRatio: (ratio: number) => void
+function FrameSupport({ plan, debug, onContextLost, onReady, onProgress, onFailure }: SceneProps & {
+  plan: FramePlan
 }) {
   const gl = useThree((state) => state.gl)
   const scene = useThree((state) => state.scene)
@@ -62,7 +62,7 @@ function FrameSupport({ plan, debug, onContextLost, onReady, onProgress, onFailu
     let previousTarget = useStore.getState().progress
     let stepSize = Math.abs(previousTarget - useStore.getState().smooth)
     let ratio = gl.getPixelRatio()
-    let motionRatio = ratio
+    let pendingIdleRatio: number | null = null
     let moving = false
     let lastCanvasWidth = gl.domElement.width
     let lastCanvasHeight = gl.domElement.height
@@ -79,7 +79,6 @@ function FrameSupport({ plan, debug, onContextLost, onReady, onProgress, onFailu
       if (ratio === next) return
       ratio = next
       setDpr(next)
-      setRatio(next)
     }
 
     function changeTier(quality: FramePlan['quality']) {
@@ -147,12 +146,8 @@ function FrameSupport({ plan, debug, onContextLost, onReady, onProgress, onFailu
       const demand = motionPreference.matches || (debug && state.audioStatus === 'idle')
       const active = !gate && !demand && now - lastInput < 1500
       const nextMoving = !gate && !demand && now - lastInput < 750
-      const motionChanged = moving !== nextMoving
       moving = nextMoving
-      if (!demand && active !== previousActive) {
-        governor?.reset(now)
-        if (active) pacer.reset()
-      }
+      if (!demand && active !== previousActive && active) pacer.reset()
       previousActive = active
       const elapsed = lastRendered ? now - lastRendered : 0
       if ((gate && !gateNeedsFrame && (now < gateFreezeUntil || (!demand && elapsed < gateInterval))) ||
@@ -187,26 +182,22 @@ function FrameSupport({ plan, debug, onContextLost, onReady, onProgress, onFailu
       photoRequested = false
       if (currentState.quality !== plan.quality) {
         changeTier(currentState.quality)
-        motionRatio = Math.min(motionRatio, capFor(currentState.quality))
         changeRatio(debug ? capFor(currentState.quality) : Math.min(ratio, capFor(currentState.quality)))
         governor?.reset(now)
-      }
-      if (motionChanged && !debug) {
-        // Restore the full resting image after input settles. Only the moving
-        // frame uses the lower resolution needed by a slow renderer.
-        changeRatio(moving ? Math.min(motionRatio, capFor(currentState.quality)) : capFor(currentState.quality))
-        governor?.reset(now)
-        if (!moving) dirty = true
       }
       if (takePhoto && !debug) {
         changeRatio(capFor(currentState.quality))
         moving = false
       }
-      if (moving && !motionChanged && !debug && elapsed > 0) {
+      if (!moving && pendingIdleRatio !== null && now - lastInput >= 1500) {
+        changeRatio(Math.min(pendingIdleRatio, capFor(currentState.quality)))
+        pendingIdleRatio = null
+      }
+      if (moving && !debug && elapsed > 0) {
         const next = governor?.sample(currentState.quality, ratio, capFor(currentState.quality), elapsed, now, motionPixelFloor)
         if (next) {
-          motionRatio = next.ratio
-          changeRatio(next.ratio)
+          if (next.ratio < ratio) changeRatio(next.ratio)
+          else pendingIdleRatio = next.ratio
           if (next.quality !== currentState.quality) {
             changeTier(next.quality)
             useStore.setState({ quality: next.quality })
@@ -322,7 +313,6 @@ function FrameSupport({ plan, debug, onContextLost, onReady, onProgress, onFailu
         changeTier(calibrated.quality)
         useStore.setState({ quality: calibrated.quality })
       }
-      motionRatio = calibrated.ratio
       changeRatio(capFor(calibrated.quality))
       plan.warming = false
       // Present the real initial pose and drain warm-up work before enabling the Gate.
@@ -394,13 +384,13 @@ function FrameSupport({ plan, debug, onContextLost, onReady, onProgress, onFailu
       document.removeEventListener('visibilitychange', visibility)
       canvas.removeEventListener('webglcontextlost', onContextLost)
     }
-  }, [gl, scene, camera, advance, setDpr, plan, debug, onContextLost, onReady, onProgress, onFailure, setRatio])
+  }, [gl, scene, camera, advance, setDpr, plan, debug, onContextLost, onReady, onProgress, onFailure])
   return null
 }
 
 export default memo(function Scene(props: SceneProps) {
   const [initialTier] = useState(() => useStore.getState().quality)
-  const [ratio, setRatio] = useState(() => capFor(initialTier))
+  const initialRatio = capFor(initialTier)
   const plan = useMemo<FramePlan>(() => ({ quality: initialTier, pose: 0, warming: true, compileTarget: null }), [initialTier])
   const [lighting, setLighting] = useState<{
     textures: SceneLighting; milliseconds: number; reduced: boolean; stoneBake: StoneBakeTiers
@@ -445,11 +435,11 @@ export default memo(function Scene(props: SceneProps) {
           gl.initTexture(field.ao)
           field.sun.forEach(texture => gl.initTexture(texture))
         }
-      }} dpr={ratio} style={{ pointerEvents: 'none' }}>
+      }} dpr={initialRatio} style={{ pointerEvents: 'none' }}>
       <CameraRig debug={props.debug} plan={plan} />
       <World plan={plan} debug={props.debug} lighting={lighting.textures} stoneBake={lighting.stoneBake} />
       <PostFx plan={plan} />
-      <FrameSupport {...props} plan={plan} setRatio={setRatio} />
+      <FrameSupport {...props} plan={plan} />
     </Canvas>
   )
 })

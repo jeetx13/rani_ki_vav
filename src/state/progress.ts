@@ -10,5 +10,7 @@ export function updateProgress(progress: number, smooth: number, captionProgress
 }
 
 export function scrollRange() {
-  return Math.max(0, document.documentElement.scrollHeight - window.innerHeight)
+  // The layout viewport remains stable while mobile browser chrome expands or
+  // collapses. `innerHeight` can track that visual viewport change mid-scroll.
+  return Math.max(0, document.documentElement.scrollHeight - document.documentElement.clientHeight)
 }
