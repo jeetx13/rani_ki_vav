@@ -3,11 +3,16 @@ import { memo, useEffect, useMemo, useState } from 'react'
 import { NoToneMapping } from 'three'
 import { prepareDescentAudio } from '../audio/engine'
 import { connectPerf, markTransitionFrame, markWarmup, perfEnabled } from '../lib/perf'
+import { dampScroll } from '../lib/damp'
+import { createFramePacer, frameIntervalReached } from '../lib/framePacing'
 import { motionDuration } from '../lib/motion'
 import { capturePhotoFrame, photoFrameEvent } from '../lib/photoFrame'
 import { calibratedQuality, createQualityGovernor, motionPixelFloor, qualityPixelCap, qualityTiers } from '../lib/quality'
 import { useStore } from '../state/store'
+import { hasDebugScrollPosition } from '../state/debug'
+import { stillAt } from '../lib/stills'
 import { motionPreference } from '../state/useScrollProgress'
+import { scrollRange, updateProgress } from '../state/progress'
 import CameraRig from './CameraRig'
 import { applyTier, type FramePlan } from './frame'
 import { disposeLighting, lightTextures, requestLightBake, type SceneLighting } from './lighting'
@@ -53,6 +58,9 @@ function FrameSupport({ plan, debug, onContextLost, onReady, onProgress, onFailu
     let transitionUntil = 0
     let gateNeedsFrame = false
     let gateFreezeUntil = 0
+    let previousScrollTime = 0
+    let previousTarget = useStore.getState().progress
+    let stepSize = Math.abs(previousTarget - useStore.getState().smooth)
     let ratio = gl.getPixelRatio()
     let motionRatio = ratio
     let moving = false
@@ -60,7 +68,8 @@ function FrameSupport({ plan, debug, onContextLost, onReady, onProgress, onFailu
     let lastCanvasHeight = gl.domElement.height
     let lastCanvasRatio = ratio
     const context = gl.getContext() as WebGL2RenderingContext
-    let pendingFrame: WebGLSync | null = null
+    const pendingFrames: WebGLSync[] = []
+    const pacer = createFramePacer()
     let governor: ReturnType<typeof createQualityGovernor> | undefined
     const directToneMapping = gl.toneMapping
     const tracker = perfEnabled ? connectPerf(gl) : undefined
@@ -91,6 +100,22 @@ function FrameSupport({ plan, debug, onContextLost, onReady, onProgress, onFailu
 
     function schedule() {
       if (alive && !document.hidden && !frame) frame = requestAnimationFrame(tick)
+    }
+
+    function updateCameraProgress(now: number) {
+      if ((debug && hasDebugScrollPosition()) || useStore.getState().interactionPaused) return
+      const range = scrollRange()
+      const progress = range ? Math.min(1, Math.max(0, window.scrollY / range)) : 0
+      const smooth = useStore.getState().smooth
+      const dt = previousScrollTime ? Math.min(.25, (now - previousScrollTime) / 1000) : 1 / 60
+      const velocity = (progress - previousTarget) / Math.max(dt, 1 / 120)
+      if (progress !== previousTarget) stepSize = Math.abs(progress - smooth)
+      previousTarget = progress
+      previousScrollTime = now
+      const reduced = motionPreference.matches
+      const atTarget = reduced || Math.abs(progress - smooth) < .0001
+      const pose = reduced ? stillAt(progress) : atTarget ? progress : dampScroll(smooth, progress, dt, velocity, stepSize)
+      updateProgress(progress, pose, reduced ? pose : progress)
     }
 
     function tick(now: number) {
@@ -124,7 +149,10 @@ function FrameSupport({ plan, debug, onContextLost, onReady, onProgress, onFailu
       const nextMoving = !gate && !demand && now - lastInput < 750
       const motionChanged = moving !== nextMoving
       moving = nextMoving
-      if (!demand && active !== previousActive) governor?.reset(now)
+      if (!demand && active !== previousActive) {
+        governor?.reset(now)
+        if (active) pacer.reset()
+      }
       previousActive = active
       const elapsed = lastRendered ? now - lastRendered : 0
       if ((gate && !gateNeedsFrame && (now < gateFreezeUntil || (!demand && elapsed < gateInterval))) ||
@@ -132,42 +160,54 @@ function FrameSupport({ plan, debug, onContextLost, onReady, onProgress, onFailu
         if (!demand) schedule()
         return
       }
-      // Keep at most one submitted scene frame in flight. A slow GPU can
-      // otherwise display a backlog of old camera poses long after a scroll.
-      if (!debug && pendingFrame) {
-        const status = context.clientWaitSync(pendingFrame, 0, 0)
-        if (status === context.TIMEOUT_EXPIRED && !photoRequested) {
+      if (active && elapsed > 0 && !frameIntervalReached(elapsed, pacer.interval)) {
+        schedule()
+        return
+      }
+      // Keep only two current poses in flight. When both fences are still
+      // pending, the next render reads the latest scroll position instead of
+      // queueing a stale camera pose behind the GPU.
+      if (!debug) {
+        for (let index = pendingFrames.length - 1; index >= 0; index--) {
+          const pending = pendingFrames[index]
+          const status = context.clientWaitSync(pending, 0, 0)
+          if (status !== context.TIMEOUT_EXPIRED) {
+            context.deleteSync(pending)
+            pendingFrames.splice(index, 1)
+          }
+        }
+        if (pendingFrames.length >= 2) {
           schedule()
           return
         }
-        context.deleteSync(pendingFrame)
-        pendingFrame = null
       }
+      updateCameraProgress(now)
+      const currentState = useStore.getState()
       const takePhoto = photoRequested
       photoRequested = false
-      if (state.quality !== plan.quality) {
-        changeTier(state.quality)
-        motionRatio = Math.min(motionRatio, capFor(state.quality))
-        changeRatio(debug ? capFor(state.quality) : Math.min(ratio, capFor(state.quality)))
+      if (currentState.quality !== plan.quality) {
+        changeTier(currentState.quality)
+        motionRatio = Math.min(motionRatio, capFor(currentState.quality))
+        changeRatio(debug ? capFor(currentState.quality) : Math.min(ratio, capFor(currentState.quality)))
         governor?.reset(now)
       }
       if (motionChanged && !debug) {
         // Restore the full resting image after input settles. Only the moving
         // frame uses the lower resolution needed by a slow renderer.
-        changeRatio(moving ? Math.min(motionRatio, capFor(state.quality)) : capFor(state.quality))
+        changeRatio(moving ? Math.min(motionRatio, capFor(currentState.quality)) : capFor(currentState.quality))
         governor?.reset(now)
         if (!moving) dirty = true
       }
       if (takePhoto && !debug) {
-        changeRatio(capFor(state.quality))
+        changeRatio(capFor(currentState.quality))
         moving = false
       }
       if (moving && !motionChanged && !debug && elapsed > 0) {
-        const next = governor?.sample(state.quality, ratio, capFor(state.quality), elapsed, now, motionPixelFloor)
+        const next = governor?.sample(currentState.quality, ratio, capFor(currentState.quality), elapsed, now, motionPixelFloor)
         if (next) {
           motionRatio = next.ratio
           changeRatio(next.ratio)
-          if (next.quality !== state.quality) {
+          if (next.quality !== currentState.quality) {
             changeTier(next.quality)
             useStore.setState({ quality: next.quality })
           }
@@ -181,9 +221,13 @@ function FrameSupport({ plan, debug, onContextLost, onReady, onProgress, onFailu
       lastCanvasRatio = gl.getPixelRatio()
       render(animationTime)
       if (!debug) {
-        pendingFrame = context.fenceSync(context.SYNC_GPU_COMMANDS_COMPLETE, 0)
-        if (pendingFrame) context.flush()
+        const pending = context.fenceSync(context.SYNC_GPU_COMMANDS_COMPLETE, 0)
+        if (pending) {
+          pendingFrames.push(pending)
+          context.flush()
+        }
       }
+      if (active && elapsed > 0) pacer.sample(elapsed)
       if (gate) {
         if (gateNeedsFrame) {
           drainGPU()
@@ -212,8 +256,9 @@ function FrameSupport({ plan, debug, onContextLost, onReady, onProgress, onFailu
       cancelAnimationFrame(frame)
       frame = 0
       lastRendered = 0
-      if (pendingFrame) context.deleteSync(pendingFrame)
-      pendingFrame = null
+      previousScrollTime = 0
+      pendingFrames.forEach((pending) => context.deleteSync(pending))
+      pendingFrames.length = 0
       tracker?.resume()
       governor?.reset(performance.now(), 1500)
       if (!document.hidden) {
@@ -338,7 +383,7 @@ function FrameSupport({ plan, debug, onContextLost, onReady, onProgress, onFailu
       alive = false
       cancelAnimationFrame(frame)
       resizeObserver?.disconnect()
-      if (pendingFrame) context.deleteSync(pendingFrame)
+      pendingFrames.forEach((pending) => context.deleteSync(pending))
       wake?.()
       tracker?.dispose()
       unsubscribe()

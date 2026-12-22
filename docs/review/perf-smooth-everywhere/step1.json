@@ -1,0 +1,18 @@
+{
+  "step": 1,
+  "name": "frame pacing and single scroll update loop",
+  "validation": {
+    "unitTests": "passed: 25 files, 67 tests",
+    "lint": "passed",
+    "productionBuild": "passed",
+    "nativeHardwareScrollSweep": "blocked: visible Chrome bridge did not load the local preview; no Step 1 performance values are claimed",
+    "beforeAfterComparison": "unavailable: baseline.json is now marked invalid for native-scroll performance because it came from the fixed-pose debug route"
+  },
+  "changes": [
+    "Moved progress sampling and camera damping into the renderer frame callback; the scroll hook now only updates the target on input.",
+    "Allowed up to two GPU fences in flight while always sampling the latest scroll target before a render.",
+    "Added sustained-slow-frame 30 fps pacing with an isolated-frame recovery test and resets when active rendering resumes.",
+    "Extended the performance report with p95, rolling worst frame, skipped render intervals, and canvas resize count."
+  ],
+  "visualCheck": "No visual code was changed. Existing baseline screenshots remain the only reviewed captures; no new after screenshots were generated."
+}

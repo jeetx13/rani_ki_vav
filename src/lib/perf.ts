@@ -68,13 +68,14 @@ export function perfReport() {
   const ascending = [...sorted].reverse()
   const slowest = sorted.slice(0, Math.ceil(sorted.length * .01))
   const p95FrameMs = ascending.length ? ascending[Math.ceil(ascending.length * .95) - 1] : null
+  const worstFrameMs = sorted[0] ?? null
   const skippedFrames = samples.filter((ms) => ms > 25).length
   const fps = (frames: number[]) => frames.length
     ? 1000 * frames.length / frames.reduce((sum, ms) => sum + ms, 0)
     : null
   return {
     fpsAverage: fps(samples), fps1PercentLow: fps(slowest),
-    frameMs: samples.at(-1) ?? null, p95FrameMs, skippedFrames, gpuMs,
+    frameMs: samples.at(-1) ?? null, p95FrameMs, worstFrameMs, skippedFrames, gpuMs,
     canvasResizes, rendererName,
     sampleCount: samples.length,
     drawCalls: renderer?.info.render.calls ?? null,
@@ -219,8 +220,8 @@ export function mountPerfOverlay() {
     const r = perfReport()
     metrics.textContent = [
       `FPS avg / 1% low  ${fmt(r.fpsAverage)} / ${fmt(r.fps1PercentLow)}`,
-      `Frame / p95 / GPU ${fmt(r.frameMs)} / ${fmt(r.p95FrameMs)} / ${fmt(r.gpuMs)} ms`,
-      `Skipped / resizes ${r.skippedFrames} / ${r.canvasResizes}`,
+      `Frame / p95 / max ${fmt(r.frameMs)} / ${fmt(r.p95FrameMs)} / ${fmt(r.worstFrameMs)} ms`,
+      `GPU / skip / resize ${fmt(r.gpuMs)} / ${r.skippedFrames} / ${r.canvasResizes}`,
       `Renderer          ${shortRenderer(r.rendererName)}`,
       `Draws / triangles ${r.drawCalls ?? 'n/a'} / ${r.triangles ?? 'n/a'}`,
       `DPR / canvas      ${fmt(r.pixelRatio)} / ${r.canvasSize?.join('×') ?? 'n/a'}`,

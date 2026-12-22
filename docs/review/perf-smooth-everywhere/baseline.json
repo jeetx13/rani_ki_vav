@@ -1,5 +1,8 @@
 {
   "commit": "6052690",
+  "performanceEvidenceValidForNormalScroll": false,
+  "invalidReason": "These values were collected with ?debug=1&skipGate=1&p=..., which jumps among fixed camera poses. They are not a 20-second native-scroll performance sweep and cannot support before/after performance claims.",
+  "rendererObservation": "The earlier visible browser session reported Intel Graphics over Direct3D11, but this renderer identity was not captured alongside a valid native-scroll sweep.",
   "server": "npm run preview -- --host 0.0.0.0 --port 4180 --strictPort",
   "renderer": "ANGLE (Intel, Intel(R) Graphics (0x0000A7AB) Direct3D11 vs_5_0 ps_5_0, D3D11)",
   "route": "?perf=1&debug=1&skipGate=1&p=0",
