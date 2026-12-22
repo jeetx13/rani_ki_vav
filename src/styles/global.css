@@ -52,6 +52,8 @@ html[data-grid]::after {
   right: max(var(--space-3), env(safe-area-inset-right));
   bottom: max(var(--space-3), env(safe-area-inset-bottom));
   z-index: 1000;
+  width: max-content;
+  max-width: min(22rem, calc(100vw - 156px));
   padding: var(--space-unit);
   color: var(--cream-100);
   background: color-mix(in srgb,var(--umber-950) 91%,transparent);
@@ -59,7 +61,7 @@ html[data-grid]::after {
   text-align: left;
 }
 
-.perf-overlay pre { margin: 0 0 var(--space-unit); font: inherit; }
+.perf-overlay pre { margin: 0 0 var(--space-unit); font: inherit; white-space: pre-wrap; overflow-wrap: anywhere; }
 .perf-overlay button {
   font: inherit;
   color: inherit;

@@ -1,0 +1,36 @@
+{
+  "commit": "6052690",
+  "server": "npm run preview -- --host 0.0.0.0 --port 4180 --strictPort",
+  "renderer": "ANGLE (Intel, Intel(R) Graphics (0x0000A7AB) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "route": "?perf=1&debug=1&skipGate=1&p=0",
+  "sweepDurationMs": 20500,
+  "limitations": [
+    "390x844 is a CSS viewport emulated on the same workstation, not a physical phone.",
+    "At p=0 the scene is demand-paused after warm-up, so no frame-rate interval is available until scroll input begins.",
+    "Skipped-frame count uses render intervals above 25 ms; it is a 60 Hz threshold and should be interpreted with the viewport refresh cadence."
+  ],
+  "positions": {
+    "desktop-1440x900": [
+      { "p": 0, "fpsAverage": null, "fps1PercentLow": null, "worstFrameMs": null, "p95FrameMs": null, "gpuMs": 20.366562, "drawCalls": 82, "triangles": 227209, "canvas": [1424, 900], "pixelRatio": 1, "skippedFrames": 0, "canvasResizes": 0 },
+      { "p": 0.2, "fpsAverage": 53.0926, "fps1PercentLow": 26.5957, "worstFrameMs": 41.7, "p95FrameMs": 28, "gpuMs": 9.726302, "drawCalls": 79, "triangles": 225929, "canvas": [1424, 900], "pixelRatio": 1, "skippedFrames": 21, "canvasResizes": 0 },
+      { "p": 0.34, "fpsAverage": 50, "fps1PercentLow": 21.0305, "worstFrameMs": 55.4, "p95FrameMs": 34.9, "gpuMs": 13.93677, "drawCalls": 74, "triangles": 209239, "canvas": [1424, 900], "pixelRatio": 1, "skippedFrames": 28, "canvasResizes": 0 },
+      { "p": 0.46, "fpsAverage": 53.761, "fps1PercentLow": 27.894, "worstFrameMs": 34.9, "p95FrameMs": 28.1, "gpuMs": 10.62625, "drawCalls": 65, "triangles": 195881, "canvas": [1424, 900], "pixelRatio": 1, "skippedFrames": 25, "canvasResizes": 0 },
+      { "p": 0.55, "fpsAverage": 51.4778, "fps1PercentLow": 26.5957, "worstFrameMs": 41.4, "p95FrameMs": 34.7, "gpuMs": 14.033229, "drawCalls": 66, "triangles": 183773, "canvas": [1424, 900], "pixelRatio": 1, "skippedFrames": 30, "canvasResizes": 0 },
+      { "p": 0.62, "fpsAverage": 51.9886, "fps1PercentLow": 26.5957, "worstFrameMs": 41.4, "p95FrameMs": 34.8, "gpuMs": 9.486041, "drawCalls": 63, "triangles": 173033, "canvas": [1424, 900], "pixelRatio": 1, "skippedFrames": 38, "canvasResizes": 0 },
+      { "p": 0.75, "fpsAverage": 55.0131, "fps1PercentLow": 28.9436, "worstFrameMs": 34.7, "p95FrameMs": 27.9, "gpuMs": 17.801405, "drawCalls": 54, "triangles": 137093, "canvas": [1424, 900], "pixelRatio": 1, "skippedFrames": 23, "canvasResizes": 0 },
+      { "p": 0.88, "fpsAverage": 51.4734, "fps1PercentLow": 26.2812, "worstFrameMs": 41.8, "p95FrameMs": 28.2, "gpuMs": 13.742187, "drawCalls": 49, "triangles": 132983, "canvas": [1424, 900], "pixelRatio": 1, "skippedFrames": 26, "canvasResizes": 0 },
+      { "p": 1, "fpsAverage": 55.656, "fps1PercentLow": 27.0636, "worstFrameMs": 35.1, "p95FrameMs": 34.6, "gpuMs": 11.01625, "drawCalls": 49, "triangles": 133005, "canvas": [1424, 900], "pixelRatio": 1, "skippedFrames": 25, "canvasResizes": 0 }
+    ],
+    "phone-390x844": [
+      { "p": 0, "fpsAverage": null, "fps1PercentLow": null, "worstFrameMs": null, "p95FrameMs": null, "gpuMs": 1.388645, "drawCalls": 65, "triangles": 215374, "canvas": [375, 844], "pixelRatio": 1, "skippedFrames": 0, "canvasResizes": 0 },
+      { "p": 0.2, "fpsAverage": 144.2308, "fps1PercentLow": 99.5025, "worstFrameMs": 7.8, "p95FrameMs": 7.1, "gpuMs": 2.16151, "drawCalls": 55, "triangles": 199820, "canvas": [375, 844], "pixelRatio": 1, "skippedFrames": 0, "canvasResizes": 0 },
+      { "p": 0.34, "fpsAverage": 144.0576, "fps1PercentLow": 106.383, "worstFrameMs": 7.7, "p95FrameMs": 7.3, "gpuMs": 1.796354, "drawCalls": 52, "triangles": 193856, "canvas": [375, 844], "pixelRatio": 1, "skippedFrames": 0, "canvasResizes": 0 },
+      { "p": 0.46, "fpsAverage": 144.1788, "fps1PercentLow": 108.6957, "worstFrameMs": 7.6, "p95FrameMs": 7.1, "gpuMs": 2.034375, "drawCalls": 45, "triangles": 174518, "canvas": [375, 844], "pixelRatio": 1, "skippedFrames": 0, "canvasResizes": 0 },
+      { "p": 0.55, "fpsAverage": 143.8676, "fps1PercentLow": 108.1081, "worstFrameMs": 7.6, "p95FrameMs": 7.2, "gpuMs": 1.983541, "drawCalls": 48, "triangles": 186114, "canvas": [375, 844], "pixelRatio": 1, "skippedFrames": 0, "canvasResizes": 0 },
+      { "p": 0.62, "fpsAverage": 143.8676, "fps1PercentLow": 105.2632, "worstFrameMs": 7.6, "p95FrameMs": 7.2, "gpuMs": 1.766458, "drawCalls": 46, "triangles": 179586, "canvas": [375, 844], "pixelRatio": 1, "skippedFrames": 0, "canvasResizes": 0 },
+      { "p": 0.75, "fpsAverage": 144.0922, "fps1PercentLow": 73.5294, "worstFrameMs": 8.2, "p95FrameMs": 7.2, "gpuMs": 1.958072, "drawCalls": 37, "triangles": 137076, "canvas": [375, 844], "pixelRatio": 1, "skippedFrames": 0, "canvasResizes": 0 },
+      { "p": 0.88, "fpsAverage": 140.3345, "fps1PercentLow": 77.2201, "worstFrameMs": 14, "p95FrameMs": 7.6, "gpuMs": 5.890625, "drawCalls": 32, "triangles": 132966, "canvas": [375, 844], "pixelRatio": 1, "skippedFrames": 0, "canvasResizes": 0 },
+      { "p": 1, "fpsAverage": 144.0576, "fps1PercentLow": 93.0233, "worstFrameMs": 7.7, "p95FrameMs": 7.3, "gpuMs": 1.268385, "drawCalls": 32, "triangles": 132988, "canvas": [375, 844], "pixelRatio": 1, "skippedFrames": 0, "canvasResizes": 0 }
+    ]
+  }
+}

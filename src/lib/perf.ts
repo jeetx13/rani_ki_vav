@@ -14,6 +14,9 @@ let firstFastFrame: number | null = null
 let worstStartupFrame: number | null = null
 let gpuMs: number | null = null
 let renderer: WebGLRenderer | null = null
+let rendererName: string | null = null
+let canvasResizes = 0
+let lastCanvasSize: [number, number] | null = null
 let tier: Quality | null = null
 let warmupProgramCount: number | null = null
 let warmupMs: number | null = null
@@ -62,13 +65,17 @@ export function markTransitionFrame(now: number) {
 
 export function perfReport() {
   const sorted = [...samples].sort((a, b) => b - a)
+  const ascending = [...sorted].reverse()
   const slowest = sorted.slice(0, Math.ceil(sorted.length * .01))
+  const p95FrameMs = ascending.length ? ascending[Math.ceil(ascending.length * .95) - 1] : null
+  const skippedFrames = samples.filter((ms) => ms > 25).length
   const fps = (frames: number[]) => frames.length
     ? 1000 * frames.length / frames.reduce((sum, ms) => sum + ms, 0)
     : null
   return {
     fpsAverage: fps(samples), fps1PercentLow: fps(slowest),
-    frameMs: samples.at(-1) ?? null, gpuMs,
+    frameMs: samples.at(-1) ?? null, p95FrameMs, skippedFrames, gpuMs,
+    canvasResizes, rendererName,
     sampleCount: samples.length,
     drawCalls: renderer?.info.render.calls ?? null,
     triangles: renderer?.info.render.triangles ?? null,
@@ -98,6 +105,13 @@ export function connectPerf(gl: WebGLRenderer) {
     mounts++
   }
   const context = gl.getContext() as WebGL2RenderingContext
+  const debugRenderer = context.getExtension('WEBGL_debug_renderer_info') as {
+    UNMASKED_RENDERER_WEBGL: number
+  } | null
+  rendererName = debugRenderer
+    ? String(context.getParameter(debugRenderer.UNMASKED_RENDERER_WEBGL))
+    : String(context.getParameter(context.RENDERER))
+  lastCanvasSize = [gl.domElement.width, gl.domElement.height]
   const extension = context.getExtension('EXT_disjoint_timer_query_webgl2') as {
     TIME_ELAPSED_EXT: number; GPU_DISJOINT_EXT: number
   } | null
@@ -136,6 +150,9 @@ export function connectPerf(gl: WebGLRenderer) {
         active = null
       }
       const now = performance.now()
+      const canvasSize: [number, number] = [gl.domElement.width, gl.domElement.height]
+      if (lastCanvasSize && (canvasSize[0] !== lastCanvasSize[0] || canvasSize[1] !== lastCanvasSize[1])) canvasResizes++
+      lastCanvasSize = canvasSize
       if (programPeakAfterWarmup !== null) programPeakAfterWarmup = Math.max(programPeakAfterWarmup, gl.info.programs?.length ?? 0)
       const start = previousFrame ?? clickedAt
       if (start !== null && now > start) {
@@ -160,7 +177,11 @@ export function connectPerf(gl: WebGLRenderer) {
         context.deleteQuery(active)
       }
       for (const query of pending) context.deleteQuery(query)
-      if (renderer === gl) renderer = null
+      if (renderer === gl) {
+        renderer = null
+        rendererName = null
+        lastCanvasSize = null
+      }
     },
   }
 }
@@ -191,11 +212,16 @@ export function mountPerfOverlay() {
   document.body.append(overlay)
 
   const fmt = (value: number | null) => value === null ? 'n/a' : value.toFixed(1)
+  const shortRenderer = (value: string | null) => value?.includes('Intel')
+    ? 'Intel Graphics / D3D11'
+    : value && value.length > 28 ? `${value.slice(0, 25)}…` : value ?? 'n/a'
   function update() {
     const r = perfReport()
     metrics.textContent = [
       `FPS avg / 1% low  ${fmt(r.fpsAverage)} / ${fmt(r.fps1PercentLow)}`,
-      `Frame / GPU ms    ${fmt(r.frameMs)} / ${fmt(r.gpuMs)}`,
+      `Frame / p95 / GPU ${fmt(r.frameMs)} / ${fmt(r.p95FrameMs)} / ${fmt(r.gpuMs)} ms`,
+      `Skipped / resizes ${r.skippedFrames} / ${r.canvasResizes}`,
+      `Renderer          ${shortRenderer(r.rendererName)}`,
       `Draws / triangles ${r.drawCalls ?? 'n/a'} / ${r.triangles ?? 'n/a'}`,
       `DPR / canvas      ${fmt(r.pixelRatio)} / ${r.canvasSize?.join('×') ?? 'n/a'}`,
       `Tier              ${r.tier ?? 'n/a'}`,
