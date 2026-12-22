@@ -22,7 +22,8 @@ function wallReliefs() {
   for (const [x, y, z, length, height, depth] of wallRenderBlocks) {
     const side = Math.sign(z)
     const face = z - side * (depth / 2 + .009)
-    if (length < .44 || height < .40 || Math.abs(face) < 3.98) continue
+    // Outer corridor walls (|z| > 9.65) now carry 3D carved wall bands.
+    if (length < .44 || height < .40 || Math.abs(face) < 3.98 || Math.abs(face) > 9.5) continue
     const count = Math.max(1, Math.floor(length / .88))
     const panelWidth = Math.min(.80, length / count * .88)
     const panelHeight = Math.min(.70, height * .57)

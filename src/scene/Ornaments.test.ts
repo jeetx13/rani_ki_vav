@@ -1,21 +1,20 @@
 import { describe, expect, it } from 'vitest'
 import { niches } from './layout'
-import { wallReliefPanels, friezePanels, shaftReliefPanels } from './Ornaments'
+import { friezePanels, shaftReliefPanels } from './Ornaments'
 import { createPillarGeometry } from './PillarGeometry'
 import { bakeReliefAtlas, reliefMotifs } from './materials/reliefAtlas'
+import { wallBandPlacements } from './WallBands'
 
 describe('procedural architectural ornament', () => {
-  it('places 120 or more wall panels without covering the hero niche apertures', () => {
-    expect(wallReliefPanels.length).toBeGreaterThanOrEqual(120)
+  it('places 120 or more 3D wall band bays without covering the hero niche apertures', () => {
+    expect(wallBandPlacements.length).toBeGreaterThanOrEqual(120)
     expect(friezePanels.length).toBeGreaterThan(20)
     expect(shaftReliefPanels.length).toBeGreaterThan(80)
-    for (const panel of wallReliefPanels) {
-      const [x, y, z] = panel.position
-      if (Math.abs(z) < 9.65) continue
+    for (const bay of wallBandPlacements) {
       for (const niche of niches) {
-        if (Math.sign(z) !== Math.sign(niche.position[2])) continue
-        const overlaps = Math.abs(x - niche.position[0]) < panel.width / 2 + .74 &&
-          Math.abs(y - niche.position[1]) < panel.height / 2 + .88
+        if (bay.side !== Math.sign(niche.position[2])) continue
+        const overlaps = Math.abs(bay.x - niche.position[0]) < 1.2 &&
+          Math.abs(bay.y - niche.position[1]) < 1.35
         expect(overlaps).toBe(false)
       }
     }

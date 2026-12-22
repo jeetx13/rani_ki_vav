@@ -19,6 +19,7 @@ import { createNoiseTexture } from './materials/noise'
 import { createReliefAtlas } from './materials/reliefAtlas'
 import Niches from './Niches'
 import { createOrnaments, wallReliefPanels } from './Ornaments'
+import { createWallBands } from './WallBands'
 import { palette } from './palette'
 import { createPillarGeometry } from './PillarGeometry'
 import { pavilionMasonry, pavilionShaftBlocks } from './Pavilions'
@@ -90,6 +91,7 @@ export default function World({ plan, debug, lighting, stoneBake }: {
       lightBase: new Color(palette.gold300), tint: new Color(),
       terrain: createTerrain(lighting.medium),
       ornaments: createOrnaments(lighting.medium, variants.medium.uniforms.uAlbedo.value, variants.medium.uniforms.uReliefMap.value, reliefAtlas),
+      wallBands: createWallBands(stone),
       pillar: createPillarGeometry(),
       box: new BoxGeometry(), cutStone: new RoundedBoxGeometry(1, 1, 1, 1, .042), sun: new Vector3(),
       cone: new CylinderGeometry(beamShape.topRadius, beamShape.baseRadius, beamShape.length, 32),
@@ -156,6 +158,7 @@ export default function World({ plan, debug, lighting, stoneBake }: {
     }
     resource.terrain.update(direction, key, uniforms.uSunBlend.value, tint)
     resource.ornaments.update(direction, grade, smooth, key, uniforms.uSunBlend.value)
+    resource.wallBands.applyQuality(plan.quality)
     if (debug) gl.domElement.dataset.reliefPanelCount = String(wallReliefPanels.length)
 
     dome.current?.position.copy(camera.position)
@@ -211,6 +214,9 @@ export default function World({ plan, debug, lighting, stoneBake }: {
         <StoneBatch key={index} blocks={blocks} cube={resource.pillar} material={columnVariants.high} variants={columnVariants} />
       ))}
       <primitive object={resource.ornaments.mesh} />
+      {resource.wallBands.meshes.map((mesh, index) => (
+        <primitive key={`band-${index}`} object={mesh} userData={{ tierMaterials: variants }} />
+      ))}
       <Niches variants={variants} plan={plan} debug={debug} />
       <StoneBatch blocks={tankBlocks} cube={resource.box} material={stone} variants={variants} />
       <StoneBatch blocks={bracketBlocks} cube={resource.box} material={stone} variants={variants} />
