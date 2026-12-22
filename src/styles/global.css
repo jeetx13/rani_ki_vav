@@ -153,8 +153,6 @@ html[data-grid]::after {
   width: min(100%, 40rem);
 }
 
-.gate--live::before { opacity: 1; }
-
 .gate h1 {
   margin: 0;
   font: 600 var(--step-6)/var(--leading-6) var(--font-display);

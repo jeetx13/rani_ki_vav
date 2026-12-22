@@ -13,10 +13,11 @@ describe('live Gate design tokens', () => {
     }
   })
 
-  it('keeps the live Gate gradient full-screen with an unboxed footer', () => {
+  it('uses an unclipped closest-side elliptical scrim on the live Gate', () => {
     const css = ['global.css', 'hud.css'].map(file => readFileSync(new URL(file, import.meta.url), 'utf8')).join('\n')
-    expect(css).toMatch(/\.gate--live::before\s*\{\s*opacity:\s*1/)
+    expect(css).toMatch(/\.gate--live::before,[\s\S]*?opacity:\s*0/)
     expect(css).not.toMatch(/\.gate--live \.gate__footer\s*\{[^}]*background:\s*color-mix/)
-    expect(css).not.toMatch(/\.gate__content::before/)
+    expect(css).toMatch(/\.gate__content::before\s*\{[^}]*ellipse closest-side[\s\S]*?transparent 100%/)
+    expect(css).not.toMatch(/\.gate__content::before\s*\{[^}]*farthest-corner/)
   })
 })
