@@ -122,7 +122,7 @@ const fragmentShader = /* glsl */`
     float mottling = macro*.64+albedo.a*.36;
     // At distance the mipmapped micro-relief converges to a smooth surface.
     // Fade it before skipping the packed fetch to avoid a visible LOD boundary.
-    float detail = 1.0-smoothstep(20.0,32.0,distanceToEye);
+    float detail = 1.0-smoothstep(16.0,26.0,distanceToEye);
     vec4 relief = vec4(.5,.5,.5,.94);
     if (detail > 0.0) relief = mix(relief,texture2DGradEXT(uReliefMap,microUV,dx,dy),detail);
     float dry = 1.0-smoothstep(.52,.71,uProgress);

@@ -34,7 +34,7 @@ import { timeLightTint } from './timeLight'
 import Water from './Water'
 
 const up = new Vector3(0, 1, 0)
-const dustCounts = { high: 450, medium: 150, lite: 150 }
+const dustCounts = { high: 450, medium: 150, lite: 0 }
 const squareBatches = [plateauBlocks, ...partitionMasonry(stairRenderBlocks), ...partitionMasonry(wallRenderBlocks)]
 const roundedBatches = [...partitionMasonry(pavilionMasonry), ...partitionMasonry(recessBlocks)]
 const pillarBatches = partitionMasonry(pavilionShaftBlocks)

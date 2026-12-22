@@ -19,13 +19,13 @@ it('caps pixel density by tier and lowers Medium fill cost on touch screens', ()
 
 it('waits for warm-up grace and 20 slow EMA samples before scaling', () => {
   const governor = createQualityGovernor(0)
-  for (let i = 0; i < 30; i++) expect(governor.sample('high', 1, 2, 30, i * 40)).toBeNull()
-  for (let i = 0; i < 19; i++) expect(governor.sample('high', 1, 2, 25, 1500 + i * 25)).toBeNull()
-  expect(governor.sample('high', 1, 2, 25, 2000)).toEqual({ quality: 'high', ratio: .9 })
-  for (let i = 0; i < 19; i++) governor.sample('high', .7, 2, 25, 2100 + i * 25)
-  expect(governor.sample('high', .7, 2, 25, 2600)).toEqual({ quality: 'high', ratio: .6 })
-  for (let i = 0; i < 19; i++) governor.sample('high', .6, 2, 25, 2700 + i * 25)
-  expect(governor.sample('high', .6, 2, 25, 3200)).toEqual({ quality: 'medium', ratio: .6 })
+  for (let i = 0; i < 30; i++) expect(governor.sample('high', 1, 2, 35, i * 40)).toBeNull()
+  for (let i = 0; i < 19; i++) expect(governor.sample('high', 1, 2, 35, 1500 + i * 35)).toBeNull()
+  expect(governor.sample('high', 1, 2, 35, 2200)).toEqual({ quality: 'high', ratio: .9 })
+  for (let i = 0; i < 19; i++) governor.sample('high', .85, 2, 35, 2300 + i * 35)
+  expect(governor.sample('high', .85, 2, 35, 3000)).toEqual({ quality: 'high', ratio: .75 })
+  for (let i = 0; i < 19; i++) governor.sample('high', .75, 2, 35, 3100 + i * 35)
+  expect(governor.sample('high', .75, 2, 35, 3800)).toEqual({ quality: 'medium', ratio: .75 })
 })
 
 it('raises resolution only after 90 fast frames and ignores resumed-tab samples', () => {
@@ -39,8 +39,8 @@ it('raises resolution only after 90 fast frames and ignores resumed-tab samples'
 
 it('calibrates slow startup and reacts to sustained severe frames promptly', () => {
   expect(calibratedQuality('high', 2, 16)).toEqual({ quality: 'high', ratio: 2 })
-  expect(calibratedQuality('high', 2, 200)).toEqual({ quality: 'medium', ratio: .8 })
-  expect(calibratedQuality('lite', 1, 500)).toEqual({ quality: 'lite', ratio: .35 })
+  expect(calibratedQuality('high', 2, 200)).toEqual({ quality: 'medium', ratio: .85 })
+  expect(calibratedQuality('lite', 1, 500)).toEqual({ quality: 'lite', ratio: .75 })
   const governor = createQualityGovernor(0)
   expect(governor.sample('high', 2, 2, 200, 1600)).toBeNull()
   expect(governor.sample('high', 2, 2, 200, 1800)).toBeNull()

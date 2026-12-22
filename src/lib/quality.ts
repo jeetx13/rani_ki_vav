@@ -14,14 +14,14 @@ export function qualityPixelCap(quality: Quality, handheld: boolean) {
 }
 
 export const qualityTiers = ['high', 'medium', 'lite'] as const
-export const pixelFloor = .6
-export const motionPixelFloor = .35
+export const pixelFloor = .75
+export const motionPixelFloor = .65
 
 // The warm-up readback measures completed GPU work at the initial DPR.
 export function calibratedQuality(quality: Quality, ratio: number, frameMs: number) {
-  if (frameMs <= 45 || !Number.isFinite(frameMs)) return { quality, ratio }
+  if (frameMs <= 55 || !Number.isFinite(frameMs)) return { quality, ratio }
   const next = quality === 'high' ? 'medium' : quality
-  return { quality: next, ratio: Math.max(motionPixelFloor, Math.min(ratio, Math.round(ratio * Math.sqrt(32 / frameMs) * 100) / 100)) }
+  return { quality: next, ratio: Math.max(pixelFloor, Math.min(ratio, Math.round(ratio * Math.sqrt(36 / frameMs) * 100) / 100)) }
 }
 
 export function createQualityGovernor(start: number) {
@@ -42,9 +42,9 @@ export function createQualityGovernor(start: number) {
     sample(quality: Quality, ratio: number, cap: number, ms: number, now: number, floor = pixelFloor) {
       if (now < ignoreUntil || ms <= 0) return null
       average = average === undefined ? ms : average + .1 * (ms - average)
-      slow = average > 20 ? slow + 1 : 0
+      slow = average > 28 ? slow + 1 : 0
       severe = ms > 55 ? severe + 1 : 0
-      fast = average < 13 ? fast + 1 : 0
+      fast = average < 18 ? fast + 1 : 0
       // A frame can take hundreds of milliseconds on a busy GPU. Waiting
       // twenty frames would leave the whole descent at the initial cost.
       if (severe >= 3) {

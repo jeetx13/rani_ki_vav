@@ -156,6 +156,7 @@ function FrameSupport({ plan, debug, onContextLost, onReady, onProgress, onFailu
         // frame uses the lower resolution needed by a slow renderer.
         changeRatio(moving ? Math.min(motionRatio, capFor(state.quality)) : capFor(state.quality))
         governor?.reset(now)
+        if (!moving) dirty = true
       }
       if (takePhoto && !debug) {
         changeRatio(capFor(state.quality))
@@ -311,7 +312,10 @@ function FrameSupport({ plan, debug, onContextLost, onReady, onProgress, onFailu
           schedule()
         }
       }
-      if (state.smooth !== previous.smooth || state.sun !== previous.sun || state.quality !== previous.quality ||
+      if (state.smooth !== previous.smooth) {
+        dirty = true
+        if (!plan.warming && state.mode !== 'reading') schedule()
+      } else if (state.sun !== previous.sun || state.quality !== previous.quality ||
           state.mode !== previous.mode || state.audioStatus !== previous.audioStatus ||
           state.interactionPaused !== previous.interactionPaused) activity()
     })
