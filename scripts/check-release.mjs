@@ -90,17 +90,18 @@ try {
   assert.equal(Math.round(stageBounds.width), 390)
   assert.equal(Math.round(stageBounds.height), 844)
   const tabOrder = []
-  for (let i = 0; i < 4; i++) {
+  for (let i = 0; i < 5; i++) {
     await keys.keyboard.press('Tab')
-    tabOrder.push(await keys.evaluate(() => document.activeElement.getAttribute('aria-label') || document.activeElement.id))
+    tabOrder.push(await keys.evaluate(() => document.activeElement.getAttribute('aria-label') || document.activeElement.textContent?.trim() || document.activeElement.id))
   }
-  assert.deepEqual(tabOrder, ['Auto', 'Sound', 'Reading mode', 'sun'])
+  assert.deepEqual(tabOrder, ['Auto', 'Sound', 'Reading mode', 'More', 'sun'])
   assert.equal(await keys.locator('#sun').evaluate((input) => getComputedStyle(input).outlineWidth), '2px')
   const sunBefore = await keys.locator('#sun').inputValue()
   await keys.keyboard.press('ArrowRight')
   const sunAfter = await keys.locator('#sun').inputValue()
   assert.notEqual(sunBefore, sunAfter)
   await keys.locator(`canvas[data-sun="${sunAfter}"]`).waitFor()
+  await keys.keyboard.press('Shift+Tab')
   await keys.keyboard.press('Shift+Tab')
   await keys.keyboard.press('Enter')
   await keys.getByRole('heading', { name: 'Rani ki Vav', exact: true }).waitFor()
