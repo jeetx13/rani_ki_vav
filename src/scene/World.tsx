@@ -158,7 +158,6 @@ export default function World({ plan, debug, lighting, stoneBake }: {
     }
     resource.terrain.update(direction, key, uniforms.uSunBlend.value, tint)
     resource.ornaments.update(direction, grade, smooth, key, uniforms.uSunBlend.value)
-    resource.wallBands.applyQuality(plan.quality)
     if (debug) gl.domElement.dataset.reliefPanelCount = String(wallReliefPanels.length)
 
     dome.current?.position.copy(camera.position)

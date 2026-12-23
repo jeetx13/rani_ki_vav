@@ -1,5 +1,7 @@
 import {
   BoxGeometry,
+  BufferAttribute,
+  Vector3,
   type BufferGeometry,
   ExtrudeGeometry,
   InstancedBufferAttribute,
@@ -8,8 +10,8 @@ import {
   Shape,
   type ShaderMaterial,
 } from 'three'
-import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
-import type { Quality } from '../lib/quality'
+import { mergeGeometries, mergeVertices } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
+import { SimplifyModifier } from 'three/examples/jsm/modifiers/SimplifyModifier.js'
 import { wallRenderBlocks } from './Corridor'
 import { descentSections, niches, tank } from './layout'
 
@@ -30,17 +32,36 @@ type Placement = {
 
 export const bayWidth = 0.92
 export const registerStep = 1.56
+export const wallBandSectionLength = 15
+export const wallBandLodDistance = 42
 
 function normalizeGeo(geometry: BufferGeometry): BufferGeometry {
   const nonIndexed = geometry.index ? geometry.toNonIndexed() : geometry.clone()
   nonIndexed.deleteAttribute('uv')
+  nonIndexed.deleteAttribute('normal')
+  const source = nonIndexed.getAttribute('position')
+  let minimumZ = Infinity
+  for (let i = 0; i < source.count; i++) minimumZ = Math.min(minimumZ, source.getZ(i))
+  const positions: number[] = []
+  for (let i = 0; i < source.count; i += 3) {
+    const hiddenBackFace = source.getZ(i) <= minimumZ + 1e-5 && source.getZ(i + 1) <= minimumZ + 1e-5 && source.getZ(i + 2) <= minimumZ + 1e-5
+    if (hiddenBackFace) continue
+    for (let vertex = 0; vertex < 3; vertex++) {
+      positions.push(source.getX(i + vertex), source.getY(i + vertex), source.getZ(i + vertex))
+    }
+  }
+  nonIndexed.setAttribute('position', new BufferAttribute(new Float32Array(positions), 3))
+  nonIndexed.clearGroups()
   nonIndexed.computeVertexNormals()
-  return nonIndexed
+  const indexed = mergeVertices(nonIndexed, 1e-4)
+  nonIndexed.dispose()
+  indexed.computeBoundingSphere()
+  return indexed
 }
 
 function mergeParts(parts: BufferGeometry[]) {
   const normalized = parts.map(normalizeGeo)
-  const merged = mergeGeometries(normalized, false)
+  const merged = mergeGeometries(normalized, true)
   normalized.forEach((p) => p.dispose())
   parts.forEach((p) => p.dispose())
   if (!merged) throw new Error('Failed to merge wall band geometry')
@@ -372,8 +393,19 @@ function buildPlacements(): Placement[] {
 
 export const wallBandPlacements = buildPlacements()
 
+export function partitionWallBandPlacements(items: readonly Placement[]) {
+  const sections = new Map<number, Placement[]>()
+  for (const item of items) {
+    const index = Math.max(0, Math.floor((item.x - 3.2) / wallBandSectionLength))
+    const placements = sections.get(index) ?? []
+    placements.push(item)
+    sections.set(index, placements)
+  }
+  return [...sections.entries()].sort(([a], [b]) => a - b).map(([index, placements]) => ({ index, placements }))
+}
+
 function mirrorGeometry(source: BufferGeometry): BufferGeometry {
-  const geo = source.clone()
+  const geo = source.index ? source.toNonIndexed() : source.clone()
   const pos = geo.getAttribute('position')
   for (let i = 0; i < pos.count; i++) pos.setX(i, -pos.getX(i))
   // Reverse triangle winding so front faces and normals remain outward-pointing.
@@ -383,23 +415,46 @@ function mirrorGeometry(source: BufferGeometry): BufferGeometry {
     pos.setXYZ(i + 2, x1, y1, z1)
   }
   geo.computeVertexNormals()
-  return geo
+  const mirrored = normalizeGeo(geo)
+  geo.dispose()
+  return mirrored
 }
 
-function makeInstanced(geometry: BufferGeometry, material: ShaderMaterial, items: Placement[], configure: (t: Object3D, p: Placement) => void, liteRatio: number) {
-  geometry.setAttribute('stoneClass', new InstancedBufferAttribute(new Float32Array(items.length).fill(2), 1))
-  const mesh = new InstancedMesh(geometry, material, items.length)
-  const dummy = new Object3D()
-  items.forEach((item, index) => {
-    configure(dummy, item)
-    dummy.updateMatrix()
-    mesh.setMatrixAt(index, dummy.matrix)
+function makeInstanced(geometry: BufferGeometry, material: ShaderMaterial, items: Placement[], configure: (t: Object3D, p: Placement) => void) {
+  const indexedVertices = geometry.getAttribute('position').count
+  const simplifiedGeometry = new SimplifyModifier().modify(geometry, Math.max(1, Math.floor(indexedVertices * 0.2)))
+  const meshes = partitionWallBandPlacements(items).map(({ placements }) => {
+    const instanceGeometry = geometry.clone()
+    instanceGeometry.setAttribute('stoneClass', new InstancedBufferAttribute(new Float32Array(placements.length).fill(2), 1))
+    const farGeometry = simplifiedGeometry.clone()
+    farGeometry.setAttribute('stoneClass', new InstancedBufferAttribute(new Float32Array(placements.length).fill(2), 1))
+    const mesh = new InstancedMesh(instanceGeometry, material, placements.length)
+    const dummy = new Object3D()
+    const center = new Vector3()
+    placements.forEach((item, index) => {
+      configure(dummy, item)
+      dummy.updateMatrix()
+      mesh.setMatrixAt(index, dummy.matrix)
+      center.x += item.x
+      center.y += item.y
+    })
+    mesh.instanceMatrix.needsUpdate = true
+    mesh.count = placements.length
+    mesh.computeBoundingSphere()
+    mesh.frustumCulled = true
+    center.multiplyScalar(1 / placements.length)
+    mesh.userData.farGeometry = farGeometry
+    mesh.userData.nearGeometry = instanceGeometry
+    mesh.userData.lodCenter = center
+    mesh.onBeforeRender = (_renderer, _scene, camera) => {
+      const far = camera.position.distanceToSquared(center) > wallBandLodDistance * wallBandLodDistance
+      const targetGeometry = far ? farGeometry : instanceGeometry
+      if (mesh.geometry !== targetGeometry) mesh.geometry = targetGeometry
+    }
+    return mesh
   })
-  mesh.count = items.length
-  mesh.computeBoundingSphere()
-  mesh.frustumCulled = false
-  const liteCount = Math.max(0, Math.floor(items.length * liteRatio))
-  return { mesh, fullCount: items.length, liteCount }
+  simplifiedGeometry.dispose()
+  return meshes
 }
 
 export function createWallBands(material: ShaderMaterial) {
@@ -408,66 +463,63 @@ export function createWallBands(material: ShaderMaterial) {
   const lotusGeo = createLotusFriezeGeometry()
   const latticeGeo = createLatticeFriezeGeometry()
   const animalGeo = createAnimalFriezeGeometry()
+  const meshes: InstancedMesh[] = []
+  const append = (geometry: BufferGeometry, items: Placement[], configure: (t: Object3D, p: Placement) => void) => {
+    meshes.push(...makeInstanced(geometry, material, items, configure))
+  }
 
-  const bays = makeInstanced(bayGeo, material, wallBandPlacements, (t, p) => {
+  append(bayGeo, wallBandPlacements, (t, p) => {
     t.position.set(p.x, p.y, p.z)
     t.rotation.set(0, p.side > 0 ? Math.PI : 0, 0)
     t.scale.set(1, 1, 1)
-  }, 0.12)
+  })
 
   const mirroredFigureGeos = figureGeos.map(mirrorGeometry)
-  const figures = figureGeos.flatMap((geo, motifIndex) => {
+  figureGeos.forEach((geo, motifIndex) => {
     const forward = wallBandPlacements.filter((p) => p.motif === motifIndex && p.mirror > 0)
     const mirrored = wallBandPlacements.filter((p) => p.motif === motifIndex && p.mirror < 0)
-    const result = []
-    if (forward.length) result.push(makeInstanced(geo, material, forward, (t, p) => {
+    if (forward.length) append(geo, forward, (t, p) => {
       t.position.set(p.x, p.y, p.z - p.side * 0.01)
       t.rotation.set(0, p.side > 0 ? Math.PI : 0, 0)
       t.scale.set(p.scaleX, p.scaleY, p.scaleZ)
-    }, 0.12))
-    if (mirrored.length) result.push(makeInstanced(mirroredFigureGeos[motifIndex], material, mirrored, (t, p) => {
+    })
+    if (mirrored.length) append(mirroredFigureGeos[motifIndex], mirrored, (t, p) => {
       t.position.set(p.x, p.y, p.z - p.side * 0.01)
       t.rotation.set(0, p.side > 0 ? Math.PI : 0, 0)
       t.scale.set(p.scaleX, p.scaleY, p.scaleZ)
-    }, 0.12))
-    return result
+    })
   })
 
   const lotusItems = wallBandPlacements.filter((p) => p.frieze === 'lotus')
   const latticeItems = wallBandPlacements.filter((p) => p.frieze === 'lattice')
   const animalItems = wallBandPlacements.filter((p) => p.frieze === 'animal')
 
-  const lotus = makeInstanced(lotusGeo, material, lotusItems, (t, p) => {
+  append(lotusGeo, lotusItems, (t, p) => {
     t.position.set(p.x, p.y + 0.72, p.z)
     t.rotation.set(0, p.side > 0 ? Math.PI : 0, 0)
     t.scale.set(1, 1, 1)
-  }, 0.0)
+  })
 
-  const lattice = makeInstanced(latticeGeo, material, latticeItems, (t, p) => {
+  append(latticeGeo, latticeItems, (t, p) => {
     t.position.set(p.x, p.y - 0.71, p.z)
     t.rotation.set(0, p.side > 0 ? Math.PI : 0, 0)
     t.scale.set(1, 1, 1)
-  }, 0.0)
+  })
 
-  const animal = makeInstanced(animalGeo, material, animalItems, (t, p) => {
+  append(animalGeo, animalItems, (t, p) => {
     t.position.set(p.x, p.y - 0.71, p.z)
     t.rotation.set(0, p.side > 0 ? Math.PI : 0, 0)
     t.scale.set(1, 1, 1)
-  }, 0.0)
+  })
 
-  const entries = [bays, ...figures, lotus, lattice, animal]
-  const geometries = [bayGeo, ...figureGeos, ...mirroredFigureGeos, lotusGeo, latticeGeo, animalGeo]
+  const geometries = new Set([...meshes.flatMap((mesh) => [mesh.geometry, mesh.userData.farGeometry]), bayGeo,
+    ...figureGeos, ...mirroredFigureGeos, lotusGeo, latticeGeo, animalGeo])
 
   return {
-    meshes: entries.map((e) => e.mesh),
-    applyQuality(quality: Quality) {
-      for (const entry of entries) {
-        entry.mesh.count = quality === 'lite' ? entry.liteCount : entry.fullCount
-      }
-    },
+    meshes,
     dispose() {
-      entries.forEach((e) => e.mesh.dispose())
-      geometries.forEach((g) => g.dispose())
+      meshes.forEach((mesh) => mesh.dispose())
+      geometries.forEach((geometry) => geometry.dispose())
     },
   }
 }

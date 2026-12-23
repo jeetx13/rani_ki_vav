@@ -1,0 +1,27 @@
+{
+  "step": 4,
+  "name": "partitioned and full wall carvings",
+  "validation": {
+    "unitTests": "passed: 26 files, 69 tests",
+    "lint": "passed",
+    "productionBuild": "passed",
+    "visualScreenshots": "blocked: the Vite preview process reported its URL, but no TCP listener responded from either the shell or visible Chrome",
+    "rendererInfoDrawCalls": "not captured in a running browser",
+    "rendererInfoTriangles": "not captured in a running browser"
+  },
+  "implementation": {
+    "sectionLengthMeters": 15,
+    "sectionCount": 4,
+    "wallDrawCallUpperBound": 80,
+    "estimatedSceneDrawCallUpperBound": 142,
+    "drawCallEstimateMethod": "The prior full-scene count was 82, and the test confirms 20 prior wall-band draw groups. Replacing these with at most 80 wall batches gives a static upper estimate of 142. This is not a renderer measurement.",
+    "wallTriangles": "unit test confirms total carved-wall triangles stay below 120000; full-scene triangles were not measured",
+    "lite": "full bays, figures and all frieze placements retained",
+    "indexing": "hard-edge-aware vertex welding and indexed geometry, with wall-facing back caps removed",
+    "farSections": "same motifs use a simplified indexed geometry beyond 42 m; simplification removes 20% of source vertices and uses the same material and instance transforms"
+  },
+  "limitations": [
+    "The lack of a working browser preview prevented visual confirmation that the far-distance geometry transition has no visible pop.",
+    "No before/after screenshot or live draw-call/triangle capture could be produced, so Step 4 visual and renderer-info acceptance gates remain unverified."
+  ]
+}
