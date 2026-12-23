@@ -7,7 +7,7 @@ import { dampScroll } from '../lib/damp'
 import { createFramePacer, frameIntervalReached } from '../lib/framePacing'
 import { motionDuration } from '../lib/motion'
 import { capturePhotoFrame, photoFrameEvent } from '../lib/photoFrame'
-import { calibratedQuality, createQualityGovernor, motionPixelFloor, qualityPixelCap, qualityTiers } from '../lib/quality'
+import { calibratedPixelRatio, calibratedQuality, createQualityGovernor, motionPixelFloor, qualityPixelCap, qualityTiers } from '../lib/quality'
 import { useStore } from '../state/store'
 import { hasDebugScrollPosition } from '../state/debug'
 import { stillAt } from '../lib/stills'
@@ -26,7 +26,7 @@ const idleInterval = 1000 / 30
 const gateInterval = 1000 / 4
 const inputEvents = ['scroll', 'wheel', 'pointermove', 'pointerdown', 'touchstart', 'keydown', 'input', 'change'] as const
 const handheld = window.matchMedia('(pointer: coarse)').matches
-const capFor = (quality: FramePlan['quality']) => Math.max(1, Math.min(window.devicePixelRatio, qualityPixelCap(quality, handheld)))
+const capFor = (quality: FramePlan['quality']) => Math.max(.75, Math.min(window.devicePixelRatio, qualityPixelCap(quality, handheld)))
 
 type SceneProps = {
   debug: boolean
@@ -272,6 +272,26 @@ function FrameSupport({ plan, debug, onContextLost, onReady, onProgress, onFailu
       context.readPixels(0, 0, 1, 1, context.RGBA, context.UNSIGNED_BYTE, new Uint8Array(4))
     }
 
+    function measurePose(pose: number, timer: { TIME_ELAPSED_EXT: number; GPU_DISJOINT_EXT: number } | null) {
+      const query = timer ? context.createQuery() : null
+      const started = performance.now()
+      if (query && timer) context.beginQuery(timer.TIME_ELAPSED_EXT, query)
+      plan.pose = pose
+      render(0, false)
+      if (query && timer) context.endQuery(timer.TIME_ELAPSED_EXT)
+      drainGPU()
+      let result = performance.now() - started
+      let gpuMeasured = false
+      if (query && timer) {
+        if (!context.getParameter(timer.GPU_DISJOINT_EXT) && context.getQueryParameter(query, context.QUERY_RESULT_AVAILABLE)) {
+          result = Number(context.getQueryParameter(query, context.QUERY_RESULT)) / 1e6
+          gpuMeasured = true
+        }
+        context.deleteQuery(query)
+      }
+      return { milliseconds: result, gpuMeasured }
+    }
+
     async function warm() {
       const started = performance.now()
       await nextFrame()
@@ -280,6 +300,8 @@ function FrameSupport({ plan, debug, onContextLost, onReady, onProgress, onFailu
       // The presented frame still uses the selected tier's full initial DPR.
       changeRatio(.4)
       const tiers = [...qualityTiers.filter((tier) => tier !== initialTier), initialTier]
+      const heavyPoses = [.2, .45, .7, .88]
+      const totalPasses = qualityTiers.length * (warmPoses.length + heavyPoses.length * 2) + 1
       let completed = 0
       for (const quality of tiers) {
         changeTier(quality)
@@ -295,25 +317,41 @@ function FrameSupport({ plan, debug, onContextLost, onReady, onProgress, onFailu
           plan.pose = pose
           render(0, false)
           drainGPU()
-          onProgress(++completed / (tiers.length * warmPoses.length + 1))
+          onProgress(++completed / totalPasses)
         }
       }
+      const timer = context.getExtension('EXT_disjoint_timer_query_webgl2') as {
+        TIME_ELAPSED_EXT: number; GPU_DISJOINT_EXT: number
+      } | null
+      const calibration: Partial<Record<FramePlan['quality'], number>> = {}
+      let calibrationGpuComplete = Boolean(timer)
+      for (const quality of qualityTiers) {
+        changeTier(quality)
+        changeRatio(capFor(quality))
+        gl.toneMapping = quality === 'high' ? NoToneMapping : directToneMapping
+        gl.setRenderTarget(quality === 'high' ? plan.compileTarget : null)
+        let worst = 0
+        for (const pose of heavyPoses) {
+          measurePose(pose, timer) // Drop the first pose frame after each tier change.
+          const sample = measurePose(pose, timer)
+          if (!sample.gpuMeasured) calibrationGpuComplete = false
+          worst = Math.max(worst, sample.milliseconds)
+          onProgress(++completed / totalPasses)
+          onProgress(++completed / totalPasses)
+        }
+        calibration[quality] = worst
+      }
+      gl.setRenderTarget(null)
       await nextFrame()
       if (!alive) return
-      changeRatio(capFor(initialTier))
+      const selectedQuality = debug ? initialTier : calibrationGpuComplete ? calibratedQuality(calibration) : 'medium'
+      const selectedGpuMs = calibrationGpuComplete ? calibration[selectedQuality] ?? Infinity : Infinity
+      changeTier(selectedQuality)
+      gl.toneMapping = selectedQuality === 'high' ? NoToneMapping : directToneMapping
+      if (selectedQuality !== useStore.getState().quality) useStore.setState({ quality: selectedQuality })
+      changeRatio(calibratedPixelRatio(selectedQuality, capFor(selectedQuality), selectedGpuMs))
       plan.pose = null
-      // Calibrate against completed work while the Gate still covers the scene.
-      // This avoids spending the first seconds of a slow descent scaling down.
-      const calibrationStart = performance.now()
-      render(0, false)
-      drainGPU()
-      const calibrated = debug ? { quality: initialTier, ratio }
-        : calibratedQuality(initialTier, ratio, performance.now() - calibrationStart)
-      if (calibrated.quality !== initialTier) {
-        changeTier(calibrated.quality)
-        useStore.setState({ quality: calibrated.quality })
-      }
-      changeRatio(capFor(calibrated.quality))
+      gl.setRenderTarget(null)
       plan.warming = false
       // Present the real initial pose and drain warm-up work before enabling the Gate.
       lastCanvasWidth = canvas.width
@@ -321,7 +359,11 @@ function FrameSupport({ plan, debug, onContextLost, onReady, onProgress, onFailu
       lastCanvasRatio = gl.getPixelRatio()
       render(0)
       drainGPU()
-      markWarmup(gl, performance.now() - started)
+      markWarmup(gl, performance.now() - started, {
+        gpuMs: Object.fromEntries(Object.entries(calibration).map(([quality, ms]) => [quality, Number(ms.toFixed(2))])),
+        source: calibrationGpuComplete ? 'EXT_disjoint_timer_query_webgl2'
+          : timer ? 'incomplete-gpu-query; synchronous-readback-wall-time' : 'synchronous-readback-wall-time',
+      })
       gl.domElement.dataset.warmed = 'true'
       governor = createQualityGovernor(performance.now())
       lastRendered = performance.now()

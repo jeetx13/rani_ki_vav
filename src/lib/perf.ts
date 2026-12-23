@@ -20,17 +20,21 @@ let lastCanvasSize: [number, number] | null = null
 let tier: Quality | null = null
 let warmupProgramCount: number | null = null
 let warmupMs: number | null = null
+let calibrationGpuMs: Record<string, number> | null = null
+let calibrationSource: string | null = null
 let programPeakAfterWarmup: number | null = null
 let worstTransitionFrameMs: number | null = null
 let renderedFrames = 0
 let transitionPrevious: number | null = null
 const transitionFrames: { atMs: number; frameMs: number }[] = []
 
-export function markWarmup(gl: WebGLRenderer, ms: number) {
+export function markWarmup(gl: WebGLRenderer, ms: number, calibration?: { gpuMs: Record<string, number>; source: string }) {
   if (!perfEnabled) return
   warmupProgramCount = gl.info.programs?.length ?? null
   programPeakAfterWarmup = warmupProgramCount
   warmupMs = ms
+  calibrationGpuMs = calibration?.gpuMs ?? null
+  calibrationSource = calibration?.source ?? null
   samples.length = 0
   previousFrame = null
 }
@@ -86,7 +90,7 @@ export function perfReport() {
     descendToFirstUnder40Ms: firstFastFrame,
     worstStartupFrameMs: worstStartupFrame,
     programCount: renderer?.info.programs?.length ?? null,
-    warmupProgramCount, warmupMs, programPeakAfterWarmup, worstTransitionFrameMs,
+    warmupProgramCount, warmupMs, calibrationGpuMs, calibrationSource, programPeakAfterWarmup, worstTransitionFrameMs,
     renderedFrames, transitionFrames: [...transitionFrames],
     cameraProgress: useStore.getState().smooth,
   }

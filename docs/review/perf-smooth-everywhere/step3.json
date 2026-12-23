@@ -1,0 +1,25 @@
+{
+  "step": 3,
+  "name": "GPU quality calibration",
+  "validation": {
+    "unitTests": "passed: 25 files, 67 tests",
+    "lint": "passed",
+    "productionBuild": "passed",
+    "hardwareGpuCalibration": "not observed: the visible browser could not connect to the preview, so the new runtime calibration values were not collected",
+    "beforeAfterComparison": "blocked by the invalid fixed-pose Step 0 performance baseline",
+    "screenshots": "not captured; Playwright executable and browser-to-preview connectivity are unavailable"
+  },
+  "implementation": {
+    "startingTier": "Medium, independent of CPU core and device-memory hints",
+    "calibrationViews": [0.2, 0.45, 0.7, 0.88],
+    "perViewSampling": "first frame discarded; second frame used; worst second-frame value across views retained per tier",
+    "timer": "EXT_disjoint_timer_query_webgl2 when available; otherwise retain Medium because synchronous readback wall time is not treated as GPU time",
+    "tierBudgetsMs": { "high": 16.7, "medium": 30 },
+    "resolutionFloor": 0.75,
+    "dynamicThresholds": { "lowerAfterAverageMs": 20, "lowerAfterFrames": 20, "raiseBelowAverageMs": 13, "raiseAfterFrames": 90 }
+  },
+  "limitations": [
+    "GPU values and selected tier need confirmation in a working visible hardware browser.",
+    "No screenshot exists showing the 0.75 resolution floor because browser capture is blocked."
+  ]
+}

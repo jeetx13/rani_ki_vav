@@ -38,9 +38,7 @@ class SceneBoundary extends Component<{ children: ReactNode; onUnavailable: (err
 
 const readingHash = () => /^#reading(?:-sources|-act-[0-4])?$/.test(window.location.hash)
 const initialMode = readingHash() ? 'reading' : skipGate ? 'experience' : 'gate'
-const deviceMemory = (navigator as Navigator & { deviceMemory?: number }).deviceMemory
-const desktop = window.matchMedia('(min-width: 768px) and (pointer: fine)').matches
-useStore.setState({ mode: initialMode, quality: initialQuality(navigator.hardwareConcurrency, deviceMemory, desktop) })
+useStore.setState({ mode: initialMode, quality: initialQuality() })
 
 export default function App() {
   const mode = useStore((state) => state.mode)

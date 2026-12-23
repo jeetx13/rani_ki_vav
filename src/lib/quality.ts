@@ -4,9 +4,9 @@ export function isQuality(value: unknown): value is Quality {
   return value === 'high' || value === 'medium' || value === 'lite'
 }
 
-export function initialQuality(hardwareConcurrency?: number, deviceMemory?: number, desktop = false): Quality {
-  if ((hardwareConcurrency ?? Infinity) <= 4 || (deviceMemory ?? Infinity) <= 2) return 'lite'
-  return desktop && (hardwareConcurrency ?? 0) >= 8 && (deviceMemory ?? 4) >= 4 ? 'high' : 'medium'
+export function initialQuality(): Quality {
+  // Start from a neutral tier. Warm-up GPU measurements promote or demote it.
+  return 'medium'
 }
 
 export function qualityPixelCap(quality: Quality, handheld: boolean) {
@@ -15,13 +15,19 @@ export function qualityPixelCap(quality: Quality, handheld: boolean) {
 
 export const qualityTiers = ['high', 'medium', 'lite'] as const
 export const pixelFloor = .75
-export const motionPixelFloor = .65
+export const motionPixelFloor = pixelFloor
 
-// The warm-up readback measures completed GPU work at the initial DPR.
-export function calibratedQuality(quality: Quality, ratio: number, frameMs: number) {
-  if (frameMs <= 55 || !Number.isFinite(frameMs)) return { quality, ratio }
-  const next = quality === 'high' ? 'medium' : quality
-  return { quality: next, ratio: Math.max(pixelFloor, Math.min(ratio, Math.round(ratio * Math.sqrt(36 / frameMs) * 100) / 100)) }
+export function calibratedQuality(worstGpuMs: Partial<Record<Quality, number>>) {
+  if (!Number.isFinite(worstGpuMs.high) || !Number.isFinite(worstGpuMs.medium)) return 'medium'
+  if (Number.isFinite(worstGpuMs.high) && worstGpuMs.high! <= 16.7) return 'high'
+  if (Number.isFinite(worstGpuMs.medium) && worstGpuMs.medium! <= 30) return 'medium'
+  return 'lite'
+}
+
+export function calibratedPixelRatio(quality: Quality, cap: number, worstGpuMs: number) {
+  const budget = quality === 'high' ? 16.7 : quality === 'medium' ? 26 : 30
+  const scale = Number.isFinite(worstGpuMs) ? Math.sqrt(budget / Math.max(budget, worstGpuMs)) : 1
+  return Math.max(pixelFloor, Math.min(cap, Math.round(cap * scale * 100) / 100))
 }
 
 export function createQualityGovernor(start: number) {
@@ -42,9 +48,9 @@ export function createQualityGovernor(start: number) {
     sample(quality: Quality, ratio: number, cap: number, ms: number, now: number, floor = pixelFloor) {
       if (now < ignoreUntil || ms <= 0) return null
       average = average === undefined ? ms : average + .1 * (ms - average)
-      slow = average > 28 ? slow + 1 : 0
-      severe = ms > 55 ? severe + 1 : 0
-      fast = average < 18 ? fast + 1 : 0
+      slow = average > 20 ? slow + 1 : 0
+      severe = ms > 50 ? severe + 1 : 0
+      fast = average < 13 ? fast + 1 : 0
       // A frame can take hundreds of milliseconds on a busy GPU. Waiting
       // twenty frames would leave the whole descent at the initial cost.
       if (severe >= 3) {
